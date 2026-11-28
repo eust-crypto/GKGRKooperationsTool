@@ -611,3 +611,6 @@ M101 (Aktuell: Zu-/Absagen auch über Gruppen). Kein SQL nötig.
 
 ## 2.56.2
 M102 (Serien in Aktuell: nächster Termin, Antwort für alle; Dienste wie Abfragen). Kein SQL nötig.
+
+## 2.57.0
+M103 (Beteiligung: Absagen eingeklappt), M104 (Meins mit Kalender). Kein SQL nötig.

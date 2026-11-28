@@ -62,13 +62,14 @@ function exportJSON(){
 const myEsc=()=>{const e=new Set(escList().map(x=>x.id));return NODES.filter(x=>x.owners.includes(S.user)&&x.status!=='erledigt'&&e.has(x.id)).length};
 const ovSeg=v=>`<div class="seg" role="group" aria-label="Ansicht"><button data-act="nav" data-id="projects" aria-pressed="${v==='projects'}" title="Baum">${ic('list',18)}Baum</button>${MOD_ON('kacheln_weg')?'':`<button data-act="nav" data-id="home" aria-pressed="${v==='home'}" title="Kacheln">${ic('home',18)}Kacheln</button>`}<button class="deskonly" data-act="nav" data-id="table" aria-pressed="${v==='table'}" title="Tabelle">${ic('list',18)}Tabelle</button></div>
 `;
+function rqDate(t){const m=String(t).match(/ · (?:Mo|Di|Mi|Do|Fr|Sa|So)\., (\d\d)\.(\d\d)\.(\d{4})?$/);if(!m)return '';let y=m[3]?+m[3]:+TODAY.slice(0,4);let d=`${y}-${m[2]}-${m[1]}`;if(!m[3]&&d<iso(new Date(Date.now()-180*864e5)))d=`${y+1}-${m[2]}-${m[1]}`;return d}
 function myCalItems(){
   // Einträge, an denen ich beteiligt bin: Aufgaben, Dienste, Zusagen (ja/vielleicht), Umfragen. Datum aus dem Eintrag.
-  const m=new Map(),add=(id,k)=>{const x=node(id);if(!x||!(x.start||x.due))return;const r=rootOf(id);if(r&&r.arch)return;const e=m.get(id)||{x,k:new Set()};e.k.add(k);m.set(id,e)};
+  const m=new Map(),addD=(id,k,d)=>{const x0=node(id);if(!x0)return;const r=rootOf(id);if(r&&r.arch)return;const key=id+'@'+d,e=m.get(key)||{x:{...x0,start:d,due:d},k:new Set()};e.k.add(k);m.set(key,e)},add=(id,k)=>{const x=node(id);if(!x||!(x.start||x.due))return;const r=rootOf(id);if(r&&r.arch)return;const e=m.get(id)||{x,k:new Set()};e.k.add(k);m.set(id,e)};
   NODES.filter(x=>x.owners.includes(S.user)).forEach(x=>add(x.id,'Aufgabe'));
   if(!NOEXT){
-    SIGNUPS.filter(z=>z.user_id===S.user).forEach(z=>{const s=SHIFTS.find(q=>q.id===z.shift_id);if(s)add(s.project_id,'Dienst')});
-    RSVPS.filter(r=>r.user_id===S.user&&r.answer!=='nein').forEach(r=>add(r.project_id,r.answer==='ja'?'Zusage':'Vielleicht'));
+    SIGNUPS.filter(z=>z.user_id===S.user).forEach(z=>{const s=SHIFTS.find(q=>q.id===z.shift_id);if(!s)return;if(MOD_ON('meins_kalender')&&s.datum)addD(s.project_id,'Dienst: '+s.title+(s.zeit?' '+s.zeit:''),s.datum);else add(s.project_id,'Dienst')});
+    RSVPS.filter(r=>r.user_id===S.user&&r.answer!=='nein').forEach(r=>{const k=r.answer==='ja'?'Zusage':'Vielleicht',q=RQS.find(z=>z.id===r.query_id),d=MOD_ON('meins_kalender')&&q&&rqDate(q.title);if(d)addD(r.project_id,k+': '+q.title.replace(/ · [A-Z][a-z]\., .*$/,''),d);else add(r.project_id,k)});
     VOTES.filter(v=>v.user_id===S.user).forEach(v=>{const q=POLLS.find(z=>z.id===v.poll_id);if(q)add(q.project_id,'Umfrage')});
   }
   return [...m.values()];
@@ -98,7 +99,7 @@ function meins(){
   let body;
   if(f==='erl')body=fin.length?sec('Erledigt',fin):'<div class="card empty">Noch nichts erledigt.</div>';
   else body=open.length?[['Überfällig',x=>x.due&&diff(x.due)<0],['Bald fällig (7 Tage)',x=>x.due&&diff(x.due)>=0&&diff(x.due)<=7],['Später',x=>!x.due||diff(x.due)>7]].map(([t,g])=>sec(t,open.filter(g))).join(''):'<div class="card empty">Nichts zu tun.</div>';
-  return `<div class="page"><div class="page-head"><div><h1>Meins</h1><p class="sub">${esc(me().name)}</p></div></div><div class="band blau mrow"><span>Meine Projekte</span><div class="seg" role="group" aria-label="Filter">${chips.map(c=>`<button data-act="mf" data-v="${c[0]}" aria-pressed="${f===c[0]}">${c[1]}${c[2]?' '+c[2]:''}</button>`).join('')}</div></div><div class="tint blau">${body}</div><div class="band gruen" style="margin-top:10px">Beteiligung</div><div class="tint gruen">${ant}</div></div>`;
+  return `<div class="page"><div class="page-head"><div><h1>Meins</h1><p class="sub">${esc(me().name)}</p></div></div>${MOD_ON('meins_kalender')&&!NOEXT?`<div class="band gelb">Mein Kalender</div><div class="tint gelb mkal">${mcal()}</div>`:''}<div class="band blau mrow"${MOD_ON('meins_kalender')?' style="margin-top:10px"':''}><span>Meine Projekte</span><div class="seg" role="group" aria-label="Filter">${chips.map(c=>`<button data-act="mf" data-v="${c[0]}" aria-pressed="${f===c[0]}">${c[1]}${c[2]?' '+c[2]:''}</button>`).join('')}</div></div><div class="tint blau">${body}</div><div class="band gruen" style="margin-top:10px">Beteiligung</div><div class="tint gruen">${ant}</div></div>`;
 }
 const VIEWS={today,home,projects,mine,acts,cal,notes:today,konto,admin,meins,table:tableView};
 function authView(){
