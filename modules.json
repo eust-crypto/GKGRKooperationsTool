@@ -802,9 +802,9 @@
  "serie_aktuell": [
   "Serie in Aktuell: nächster Termin, Antwort für alle (Abfragen und Dienste)",
   "Aktuell zeigt bei einer Serie den nächsten offenen Termin mit Datum (+N weitere); Schalter „für alle N Termine“ beantwortet alle offenen Termine auf einmal. Gleiches für Dienst-Serien: offene Dienste erscheinen in Aktuell (Eintragen/Nein), im Schichtplan Knopf „Für alle freien Termine eintragen“",
-  false,
+  true,
   102,
   "2026-11-28",
-  null
+  "2.56.2"
  ]
 }

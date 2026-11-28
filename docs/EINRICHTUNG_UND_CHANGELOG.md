@@ -608,3 +608,6 @@ M94–M100 (siehe CHANGELOG). Datenbank: supabase/42_projektleiter_gruppen.sql u
 
 ## 2.56.1
 M101 (Aktuell: Zu-/Absagen auch über Gruppen). Kein SQL nötig.
+
+## 2.56.2
+M102 (Serien in Aktuell: nächster Termin, Antwort für alle; Dienste wie Abfragen). Kein SQL nötig.
