@@ -726,5 +726,13 @@
   92,
   "2026-11-28",
   null
+ ],
+ "desk-dashboard": [
+  "Desktop-Dashboard für Projektleiter",
+  "Desktop-Ansicht (ab 1000 px), mit der vor allem Projektleiter neue Projekte bequemer anlegen; Details nach Rückfragen",
+  false,
+  93,
+  "2026-11-28",
+  null
  ]
 }
