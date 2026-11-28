@@ -900,3 +900,4 @@ html,body{max-width:100%;overflow-x:hidden}
 .serdel{margin:6px 0 2px;justify-content:flex-end}
 /*M102 Serie in Aktuell*/
 .rsall{flex-basis:100%;font-size:14px;color:var(--text2);margin-top:4px;gap:6px}
+/*M102b*/ .shall{margin:4px 0 8px}
