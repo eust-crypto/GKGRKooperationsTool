@@ -826,4 +826,57 @@ html,body{max-width:100%;overflow-x:hidden}
  .dtable .tp{color:var(--text2);font-size:13px}
  .dtable .avs{display:inline-flex;gap:2px;vertical-align:middle}
  .dtable .tn{font-size:13px;color:var(--text2);margin-left:4px}
+ /*M93 Dashboard*/
+ .dkmob{display:none!important}
+ .dkwrap{display:block!important}
+ .dkgrid{display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);gap:18px;align-items:start}
+ .dkleft{position:sticky;top:12px}
+ .dkleft textarea{font:15px/1.6 ui-monospace,Consolas,monospace;min-height:420px;resize:vertical;tab-size:2;white-space:pre;overflow-x:auto}
+ .dkright h2{margin-top:0}
+ .dkroot{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;margin-bottom:10px}
+ .dkroot .field{flex:1;min-width:240px;margin:0}
+ .dkth{display:block;padding:10px 14px;font-weight:700}
+ .dkt-table td{vertical-align:top}
+ .dkt-table .dkt{font-weight:600;min-width:240px}
+ .dkt-table tr.lv0 td{background:var(--gelb-hell)}
+ .dkt-table tr.lv0 .dkt{font-size:16px}
+ .dkt-table tr.lv2 .dkt,.dkt-table tr.lv3 .dkt{font-weight:500}
+ .dktype{display:block;font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.04em}
+ .dkt-table input,.dkt-table select{height:32px!important;min-height:0!important;padding:3px 8px!important;font-size:14px!important;border-radius:6px!important;width:auto!important;box-sizing:border-box}
+ .dkt-table td{padding:7px 10px!important}
+ .dkoff{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}
+ .dkoff input[type=number]{width:62px!important}
+ .dkoff input[type=date]{width:auto}
+ .dkoff select{width:auto}
+ .dkoff .hint{white-space:nowrap}
+ .dkred{color:var(--rot)!important;font-weight:600}
+ .dkown{display:flex;gap:4px;flex-wrap:wrap;align-items:center;min-width:160px}
+ .dkchip{display:inline-flex;gap:4px;align-items:center;border:1px solid var(--linie);background:var(--blau-hell);color:var(--text);border-radius:999px;padding:2px 8px;font-size:13px;cursor:pointer}
+ .dkadd{width:auto!important;font-size:13px;padding:2px 6px!important;height:auto!important}
+ .dkmods{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+ .dkmod{border:1px solid var(--linie);background:var(--karte);color:var(--text2);border-radius:6px;padding:2px 7px;font-size:12px;cursor:pointer}
+ .dkmod[aria-pressed="true"]{font-weight:700}
+ .dkfoot{margin-top:12px;gap:10px;align-items:center}
+ .dkfilter{margin:0 0 12px}
+ .dktiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
+ .dktile{display:flex;flex-direction:column;gap:2px;padding:14px 18px;margin:0}
+ .dktile b{font-size:30px;line-height:1.1}
+ .dktile span{color:var(--text2);font-size:14px}
+ .dktile.rot{border-left:6px solid var(--rot)}
+ .dktile.gelb{border-left:6px solid var(--gelb)}
+ .dktile.blau{border-left:6px solid var(--blau)}
+ .dkbar{display:inline-block;width:110px;height:8px;border-radius:4px;background:var(--linie);overflow:hidden;vertical-align:middle;margin-right:6px}
+ .dkbar i{display:block;height:100%;background:var(--gut)}
+ .dkgrid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px;align-items:start}
+ .dkwiz .dkright{display:flex;flex-direction:column;gap:14px;min-width:0}
+ .dkwiz .dkright>.card,.dkwiz .dkright>section{margin:0}
+ .dksteps{display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - 260px);overflow:auto}
+ .dkstep{display:flex;gap:8px;align-items:center;text-align:left;border:0;background:none;border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--text);font-size:15px}
+ .dkstep:hover{background:var(--blau-hell)}
+ .dkstep.on{background:var(--gelb-hell);font-weight:700}
+ .dkck{width:16px;flex:none;color:var(--gut)}
+ .dkdot{width:9px;height:9px;border-radius:50%;flex:none}
 }
+
+/*M93 Dashboard: auf dem Handy nur Hinweis*/
+.dkwrap{display:none}

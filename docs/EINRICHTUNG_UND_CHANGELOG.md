@@ -599,3 +599,6 @@ M91. Kein SQL nötig.
 
 ## 2.54.0
 M90 Desktop-Ansicht. Kein SQL nötig.
+
+## 2.55.0
+M93 Desktop-Dashboard (Projekterstellung, Assistent, Projektbeobachtung). Kein SQL nötig.
