@@ -87,11 +87,13 @@ function projects(){
 }
 
 /* ---------- Heute (2.45) ---------- */
+/* M99: offene Serien-Abfragen zählen als eine Anfrage (die erste offene, mit Seriennamen) */
+function rqOne(L){if(!MOD_ON('rsvp_serie'))return L;const seen=new Set();return L.filter(q=>{const m=q.title.match(RQSER);if(!m)return true;const k=q.project_id+'|'+m[1];if(seen.has(k))return false;seen.add(k);return true}).map(q=>{const m=q.title.match(RQSER);if(!m)return q;const n=L.filter(z=>{const mz=z.title.match(RQSER);return mz&&mz[1]===m[1]&&z.project_id===q.project_id}).length;return n>1?{...q,title:m[1]+' ('+n+' Termine offen)'}:q})}
 function rsvpOpenList(){
   if(NOEXT||isGuest())return [];const u=S.user,L=[];
   NODES.forEach(x=>{const r=rootOf(x.id);if(!r||r.arch||x.arch||staleNode(x.id)||!x.mods.has('rsvp'))return;
     if(!anc(x.id).some(a=>a.members.includes(u)||a.owners.includes(u)))return;
-    RQS.filter(q=>q.project_id===x.id&&!RSVPS.some(z=>z.query_id===q.id&&z.user_id===u)).forEach(q=>L.push({q,x}))});
+    rqOne(RQS.filter(q=>q.project_id===x.id&&!RSVPS.some(z=>z.query_id===q.id&&z.user_id===u))).forEach(q=>L.push({q,x}))});
   return L.sort((a,b)=>(a.x.start||a.x.due||'9').localeCompare(b.x.start||b.x.due||'9'));
 }
 function myShifts(){const dd=x=>{const r=rootOf(x.id);return x.start||x.due||(r&&(r.start||r.due))||''};
