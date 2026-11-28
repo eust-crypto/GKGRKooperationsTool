@@ -110,3 +110,4 @@
 | M105 | Meins-Kalender nur eigene Projekte | 2026-11-28 | 2.57.1 | Kalender und Tagesliste nur aus Projekten, in denen man verantwortlich oder Mitglied ist; Dienste/Zusagen als eigene Zeile |
 | M106 | Meins-Kalender modern | 2026-11-28 | 2.57.1 | Kalender ohne Gitter, runde Tageszahlen; Einträge größer, Titel und Datum/Uhrzeit zweizeilig, Trennstrich |
 | M107 | Nichts für mich unten, Narren-Meldung | 2026-11-28 | 2.57.1 | „Nichts für mich“ eingeklappt in der unteren Hälfte; bei leerem Aktuell „Helau! Aktuell ist nichts Neues für dich offen.“ |
+| M108 | Kalender: eigene Zusagen immer | 2026-11-28 | 2.57.2 | Eingetragene Dienste und Ja/Vielleicht erscheinen im Kalender immer, auch aus Projekten ohne Mitgliedschaft (Korrektur M105) |
