@@ -65,15 +65,19 @@ const ovSeg=v=>`<div class="seg" role="group" aria-label="Ansicht"><button data-
 function rqDate(t){const m=String(t).match(/ · (?:Mo|Di|Mi|Do|Fr|Sa|So)\., (\d\d)\.(\d\d)\.(\d{4})?$/);if(!m)return '';let y=m[3]?+m[3]:+TODAY.slice(0,4);let d=`${y}-${m[2]}-${m[1]}`;if(!m[3]&&d<iso(new Date(Date.now()-180*864e5)))d=`${y+1}-${m[2]}-${m[1]}`;return d}
 function myCalItems(){
   // Einträge, an denen ich beteiligt bin: Aufgaben, Dienste, Zusagen (ja/vielleicht), Umfragen. Datum aus dem Eintrag.
-  const m=new Map(),addD=(id,k,d)=>{const x0=node(id);if(!x0)return;const r=rootOf(id);if(r&&r.arch)return;const key=id+'@'+d,e=m.get(key)||{x:{...x0,start:d,due:d},k:new Set()};e.k.add(k);m.set(key,e)},add=(id,k)=>{const x=node(id);if(!x||!(x.start||x.due))return;const r=rootOf(id);if(r&&r.arch)return;const e=m.get(id)||{x,k:new Set()};e.k.add(k);m.set(id,e)};
+  const mine=id=>!MOD_ON('meins_eigene')||anc(id).some(a=>a.owners.includes(S.user)||a.members.includes(S.user)),m=new Map(),addD=(id,k,d,tt,tm,ty)=>{const x0=node(id);if(!x0||!mine(id))return;const r=rootOf(id);if(r&&r.arch)return;const key=id+'@'+d,e=m.get(key)||{x:{...x0,start:d,due:d},k:new Set(),dd:1,it:[]};e.k.add(k);e.it.push({tt,tm,ty,d});m.set(key,e)},add=(id,k)=>{const x=node(id);if(!x||!(x.start||x.due)||!mine(id))return;const r=rootOf(id);if(r&&r.arch)return;const e=m.get(id)||{x,k:new Set()};e.k.add(k);m.set(id,e)};
   NODES.filter(x=>x.owners.includes(S.user)).forEach(x=>add(x.id,'Aufgabe'));
   if(!NOEXT){
-    SIGNUPS.filter(z=>z.user_id===S.user).forEach(z=>{const s=SHIFTS.find(q=>q.id===z.shift_id);if(!s)return;if(MOD_ON('meins_kalender')&&s.datum)addD(s.project_id,'Dienst: '+s.title+(s.zeit?' '+s.zeit:''),s.datum);else add(s.project_id,'Dienst')});
-    RSVPS.filter(r=>r.user_id===S.user&&r.answer!=='nein').forEach(r=>{const k=r.answer==='ja'?'Zusage':'Vielleicht',q=RQS.find(z=>z.id===r.query_id),d=MOD_ON('meins_kalender')&&q&&rqDate(q.title);if(d)addD(r.project_id,k+': '+q.title.replace(/ · [A-Z][a-z]\., .*$/,''),d);else add(r.project_id,k)});
+    SIGNUPS.filter(z=>z.user_id===S.user).forEach(z=>{const s=SHIFTS.find(q=>q.id===z.shift_id);if(!s)return;if(MOD_ON('meins_kalender')&&s.datum)addD(s.project_id,'Dienst: '+s.title+(s.zeit?' '+s.zeit:''),s.datum,s.title,s.zeit||'','Dienst');else add(s.project_id,'Dienst')});
+    RSVPS.filter(r=>r.user_id===S.user&&r.answer!=='nein').forEach(r=>{const k=r.answer==='ja'?'Zusage':'Vielleicht',q=RQS.find(z=>z.id===r.query_id),d=MOD_ON('meins_kalender')&&q&&rqDate(q.title);if(d)addD(r.project_id,k+': '+q.title.replace(/ · [A-Z][a-z]\., .*$/,''),d,q.title.replace(/ · [A-Z][a-z]\., .*$/,''),'',k);else add(r.project_id,k)});
     VOTES.filter(v=>v.user_id===S.user).forEach(v=>{const q=POLLS.find(z=>z.id===v.poll_id);if(q)add(q.project_id,'Umfrage')});
   }
   return [...m.values()];
 }
+function mkList(dl){const wd=d=>new Date(d+'T12:00').toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'});
+  const I=[];dl.forEach(e=>{const pth=anc(e.x.id).map(a=>a.title).join(' › ');if(e.it)e.it.forEach(i=>I.push({id:e.x.id,ty:i.ty,t:i.tt,d:wd(i.d)+(i.tm?' · '+i.tm:''),p:pth}));else I.push({id:e.x.id,ty:[...e.k].join(', '),t:e.x.title,d:rangeText(e.x),p:anc(e.x.id).slice(0,-1).map(a=>a.title).join(' › ')})});
+  const jm=t=>/Dienst/.test(t)?'shift':/Zusage|Vielleicht/.test(t)?'rsvp':'',ik=t=>/Dienst/.test(t)?'Schicht':/Zusage|Vielleicht/.test(t)?'Zu-/Absage':/Umfrage/.test(t)?'Umfrage':'';
+  return `<div class="mklist">${I.map(i=>`<button class="mkit" data-act="open" data-id="${i.id}" ${jm(i.ty)?`data-jump="${jm(i.ty)}"`:''}><span class="mkic">${ik(i.ty)?tIc(ik(i.ty),20):ic('check',20)}</span><span class="grow"><span class="mkt">${esc(i.t)}</span><span class="mkd">${esc(i.d)}</span><span class="mkp">${esc(i.ty)}${i.p?' · '+esc(i.p):''}</span></span></button>`).join('')}</div>`}
 function mcal(){
   const {y,m}=S.mcal,first=new Date(y,m,1),off=(first.getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),L=myCalItems();
   let cells='';
@@ -83,9 +87,9 @@ function mcal(){
     if(i>=off+dim-1&&(i+1)%7===0)break;
   }
   const dl=S.mday?L.filter(e=>hits(e.x,S.mday)).sort((a,b)=>(a.x.st||'').localeCompare(b.x.st||'')):[];
-  return `<div class="stack"><div class="crow" style="gap:10px"><button class="btn sm" data-act="mcnav" data-v="-1" aria-label="Vorheriger Monat">${ic('back',16)}</button><b style="font:700 20px var(--display);min-width:140px;text-align:center">${MON[m]} ${y}</b><button class="btn sm" data-act="mcnav" data-v="1" aria-label="Nächster Monat" style="transform:scaleX(-1)">${ic('back',16)}</button><button class="btn sm" data-act="mctoday">Heute</button></div>
+  return `<div class="stack"><div class="crow mkhead" style="gap:8px;flex-wrap:nowrap"><button class="btn sm" data-act="mcnav" data-v="-1" aria-label="Vorheriger Monat">${ic('back',16)}</button><b style="font:700 20px var(--display);min-width:140px;text-align:center">${MON[m]} ${y}</b><button class="btn sm" data-act="mcnav" data-v="1" aria-label="Nächster Monat" style="transform:scaleX(-1)">${ic('back',16)}</button><button class="btn sm" data-act="mctoday">Heute</button></div>
   <div class="calgrid">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(d=>`<div class="wd">${d}</div>`).join('')}${cells}</div>
-  ${S.mday?`<section class="card"><h2 style="margin:0 0 8px">${fmt(S.mday)}</h2>${dl.length?`<div class="list">${dl.map(e=>`<div class="stack" style="gap:2px">${row(e.x)}<span class="hint">${[...e.k].join(', ')}</span></div>`).join('')}</div>`:'<p class="empty" style="margin:0">An diesem Tag bist du nirgends beteiligt.</p>'}</section>`:`<p class="hint" style="margin:0">${L.length?'Tippe einen Tag an, um deine Einträge zu sehen.':'Du bist an keinem Eintrag mit Datum beteiligt.'}</p>`}</div>`;
+  ${S.mday?`<section class="card"><h2 style="margin:0 0 8px">${fmt(S.mday)}</h2>${dl.length&&MOD_ON('kal_design')?mkList(dl):dl.length?`<div class="list">${dl.map(e=>e.dd&&MOD_ON('meins_eigene')?`<button class="trow2 actrow" data-act="open" data-id="${e.x.id}" data-jump="${[...e.k][0].startsWith('Dienst')?'shift':'rsvp'}"><span class="tpill">${tIc([...e.k][0].startsWith('Dienst')?'Schicht':'Zu-/Absage',18)}</span><span class="grow"><span class="t" style="display:block">${esc([...e.k].join(' · '))}</span><span class="p" style="display:block">${esc(anc(e.x.id).map(a=>a.title).join(' › '))}</span></span></button>`:`<div class="stack" style="gap:2px">${row(e.x)}<span class="hint">${[...e.k].join(', ')}</span></div>`).join('')}</div>`:'<p class="empty" style="margin:0">An diesem Tag bist du nirgends beteiligt.</p>'}</section>`:`<p class="hint" style="margin:0">${L.length?'Tippe einen Tag an, um deine Einträge zu sehen.':'Du bist an keinem Eintrag mit Datum beteiligt.'}</p>`}</div>`;
 }
 function meins(){
   const f=S.mf==='erl'?'erl':'offen',done=x=>x.status==='erledigt',byDue=(a,b)=>(a.due||'9').localeCompare(b.due||'9');

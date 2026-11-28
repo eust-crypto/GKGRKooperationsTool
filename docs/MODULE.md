@@ -107,3 +107,6 @@
 | M102 | Serie in Aktuell: nächster Termin, Antwort für alle | 2026-11-28 | 2.56.2 | Aktuell zeigt bei Serien den nächsten offenen Termin (+N weitere) mit Häkchen „für alle offenen Termine“; gilt für Zu-/Absagen und Dienste; offene Dienste erscheinen in Aktuell; im Schichtplan „Für alle freien Termine eintragen“ |
 | M103 | Beteiligung ohne Absagen | 2026-11-28 | 2.57.0 | Nein-Antworten (Zu-/Absagen und Dienste) stehen unter Beteiligung eingeklappt als „Abgesagt (N)“ |
 | M104 | Meins mit Kalender | 2026-11-28 | 2.57.0 | Meins zeigt oben einen Kalender mit Kreis und Zahl je Tag (Aufgaben, Dienste, Ja/Vielleicht), darunter die Liste |
+| M105 | Meins-Kalender nur eigene Projekte | 2026-11-28 | 2.57.1 | Kalender und Tagesliste nur aus Projekten, in denen man verantwortlich oder Mitglied ist; Dienste/Zusagen als eigene Zeile |
+| M106 | Meins-Kalender modern | 2026-11-28 | 2.57.1 | Kalender ohne Gitter, runde Tageszahlen; Einträge größer, Titel und Datum/Uhrzeit zweizeilig, Trennstrich |
+| M107 | Nichts für mich unten, Narren-Meldung | 2026-11-28 | 2.57.1 | „Nichts für mich“ eingeklappt in der unteren Hälfte; bei leerem Aktuell „Helau! Aktuell ist nichts Neues für dich offen.“ |
