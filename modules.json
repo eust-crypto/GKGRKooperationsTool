@@ -782,5 +782,13 @@
   99,
   "2026-11-28",
   null
+ ],
+ "rsvp_minmax": [
+  "Abfrage: ein Stift, Min/Max",
+  "Abfrage bearbeiten: ein Stift statt zwei (Löschen im Bearbeiten-Bereich), Mindest- und Höchstzahl Zusagen, Absagen-Grenze entfällt (SQL 43: min_ja)",
+  false,
+  100,
+  "2026-11-28",
+  null
  ]
 }

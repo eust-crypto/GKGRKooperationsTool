@@ -50,11 +50,13 @@ async function act(a,e){
        let wd=[0,1,2,3,4,5,6].filter(i=>$('#rq-w'+i+'-'+id)&&$('#rq-w'+i+'-'+id).checked);if(!wd.length)wd=[new Date(da+'T12:00').getDay()];
        const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];ts=[];for(let z=new Date(da+'T12:00');iso(z)<=un&&ts.length<100;z.setDate(z.getDate()+1))if(wd.includes(z.getDay()))ts.push(`${t} · ${WD[z.getDay()]}., ${String(z.getDate()).padStart(2,'0')}.${String(z.getMonth()+1).padStart(2,'0')}.${z.getFullYear()!==new Date().getFullYear()?z.getFullYear():''}`);
        if(!ts.length){toast('Im Zeitraum liegt kein passender Wochentag.');return}}
-     const pn=s=>{const n=parseInt(s);return n>0?n:null},mj=pn($('#rq-j-'+id)&&$('#rq-j-'+id).value),mn=pn($('#rq-n-'+id)&&$('#rq-n-'+id).value);
-     await DB.run(sb.from('rsvp_queries').insert(ts.map((tt,i)=>({project_id:id,title:tt,sort:mx+1+i,created_by:S.user,max_ja:mj,max_nein:mn}))));['rq-t-','rq-j-','rq-n-','rq-r-','rq-d-','rq-u-','rq-w0-','rq-w1-','rq-w2-','rq-w3-','rq-w4-','rq-w5-','rq-w6-'].forEach(k=>delete S.draft[k+id]);S.gx.delete('tog:nq:'+id);await sync();toast(ts.length>1?ts.length+' Abfragen angelegt':'Abfrage angelegt');break}
+     const pn=s=>{const n=parseInt(s);return n>0?n:null},mj=pn($('#rq-j-'+id)&&$('#rq-j-'+id).value),mn=pn($('#rq-n-'+id)&&$('#rq-n-'+id).value);const mi=MOD_ON('rsvp_minmax')?pn($('#rq-m-'+id)&&$('#rq-m-'+id).value):undefined;if(mi&&mj&&mi>mj){toast('Die Mindestzahl ist größer als die Höchstzahl.');return}
+     await DB.run(sb.from('rsvp_queries').insert(ts.map((tt,i)=>({project_id:id,title:tt,sort:mx+1+i,created_by:S.user,max_ja:mj,max_nein:mn,...(mi!==undefined?{min_ja:mi}:{})}))));['rq-t-','rq-j-','rq-n-','rq-m-','rq-r-','rq-d-','rq-u-','rq-w0-','rq-w1-','rq-w2-','rq-w3-','rq-w4-','rq-w5-','rq-w6-'].forEach(k=>delete S.draft[k+id]);S.gx.delete('tog:nq:'+id);await sync();toast(ts.length>1?ts.length+' Abfragen angelegt':'Abfrage angelegt');break}
    case 'rqlimit':{const pn=s=>{const n=parseInt(s);return n>0?n:null};
-     await DB.run(sb.from('rsvp_queries').update({max_ja:pn($('#rl-j-'+id).value),max_nein:pn($('#rl-n-'+id).value)}).eq('id',id));
-     delete S.draft['rl-j-'+id];delete S.draft['rl-n-'+id];S.gx.delete('tog:rl:'+id);await sync();toast('Anzahl gespeichert');break}
+     if(MOD_ON('rsvp_minmax')){const mi=pn($('#rl-m-'+id).value),ma=pn($('#rl-j-'+id).value);if(mi&&ma&&mi>ma){toast('Die Mindestzahl ist größer als die Höchstzahl.');return}
+       await DB.run(sb.from('rsvp_queries').update({min_ja:mi,max_ja:ma,max_nein:null}).eq('id',id))}
+     else await DB.run(sb.from('rsvp_queries').update({max_ja:pn($('#rl-j-'+id).value),max_nein:pn($('#rl-n-'+id).value)}).eq('id',id));
+     delete S.draft['rl-j-'+id];delete S.draft['rl-n-'+id];delete S.draft['rl-m-'+id];S.gx.delete('tog:rl:'+id);await sync();toast('Anzahl gespeichert');break}
    case 'rqmv':{const q=RQS.find(z=>z.id===id);if(!q)break;
      const sib=RQS.filter(z=>z.project_id===q.project_id).sort((a,b)=>a.sort-b.sort||String(a.created_at).localeCompare(String(b.created_at))),i=sib.findIndex(z=>z.id===id),j=i+(+v);
      if(j<0||j>=sib.length)break;[sib[i],sib[j]]=[sib[j],sib[i]];

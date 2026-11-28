@@ -187,7 +187,7 @@ function enhanceTbMenu(root){root.querySelectorAll('.tbmenu .rbtn').forEach(b=>{
 function enhanceDelete(root){
   if(!S.ed)S.ed=new Set();
   root.querySelectorAll(DELS.map(a=>`[data-act="${a}"]`).join()).forEach(b=>{
-    if(b.closest('.tbmenu'))return;
+    if(b.closest('.tbmenu')||b.classList.contains('noenh'))return;
     const a=b.dataset.act,k=a+':'+(b.dataset.id||'')+':'+(b.dataset.i||'')+':'+(b.dataset.p||''),open=S.ed.has(k),row=b.parentElement;
     const ex=HASED[a]&&row.querySelector(`[data-act="${HASED[a]}"]`);
     if(ex)ex.dataset.edk=k;

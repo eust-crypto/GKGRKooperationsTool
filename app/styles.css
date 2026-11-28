@@ -895,3 +895,5 @@ html,body{max-width:100%;overflow-x:hidden}
 .shgrp{border-bottom:1px solid var(--linie);padding:4px 0}
 .shgh{margin:0}
 .shgb{padding-left:14px;border-left:3px solid var(--gelb);margin:4px 0 6px 8px}
+/*M100 Abfrage Mindestzahl*/
+.rqmin{margin:6px 0 0;padding:4px 10px;border-radius:8px;background:var(--gelb-hell);color:var(--text);font-size:14px;font-weight:600}
