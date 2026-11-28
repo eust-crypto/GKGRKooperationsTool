@@ -927,3 +927,9 @@ html,body{max-width:100%;overflow-x:hidden}
 .mkhead b{min-width:0!important;flex:1;font-size:19px!important;white-space:nowrap}
 /*M107*/ .aktop{min-height:48vh}.nfmlow{margin-top:14px;opacity:.9}.nfmlow .grp-h{padding:2px 0}
 .narr{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:26px 18px}.narr b{font:800 22px var(--display);color:#ed1c24}.narr span{font-size:16px}.narr-ic{font-size:40px;line-height:1}
+
+/*M111 Rechte*/
+.rights .rrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 0;border-bottom:1px solid var(--line,#e5e5e5)}
+.rights .rrow .grow{flex:1 1 160px;min-width:0}
+.rights .rrow .t{font-weight:600}
+.rights .seg button{white-space:nowrap}

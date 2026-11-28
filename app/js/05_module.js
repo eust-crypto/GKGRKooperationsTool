@@ -101,7 +101,7 @@ function modBar(id,x,det,ro){
     return `<button class="modtg" data-act="modbtn" data-id="${id}" data-m="${m[0]}" aria-pressed="${on}" ${on?`style="background:${c[0]};color:${c[1]};border-color:${c[2]}"`:''} ${n?'title="Enthält Einträge, nicht abschaltbar"':''}>${n?ic('lock',14):''}${m[1]}</button>`}).join('')}</div><span class="hint">Module mit Einträgen bleiben eingeschaltet. Abgeschaltete Module sind für alle ausgeblendet.</span></div>`;
   const mvF=MOD_ON('move')&&!isRoot&&!x.arch&&!NOEXT?moveHTML(id,x):'';
   const nq=isRoot&&isLead(x)?JREQ.filter(r=>r.project_id===id&&r.status==='offen'&&uid(r.user_id)).length:0;
-  return `<section class="card"><h2 style="margin:0 0 8px;font-size:18px">${isRoot?'Details, Module, Zugriff und Sichtbarkeit':'Details und Module'}${nq?` <span class="pill rot">${nq} ${nq===1?'Anfrage':'Anfragen'}</span>`:''}</h2><div class="stack" style="gap:14px"><fieldset class="ro" ${ro?'disabled':''}><div class="stack" style="gap:14px">${det||''}</div></fieldset>${mods}${mvF}${fbEditor(id,x)}${acc}</div></section>`;
+  return `<section class="card"><h2 style="margin:0 0 8px;font-size:18px">${isRoot?'Details, Module, Zugriff und Sichtbarkeit':'Details und Module'}${nq?` <span class="pill rot">${nq} ${nq===1?'Anfrage':'Anfragen'}</span>`:''}</h2><div class="stack" style="gap:14px"><fieldset class="ro" ${ro?'disabled':''}><div class="stack" style="gap:14px">${det||''}</div></fieldset>${mods}${MOD_ON('mitglied_rechte')&&!x.arch?rightsHTML(id,x):''}${mvF}${fbEditor(id,x)}${acc}</div></section>`;
 }
 function extrasHTML(id){
   const x=node(id);
@@ -360,7 +360,7 @@ function modal(){
    <div class="err" id="rn-err"></div>
    <div class="crow" style="justify-content:flex-end"><button class="btn pri" data-act="dorename" data-id="${x.id}">Speichern</button></div></div></div>`}
   const par=S.modal.parent||'';
-  const opts=NODES.map(x=>`<option value="${x.id}" ${x.id===par?'selected':''}>${'— '.repeat(depth(x.id))}${esc(x.title)}</option>`).join('');
+  const opts=NODES.filter(x=>x.id===par||mayR(x.id,'add')).map(x=>`<option value="${x.id}" ${x.id===par?'selected':''}>${'— '.repeat(depth(x.id))}${esc(x.title)}</option>`).join('');
   return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
    <h2 id="mt">Neues Projekt anlegen</h2>
    <div class="field"><label for="np-title">Titel</label><input type="text" id="np-title" placeholder="z. B. Kinderschminken am Sommerfest" autocomplete="off"></div>
@@ -455,3 +455,39 @@ document.addEventListener('input',e=>{const m=/^sh-(z1|z2|l)-(.+)$/.exec(e.targe
 
 /*M110 Termin vom Eintrag darüber übernehmen*/
 function inhOff(id){let x=node(id),n=0;while(x&&n++<50){if(!x.parent)return (x.start||x.due)?0:null;if(x.off!=null)return x.off;const rd=rootDate(x.id),d=x.due||x.start;if(rd&&d)return Math.round((new Date(d+'T12:00:00')-new Date(rd+'T12:00:00'))/864e5);x=node(x.parent)}return null}
+
+/*M111 Mitgliederrechte je Projekt*/
+const RK=[['add','Hinzufügen','Unteraufgaben, Dienste, Abfragen, Checklisten, Umfragen und Notizen anlegen'],['del','Löschen','Einträge löschen'],['edit','Ändern','Titel, Termin, Module und Einträge bearbeiten']];
+const RACT={add:new Set(['newproj','create','rqadd','shiftadd','cladd','ckadd','polladd','nadd','fbqadd']),del:new Set(['rqdel','shiftdel','serdel','polldel','ckdel','cldel','ndel','delproj','fbqdel']),edit:new Set(['rename','dorename','nedit','nupd','rqlimit','rqmv','lmv','pollclose','mv','domove','modbtn'])};
+const RCHG={due:'edit',start:'edit',off:'edit',modtog:'edit'};
+function rightsPriv(id){if(isAdm()||isVor())return true;const r=rootOf(id);if(isLead(r))return true;let x=node(id),n=0;while(x&&n++<50){if(x.created_by===S.user)return true;x=x.parent?node(x.parent):null}return false}
+function rightsEff(id,k){let x=node(id),n=0;while(x&&n++<50){if(x.mr&&typeof x.mr[k]==='boolean')return {v:x.mr[k],from:x};x=x.parent?node(x.parent):null}return {v:true,from:null}}
+const mayR=(id,k)=>!MOD_ON('mitglied_rechte')||!id||!node(id)||isGuest()||rightsPriv(id)||rightsEff(id,k).v;
+const canSetR=x=>!!x&&!isGuest()&&(isAdm()||(x.parent?x.created_by===S.user:(isLead(x)||isVor())));
+function rPid(a){const c=a.dataset.act;let id=c==='create'?($('#np-parent')?$('#np-parent').value:''):(a.dataset.id||'');
+  if(c==='xtog'){const m=/^n[sqcp]:(.+)$/.exec(id);return m?m[1]:null}
+  if(c==='rename'||c==='dorename')id=id||(S.modal&&S.modal.rename)||'';
+  id=String(id);if(node(id))return id;
+  for(const L of [SHIFTS,RQS,CKL,CHECKS,POLLS,PNOTES]){const z=(L||[]).find(q=>String(q.id)===id);if(z)return z.project_id}
+  return null}
+function rCat(a){const c=a.dataset.act;if(c==='xtog')return /^n[sqcp]:/.test(a.dataset.id||'')?'add':null;for(const k in RACT)if(RACT[k].has(c))return k;return null}
+const rMsg=k=>({add:'Hinzufügen',del:'Löschen',edit:'Ändern'}[k])+' ist hier nur für Ersteller, Leitung, Vorstand und Admin freigegeben.';
+function rightsGate(a){if(!MOD_ON('mitglied_rechte'))return '';const k=rCat(a);if(!k)return '';const pid=rPid(a);return pid&&!mayR(pid,k)?rMsg(k):''}
+function rightsHide(root){if(!MOD_ON('mitglied_rechte')||!root)return;root.querySelectorAll('[data-act]').forEach(el=>{const k=rCat(el);if(!k)return;const pid=rPid(el);if(!pid||mayR(pid,k))return;
+  const c=el.dataset.act;if(c==='nadd'){const i=$('#nn-'+el.dataset.id);if(i)i.remove()}if(c==='ckadd'){const i=$('#ck-'+el.dataset.id);if(i)i.remove()}el.remove()});
+  root.querySelectorAll('[data-chg]').forEach(el=>{const k=RCHG[el.dataset.chg];if(k&&el.dataset.id&&!mayR(el.dataset.id,k))el.disabled=true})}
+function rightsHTML(id,x){
+  const can=canSetR(x),cur=x.mr||{},d=(S.rdraft&&S.rdraft[id])||null,val=k=>d&&k in d?d[k]:(k in cur?cur[k]:null),dirty=!!d;
+  const par=x.parent?node(x.parent):null;
+  const row=([k,l,h])=>{const v=val(k),inh=par?rightsEff(par.id,k).v:true;
+    const opts=x.parent?[[null,`wie darüber (${inh?'ja':'nein'})`],[true,'ja'],[false,'nein']]:[[true,'ja'],[false,'nein']];
+    const cv=x.parent?v:(v===null?true:v);
+    return `<div class="rrow"><div class="grow"><div class="t">${l}</div><div class="hint">${h}</div></div>${can?`<div class="seg" role="group" aria-label="${l}">${opts.map(([o,t])=>`<button data-act="rset" data-id="${id}" data-k="${k}" data-v="${o===null?'':o}" aria-pressed="${cv===o}">${t}</button>`).join('')}</div>`:`<span class="pill">${(v===null?inh:v)?'ja':'nein'}</span>`}</div>`};
+  return `<div class="field rights"><span class="lbl">Mitglieder dürfen</span>${RK.map(row).join('')}
+   ${dirty?`<div class="addrow"><button class="btn sm pri" data-act="rsave" data-id="${id}">Übernehmen</button><button class="btn sm" data-act="rdrop" data-id="${id}">Verwerfen</button></div><span class="hint" style="color:var(--rot,#ed1c24)">Noch nicht gespeichert.</span>`:''}
+   <span class="hint">Gilt für diesen Eintrag und alles darunter. ${x.parent?'Nur wer diese Unteraufgabe angelegt hat, kann hier abweichen.':'Unteraufgaben können von ihrem Ersteller abweichend eingestellt werden.'} Ersteller, Leitung, Vorstand und Admin dürfen immer.</span></div>`}
+async function rightsSave(id){const x=node(id),d=S.rdraft&&S.rdraft[id];if(!x||!d)return;const m={...(x.mr||{})};for(const k in d){if(d[k]===null)delete m[k];else m[k]=d[k]}
+  await DB.updateProject(id,{member_rights:Object.keys(m).length?m:null});delete S.rdraft[id];await sync();toast('Rechte gespeichert')}
+async function rightsLeave(){if(!S.rdraft)return;for(const id of Object.keys(S.rdraft)){const x=node(id);if(!x){delete S.rdraft[id];continue}
+  if(confirm(`Geänderte Rechte für „${x.title}“ speichern?\nOK = speichern, Abbrechen = verwerfen`))await rightsSave(id);else delete S.rdraft[id]}}
+window.addEventListener('beforeunload',e=>{if(S.rdraft&&Object.keys(S.rdraft).length){e.preventDefault();e.returnValue=''}});
