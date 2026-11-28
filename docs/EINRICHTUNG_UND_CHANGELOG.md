@@ -602,3 +602,6 @@ M90 Desktop-Ansicht. Kein SQL nötig.
 
 ## 2.55.0
 M93 Desktop-Dashboard (Projekterstellung, Assistent, Projektbeobachtung). Kein SQL nötig.
+
+## 2.56.0
+M94–M100 (siehe CHANGELOG). Datenbank: supabase/42_projektleiter_gruppen.sql und 43_abfrage_mindestzahl.sql.
