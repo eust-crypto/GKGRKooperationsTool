@@ -86,6 +86,13 @@ async function act(a,e){
    case 'shiftno':{const mine=NOS.some(z=>z.shift_id===id&&z.user_id===S.user);
      if(mine)await DB.run(sb.from('shift_nos').delete().eq('shift_id',id).eq('user_id',S.user));else await DB.run(sb.from('shift_nos').insert({shift_id:id,user_id:S.user}));await sync();break}
    case 'shiftleave':await DB.run(sb.from('shift_signups').delete().eq('shift_id',id).eq('user_id',S.user));await sync();break;
+   case 'serdel':{const t=a.dataset.t,rt=rootOf(id),lead=isLead(rt);
+     if(v==='shift'){const L=SHIFTS.filter(s=>s.project_id===id&&s.title.trim()===t&&(canEdit({created_by:s.created_by})||lead)),n=SIGNUPS.filter(z=>L.some(s=>s.id===z.shift_id)).length;
+       if(!L.length)return;if(!confirm(`Serie „${t}“ mit ${L.length} Terminen${n?' und '+n+' Eintragungen':''} löschen?`))return;
+       await DB.run(sb.from('shifts').delete().in('id',L.map(s=>s.id)));await sync();toast(L.length+' Termine gelöscht');break}
+     const L=RQS.filter(q=>q.project_id===id&&(q.title.match(RQSER)||[])[1]===t&&(q.created_by===S.user||isAdm()||lead)),n=RSVPS.filter(r=>L.some(q=>q.id===r.query_id)).length;
+     if(!L.length)return;if(!confirm(`Serie „${t}“ mit ${L.length} Abfragen${n?' und '+n+' Antworten':''} löschen?`))return;
+     await DB.run(sb.from('rsvp_queries').delete().in('id',L.map(q=>q.id)));await sync();toast(L.length+' Abfragen gelöscht');break}
    case 'shiftdel':if(!confirm('Diesen Dienst mit allen Eintragungen löschen?'))return;await DB.run(sb.from('shifts').delete().eq('id',id));await sync();break;
    case 'ckadd':{const tx=$('#ck-'+id).value.trim();if(!tx)return;const l=CKL.find(z=>z.id===id);if(!l)return;const mx=CHECKS.filter(c=>c.list_id===id).reduce((m,c)=>Math.max(m,c.sort),0);
      await DB.run(sb.from('checklist_items').insert({project_id:l.project_id,list_id:id,text:tx,sort:mx+1}));delete S.draft['ck-'+id];await sync();setTimeout(()=>{const el=$('#ck-'+id);if(el)el.focus()},0);break}
