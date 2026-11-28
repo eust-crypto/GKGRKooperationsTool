@@ -1,0 +1,693 @@
+# GKGR KooperationsTool – alle Texte (Version 2.49.0 + Demo-Stand)
+
+Automatisch aus dem Quelltext gezogen: sichtbare Texte, Hinweise, Tastenbeschriftungen, Meldungen. Platzhalter wie ${…} stehen für Werte.
+
+
+## Konfiguration (01_konfig.js) – 30
+
+- Januar
+- Februar
+- März
+- April
+- Mai
+- Juni
+- Juli
+- August
+- September
+- Oktober
+- November
+- Dezember
+- Jan
+- Feb
+- Mär
+- Apr
+- Jun
+- Jul
+- Aug
+- Sep
+- Okt
+- Nov
+- Dez
+- Gut
+- Egal
+- Schlecht
+- Das Projekt selbst
+- Die Zusammenarbeit
+- Hat es Spaß gemacht?
+- Organisation und Absprachen
+
+## Daten, Änderungsprotokoll (02_daten.js) – 95
+
+- alle fehlenden Skripte der Reihe nach (siehe README), zuletzt
+- der Reihe nach
+- und danach
+- Projekte haben keine Uhrzeiten (Beginn/Ende) mehr: Die Felder entfallen beim Anlegen und Bearbeiten, in Listen, Kalender und beim Kopieren. Vorhandene Uhrzeiten werden in der Datenbank gelöscht. Dienstzeiten in Schichtplänen bleiben. SQL 37 nötig.
+- Meins: Der Bereich „Meine Aufgaben“ (Offen, Erledigt, Eskaliert) zeigt jetzt ebenfalls Aufgaben, die selbst Unteraufgaben haben (Haustürverkauf). In 2.41.3 war nur „Aufgaben“ und „Als Nächstes“ behoben. Kein SQL nötig.
+- Aufgaben: Aufgaben, für die du verantwortlich bist, erscheinen jetzt auch dann unter „Aufgaben“ und „Als Nächstes für mich“, wenn sie selbst Unteraufgaben haben (vorher fehlten sie, z. B. Haustürverkauf mit Bollerwagen). Kein SQL nötig.
+- Meins: Absagen („Nein“) bei Schichtplänen werden unter Meins nicht mehr aufgelistet. Eigene Eintragungen bleiben sichtbar. Kein SQL nötig.
+- Checklisten, Umfragen und Dienste: Die Überschrift der Liste steht jetzt links bündig statt mittig. Kein SQL nötig.
+- Verschieben: Im Zahnrad eines Eintrags gibt es „Verschieben nach“. Der ganze Zweig mit allem darunter zieht um, nur innerhalb derselben Veranstaltung und höchstens bis zur dritten Ebene. Erlaubt für Admin, Vorstand und Projektleitung. SQL 35 nötig.
+- Projekt kopieren: Neue Option „Bisherige Verantwortliche vorschlagen“. Wer im Original verantwortlich war, bekommt eine Mitteilung und einen Eintrag unter Meins, Offene Anfragen, und kann mit einem Tipp zusagen oder ablehnen. Erst mit der Zusage wird die Person verantwortlich. In der Aufgabe sehen Berechtigte, wer vorgeschlagen ist. SQL 34 nötig.
+- Meins: „Offene Anfragen“ zeigt jetzt auch freie Aufgaben (ohne Verantwortliche) aus Veranstaltungen, an denen du beteiligt bist oder die du angelegt hast, mit der Kennzeichnung „Frei“. Mit „Nichts für mich“ ausgeblendete Aufgaben fehlen dort. Das rote „?“ an Meins zählt weiterhin nur Zu-/Absagen, Umfragen und Dienste. Kein SQL nötig.
+- Neuaufbau der App-Dateien. Der Zwischenspeicher des Handys wird beim nächsten Öffnen erneuert (Cache-Version angehoben). Kein SQL nötig.
+- Mitteilungen: Neuer Bereich „Push-Einstellungen“. Jede Person wählt, welche Hinweise aufs Handy kommen: Chat-Nachrichten, Zuordnung und Status, Fällig und Eskaliert, Umfragen/Dienst-Erinnerungen/Vereinsmitteilungen. Die Liste unter Mitteilungen bleibt vollständig. Braucht SQL 32 und die neu bereitgestellte Funktion send-push.
+- Meins → Meine Antworten: Bei Zu- und Absagen steht statt der Beschriftung ein Smiley: grün und lachend für Ja, rot und traurig für Nein, gelb und neutral für Vielleicht. Kein SQL nötig.
+- Reihenfolge verschiebbar: Dienste im Schichtplan, Umfragen, Checklisten und die Punkte in den Checklisten lassen sich wie die Aufgaben mit Pfeilen nach oben und unten verschieben. Dienste, Umfragen und Listen dürfen Ersteller und Admin verschieben, die Punkte alle, die in der Checkliste mitarbeiten dürfen. Neu: SQL 30_reihenfolge.sql.
+- Zu- und Absagen: Die einzelnen Abfragen lassen sich wie die Aufgaben mit den Pfeilen nach oben und unten verschieben (für Ersteller und Admin). Kein SQL nötig.
+- Meins: Die Kreise für offene Anfragen sind wieder entfernt. Stattdessen zeigt der Menüpunkt „Meins“ ein rotes „?“, solange Anfragen von dir offen sind (Zu-/Absagen, Umfragen, Schichten). Gibt es eskalierte Aufgaben, steht dort weiterhin deren Anzahl. Kein SQL nötig.
+- Meins: Unten steht neu „Offene Anfragen“ als Kreise (Zu-/Absagen, Umfragen, Schichten) mit der Anzahl, auf die noch niemand von dir geantwortet hat. Ein Klick auf den Kreis klappt die Liste auf, ein Klick auf einen Eintrag öffnet ihn. Kein SQL nötig.
+- Übersicht: Der Umschalter zwischen Übersicht und Kalender sitzt in beiden Ansichten an derselben Stelle oben rechts und springt nicht mehr. Kein SQL nötig.
+- Beteiligung: In der Liste steht jetzt „Zusage: Ja“ und „Absage: Nein“. Kein SQL nötig.
+- Zu- und Absagen: Kreise auf 60 Prozent verkleinert. Die Antwortknöpfe heißen jetzt „Ja“, „Vielleicht“ und „Nein“. Kein SQL nötig.
+- Zu- und Absagen: Die Kreise sind kleiner und passen auch auf dem Handy in eine Zeile.
+- Zu- und Absagen: Die Ergebnisse werden als Kreise dargestellt (Zugesagt, Vielleicht, Abgesagt, Noch keine Antwort). Der Ring zeigt bei gesetzter Anzahl, wie voll es ist. Ein Klick auf den Kreis zeigt die Namen. Kein SQL nötig.
+- Mitglieder können ihr Konto selbst löschen (Meins, ganz unten). Zur Bestätigung muss „Helau“ eingetippt werden. Gelöscht werden Konto, Zusagen, Schichten, Stimmen, Gruppen und Chat-Nachrichten, eigene Veranstaltungen bleiben und gehen an einen Admin. Der einzige Admin kann sich nicht löschen. Außerdem: Bei Zu-/Absagen kann der Ersteller optional eine Höchstanzahl für Zusagen und für Absagen angeben. Nach Überschreiten kann man sich trotzdem eintragen, es erscheint nur ein Hinweis. Neu: SQL 29_konto_loeschen_limit.sql.
+- Übersicht „Hier fehlt noch jemand“: Veranstaltungen ohne Unteraufgaben wurden als unbesetzt angezeigt, obwohl sie eine Leitung haben. Jetzt erscheinen dort nur noch Aufgaben und Mikroaufgaben ohne Verantwortliche. Gleiches gilt für die Eskalation und die Kennzeichnung „unbesetzt“. Kein SQL nötig.
+- „Neues Projekt anlegen“: Das Feld „Weitere Einträge“ erscheint nur noch, wenn unter „Gehört zu“ ein bestehender Eintrag gewählt ist. Bisher wurde dort eingetragener Text (etwa eine Beschreibung) bei einer neuen Veranstaltung als Fehler abgewiesen. Kein SQL nötig.
+- Mitglieder löschen: Admin und Vorstand können Konten bei Aktiven, Wartenden und Gesperrten endgültig löschen (Papierkorb-Symbol, mit Rückfrage). Gelöscht werden Konto, E-Mail, Zuordnungen, Zusagen, Schichten, Stimmen, Gruppen und Chat-Nachrichten der Person. Von ihr angelegte Veranstaltungen bleiben und gehören danach der löschenden Person. Admins löscht nur ein Admin, eigenes Konto und letzter Admin sind geschützt. Neu: SQL 27_mitglied_loeschen.sql.
+- Rückmeldung: Das Ergebnis je Frage sehen jetzt alle, die den Eintrag sehen dürfen (außer Gäste), nur als Prozentwert. Anzahl der Antworten und Anmerkungen bleiben bei den Verantwortlichen. Neu: SQL 26_ergebnis_fuer_alle.sql.
+- Registrierung mit Gruppenwunsch: Admin und Vorstand markieren unter Mitglieder bei einer Gruppe „Bei Registrierung wählbar“. Bewerber können dort mehrere Gruppen ankreuzen (optional). Bei „Wartet auf Freigabe“ stehen die Wünsche als Häkchen, die beim Freigeben übernommen werden (einzeln abwählbar). Neu: SQL 25_gruppenwunsch.sql.
+- Mitteilungen: Neuer Bereich „App weitergeben“ mit QR-Code zur App-Adresse, dazu Link kopieren, teilen und QR-Code drucken (mit Installationsanleitung). Nicht für Gäste. Kein SQL nötig.
+- Der Versionsverlauf („Was ist neu?“) ist nur noch für Admins sichtbar. Alle anderen sehen nur die Versionsnummer. Kein SQL nötig.
+- Fehler behoben: „Projekt kopieren“ als neue Veranstaltung scheiterte mit „null value in column visibility“. Kein SQL nötig.
+- Rückmeldung: Die Auswahl der Fragen steht jetzt im Zahnrad-Block unter den Modulen (Details, Module, Zugriff und Sichtbarkeit). Der Abschnitt „Rückmeldung“ zeigt nur noch das Antwortformular und die Auswertung. Kein SQL nötig.
+- Der Hinweis „Datenbank nicht auf dem Stand“ nennt jetzt die Skripte, die wirklich fehlen (statt immer 09). Kein SQL nötig.
+- Rückmeldung mit mehreren Fragen: Standard sind „Das Projekt selbst“, „Die Zusammenarbeit“, „Hat es Spaß gemacht?“ und „Organisation und Absprachen“. Die Leitung wählt aus, ergänzt eigene Fragen (bis zum Versand der Einladung) und sieht die Auswertung je Frage ohne Namen. Dazu ein Feld „Weitere Anmerkungen“. SQL nötig: Skript 24_rueckmeldung_fragen.sql.
+- Neues Modul „Rückmeldung“ (Zahnrad, nur bei Veranstaltungen). Wird die Veranstaltung auf „Erledigt“ gesetzt, bekommen alle Beteiligten (Verantwortliche, Eingetragene in Diensten, Zusagen mit Ja) eine Mitteilung und können mit Smiley (gut, egal, schlecht) und optionalem Text anonym antworten. Die Verantwortlichen sehen die Auswertung ohne Namen. SQL nötig: Skript 23_rueckmeldung.sql.
+- Die Zeile „Eskalation“ im Projektbaum entfällt. Stattdessen trägt jedes Projekt, jede Aufgabe und jede Mikroaufgabe, die eskaliert ist oder eine eskalierte Aufgabe enthält, ein gelbes Warnzeichen, durchgehend bis zur betroffenen Aufgabe (Baum, Aufgabenlisten, Titel, Übersicht). Kein SQL nötig.
+- Mehr Symbol-Tasten statt Text: Notizen (Stift, Haken, X), Mitteilungen (Doppelhaken, Mülleimer), Dialoge (X in der Ecke statt „Abbrechen“/„Schließen“), Zurück (Pfeil), Verlauf (Uhr), Rechte-Vorschau (Auge), Status prüfen (Kreispfeil). Kein SQL nötig.
+- Drucken, Teilen, Kopieren, Umbenennen, Papierkorb und Verlauf sind jetzt runde Symbol-Tasten (beim Gedrückthalten bzw. Darüberfahren erscheint der Name). Kein SQL nötig.
+- Neue Taste „Teilen“ neben „Drucken“: Die Liste wird als Text an WhatsApp oder eine andere App übergeben (Teilen-Menü des Handys, am PC WhatsApp-Link). Kein SQL nötig.
+- Der öffentliche Push-Schlüssel ist jetzt in der App eingetragen. Das manuelle Eintragen vor dem Hochladen entfällt. Kein SQL nötig.
+- Meins: Neuer Bereich „Mein Kalender“ mit allen Einträgen, an denen du beteiligt bist (Aufgaben, Dienste, Zusagen, Umfragen). Tag antippen zeigt die Einträge. Kein SQL nötig.
+- Notizen stehen jetzt oberhalb der Aufgaben. Kein SQL nötig.
+- Die Details (Zeitraum, Verantwortliche, Mitteilungen) stehen jetzt im Zahnrad-Block statt als eigener Bereich unten. Gäste und Personen ohne Zahnrad sehen sie weiter als Bereich „Details“. Kein SQL nötig.
+- Dunkelmodus wieder entfernt. Kein SQL nötig.
+- Interne Aufräumarbeit: Die App besteht jetzt aus mehreren Dateien (Stil und Programmteile getrennt). Für Nutzer ändert sich nichts. Kein SQL nötig.
+- Erinnerung am Vortag an alle, die sich für einen Dienst eingetragen haben (täglich automatisch). Push-Hinweise aufs Handy auch bei geschlossener App, sobald der Admin sie einrichtet (siehe README). SQL-Skript 22 ausführen.
+- Mehrere Einträge auf einmal anlegen (Liste einfügen, eine Zeile pro Eintrag). Drucken: Taste „Drucken“ am Ende jeder Veranstaltung oder Aufgabe mit Unterpunkten, Schichtplan, Checklisten und Zu-/Absagen. Kein SQL nötig.
+- Auswahllisten für Personen, Gruppen und Elternprojekte (ab 6 Einträgen) lassen sich durch Tippen filtern. Kein SQL nötig.
+- Rollenmodell vereinfacht: Bei Veranstaltungen gibt es nur noch Verantwortliche (vorher Leitung). Die Mitglieder-Liste im Details-Bereich entfällt. Den Zugriff legen die Verantwortlichen im Zahnrad fest: Gruppen und Einzelpersonen. Geschlossene und geheime Veranstaltungen behalten immer mindestens eine verantwortliche Person. Kein SQL nötig.
+- Geschlossene und geheime Veranstaltungen haben immer eine Leitung: Beim Umstellen der Sichtbarkeit oder beim Anlegen wird, falls noch keine Leitung existiert, die handelnde Person (Admin, Vorstand, Projektleiter) automatisch Leitung. Kein SQL nötig.
+- Zahnrad: Module sowie Zugriff und Sichtbarkeit stehen jetzt in einem gemeinsamen Block. Beitrittsanfragen: Die Nachricht der anfragenden Person steht jetzt in der Mitteilung an die Leitung (ohne Leitung an Admins und Vorstand). Dafür SQL-Skript 20_beitritt_nachricht.sql ausführen.
+- Fehler behoben: „Meine Antworten“ (Meins, Beteiligung) zeigt jetzt auch Eintragungen, Zusagen und Abstimmungen aus geheimen Projekten. Kein SQL nötig.
+- Projektkopf: Die Verantwortlichen stehen jetzt direkt unter dem Titel. Ist niemand eingetragen, gibt es dort die Taste „Ich übernehme“. Kein SQL nötig.
+- Meins, Beteiligung: Einträge von abgeschlossenen Projekten und von Projekten, deren Enddatum mehr als 2 Tage zurückliegt, werden bei „Offene Anfragen“ und „Meine Antworten“ nicht mehr angezeigt. Kein SQL nötig.
+- Meins: Der Abschnitt „Antworten“ heißt jetzt „Beteiligung“, „Offene Einträge“ heißt „Offene Anfragen“. Kein SQL nötig.
+- Meins: „Bald fällig“ ist im Filter „Offen“ enthalten (eigene Gruppe „Bald fällig (7 Tage)“). Meine Aufgaben (blau) und Antworten (grün) sind farblich getrennt. Kein SQL nötig.
+- „Nichts für mich“ wird jetzt in der Datenbank gespeichert und gilt auf allen deinen Geräten. Neues SQL-Skript 19_nichts_fuer_mich.sql (Datenbank-Stand 2.9.0).
+- Übersicht: „Geschlossene Projekte“ steht jetzt in der Spalte der Seite (gleiche Einrückung und Breite wie die übrigen Karten). Der Untertitel „GKGR · Session 2026/27“ unter dem Namen ist entfernt. Kein SQL nötig.
+- Übersicht: Die Kachel „In den nächsten 7 Tagen fällig“ ist entfernt. Kein SQL nötig.
+- Übersicht: Kacheln „Meine offenen Aufgaben“, „Eskalation“ und „Neue Mitteilungen“ entfernt. Eskalierte Einträge (heute fällig oder überfällig) tragen unter „Als Nächstes für mich“ ein rotes Warndreieck. Die Eskalationsliste bleibt unter Projekte erreichbar. Kein SQL nötig.
+- Übersicht: „In den nächsten 7 Tagen fällig“ zählt nur noch deine eigenen Aufgaben, die in 1 bis 7 Tagen fällig sind. Heute fällige und überfällige stehen bei „Eskalation“, so gibt es keine Doppelung. Kein SQL nötig.
+- Übersicht: Die Status-Zähler (Meine offenen Aufgaben, Eskalation, fällig, Mitteilungen) erscheinen nur noch, wenn es Elemente dazu gibt. Kein SQL nötig.
+- Übersicht: „Als Nächstes für mich“ und „Hier fehlt noch jemand“ werden ausgeblendet, wenn sie keine Inhalte haben. Kein SQL nötig.
+- Übersicht: Die vier Status-Zähler stehen horizontal nebeneinander (auf dem Handy zwei mal zwei). Kein SQL nötig.
+- Übersicht: Die Knöpfe „Neues Projekt“ und „Neue Veranstaltung“ sind entfernt. Neue Projekte legst du auf der Seite „Projekte“ an. Kein SQL nötig.
+- Übersicht: „Meine offenen Aufgaben“, „Eskalation“ usw. sind jetzt einzeilig mit rundem Zahlen-Symbol statt großer Kacheln. Kein SQL nötig.
+- Details und Chat sind eigene, zugeklappte Abschnitte (Chat mit Anzahl der Nachrichten). Der Erklärtext beim Status ist entfernt. Kein SQL nötig.
+- Eintragsseite aufgeräumt: Im Kopf sind nur Titel und Status sichtbar, der Rest steckt im aufklappbaren „Details“. Aufgaben und Notizen sind eigene, zugeklappte Abschnitte mit Anzahl. Kein SQL nötig.
+- Für neue Android-Versionen (15/16, targetSdk 35, Edge-to-Edge): Safe-Area-Abstände für Statusleiste, Navigationsleiste und Notch, maskierbares App-Icon, erweitertes Manifest. Kein SQL nötig.
+- Zahlenfelder (z. B. Plätze beim Schichtdienst) haben einen weißen statt dunklen Hintergrund. Kein SQL nötig.
+- Schichtplan: die Anzahl (z. B. 3/5) im Kopf hat keinen Hintergrund mehr. Kein SQL nötig.
+- Schichtdienste: neben „Eintragen“ gibt es „Nein“. Meine Einträge: alle Gruppen sind standardmäßig eingeklappt (auch die offenen Einträge). Braucht SQL 18.
+- Mitteilungen lassen sich löschen (einzeln oder alle gelesenen). Zu- und Absagen zeigen zuerst nur die Anzahl, die Namen erscheinen beim Antippen. Erklärtext bei den Notizen entfernt. Neue Veranstaltung auch direkt im Bereich „Veranstaltungen“ der Übersicht.
+- Erklärtext unter „Offene Einträge“ entfernt.
+- Erklärtexte unter den Überschriften Projekte, Meine Einträge, Kalender und Mitteilungen entfernt.
+- Registrierung und neues Passwort: Passwort zweimal eingeben, mit „Anzeigen“ lässt sich die Eingabe sichtbar machen (auch bei der Anmeldung).
+- Zu- und Absagen: mehrere Abfragen je Eintrag, jede mit eigener Überschrift (z. B. Anreise, Essen). Bisherige Antworten stehen in der Abfrage „Zu- und Absagen“. Braucht SQL 17.
+- Zu- und Absagen: „Noch keine Antwort“ nennt nur Mitglieder der Gruppen, die Zugriff auf die Veranstaltung haben.
+- Abhaken in der Checkliste schreibt keine Nachricht mehr in den Chat. Wer wann abgehakt hat, steht direkt am Punkt. Braucht SQL 16.
+- Checklisten: Unter jedem abgehakten Punkt steht deutlich, wer ihn wann abgehakt hat.
+- Mehrere Checklisten je Eintrag, jede mit eigener Bezeichnung (wie bei Umfragen). Bisherige Punkte stehen in einer Liste „Checkliste“. Braucht SQL 15.
+- „Zugriff und Sichtbarkeit“ steckt jetzt hinter dem Zahnrad, zusammen mit den Modulen. Offene Beitrittsanfragen zeigt eine Zahl am Zahnrad.
+- Neu: Admin, Vorstand und Projektleiter können unter „Mitteilungen“ eine freie Nachricht mit Betreff und Text an eine oder mehrere Gruppen schicken. Braucht SQL 13.
+- Geschlossene Projekte in der Übersicht ohne graue Schaltflächenfarbe.
+- Enddatum wird automatisch auf das Startdatum gesetzt, die Endzeit auf eine Stunde nach dem Beginn, wenn sie leer sind. Uhrzeitfelder und Kästchen ohne Farbe. Geschlossene Projekte zeigen im Baum nur ein Schloss.
+- Zurück-Geste und Zurück-Taste von Android und Browser gehen jetzt einen Schritt in der App zurück (Detailansicht, Liste, Übersicht), statt die App zu schließen.
+- Farben: jede Veranstaltung bekommt automatisch ihre eigene Farbe (Detailseite, Baum, Kalender, Offene Einträge). Die Module haben eigene Farben. Das Zahnrad unten rechts im Kopf öffnet die Modulauswahl.
+- Den Status eines Eintrags ändern nur noch seine Verantwortlichen sowie Leitung und Admin. Im Kalender lässt sich der Status nicht mehr ändern.
+- Meine Einträge: neuer Absatz „Offene Einträge“ mit unbeantworteten Zu-/Absagen, Umfragen und Schichtplänen.
+- Neue Gruppe „Alle“: enthält automatisch alle aktiven Mitglieder außer Gästen und lässt sich bei „Zugriff“ wie jede Gruppe zuweisen. Neue Einträge starten ohne Module (auch ohne Chat).
+- Module je Eintrag mit dem Zahnrad ein- und ausschalten: Chat, Zu- und Absagen, Schichtplan, Checkliste, Umfragen. Ein Modul mit Einträgen lässt sich nicht abschalten. Neue Einträge starten nur mit dem Chat.
+- Rollen (Admin, Vorstand, Projektleiter, Mitglied, Gast), Sichtbarkeit offen / geschlossen / geheim, Gruppen, Beitrittsanfragen, Gäste mit Ablaufdatum, Archiv, Papierkorb, Änderungsverlauf mit Zurücksetzen, Rechte-Vorschau, Datenexport. E-Mail-Adressen sehen nur noch Admins.
+- Veranstaltungen, Aufgaben und Mikroaufgaben, Chat mit Dateien, Zu- und Absagen, Schichtplan, Checklisten, Umfragen, Eskalation, Meine Einträge, Erinnerungen, Mitteilungen im Browser.
+- Das hat nicht geklappt:
+
+## Zustand/Rollen (03_zustand.js) – 28
+
+- Veranstaltung
+- Aufgabe
+- Mikroaufgabe
+- Unteraufgabe (Ebene
+- Offen
+- In Arbeit
+- Erledigt
+- Uhr
+- überfällig,
+- läuft bis
+- Admin
+- Vorstand
+- Projektleiter
+- Mitglied
+- Gast
+- Geschlossen
+- Geheim
+- Chat
+- Zu- und Absagen
+- Schichtplan
+- Checklisten
+- Umfragen
+- Rückmeldung
+- Offline, Änderungen warten
+- Wird gesendet …
+- Fehler beim Speichern
+- Gespeichert
+- Verbunden
+
+## Aktuell, Projekte, Kacheln (04_ansichten.js) – 38
+
+- Aktuell
+- Projekte
+- Meins
+- Konto
+- Mitglieder
+- Veranstaltungen
+- card evcard
+- Tagen
+- Archiv
+- Papierkorb
+- pill rot
+- btn sm ghost
+- Ich übernehme
+- Nichts für mich
+- Alle Aufgaben sind besetzt.
+- Eskaliert: überfällig, heute fällig oder unbesetzt und bald fällig
+- Enthält eskalierte Aufgaben
+- überfällig
+- heute fällig, nicht erledigt
+- btn sm pri
+- Eskalation
+- Unbesetzte Aufgaben, die in weniger als 7 Tagen enden, und Aufgaben, die am Fälligkeitstag oder danach noch nicht erledigt sind.
+- Nichts eskaliert. Alles im grünen Bereich.
+- btn pri
+- Meine Schichten
+- trow2 actrow
+- pill gelb
+- Heute
+- Morgen
+- Zu-/Absage
+- Offene Anfragen
+- btn sm
+- Schicht
+- Umfrage
+- Checkliste
+- Projektverantwortung übernehmen?
+- Wieder einblenden
+- Hallo,
+
+## Projekt-Details, Module, Admin, Meins (05_module.js) – 239
+
+- nach unten">
+- nicht erreichbar
+- grow t
+- pill plain
+- Neu laden
+- Datenbank-Speicher
+- btn sm ghost
+- Zusagen höchstens (optional)
+- Absagen höchstens (optional)
+- Speichern
+- Vielleicht
+- Nein
+- Neue Abfrage
+- Überschrift, z. B. Anreise oder Essen
+- Überschrift
+- btn sm pri
+- btn sm
+- Nein ✓
+- Neuer Dienst
+- Dienst, z. B. Garderobe
+- Dienst
+- Datum
+- Beginn
+- Ende
+- Plätze
+- Abgehakt von dir
+- Abgehakt von
+- Abgehakt, Person unbekannt
+- Neuer Punkt, Enter fügt hinzu
+- Neue Checkliste
+- Bezeichnung, z. B. Einkauf oder Aufbau
+- Bezeichnung
+- Punkte, einer pro Zeile (optional)
+- Punkte
+- Wieder öffnen
+- Schließen
+- Neue Umfrage
+- Frage, z. B. Welcher Termin passt?
+- Frage
+- Antworten, eine pro Zeile
+- Antworten
+- Unteraufgaben haben kein eigenes Datum, nur einen Abstand zum Start der Veranstaltung.
+- Abstand in Tagen
+- Vor oder nach dem Start
+- Tage vor dem Start
+- Tage nach dem Start
+- Verschieben
+- Kein anderes Ziel möglich (höchstens drei Ebenen, nur innerhalb dieser Veranstaltung).
+- Verschieben nach
+- Der Eintrag zieht mit allem darunter um. Nur innerhalb dieser Veranstaltung, höchstens drei Ebenen.
+- Module dieses Eintrags
+- Module mit Einträgen bleiben eingeschaltet. Abgeschaltete Module sind für alle ausgeblendet.
+- pill rot
+- Anfrage
+- Anfragen
+- Zusagen, Dienste, Checkliste und Umfragen sind noch nicht freigeschaltet. Bitte das Skript
+- im Supabase SQL Editor ausführen.
+- Zu- und Absagen
+- Abfragen
+- Schichtplan
+- Checklisten
+- Listen ·
+- Umfragen
+- Fragen der Rückmeldung (
+- Sobald diese Veranstaltung auf „Erledigt“ gesetzt wird, bekommen alle Beteiligten (Verantwortliche, Eingetragene in Diensten, Zusagen mit Ja) eine Mitteilung mit diesen Fragen. Die Auswertung erscheint dann unter „Rückmeldung“, ohne Namen.
+- Eigene Frage …
+- Eigene Frage
+- Wie war „
+- Deine Antwort ist anonym.
+- smis sm
+- Weitere Anmerkungen (optional)
+- Senden
+- Rückmeldung
+- Archiviert.
+- Dieses Projekt ist nur lesbar.
+- Zeitraum
+- Verantwortlich
+- Ich übernehme
+- Person zuordnen
+- Zurück
+- Projekte
+- Status
+- rbtn sm
+- Doch für mich
+- Nichts für mich: in Aktuell ausblenden
+- Nichts für mich
+- Notizen
+- Eintrag
+- Einträge
+- Details
+- Kopieren
+- Umbenennen
+- rbtn danger
+- In den Papierkorb
+- Verlauf
+- Unteraufgabe
+- Unteraufgaben
+- Chat
+- Lade Nachrichten …
+- Unbekannt
+- Noch keine Nachrichten. Schreib die erste.
+- Anhang entfernen
+- Nachricht
+- Überfällig
+- Diese Woche
+- Später
+- Erledigt
+- Meine Aufgaben
+- Offen
+- Alle
+- Dir sind keine Aufgaben zugeordnet. Unter Aktuell stehen freie Aufgaben.
+- Kalender
+- Heute
+- Projekt anlegen
+- Tag antippen zum Markieren, zweiten Tag antippen für einen Zeitraum. Daraus kannst du direkt ein Projekt anlegen.
+- Bearbeiten
+- Notiz löschen
+- Neue Notiz, z. B. Absprachen, Telefonnummern, Links.
+- Neue Notiz
+- App weitergeben
+- Mit der Handy-Kamera scannen und öffnen. Dann im Browser „Zum Startbildschirm hinzufügen“ bzw. „App installieren“ wählen. Danach anmelden oder registrieren, ein Admin schaltet neue Konten frei.
+- Mitglied löschen:
+- Gruppenwunsch (wird mit „Freigeben“ übernommen):
+- Chat-Nachrichten
+- Neue Nachrichten in Einträgen, denen du folgst
+- Zuordnung und Status
+- Du wirst zugeordnet, ein Status ändert sich, Beitrittsanfragen
+- Fällig und Eskaliert
+- Überfällige oder heute fällige Aufgaben
+- Umfragen, Dienst-Erinnerungen, Vereinsmitteilungen
+- Neue Umfrage, Erinnerung am Vortag eines Dienstes, Rundschreiben
+- Notification
+- Push ist für diese App nicht eingerichtet.
+- Dieses Gerät erhält Hinweise.
+- Auf diesem Gerät sind Hinweise im Browser gesperrt.
+- Auf diesem Gerät noch nicht erlaubt.
+- Dieser Browser unterstützt keine Hinweise.
+- Push-Einstellungen
+- Wer was mitbekommen will
+- Schicht
+- Umfrage
+- Checkliste
+- Zu-/Absage
+- Schichten
+- Folgen
+- Mitteilung löschen
+- Löschen
+- Keine Mitteilungen.
+- Gruppenanfragen
+- Meine Gruppen
+- Gruppen geben Zugriff auf Veranstaltungen. Beitritte bestätigt der Admin.
+- Austreten
+- Du bist in keiner Gruppe.
+- · Anfrage läuft
+- Angefragt
+- Zurückziehen
+- Beitritt anfragen
+- Konto
+- Angemeldet
+- Angemeldet als
+- Abmelden
+- Konto löschen
+- Du kannst dein Konto samt deinen Zusagen, Schichten und Nachrichten endgültig löschen.
+- Mein Konto löschen
+- Gast bis
+- Mitglieder
+- Registrierungen freigeben
+- Wartet auf Freigabe
+- Keine offenen Registrierungen.
+- Zuletzt aktiv zuerst
+- Am längsten inaktiv zuerst
+- Rechte-Vorschau
+- Wieder freigeben
+- noch niemand
+- Person hinzufügen …
+- Neue Gruppe, z. B. Garde
+- Verlauf der Personen
+- Wer wurde wann freigegeben, gesperrt oder bekam eine andere Rolle. Auch Änderungen direkt in der Datenbank erscheinen hier.
+- Was ist neu? · Version
+- Datenbank-Version:
+- . Die vorherige Version bleibt bei Netlify unter „Deploys“ erhalten und kann dort mit „Publish deploy“ wieder aktiv gesetzt werden.
+- Lade …
+- Zurücksetzen
+- Noch keine Einträge.
+- Der Verlauf wird ein Jahr aufbewahrt. „Zurücksetzen“ stellt die damals geänderten Felder auf den früheren Wert.
+- Rechte-Vorschau:
+- Zeigt, was diese Person sieht, ohne Inhalte. Geheime Projekte erscheinen ohne Titel, wenn du selbst nicht Mitglied bist.
+- Projekt kopieren
+- Titel der Kopie
+- Einfügen unter
+- Schichtpläne mitkopieren (ohne Eintragungen)
+- Termine
+- Unverändert übernehmen
+- Um 1 Jahr nach hinten verschieben
+- Alle Termine weglassen
+- Kopiert werden
+- mit Titel, Beschreibung und Struktur. Nicht kopiert werden Zuordnungen, Chat-Nachrichten, Dateien und der Status (Notizen nur, wenn du sie ankreuzt): alles beginnt wieder auf „Offen“. Bei verschobenen Terminen ändern sich die Wochentage, bitte prüfen.
+- Neue Mitteilung
+- An Gruppen
+- Person
+- Personen
+- Noch keine Gruppen.
+- Betreff
+- Text
+- Die Nachricht erscheint bei allen Mitgliedern der gewählten Gruppen unter Mitteilungen. Du selbst bekommst sie nicht.
+- Neuer Titel
+- Neues Projekt anlegen
+- Titel
+- Weitere Einträge (optional, eine Zeile pro Eintrag, keine Beschreibung)
+- Alle Einträge bekommen denselben Zeitraum und dieselben Personen. Nur unter einem bestehenden Eintrag möglich.
+- Gehört zu
+- Termin
+- Abstand in Tagen (optional)
+- Von
+- Bis
+- Für einen einzelnen Tag nur ein Feld ausfüllen.
+- Personen zuordnen
+- Ohne Auswahl bleibt der Eintrag unbesetzt, und jemand kann ihn später übernehmen. Bei einer Veranstaltung werden die Gewählten Mitglieder, sonst Verantwortliche, und du wirst bei einer Veranstaltung automatisch Leitung. Gewählte bekommen eine Mitteilung.
+- Anlegen
+- Vorschlag:
+- Du warst im Vorjahr
+- verantwortlich. Wieder übernehmen?
+- Ja, übernehmen
+- Nein danke
+- Vorgeschlagen aus dem Vorjahr, Zusage steht aus:
+- Frei
+- Vorschlag
+- Wieder verantwortlich übernehmen?
+- Noch keine Antwort:
+- Dienst:
+- Checkliste:
+- Morgen für dich
+- trow2 actrow
+- pill gelb
+- Offene Anfragen
+- Zugesagt
+- Unentschlossen
+- Abgesagt
+- Meine Einträge
+
+## Verwaltung, Login, Export, Druck (06_verwaltung.js) – 100
+
+- Geschlossene Projekte
+- Du siehst Titel, Zeitraum und Verantwortliche. Den Inhalt sehen Mitglieder. Mit einer Anfrage kannst du beitreten.
+- Zurück
+- Geschlossene Veranstaltung
+- Zeitraum
+- Verantwortliche
+- Den Inhalt (Aufgaben, Chat, Notizen) sehen nur Personen mit Zugriff. Die Verantwortlichen entscheiden über deine Anfrage und du bekommst eine Mitteilung.
+- Als Gast kannst du keine Anfrage stellen.
+- pill gelb
+- btn sm
+- z. B. Ich möchte beim Aufbau helfen
+- btn pri
+- Alle sehen und bearbeiten diese Veranstaltung.
+- Alle sehen Titel, Zeitraum und Verantwortliche. Den Inhalt sehen Verantwortliche, freigegebene Gruppen und Einzelpersonen sowie der Vorstand. Andere können den Zugriff anfragen.
+- Nur Personen mit Zugriff wissen, dass es dieses Projekt gibt. Es erscheint auch nicht in Kalender, Eskalation und Meine Einträge.
+- Sichtbarkeit
+- pill blau
+- Gruppen mit Zugriff
+- Gruppe hinzufügen
+- Personen in einer Gruppe sehen und bearbeiten diese Veranstaltung.
+- Einzelpersonen mit Zugriff
+- Person hinzufügen
+- Die Verantwortlichen der Veranstaltung haben immer Zugriff.
+- Annehmen
+- Ablehnen
+- Aus dem Archiv holen
+- Ins Archiv verschieben
+- Zugriff und Sichtbarkeit
+- Archiv
+- Abgeschlossene Veranstaltungen, nur lesbar. Als Vorlage kopieren dürfen Admins und Projektleiter, die dort Mitglied waren. Nach 2 Jahren wandern sie in den Papierkorb.
+- archiviert am
+- btn sm pri
+- btn sm ghost
+- Noch nichts archiviert.
+- Papierkorb
+- Gelöschte Einträge bleiben 30 Tage erhalten und können wiederhergestellt werden. Danach werden sie endgültig gelöscht.
+- · gelöscht
+- · noch
+- Tage
+- Der Papierkorb ist leer.
+- Nur Daten, die dieses Konto sehen darf. Ohne Chat-Nachrichten und Dateien.
+- KooperationsTool_Export_
+- Baum
+- Kacheln
+- Aufgabe
+- Dienst
+- Zusage
+- Vielleicht
+- Umfrage
+- Heute
+- Tippe einen Tag an, um deine Einträge zu sehen.
+- Du bist an keinem Eintrag mit Datum beteiligt.
+- Offen
+- Erledigt
+- Überfällig
+- Bald fällig (7 Tage)
+- Später
+- Meins
+- Meine Projekte
+- Beteiligung
+- KooperationsTool
+- Anzeigen
+- Anmelden
+- Neu registrieren
+- Passwort vergessen
+- Registrieren
+- Nach der Registrierung schaltet dich ein Admin frei.
+- Zurück zur Anmeldung
+- Link zum Zurücksetzen senden
+- Passwort speichern
+- Fast geschafft. Wir haben dir eine E-Mail geschickt. Klicke auf den Link darin, danach kannst du dich anmelden.
+- Zur Anmeldung
+- Dein Konto wartet auf Freigabe.
+- Ein Admin schaltet dich frei. Danach siehst du hier deine Projekte.
+- Abmelden
+- Dieses Konto ist gesperrt.
+- Bitte wende dich an einen Admin.
+- Die Datenbank ist noch nicht auf dem Stand der App (Version
+- Gefunden:
+- . Ein Admin muss im Supabase SQL Editor
+- ausführen. Danach hier erneut prüfen.
+- Dein Gastzugang ist abgelaufen.
+- Bitte wende dich an einen Admin, wenn du weiter Zugriff brauchst.
+- Zu diesem Konto gibt es kein Profil.
+- Wurde das Datenbank-Skript ausgeführt?
+- Die Verbindung zur Datenbank klappt nicht.
+- Suchen …
+- (tippen zum Filtern)
+- Verantwortlich:
+- Zeit
+- Plätze
+- Eingetragen
+- Checkliste
+- Vielleicht (
+- Nein (
+- Stand
+- AbortError
+- PushManager
+- Notification
+- Spracheingabe
+
+## Meldungen und Aktionen (07_aktionen.js) – 121
+
+- Als Gast kannst du hier lesen, chatten, zu- oder absagen und abstimmen.
+- Archivierte Projekte sind nur lesbar.
+- Den Status ändern nur die Verantwortlichen dieses Eintrags und die Leitung.
+- Anfrage an den Admin gesendet.
+- Aus der Gruppe „
+- “ austreten? Du verlierst den Zugriff, den du nur über diese Gruppe hattest.
+- Du bist ausgetreten.
+- Bestätigt.
+- Abgelehnt.
+- Bitte eine Überschrift eingeben.
+- Abfrage angelegt
+- Anzahl gespeichert
+- Abfrage „
+- “ mit
+- löschen?
+- Abfrage gelöscht
+- Uhr
+- Bitte einen Dienst benennen.
+- Bitte ein Datum wählen.
+- Diese Schicht ist schon voll.
+- Diesen Dienst mit allen Eintragungen löschen?
+- Bitte eine Bezeichnung eingeben.
+- Checkliste angelegt
+- Checkliste „
+- Checkliste gelöscht
+- Bitte eine Frage und mindestens zwei Antworten eintragen.
+- Umfrage gestartet
+- Diese Umfrage löschen?
+- Notification
+- Hinweise sind aktiv, auch wenn die App geschlossen ist.
+- Du bist jetzt verantwortlich für „
+- Du bist für diese Veranstaltung bereits verantwortlich. Lege darunter Aufgaben an und übernimm diese.
+- Das Eintragen hat nicht geklappt. Bitte die Seite neu laden und noch einmal versuchen.
+- “ gehört jetzt dir
+- Link kopiert.
+- Unsere Vereins-App:
+- AbortError
+- Unsere Vereins-App. QR-Code mit der Handy-Kamera scannen.
+- Android (Chrome): Menü, „App installieren“ oder „Zum Startbildschirm hinzufügen“. iPhone (Safari): Teilen, „Zum Home-Bildschirm“. Danach anmelden oder registrieren, ein Admin schaltet neue Konten frei.
+- Bitte alle Fragen beantworten.
+- Danke für deine Rückmeldung.
+- Diese Frage gibt es schon.
+- Höchstens 8 Fragen.
+- Mindestens eine Frage ist nötig.
+- “ im Papierkorb
+- Gesendet
+- Diese Nachricht löschen?
+- Nachricht gelöscht
+- Ausgeblendet. In der Aufgabe oder unten in Aktuell wieder einblendbar.
+- Du bist jetzt verantwortlich.
+- Vorschlag abgelehnt.
+- Verschoben.
+- Wieder eingeblendet.
+- ist freigegeben
+- Du folgst nicht mehr
+- Du folgst „
+- Mein Konto endgültig löschen? Gelöscht werden dein Konto, deine Zusagen, Schichten, Stimmen, Gruppen und deine Chat-Nachrichten. Das lässt sich nicht rückgängig machen. Tippe zur Bestätigung „Helau“ ein:
+- Nicht bestätigt. Dein Konto wurde nicht gelöscht.
+- “ endgültig löschen? Gelöscht werden Konto, E-Mail, Zusagen, Schichten, Stimmen, Gruppen und Chat-Nachrichten dieser Person. Von ihr angelegte Veranstaltungen bleiben und gehören danach dir. Das lässt sich nicht rückgängig machen.
+- wurde gelöscht
+- ist gesperrt
+- Bitte gib einen Titel ein.
+- Vorschläge nicht gespeichert:
+- Kopie angelegt:
+- Bitte einen Text eingeben.
+- Notiz gespeichert
+- Die Notiz darf nicht leer sein.
+- Notiz geändert
+- Notiz gelöscht
+- Bitte mindestens eine Gruppe wählen.
+- Bitte einen Betreff eingeben.
+- An 1 Person gesendet
+- Personen gesendet
+- Der Titel darf nicht leer sein.
+- Umbenannt
+- Die Zeilen unter „Weitere Einträge“ gehen nur unter einem bestehenden Eintrag. Wähle oben „Gehört zu“ oder lösche den Text.
+- Bitte wähle aus, wozu der Eintrag gehört. Veranstaltungen legen nur Admin, Vorstand und Projektleiter an.
+- „Bis“ lag vor „Von“ und wurde auf „Von“ gesetzt.
+- Einträge angelegt
+- “ angelegt
+- Es haben sich schon Personen eingetragen. Das Modul kann nicht abgeschaltet werden.
+- Dieses Modul enthält schon Einträge und kann nicht abgeschaltet werden.
+- Ich mach mit
+- Anfrage gesendet. Die Verantwortlichen bekommen eine Mitteilung.
+- Anfrage zurückgezogen
+- Anfrage abgelehnt
+- Geheim: Nur Personen mit Zugriff sehen, dass es dieses Projekt gibt. Admins sehen den Inhalt nur, wenn sie selbst Zugriff haben. Fortfahren?
+- Das Projekt wird für alle sichtbar bzw. als geschlossenes Projekt angezeigt. Fortfahren?
+- Sichtbarkeit:
+- . Du bist jetzt verantwortlich, denn geschlossene und geheime Veranstaltungen brauchen eine verantwortliche Person.
+- Geschlossene und geheime Veranstaltungen brauchen mindestens eine verantwortliche Person.
+- zur Leitung machen? Die Leitung verwaltet Mitglieder, Sichtbarkeit, Beitrittsanfragen und Archiv.
+- leitet jetzt mit
+- “ archiviert, nur noch lesbar
+- Aus dem Archiv geholt
+- Wiederhergestellt
+- Einträge endgültig löschen? Das kann nicht rückgängig gemacht werden.
+- Papierkorb geleert
+- archivierte Veranstaltungen endgültig löschen? Das kann nicht rückgängig gemacht werden.
+- Archiv geleert
+- “ endgültig löschen? Das kann nicht rückgängig gemacht werden.
+- Endgültig gelöscht
+- Export gespeichert
+- Nichts zurückzusetzen
+- Diese Änderung zurücksetzen (
+- Zurückgesetzt
+- Bitte einen Gruppennamen eingeben.
+- Gruppe angelegt
+- Gruppe „
+- “ löschen? Mitglieder verlieren den Zugriff, den sie nur über diese Gruppe hatten.
+- Zeitraum angepasst: „Von“ liegt nicht nach „Bis“
+- Notizen gespeichert
+- Diese Person leitet die Veranstaltung schon.
+- Den Haken darf nur entfernen, wer ihn gesetzt hat.
+- zum Admin machen? Admins verwalten Rollen und Technik. Projektinhalte sehen sie nur, wenn sie Mitglied sind.
+- (Zugang 30 Tage, Datum änderbar)
+- Ablaufdatum gespeichert
+- Die Datei ist größer als 20 MB.
+- Enter
+- Escape
+- Erledigt:
+
+## 08_anmeldung (08_anmeldung.js) – 9
+
+- Verbergen
+- Anzeigen
+- Passwort verbergen
+- Passwort anzeigen
+- Die beiden Passwörter stimmen nicht überein.
+- Wenn die Adresse bekannt ist, kommt gleich eine E-Mail mit einem Link.
+- E-Mail oder Passwort stimmt nicht.
+- Diese E-Mail ist schon registriert. Bitte melde dich an.
+- Bitte bestätige zuerst deine E-Mail-Adresse.
+
+## Start (09_start.js) – 2
+
+- Notification
+- KooperationsTool

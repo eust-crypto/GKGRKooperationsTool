@@ -1,0 +1,601 @@
+# KooperationsTool GKGR: Einrichtung
+
+Reihenfolge einhalten. Gesamtdauer ca. 20 Minuten.
+
+## 1. Datenbank einrichten (Supabase)
+1. Im Supabase-Dashboard links **SQL Editor → New query** öffnen.
+2. Den Inhalt von `01_schema.sql` einfügen und **Run** klicken. Meldung: "Success".
+
+## 2. Anmeldung einstellen (Supabase)
+1. **Authentication → Sign In / Providers → Email**: eingeschaltet lassen.
+2. **Confirm email**: für den Test ausschalten, vor dem Echtbetrieb wieder einschalten.
+
+## 3. App ins Netz stellen (Netlify)
+1. Auf app.netlify.com ein kostenloses Konto anlegen.
+2. **Add new site → Deploy manually**. Den Ordner `app` (oder die ZIP-Datei) auf die Fläche ziehen.
+3. Netlify zeigt einen Link wie `https://zufallsname.netlify.app`. Optional unter **Site configuration → Change site name** einen eigenen Namen vergeben.
+
+## 4. Link in Supabase eintragen
+**Authentication → URL Configuration**: bei **Site URL** den Netlify-Link einfügen und speichern.
+Ohne diesen Schritt führen E-Mail-Links (Passwort zurücksetzen, Bestätigung) ins Leere.
+
+## 5. Erste Anmeldung
+1. Den Netlify-Link öffnen, **Neu registrieren**. Wer sich als Erste/r registriert, wird automatisch Admin.
+2. Danach `02_startdaten.sql` im SQL Editor ausführen: Es legt Veranstaltungen, Aufgaben und Mikroaufgaben aus der Liste an.
+3. Weitere Personen registrieren sich selbst. Der Admin gibt sie unter **Mitglieder** frei.
+
+## Sichtbarkeit
+Nach `01_schema.sql` und `02_startdaten.sql` zusätzlich `03_alle_sehen_alles.sql` ausführen: Dann sehen alle freigegebenen Mitglieder alle Projekte. Umbenennen und Löschen dürfen Admins und die Person, die den Eintrag angelegt hat. Mitteilungen bekommen nur die eingetragenen Personen.
+
+## Auf dem Handy installieren
+- Android (Chrome): Menü → "App installieren".
+- iPhone (Safari): Teilen → "Zum Home-Bildschirm".
+
+## Hinweise
+- Gelöschte Einträge entfernen ihre Chat-Nachrichten, hochgeladene Dateien bleiben im Speicher liegen.
+- Push-Nachrichten aufs gesperrte Handy sind noch nicht eingebaut. Mitteilungen erscheinen in der App, live, solange sie geöffnet ist.
+
+## Skript 05: Zu-/Absagen, Dienste, Checklisten, Umfragen, Erinnerungen, Eskalation
+Im Supabase SQL Editor `supabase/05_erweiterungen.sql` einmal ausführen. Danach die neue ZIP bei Netlify hochladen.
+Erinnerungen (3 Tage und 1 Tag vorher) und die tägliche Eskalation laufen über `daily_jobs()`:
+automatisch um 07:00 per pg_cron, sonst beim ersten App-Start des Tages. Push aufs gesperrte Handy ist nicht enthalten.
+
+## Version 2.0.0: Rollen, Sichtbarkeit, Gruppen, Archiv, Papierkorb, Verlauf
+**Reihenfolge ist wichtig:**
+1. **Sicherung**: Supabase Dashboard → Database → Backups prüfen oder im Table Editor die Tabellen `projects`, `project_members`, `profiles` als CSV exportieren.
+2. Im SQL Editor `supabase/09_rollen_sichtbarkeit.sql` ausführen (einmal, mehrfach ausführen schadet nicht). Meldung: "Success".
+3. **Sofort danach** `KooperationsTool_2.0.0.zip` bei Netlify hochladen. Die alte App 1.x läuft nach Schritt 2 nur noch eingeschränkt.
+4. Rollback: In Netlify unter **Deploys** die alte Version öffnen und **Publish deploy** wählen (die Datenbank bleibt auf 2.0).
+
+Was sich ändert:
+- **Rollen**: Admin, Vorstand, Projektleiter, Mitglied, Gast. Bestehende Admins bleiben Admin, alle anderen werden Mitglied. Rollen vergibt der Admin unter **Mitglieder**.
+- **Veranstaltungen anlegen** dürfen nur Admin, Vorstand und Projektleiter. Aufgaben darunter alle mit Zugriff.
+- **Sichtbarkeit je Veranstaltung** (in der Veranstaltung unter "Zugriff und Sichtbarkeit"): offen, geschlossen, geheim. Bestehende Veranstaltungen sind offen.
+- **Admins sehen geschlossene und geheime Inhalte nur als Mitglied.** Notfallzugang: Der Admin trägt sich im Supabase Table Editor in `project_members` ein (project_id, user_id, role = mitglied). Das erscheint im Änderungsverlauf als "[Datenbank]".
+- **Gäste** mit Ablaufdatum sehen nur eingeladene Projekte, dürfen chatten, zu-/absagen, abstimmen, Schichten und Checklisten nutzen, aber nichts anlegen oder ändern.
+- **Archiv**: Leitung verschiebt Veranstaltungen ins Archiv (nur lesbar, als Vorlage kopierbar für Admins und Projektleiter, die Mitglied waren). Nach 2 Jahren landen sie im Papierkorb.
+- **Papierkorb**: Löschen verschiebt in den Papierkorb, 30 Tage wiederherstellbar, dann automatisch endgültig gelöscht.
+- **Verlauf** je Eintrag mit "Zurücksetzen". Aufbewahrung 1 Jahr.
+- **E-Mail-Adressen** sieht nur noch der Admin.
+- **Vollsicherung**: im SQL Editor `select public.backup_all();` ausführen und das Ergebnis speichern.
+- Version und Datenbank-Version stehen im Seitenmenü unten und unter Mitglieder. Passt die Datenbank nicht zur App, erscheint ein Hinweis statt der Oberfläche.
+
+## Version 2.1.0 – Module je Eintrag
+
+Neu: Am Zahnrad („Module“) im Eintrag lassen sich Chat, Zu- und Absagen, Schichtplan, Checkliste und Umfragen einzeln ein- und ausschalten. Ein Modul, das schon Einträge enthält, bleibt eingeschaltet (App und Datenbank sperren das). Abgeschaltete Module sind ausgeblendet. Neue Einträge starten nur mit dem Chat; bestehende behalten ihre Module.
+
+Einspielen:
+1. Backup erstellen.
+2. `supabase/09_rollen_sichtbarkeit.sql` muss schon gelaufen sein.
+3. `supabase/10_module.sql` im SQL-Editor ausführen.
+4. Sofort danach `KooperationsTool_2.1.0.zip` bei Netlify hochladen.
+
+## Version 2.2.0 – Gruppe „Alle“, Module standardmäßig aus
+
+- Neue Gruppe „Alle“: enthält automatisch alle aktiven Personen außer Gästen (Rollen-/Statuswechsel werden nachgeführt). Sie lässt sich wie jede Gruppe unter „Zugriff und Sichtbarkeit“ zuweisen, aber nicht löschen oder von Hand ändern.
+- Neue Einträge starten ohne Module, auch ohne Chat. Bestehende Einträge bleiben unverändert.
+
+Einspielen: Backup, `supabase/11_gruppe_alle_module_aus.sql` ausführen (09 und 10 müssen gelaufen sein), danach sofort `KooperationsTool_2.2.0.zip` bei Netlify hochladen.
+
+## Version 2.2.1 – Offene Einträge
+
+„Meine Einträge“ zeigt oben den Absatz „Offene Einträge“: unbeantwortete Zu-/Absagen, offene Umfragen und Schichtpläne, in denen du noch nicht eingetragen bist (und noch Plätze frei sind). Nur Einträge, bei denen du Mitglied bist oder deren Veranstaltung einer deiner Gruppen zugewiesen ist. Nur App-Update, keine SQL-Datei nötig.
+
+## Version 2.3.0 – Status nur durch Verantwortliche
+
+Den Status eines Eintrags ändern nur seine eingetragenen Verantwortlichen sowie die Leitung der Veranstaltung und Admins (App und Datenbank). Im Kalender lässt sich der Status nicht mehr ändern, dort ist der Punkt nur noch eine Anzeige.
+
+Einspielen: Backup, `supabase/12_status_rechte.sql` ausführen, danach sofort `KooperationsTool_2.3.0.zip` bei Netlify hochladen.
+
+## Version 2.4.0 – Farben und Zahnrad
+
+- Jede Veranstaltung bekommt automatisch eine eigene Farbe (feste Palette aus 8 Farben, nach Anlagedatum vergeben, bleibt dauerhaft gleich). Sie erscheint als Streifen und Punkt auf der Detailseite, als Punkt im Baum, als Rand im Kalender und bei „Offene Einträge“ und „Meine Antworten“.
+- Module haben eigene Farben: Zu-/Absagen blau, Schichtplan gelb, Checkliste grün, Umfragen violett, Chat grau.
+- Das Zahnrad sitzt unten rechts im Kopf der Detailseite. Ein Tipp blendet die Modulauswahl ein, Module mit Einträgen sind gesperrt (Schloss).
+
+Nur App-Update, keine SQL-Datei nötig. Voraussetzung: 12_status_rechte.sql ist gelaufen.
+
+## Version 2.5.0 – Zurück-Geste
+
+Die App merkt sich jede Ansicht (Menüpunkt und gewählten Eintrag) im Browser-Verlauf. Die Zurück-Geste von Android (Wisch vom Rand nach innen) und die Zurück-Taste gehen dadurch einen Schritt zurück, statt die App zu schließen. Ist ein Fenster offen (z. B. Kopieren), schließt der erste Schritt zurück nur das Fenster. Nur App-Update, keine SQL-Datei nötig.
+
+## Version 2.6.0 – Feinschliff Formulare
+- Uhrzeitfelder und Kästchen ohne Farbe (neutral weiß/grau).
+- Enddatum wird auf das Startdatum gesetzt, wenn es leer ist; Endzeit = Startzeit + 1 Stunde, wenn leer (max. 23:59). Gilt im Formular „Neu“ (sofort beim Ausfüllen) und beim Bearbeiten.
+- Geschlossene Projekte erscheinen im Baum nur mit Schloss-Symbol, ohne Farbänderung und ohne „gesperrt“-Plakette.
+- Nur Client-Änderung, kein neues SQL (Schema bleibt 2.3.0).
+
+## Version 2.6.1
+- Übersicht: Zeilen unter „Geschlossene Projekte“ ohne graue Button-Hintergrundfarbe.
+
+## Version 2.7.0 – Mitteilungen an Gruppen
+- Admin, Vorstand und Projektleiter: unter „Mitteilungen“ → „Neue Mitteilung“. Eine oder mehrere Gruppen ankreuzen, Betreff und Text eingeben, senden.
+- Empfänger sind alle aktiven Mitglieder der gewählten Gruppen (ohne den Absender). Sie sehen die Nachricht unter Mitteilungen (mit Absender) und im Zähler der Übersicht.
+- **SQL:** `supabase/13_mitteilungen.sql` im Supabase SQL-Editor ausführen (Schema 2.4.0). Danach App-ZIP bei Netlify hochladen.
+- Push auf das Gerät folgt in 2.8.0.
+
+## Version 2.8.0 – Mehrere Notizen je Eintrag
+- Statt eines gemeinsamen Notizfelds gibt es eine Liste von Notizen, jeweils mit Ersteller und Zeit.
+- Neue Notiz: Textfeld unten in der Liste, „Notiz hinzufügen“. Alle, die den Eintrag sehen, lesen mit.
+- Bearbeiten nur der Ersteller. Löschen: Ersteller sowie Admin und Vorstand.
+- Bisherige Notizen werden beim SQL als „Frühere Notiz“ übernommen (kein Ersteller: nur Admin/Vorstand können löschen).
+- „Notizen mitkopieren“ beim Kopieren kopiert die Notizen (Ersteller = kopierende Person).
+- **SQL:** `supabase/14_mehrere_notizen.sql` ausführen (Schema 2.5.0), danach ZIP hochladen.
+- Push folgt in 2.9.0.
+
+## Version 2.8.1
+- „Zugriff und Sichtbarkeit“ (Sichtbarkeit, Gruppen mit Zugriff, Beitrittsanfragen, Archiv) liegt jetzt hinter dem Zahnrad, unter den Modulen. Offene Beitrittsanfragen zeigt eine rote Zahl am Zahnrad (für die Leitung).
+- Archivierte Veranstaltungen: Die Leitung behält das Zahnrad, um sie aus dem Archiv zu holen.
+- Layout: Datums- und Uhrzeitfelder laufen nicht mehr über den Kartenrand.
+- Nur Client, kein neues SQL.
+
+## Version 2.9.0 – Mehrere Checklisten
+- Je Eintrag beliebig viele Checklisten mit eigener Bezeichnung, wie bei Umfragen: „Neue Checkliste“ (Bezeichnung, optional Punkte, einer pro Zeile).
+- Jede Liste zeigt ihren Stand (erledigt/Punkte) und hat ein eigenes Eingabefeld für neue Punkte.
+- Liste löschen: Ersteller der Liste und Admin (löscht auch ihre Punkte).
+- Bisherige Punkte stehen nach dem SQL in einer Liste „Checkliste“ (Ersteller unbekannt, löschen nur Admin).
+- (ab 2.9.2 schreibt Abhaken nichts mehr in den Chat)
+- **SQL:** `supabase/15_mehrere_checklisten.sql` ausführen (Schema 2.6.0), danach ZIP hochladen. Das Backup enthält jetzt auch Notizen und Listen.
+- Push folgt in 3.0.0.
+
+## Version 2.9.1
+- Checklisten: Unter jedem abgehakten Punkt steht „Abgehakt von <Name> · Zeit“ (bei Altdaten ohne Angabe: „Person unbekannt“).
+- Nur Client, kein neues SQL.
+
+## Version 2.9.2
+- Abhaken in Checklisten schreibt keine Chat-Nachricht mehr. Wer wann abgehakt hat, steht direkt am Punkt.
+- **SQL:** `supabase/16_abhaken_ohne_chat.sql` ausführen (Schema bleibt 2.6.0), danach ZIP hochladen.
+
+## Version 2.9.3
+- Zu- und Absagen: „Noch keine Antwort“ listet nur Mitglieder der Gruppen auf, die Zugriff auf die Veranstaltung haben (Gruppen mit Zugriff, Zahnrad). Direkt eingetragene Personen ohne Gruppe erscheinen dort nicht, ihre Antworten zählen aber weiter bei Zu-/Abgesagt.
+- Nur Client, kein neues SQL.
+
+## Version 2.10.0 – Mehrere Zu-/Absage-Abfragen
+- Je Eintrag beliebig viele Abfragen, jede mit eigener Überschrift (z. B. „Anreise“, „Essen“): „Neue Abfrage“ unter „Zu- und Absagen“.
+- Jede Abfrage hat Ich komme / Vielleicht / Ich komme nicht, die Listen der Antworten und „Noch keine Antwort“ (nur Gruppen mit Zugriff).
+- „Offene Einträge“ führt jede unbeantwortete Abfrage einzeln auf, „Meine Einträge“ zeigt die Überschrift zur Antwort.
+- Abfrage löschen: Ersteller und Admin (löscht auch die Antworten).
+- Bisherige Antworten stehen nach dem SQL in der Abfrage „Zu- und Absagen“ (Ersteller unbekannt, löschen nur Admin). Das gilt auch für Einträge mit eingeschaltetem Modul ohne Antworten.
+- **SQL:** `supabase/17_mehrere_abfragen.sql` ausführen (Schema 2.7.0), danach ZIP hochladen.
+
+## Version 2.10.1 – Passwort bei Registrierung
+- Registrierung und „Neues Passwort“: Passwort zweimal eingeben. Stimmen die Eingaben nicht überein, kommt eine Meldung.
+- Neben den Passwortfeldern gibt es „Anzeigen / Verbergen“ (auch bei der Anmeldung).
+- E-Mail- und Passwortfelder sehen jetzt wie die übrigen Felder aus.
+- Nur Client, kein neues SQL.
+
+## Version 2.10.2
+- Erklärtexte unter den Überschriften Projekte, Meine Einträge, Kalender und Mitteilungen entfernt. Der Satz unter „Offene Einträge“ bleibt.
+- Nur Client, kein neues SQL.
+
+## Version 2.10.3
+- Erklärtext unter „Offene Einträge“ (Meine Einträge) entfernt. Nur Client, kein neues SQL.
+
+## Version 2.11.0
+- Mitteilungen löschen: Papierkorb-Knopf je Mitteilung, dazu „Gelesene löschen“. Jeder löscht nur seine eigenen (Datenbankregel gab es schon).
+- Zu- und Absagen: Zugesagt / Vielleicht / Abgesagt / Noch keine Antwort zeigen zuerst nur die Anzahl; die Namen erscheinen beim Antippen.
+- Notizen: Erklärtext entfernt.
+- Übersicht: „Neue Veranstaltung“ auch im Bereich „Veranstaltungen“ (für Admin, Vorstand, Projektleiter). Der Knopf „Neues Projekt“ oben blieb.
+- Nur Client, kein neues SQL.
+
+## Version 2.12.0
+- Schichtdienste: neben „Eintragen“ gibt es „Nein“ (kann nicht). Eintragen und Nein schließen sich aus; der Nein-Knopf verschwindet, solange man eingetragen ist. Die Zahl der Neins steht unter dem Dienst, die Namen erscheinen beim Antippen.
+- „Offene Einträge“: wer bei allen freien Diensten Nein gesagt hat, bekommt dort keine Aufforderung mehr. „Meine Einträge“ zeigt die Neins unter „Meine Antworten“.
+- Meine Einträge: Offene Einträge und Meine Antworten sind standardmäßig eingeklappt.
+- **SQL:** `supabase/18_schicht_nein.sql` ausführen (Schema 2.8.0), danach ZIP hochladen.
+
+
+## Version 2.12.1
+
+Schichtplan: Die Anzahl im Abschnittskopf (z. B. 3/5) hat keinen farbigen Hintergrund mehr. Reine App-Änderung, kein SQL nötig.
+
+
+## Version 2.12.2
+
+Zahlenfelder (z. B. Plätze beim Schichtdienst) haben jetzt einen weißen statt dunklen Hintergrund. Kein SQL nötig.
+
+
+## Version 2.13.0
+
+Anpassung für neue Android-Versionen (Android 15/targetSdk 35, Edge-to-Edge): `viewport-fit=cover` mit Safe-Area-Abständen (Statusleiste, Gestenleiste, Notch) für Kopfzeile, Tab-Leiste, Hinweis und Dialoge; maskierbare App-Icons (`icon-maskable-*.png`); Manifest mit `id`, `orientation`, `categories`. Reine App-Änderung, kein SQL. Hinweis: Eine PWA hat kein eigenes targetSdk, das bestimmt der Browser (Chrome/WebAPK). Das Icon wird erst nach Neuinstallation der App aktualisiert.
+
+
+## Version 2.14.0
+
+Eintragsseite aufgeräumt: Im Kopf sind nur Titel und Status sichtbar; Beschreibung, Fortschritt, Zeitraum, Verantwortliche und Mitglieder stehen im zugeklappten Abschnitt „Details“. Notizen und Aufgaben (bzw. Mikro-/Unteraufgaben) sind eigene Abschnitte, standardmäßig zugeklappt, mit Anzahl im Kopf. Reine App-Änderung, kein SQL.
+
+
+## Version 2.14.1
+
+Details und Chat sind eigene, zugeklappte Abschnitte (Chat zeigt die Anzahl der Nachrichten). Der Erklärtext beim Status ist entfernt. Kein SQL.
+
+
+## Version 2.14.2
+
+Details: Fortschrittsbalken („x von y Teilaufgaben erledigt“) entfernt. Im Aufgaben-Abschnitt zeigt der Kopf statt der Gesamtzahl drei Kreise mit Anzahl: leer = offen, halb = in Arbeit, voll = erledigt. Kein SQL.
+
+
+## Version 2.14.3
+
+Übersicht: „Meine offenen Aufgaben“, „Eskalation“, „In den nächsten 7 Tagen fällig“ und „Neue Mitteilungen“ sind einzeilig, mit rundem Zahlen-Symbol in der jeweiligen Farbe. Kein SQL.
+
+
+## Version 2.14.4
+
+Übersicht: „Neues Projekt“ und „Neue Veranstaltung“ entfernt; neue Projekte werden auf der Seite „Projekte“ angelegt. Kein SQL.
+
+
+## Version 2.14.5
+
+Übersicht: Die vier Status-Zähler stehen horizontal nebeneinander (Handy: zwei mal zwei). Kein SQL.
+
+
+## Version 2.14.6
+
+Übersicht: „Als Nächstes für mich“ und „Hier fehlt noch jemand“ werden ausgeblendet, wenn sie leer sind; ist nur eines gefüllt, nimmt es die volle Breite. Kein SQL.
+
+
+## Version 2.14.7
+
+Übersicht: Die Status-Zähler erscheinen nur noch, wenn ihre Anzahl größer als 0 ist; sind alle 0, entfällt die Zeile. Kein SQL.
+
+
+## Version 2.14.8
+
+Übersicht: „In den nächsten 7 Tagen fällig“ zählt nur eigene Aufgaben mit Fälligkeit in 1 bis 7 Tagen. Heute fällige und überfällige Aufgaben stehen bei „Eskalation“, dadurch keine Überschneidung. Kein SQL.
+
+
+## Version 2.14.9
+
+Übersicht: Kacheln „Meine offenen Aufgaben“, „Eskalation“ und „Neue Mitteilungen“ entfernt. Eskalierte Einträge stehen unter „Als Nächstes für mich“ mit rotem Warndreieck (auch am Gruppenkopf). Die Eskalationsliste bleibt unter Projekte erreichbar. Kein SQL.
+
+
+## Version 2.14.10
+
+Übersicht: Kachel „In den nächsten 7 Tagen fällig“ entfernt. Kein SQL.
+
+
+## Version 2.14.11
+
+Übersicht: „Geschlossene Projekte“ liegt in der Seitenspalte (gleiche Einrückung und Breite wie die anderen Karten). Untertitel „GKGR · Session 2026/27“ im Kopf der Seitenleiste entfernt. Kein SQL.
+
+
+## Version 2.15.0
+
+Neue Struktur der Oberfläche. Reine App-Änderung, kein SQL.
+
+- Navigation: Übersicht, Projekte, Meins, Mitteilungen (plus Mitglieder für Admin/Vorstand). Das Zahlen-Abzeichen bei „Meins“ zählt die eigenen eskalierten Aufgaben.
+- „Meins“ ersetzt „Meine Aufgaben“, „Meine Einträge“ und die Eskalationsansicht: Filter Eskaliert (Warndreieck), Offen, Bald fällig, Erledigt; darunter der Abschnitt „Antworten“ (offene Einträge und eigene Antworten).
+- Kalender: Umschalter „Übersicht | Kalender“. Tag antippen markiert ihn, ein zweiter Tag markiert den Zeitraum; „Projekt anlegen“ öffnet den Dialog mit ausgefülltem Von/Bis.
+- „Geschlossene Projekte“ nicht mehr auf der Übersicht (im Projektbaum weiterhin mit Schloss).
+- Eintragsseite: Kopf, Aufgaben, Module, Chat, Notizen, Details, Zugriff.
+
+
+## Version 2.15.1
+
+Übersicht, „Hier fehlt noch jemand“: neuer Knopf „Nichts für mich“ neben „Ich übernehme“. Der Eintrag wird dir danach nicht mehr angezeigt. Die Auswahl wird auf dem jeweiligen Gerät gespeichert (Browser-Speicher, pro Person); unter den Karten gibt es „Wieder einblenden“. Kein SQL.
+
+
+## Version 2.16.0
+
+„Nichts für mich“ (Übersicht, „Hier fehlt noch jemand“) wird jetzt in der Datenbank gespeichert und gilt auf allen Geräten.
+
+- **SQL:** `supabase/19_nichts_fuer_mich.sql` ausführen (Schema 2.9.0), danach ZIP hochladen. Neue Tabelle `free_hidden` (jeder sieht und ändert nur seine eigenen Zeilen), Backup enthält sie.
+- Auf einem Gerät nach 2.15.1 lokal Ausgeblendetes erscheint wieder und kann neu ausgeblendet werden.
+
+
+## Version 2.16.1
+
+Meins: Der Filter „Bald fällig“ entfällt; die Fälligkeiten der nächsten 7 Tage stehen als eigene Gruppe in „Offen“. „Meine Aufgaben“ (blau) und „Antworten“ (grün) sind farblich getrennt. Kein SQL.
+
+
+## Version 2.16.2
+
+Meins: Abschnitt „Antworten“ umbenannt in „Beteiligung“, „Offene Einträge“ in „Offene Anfragen“. Kein SQL.
+
+
+## Version 2.16.3
+
+Zu- und Absagen: Beim Einschalten des Moduls entsteht automatisch die Abfrage „Ich mach mit“ (nur wenn noch keine Abfrage existiert). Beim Abschalten werden die Abfragen entfernt, solange noch niemand geantwortet hat. Haben sich Personen eingetragen, bleibt das Modul eingeschaltet. Kein SQL.
+
+
+## Version 2.16.4
+
+Meins, Beteiligung: „Offene Anfragen“ und „Meine Antworten“ blenden Einträge aus, deren Projekt (oder übergeordnete Veranstaltung) abgeschlossen ist oder deren Enddatum 2 oder mehr Tage zurückliegt. Kein SQL.
+
+## Version 2.16.5
+
+Projektkopf: Verantwortliche stehen direkt unter dem Titel; ist niemand eingetragen, erscheint die Taste „Ich übernehme“. Kein SQL.
+
+## Version 2.16.6
+
+Fehler behoben: „Meine Antworten“ blendete Einträge aus geheimen Projekten aus. Jetzt werden sie angezeigt. Kein SQL.
+
+## Version 2.17.0
+
+Zahnrad: Module und Zugriff/Sichtbarkeit in einem Block. Beitrittsanfragen: Nachricht der Person steht in der Mitteilung an die Leitung. **SQL: `20_beitritt_nachricht.sql` ausführen.**
+
+## Version 2.17.1
+
+Geschlossene und geheime Veranstaltungen bekommen automatisch eine Leitung (die handelnde Person), falls keine existiert. Kein SQL.
+
+## Version 2.18.0
+
+Rollenmodell vereinfacht: Veranstaltungen haben nur Verantwortliche (vorher Leitung). Mitglieder-Liste entfällt; Zugriff über Gruppen und Einzelpersonen im Zahnrad. Kein SQL.
+
+## Version 2.18.1
+
+Auswahllisten (Personen, Gruppen, Elternprojekt) mit Textfilter ab 6 Einträgen. Kein SQL.
+
+## Version 2.19.0
+
+Dunkelmodus (Umschalter Auto/Hell/Dunkel), Rückgängig statt Rückfrage (Projekt in Papierkorb, Notiz löschen, Archivieren), automatische Korrektur von Datum und Uhrzeit. **SQL: `21_verantwortliche_ergaenzen.sql` ausführen** (ergänzt Verantwortliche bei bestehenden geschlossenen/geheimen Veranstaltungen).
+
+## Version 2.20.0
+
+Mehrere Einträge auf einmal anlegen (Zeilenliste im Dialog „Hinzufügen“); Drucken-Taste am Ende jeder Veranstaltung/Aufgabe (Aufgabenbaum, Schichtplan, Checklisten, Zu-/Absagen). Kein SQL.
+
+## Version 2.21.0
+
+**1. SQL:** `22_erinnerungen_push.sql` im Supabase SQL Editor ausführen. Das legt die Erinnerung am Vortag (täglich 15:00 UTC über pg_cron) und die Tabelle für Push-Abos an. Erscheint die Meldung „pg_cron nicht verfügbar“, unter Database → Extensions `pg_cron` einschalten und das Skript noch einmal ausführen.
+
+**2. Push-Hinweise aufs Handy (optional, einmalige Einrichtung):**
+1. Schlüssel erzeugen (Terminal am eigenen Rechner): `npx web-push generate-vapid-keys`. Du bekommst einen öffentlichen und einen privaten Schlüssel.
+2. Den **öffentlichen** Schlüssel trägt der Entwickler in `js/02_daten.js` (`const VAPID_PUBLIC='…';`) ein; ab 2.23.1 ist er schon enthalten. ZIP zu Netlify hochladen.
+   Webhook: Supabase → Integrations → Database Webhooks (alternativ per SQL mit `pg_net`).
+3. Supabase CLI: `supabase functions deploy send-push --no-verify-jwt` (Ordner `supabase/functions/send-push`).
+4. Geheimnisse setzen: `supabase secrets set VAPID_PUBLIC_KEY=… VAPID_PRIVATE_KEY=… VAPID_SUBJECT=mailto:deine@mail.de WEBHOOK_SECRET=ein-langes-zufallswort`.
+5. Supabase → Database → Webhooks → neu: Tabelle `notifications`, Ereignis `Insert`, Typ „Supabase Edge Functions“, Funktion `send-push`, zusätzlicher Header `x-webhook-secret` mit dem Zufallswort von Schritt 4.
+6. In der App unter Mitteilungen „Hinweise auf dem Gerät erlauben“ tippen. Ohne Schritt 2 bleibt alles wie bisher.
+
+Hinweis iPhone: Push funktioniert nur, wenn die App zum Home-Bildschirm hinzugefügt ist.
+
+## Version 2.21.1
+
+Die App ist jetzt auf mehrere Dateien aufgeteilt: `index.html`, `styles.css` und `js/01_…09_*.js`. Beim Hochladen zu Netlify das ganze ZIP-Verzeichnis verwenden (alle Dateien und der Ordner `js`). Kein SQL.
+
+## Version 2.21.2
+
+Dunkelmodus wieder entfernt. Kein SQL.
+
+## Version 2.22.0
+
+Details (Zeitraum, Verantwortliche, Mitteilungen) stehen im Zahnrad-Block. Gäste sehen sie weiter als Bereich Details. Kein SQL.
+
+## Version 2.22.1
+
+Notizen stehen oberhalb der Aufgaben. Kein SQL.
+
+## Version 2.23.0
+
+Meins: „Mein Kalender“ mit allen Einträgen, an denen man beteiligt ist (Aufgaben, Dienste, Zusagen, Umfragen). Kein SQL.
+
+
+## Version 2.23.1
+
+Der öffentliche VAPID-Schlüssel steht jetzt fest in `js/02_daten.js`. Bei künftigen Versionen bleibt er erhalten. Kein SQL nötig.
+
+
+## Version 2.24.0
+
+Neue Taste **Teilen** neben „Drucken“ (am Ende jeder Veranstaltung und Aufgabe). Sie erzeugt aus der Druckansicht einen formatierten Text (WhatsApp-Fettschrift, Häkchen, Dienste mit Plätzen) und öffnet das Teilen-Menü des Handys. Wo das nicht geht (PC), öffnet sich WhatsApp Web mit dem Text. Kein SQL nötig.
+
+
+## Version 2.24.1
+
+Drucken, Teilen, Kopieren, Umbenennen, In den Papierkorb und Verlauf sind jetzt runde Symbol-Tasten. Der Name steht als Tooltip und für Screenreader an der Taste. Kein SQL nötig.
+
+
+## Version 2.25.0
+
+Mehr Symbol-Tasten statt Text: Notizen (Stift, Haken, X), Mitteilungen (Doppelhaken, Mülleimer), Dialoge (X in der Ecke statt „Abbrechen“ und „Schließen“), Zurück (Pfeil), Verlauf der Personen (Uhr), Rechte-Vorschau (Auge) und Status prüfen (Kreispfeil). Jede Taste hat einen Namen als Tooltip und für Screenreader. Kein SQL nötig.
+
+
+## Version 2.26.0
+
+Die Zeile „Eskalation“ im Projektbaum entfällt. Stattdessen trägt jedes Projekt, jede Aufgabe und jede Mikroaufgabe, die eskaliert ist oder eine eskalierte Aufgabe enthält, ein gelbes Warnzeichen: im Projektbaum, in den Aufgabenlisten, am Titel und in den Karten der Übersicht. Eskaliert heißt: überfällig, heute fällig oder unbesetzt und in weniger als 7 Tagen fällig. Die Liste „Eskaliert“ unter Meins bleibt. Kein SQL nötig.
+
+
+## Version 2.27.0
+
+Neues Modul **Rückmeldung** (Zahnrad, nur bei Veranstaltungen, standardmäßig aus).
+
+**Reihenfolge:** Zuerst im Supabase SQL Editor `supabase/23_rueckmeldung.sql` ausführen, danach die ZIP bei Netlify hochladen. Ohne das Skript zeigt die App den Hinweis „Datenbank nicht auf dem Stand“.
+
+**Ablauf:** Wird die Veranstaltung auf „Erledigt“ gesetzt, bekommen alle Beteiligten eine Mitteilung (bei eingerichtetem Push auch aufs Handy). Beteiligte sind Verantwortliche (Leitung und Aufgaben), Eingetragene in Diensten und Personen mit Zusage „Ja“ bei einer Abfrage. Sie antworten mit Smiley (gut, egal, schlecht) und optionalem Text. Die Einladung gibt es nur einmal je Veranstaltung. Wird das Modul erst nach dem Abschluss eingeschaltet, geht sie in diesem Moment raus.
+
+**Anonym:** Die Antworten werden ohne Namen gespeichert. Getrennt davon steht nur, dass eine Person geantwortet hat. Die Verantwortlichen sehen die Zahlen und die Texte ohne Namen. Ein Datenbank-Admin kann in Supabase technisch beide Tabellen sehen, aber es gibt keinen Verweis von einer Antwort auf eine Person.
+
+Sobald Antworten vorliegen, lässt sich das Modul nicht mehr abschalten.
+
+
+## Version 2.28.0
+
+Rückmeldung mit mehreren Fragen.
+
+**Reihenfolge:** Im Supabase SQL Editor zuerst `23_rueckmeldung.sql` (falls noch nicht geschehen), dann `24_rueckmeldung_fragen.sql` ausführen, danach die ZIP bei Netlify hochladen.
+
+Standardfragen: „Das Projekt selbst“, „Die Zusammenarbeit“, „Hat es Spaß gemacht?“, „Organisation und Absprachen“. Jede wird mit Gut, Egal oder Schlecht beantwortet, dazu gibt es das Feld „Weitere Anmerkungen“. Die Leitung entfernt Fragen, holt Standardfragen zurück und ergänzt eigene (höchstens 8, je höchstens 100 Zeichen). Das geht nur, solange die Einladung noch nicht verschickt ist. Die Auswertung zeigt je Frage die Verteilung und die Anmerkungen ohne Namen.
+
+
+## Version 2.28.1
+
+Der Hinweis „Datenbank nicht auf dem Stand“ nennt jetzt die Skripte, die in deiner Datenbank wirklich fehlen (vorher stand dort immer Skript 09). Kein SQL nötig.
+
+
+## Version 2.28.2
+
+Die Auswahl der Rückmeldungs-Fragen steht jetzt im Zahnrad-Block („Details, Module, Zugriff und Sichtbarkeit“) direkt unter den Modulen, sobald das Modul „Rückmeldung“ eingeschaltet ist. Der Abschnitt „Rückmeldung“ in der Veranstaltung zeigt nur noch das Antwortformular und die Auswertung. Kein SQL nötig.
+
+
+## Version 2.28.3
+
+Fehler behoben: „Projekt kopieren“ als neue Veranstaltung (oberste Ebene) scheiterte mit „null value in column visibility of relation projects violates not-null constraint“. Beim gemeinsamen Anlegen mehrerer Zeilen füllt die Datenbank fehlende Felder mit leer statt mit dem Standardwert. Jetzt tragen alle kopierten Zeilen die Sichtbarkeit. Kein SQL nötig.
+
+
+## Version 2.28.4
+
+Der Versionsverlauf („Was ist neu?“) ist nur noch für Admins sichtbar und aufrufbar. Alle anderen sehen nur die Versionsnummer. Kein SQL nötig.
+
+## Version 2.29.0
+- Mitteilungen: neuer Bereich „App weitergeben“ mit QR-Code zur App-Adresse (nicht für Gäste).
+- Buttons: Link kopieren, Link teilen (WhatsApp usw.), QR-Code drucken (mit Installationsanleitung für Android und iPhone).
+- Kein SQL nötig. Der QR-Code zeigt die Adresse, unter der die App gerade geöffnet ist (also deine Netlify-Adresse).
+
+## Version 2.30.0 (neu: SQL 25)
+- Registrierung mit Gruppenwunsch. Voraussetzung: **supabase/25_gruppenwunsch.sql** im SQL Editor ausführen (nach Skript 24).
+- Mitglieder → Gruppen: Haken „Bei Registrierung wählbar“ pro Gruppe (Admin und Vorstand). Nur diese Gruppen sehen Bewerber.
+- Bewerber können mehrere Gruppen ankreuzen (optional).
+- Wartet auf Freigabe: Der Wunsch steht als Häkchen am Eintrag. „Freigeben“ übernimmt die angehakten Gruppen, einzelne lassen sich vorher abwählen.
+
+## Version 2.31.0 (neu: SQL 26)
+- Rückmeldung: Das Ergebnis je Frage sehen alle, die den Eintrag sehen dürfen, außer Gäste. Angezeigt wird nur der Prozentwert je Smiley.
+- Anzahl der Antworten und die Anmerkungen (Kommentare) sehen weiterhin nur die Verantwortlichen.
+- Voraussetzung: **supabase/26_ergebnis_fuer_alle.sql** im SQL Editor ausführen (nach Skript 25). Für Nicht-Verantwortliche rechnet die Datenbank die Prozente selbst, es gehen keine Anzahlen an ihr Gerät.
+
+## Version 2.32.0 (neu: SQL 27)
+- Mitglieder löschen: Admin und Vorstand finden unter Mitglieder bei Wartenden, Aktiven und Gesperrten ein Papierkorb-Symbol (mit Rückfrage).
+- Gelöscht werden Konto samt E-Mail, Zuordnungen, Zusagen, Schichten, Stimmen, Gruppenzugehörigkeit, Hinweise und Chat-Nachrichten.
+- Von der Person angelegte Veranstaltungen bleiben erhalten und gehören danach der löschenden Person.
+- Admins löscht nur ein Admin. Das eigene Konto und der letzte aktive Admin sind geschützt.
+- Voraussetzung: **supabase/27_mitglied_loeschen.sql** im SQL Editor ausführen (nach Skript 26).
+
+## Version 2.32.1
+- „Neues Projekt anlegen“: Das Feld „Weitere Einträge“ erscheint nur noch, wenn unter „Gehört zu“ ein bestehender Eintrag gewählt ist. Bei einer neuen Veranstaltung (oberste Ebene) ist es ausgeblendet. Kein SQL nötig.
+
+## Version 2.32.2
+- Übersicht „Hier fehlt noch jemand“: Veranstaltungen ohne Unteraufgaben (sie haben eine Leitung) werden nicht mehr als unbesetzt angezeigt. Gilt auch für Eskalation und die Kennzeichnung „unbesetzt“. Kein SQL nötig.
+
+## Version 2.33.0 (neu: SQL 29)
+- Eigenes Konto löschen: Meins, ganz unten, „Mein Konto löschen“. Zur Bestätigung wird „Helau“ eingetippt. Gelöscht werden Konto, Zusagen, Schichten, Stimmen, Gruppen und Chat-Nachrichten. Selbst angelegte Veranstaltungen bleiben und gehen an einen Admin. Der einzige Admin kann sich nicht löschen.
+- Zu- und Absagen: Der Ersteller (und Admin) kann je Abfrage optional eine Höchstanzahl für Zusagen und für Absagen angeben (beim Anlegen oder später über das Stift-Symbol). Angezeigt wird „3 von 5“, bei Erreichen „Anzahl erreicht“, danach „über der Anzahl“. Eintragen bleibt immer möglich.
+- Voraussetzung: **supabase/29_konto_loeschen_limit.sql** im SQL Editor ausführen (nach Skript 27).
+
+## Version 2.34.0
+- Zu- und Absagen: Ergebnisse als Kreise (Zugesagt, Vielleicht, Abgesagt, Noch keine Antwort) mit Anzahl. Bei gesetzter Anzahl zeigt der Ring den Füllstand. Ein Klick auf den Kreis zeigt die Namen. Kein SQL nötig.
+
+## Version 2.34.1
+- Zu- und Absagen: Kreise kleiner, sie passen auch auf dem Handy in eine Zeile. Kein SQL nötig.
+
+## Version 2.34.2
+- Zu- und Absagen: Kreise auf 60 Prozent verkleinert. Antwortknöpfe heißen „Ja“, „Vielleicht“ und „Nein“. Kein SQL nötig.
+
+## Version 2.34.3
+- Beteiligung: „Zusage: Ja“ und „Absage: Nein“ statt „Ich komme“. Kein SQL nötig.
+
+## Version 2.34.4
+- Übersicht und Kalender: Der Umschalter sitzt in beiden Ansichten an derselben Stelle oben rechts und springt nicht mehr. Kein SQL nötig.
+
+## Version 2.35.0
+- Meins, ganz unten: „Offene Anfragen“ als Kreise (Zu-/Absagen, Umfragen, Schichten) mit der Anzahl. Ein Klick auf den Kreis klappt die Liste auf, ein Klick auf einen Eintrag öffnet ihn. Es zählt dasselbe wie in der Liste „Offene Anfragen“. Kein SQL nötig.
+
+## Version 2.35.1
+- Meins: Kreise für offene Anfragen wieder entfernt. Der Menüpunkt „Meins“ zeigt ein rotes „?“, solange Anfragen von dir offen sind (Zu-/Absagen, Umfragen, Schichten). Eskalierte Aufgaben zeigen dort weiterhin ihre Anzahl. Kein SQL nötig.
+
+## Version 2.36.0
+- Zu- und Absagen: Die Abfragen lassen sich wie die Aufgaben mit Pfeilen nach oben und unten verschieben (Ersteller und Admin, sobald es mehr als eine Abfrage gibt). Kein SQL nötig.
+
+## Version 2.37.0 (neu: SQL 30)
+- Dienste im Schichtplan, Umfragen, Checklisten und die Punkte in den Checklisten lassen sich wie Aufgaben mit Pfeilen verschieben (sobald es mehr als einen Eintrag gibt).
+- Dienste, Umfragen und Listen: Ersteller und Admin. Punkte in Checklisten: alle, die mitarbeiten dürfen.
+- Voraussetzung: **supabase/30_reihenfolge.sql** im SQL Editor ausführen (nach Skript 29). Die bisherige Reihenfolge bleibt erhalten.
+
+## 2.37.1 – „Nichts für mich“ in der Aufgabe
+Taste in jeder Aufgabe (nicht für Gäste) blendet sie in der eigenen Übersicht aus; „Doch für mich“ blendet sie wieder ein. Nutzt die vorhandene Tabelle `free_hidden`, kein SQL nötig.
+
+## 2.37.2 – Smileys bei Meine Antworten
+Zu-/Absagen unter Meins zeigen Smileys (Ja lachend grün, Nein traurig rot, Vielleicht neutral gelb). Kein SQL nötig.
+
+## 2.37.3 – Smileys bei der Abstimmung
+Antwort-Tasten mit Smileys, Ergebniskreise in derselben Zeile rechtsbündig. Kein SQL nötig.
+
+## 2.38.0 – Push-Einstellungen
+Unter Mitteilungen gibt es den Bereich „Push-Einstellungen“ mit vier Schaltern (Chat; Zuordnung und Status; Fällig und Eskaliert; Umfragen, Dienst-Erinnerungen, Vereinsmitteilungen). Gespeichert wird in `push_prefs` (nur Abgewähltes). 
+1. `supabase/32_push_einstellungen.sql` im SQL Editor ausführen.
+2. Die Funktion `supabase/functions/send-push/index.ts` neu bereitstellen (Edge Functions → send-push → Code ersetzen → Deploy). Ohne diesen Schritt werden die Schalter gespeichert, aber beim Versand ignoriert.
+
+## 2.39.0 – Erinnerung am Vortag auch für Checklisten
+`supabase/33_erinnerung_checkliste.sql` ausführen (legt Funktion und täglichen Job um 15:00 UTC an, braucht pg_cron wie SQL 22). Wer einen Punkt abgehakt hat, bekommt 1 Tag vor Beginn eine Mitteilung (Push über send-push, Art „Umfragen, Dienst-Erinnerungen …“). Meins zeigt zusätzlich „Morgen für dich“.
+
+## 2.39.1 – Neuaufbau
+Gleicher Funktionsumfang wie 2.39.0; Cache-Version angehoben, damit Handys die neue App laden. Kein SQL.
+
+## 2.43.0 – Keine Uhrzeiten bei Projekten
+
+Projekte, Aufgaben und Veranstaltungen haben nur noch Datum (Veranstaltung) bzw. Abstand (Unteraufgaben), keine Uhrzeiten mehr. Die Felder „Beginn“ und „Ende“ entfallen überall, auch beim Kopieren. Die Zeit eines Dienstes im Schichtplan bleibt ein eigener Text.
+
+**SQL:** `supabase/37_keine_uhrzeiten.sql` einmal ausführen: Alle Start- und Endzeiten werden gelöscht, ein Trigger hält sie leer.
+
+## 2.42.0 – Abstand statt Datum bei Unteraufgaben
+
+Nur die **Veranstaltung** hat echte Termine (Von/Bis). Alle Einträge darunter (Aufgaben, Mikroaufgaben) haben stattdessen einen **Abstand in Tagen** zum Start der Veranstaltung (vor oder nach, 0 = am Starttag). Das Fälligkeitsdatum wird daraus berechnet und erscheint weiter in Kalender, Eskalation und Erinnerungen. Verschiebt man die Veranstaltung, ziehen alle Unteraufgaben mit. Uhrzeiten (Beginn/Ende) bleiben pro Eintrag. Beim Kopieren bleiben die Abstände erhalten.
+
+**Bestand:** vorhandene Fälligkeiten werden per SQL automatisch in Abstände umgerechnet (ein Von/Bis-Zeitraum einer Unteraufgabe wird dabei auf das Bis-Datum reduziert). Hat eine Veranstaltung noch kein Datum, bleiben die Daten der Unteraufgaben zunächst fest und werden umgerechnet, sobald die Veranstaltung ein Datum bekommt.
+
+**SQL:** `supabase/36_abstand_statt_datum.sql` einmal ausführen (Spalte `due_offset`, zwei Trigger, Umrechnung). Ältere App-Stände, die noch ein Datum schreiben, werden von der Datenbank automatisch in einen Abstand umgerechnet.
+
+## 2.41.4 – Meins zeigt Aufgaben mit Unteraufgaben
+
+Auch der Bereich **Meins, Meine Aufgaben** (Filter Eskaliert, Offen, Erledigt) zeigt jetzt Aufgaben mit eigenen Unteraufgaben. Kein SQL nötig.
+
+## 2.41.3 – Eigene Aufgaben mit Unteraufgaben sichtbar
+
+Unter **Aufgaben** und „Als Nächstes für mich“ standen bisher nur Aufgaben ohne eigene Unterpunkte. Wer für eine Aufgabe verantwortlich ist, die selbst Unteraufgaben hat (z. B. Haustürverkauf mit Bollerwagen), sah sie dort nicht. Jetzt erscheinen alle eigenen Aufgaben. Kein SQL nötig.
+
+## 2.41.2 – Schicht-Absagen nicht unter Meins
+
+Unter Meins (Zu-/Absagen und Dienste) erscheinen bei Schichtplänen nur noch eigene Eintragungen, nicht mehr „Nein“. Das Nein selbst bleibt im Schichtplan erhalten. Kein SQL nötig.
+
+## 2.41.1 – Überschriften links bündig
+
+Bei Checklisten, Umfragen und Diensten stehen die Titel der Liste jetzt linksbündig (vorher mittig zwischen Pfeilen und Zähler). Kein SQL nötig.
+
+## 2.41.0 – Projekte verschieben
+
+Im **Zahnrad** eines Eintrags (nicht der Veranstaltung selbst) gibt es **Verschieben nach**. Der ganze Zweig zieht mit allem darunter um (Checklisten, Dienste, Notizen, Chat, Verantwortliche). Nur innerhalb derselben Veranstaltung, nur für Admin, Vorstand und Projektleitung, und höchstens bis zur dritten Ebene (Veranstaltung, Aufgabe, Mikroaufgabe). Zu tiefe Ziele werden nicht angeboten. Die automatische Abflachung bestehender tiefer Einträge ist weiter nur vorgemerkt.
+
+**SQL:** `supabase/35_projekte_verschieben.sql` einmal ausführen (Trigger angepasst, Funktion `move_project`).
+
+## 2.40.0 – Verantwortliche des Vorjahrs vorschlagen
+
+Beim **Kopieren** eines Projekts gibt es die Option „Bisherige Verantwortliche vorschlagen (sie müssen zusagen)“ (standardmäßig an, nur sichtbar, wenn im Original jemand verantwortlich ist). Die Kopie bleibt zunächst ohne Verantwortliche. Jede vorgeschlagene Person erhält eine Mitteilung (mit Push, Kategorie „Zuordnung und Status“) und einen Eintrag unter **Meins, Offene Anfragen** („Vorschlag“). In der Aufgabe erscheint ein Hinweis mit **Ja, übernehmen** / **Nein danke**. Erst mit der Zusage wird die Person verantwortlich. Wer die Aufgabe bearbeiten darf, sieht, wer vorgeschlagen ist.
+
+**SQL:** `supabase/34_vorschlag_verantwortliche.sql` einmal im SQL Editor ausführen (Tabelle `owner_suggestions`, Funktionen `suggest_owners` und `answer_owner_suggestion`). Ohne SQL funktioniert das Kopieren weiter, nur ohne Vorschläge.
+
+## 2.39.2 – Freie Aufgaben bei „Offene Anfragen“
+Meins → Offene Anfragen listet zusätzlich Aufgaben ohne Verantwortliche aus eigenen Veranstaltungen (Kennzeichnung „Frei“). Kein SQL.
+
+## 2.44.0 – Module
+Alle Funktionen stehen in `modules.json` (Chat, Zu-/Absagen, Schichtplan, Checklisten, Umfragen, Rückmeldung, Notizen kopieren, Verantwortliche vorschlagen, Projekte verschieben). Beim Erstellen einer neuen Version wird pro Modul gefragt, ob es mitkommt; `python3 make_release.py --ohne chat,polls` baut das ZIP ohne diese Module (Schalter in `app/js/03_zustand.js`). Keine SQL-Änderung.
+
+## 2.47.0 – Module M36–M49 (kein SQL nötig)
+Kompakter in der Höhe, Erklärtexte entfernt, Sortiermodus, Typ-Chips rechts, Chat-Leiste eine Zeile, Tab-Leiste nur Icons, Kopfzeile scrollt mit.
+
+## 2.46.0 – Module M18–M35 (kein SQL nötig)
+Desktop wie Handy, Kopfzeile fixiert, Spracheingabe, Initialen, Zu-/Absage-Kreise, Dienstzeit per Uhr, Papierkorb/Archiv leeren, Admin einklappbar, einheitliche Tasten u. a. Details im Änderungsverlauf der App.
+
+## 2.45.0 – UX-Paket (SQL 38 nötig, bereits ausgeführt)
+Heute-Startseite, Übersicht ohne persönliche Liste, Wischen = erledigt, Speicher-Status, Zahnrad „Einstellungen“. Keine SQL-Änderung.
+
+`supabase/38_gruppenanfragen.sql` (noch nicht ausgeführt): Tabelle group_requests, Funktionen request_group, leave_group, answer_group_request. Lokal getestet.
+
+## 2.48.0
+Module M50–M65 (siehe CHANGELOG). Datenbank: supabase/39_schicht_datum.sql ausgeführt.
+
+## 2.49.0
+M66–M68. Datenbank: supabase/40_letzte_aktivitaet.sql und 41_db_groesse.sql ausgeführt.
+
+## 2.50.0
+M70–M76 (siehe CHANGELOG). Kein SQL nötig.
+
+## 2.51.0
+M77. Kein SQL nötig.
+
+## 2.52.0
+M78–M89 (siehe CHANGELOG). Kein neues SQL.
+
+## 2.53.0
+M91. Kein SQL nötig.
+
+## 2.54.0
+M90 Desktop-Ansicht. Kein SQL nötig.

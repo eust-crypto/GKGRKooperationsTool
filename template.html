@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KooperationsTool GKGR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: dunkle Seitenleiste links, Arbeitsfläche rechts; auf dem Handy Tab-Leiste unten. Farben aus dem Vereinslogo. */
+:root{
+  --gelb:#fee41b; --rot:#ed1c24; --blau:#254aa5; --tinte:#231f20;
+  --grund:#f1f2f6; --karte:#ffffff; --linie:#dcdee6; --text:#231f20; --text2:#5b5e6e;
+  --gut:#1d7a45; --blau-hell:#e7ecf9; --gelb-hell:#fff7bd; --rot-hell:#fde7e8; --gut-hell:#e2f3e8;
+  --display:'Barlow Condensed','Arial Narrow',sans-serif;
+  --body:'Source Sans 3','Segoe UI',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--grund);color:var(--text);font:400 16px/1.45 var(--body);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blau);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:.01em;margin:0;text-wrap:balance}
+h1{font-size:34px;line-height:1.05}
+h2{font-size:22px}
+h3{font-size:18px}
+.ic{flex:none}
+#app{display:grid;grid-template-columns:248px 1fr;grid-template-rows:minmax(0,1fr);height:100%}
+#side{background:var(--tinte);color:#fff;padding:18px 14px;display:flex;flex-direction:column;gap:18px;overflow:auto;border-right:6px solid var(--gelb)}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:56px;height:auto;background:#fff;border-radius:10px;padding:5px;flex:none}
+.brand b{font:700 24px/1 var(--display);display:block;letter-spacing:.02em}
+.brand span{font-size:13px;color:#c9cad3}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{display:flex;align-items:center;gap:12px;background:none;border:0;color:#e9eaf0;padding:10px 12px;border-radius:8px;text-align:left;font-weight:600}
+.nav button:hover{background:#3a3637}
+.nav button[aria-current=page]{background:var(--gelb);color:var(--tinte)}
+.nav .badge{margin-left:auto}
+.badge{background:var(--rot);color:#fff;border-radius:999px;font-size:12px;font-weight:700;min-width:20px;height:20px;padding:0 6px;display:inline-grid;place-items:center}
+.who{margin-top:auto;font-size:13px;color:#c9cad3;display:flex;flex-direction:column;gap:6px}
+.who select{background:#3a3637;color:#fff;border:1px solid #5a5657;border-radius:8px;padding:8px}
+#top,#tabs{display:none}
+#main{overflow:auto;padding:28px 32px 60px}
+.page{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.sub{color:var(--text2);margin:4px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--linie);background:var(--karte);border-radius:8px;padding:8px 14px;font-weight:600}
+.btn:hover{border-color:var(--blau);color:var(--blau)}
+.btn.pri{background:var(--blau);border-color:var(--blau);color:#fff}
+.btn.pri:hover{background:#1c3b86;color:#fff}
+.btn.sm{padding:4px 10px;font-size:14px}
+.btn.ghost{background:none}
+.card{background:var(--karte);border:1px solid var(--linie);border-radius:12px;padding:18px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{background:var(--karte);border:1px solid var(--linie);border-radius:12px;padding:14px 16px;border-top:5px solid var(--blau);text-align:left}
+.tile.warn{border-top-color:var(--rot)}.tile.gelb{border-top-color:var(--gelb)}.tile.gut{border-top-color:var(--gut)}
+.tile b{font:700 38px/1 var(--display);display:block;font-variant-numeric:tabular-nums}
+.tile span{color:var(--text2);font-size:14px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.list{display:flex;flex-direction:column}
+.list>*+*{border-top:1px solid var(--linie)}
+.trow2{display:flex;align-items:center;gap:12px;padding:10px 4px}
+.trow2 .grow{flex:1;min-width:0}
+.trow2 .t{font-weight:600;overflow-wrap:anywhere}
+.trow2 .p{font-size:13px;color:var(--text2)}
+.dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--text2);background:#fff;display:grid;place-items:center;flex:none;padding:0;color:#fff}
+.dot.arbeit{border-color:var(--blau);background:linear-gradient(90deg,var(--blau) 50%,#fff 50%)}
+.dot.erledigt{border-color:var(--gut);background:var(--gut)}
+.pill{display:inline-flex;align-items:center;border-radius:999px;font-size:13px;font-weight:600;padding:2px 10px;background:var(--grund);color:var(--text2);white-space:nowrap}
+.pill.rot{background:var(--rot-hell);color:#b3121a}.pill.gelb{background:var(--gelb-hell);color:#5c4c00}.pill.blau{background:var(--blau-hell);color:var(--blau)}.pill.gut{background:var(--gut-hell);color:var(--gut)}
+.av{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:700;color:#fff;border:2px solid #fff;flex:none}
+.c0{background:var(--blau)}.c1{background:var(--rot)}.c2{background:var(--tinte)}.c3{background:var(--gelb);color:var(--tinte)}.c4{background:var(--gut)}.c5{background:#6a4fa3}
+.avs{display:flex}.avs .av+.av{margin-left:-8px}
+.open-tag{font-size:13px;font-weight:600;color:#b3121a}
+.evcard{display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer}
+.evcard:hover{border-color:var(--blau)}
+.bar{height:8px;background:var(--grund);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blau)}
+.evgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+/* Projekte */
+.split{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}
+.tree{padding:10px;position:sticky;top:0;max-height:calc(100vh - 150px);overflow:auto}
+.trow{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:8px;cursor:pointer}
+.trow:hover{background:var(--grund)}
+.trow.sel{background:var(--blau-hell);box-shadow:inset 3px 0 0 var(--blau)}
+.trow .cn{flex:1;min-width:0;overflow-wrap:anywhere}
+.trow.l0 .cn{font:700 18px/1.15 var(--display)}
+.trow .cnt{font-size:12px;color:var(--text2);font-variant-numeric:tabular-nums}
+.car{background:none;border:0;padding:2px;width:22px;height:22px;display:grid;place-items:center;color:var(--text2);border-radius:4px}
+.car.open svg{transform:rotate(90deg)}
+.car.none{visibility:hidden}
+.sd{width:10px;height:10px;border-radius:50%;border:2px solid var(--text2);flex:none}
+.sd.arbeit{border-color:var(--blau);background:var(--blau)}.sd.erledigt{border-color:var(--gut);background:var(--gut)}
+.crumbs{font-size:14px;color:var(--text2);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.crumbs button{background:none;border:0;padding:0;color:var(--blau);font-weight:600}
+.dhead{display:flex;flex-direction:column;gap:10px}
+.seg{display:inline-flex;border:1px solid var(--linie);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:6px 12px;font-weight:600;border-right:1px solid var(--linie)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--blau);color:#fff}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.field label,.lbl{display:block;font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+input[type=text],input[type=date],select,textarea{border:1px solid var(--linie);border-radius:8px;padding:8px 10px;background:#fff;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--grund);border-radius:999px;padding:3px 6px 3px 3px;font-size:14px;font-weight:600}
+.chip button{background:none;border:0;padding:0;display:grid;color:var(--text2)}
+.chip .av{width:22px;height:22px;font-size:10px;border:0}
+.kids .trow2{padding:8px 4px}
+.addrow{display:flex;gap:8px}
+.chat{display:flex;flex-direction:column;gap:12px}
+.chat-log{display:flex;flex-direction:column;gap:12px;max-height:420px;overflow:auto;padding:4px 2px}
+.msg{display:flex;gap:10px}
+.msg .av{border:0}
+.bub{background:var(--grund);border-radius:4px 14px 14px 14px;padding:8px 12px;max-width:620px}
+.msg.me{flex-direction:row-reverse}
+.msg.me .bub{background:var(--blau-hell);border-radius:14px 4px 14px 14px}
+.bub .h{font-size:13px;color:var(--text2);margin-bottom:2px}.bub .h b{color:var(--text)}
+.bub p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.file{display:inline-flex;align-items:center;gap:8px;margin-top:6px;background:#fff;border:1px solid var(--linie);border-radius:8px;padding:6px 10px;font-size:14px;font-weight:600}
+.bub img{display:block;max-width:100%;max-height:220px;border-radius:8px;margin-top:6px}
+.compose{display:flex;flex-direction:column;gap:8px}
+.compose textarea{resize:vertical;min-height:56px}
+.crow{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.hint{font-size:13px;color:var(--text2)}
+.empty{color:var(--text2);padding:18px 4px;text-align:center}
+/* Kalender */
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--linie);border-radius:12px;overflow:hidden;background:var(--karte)}
+.calgrid .wd{background:var(--tinte);color:#fff;text-align:center;font-weight:700;padding:6px;font-size:14px}
+.day{min-height:104px;border-top:1px solid var(--linie);border-left:1px solid var(--linie);padding:4px;display:flex;flex-direction:column;gap:3px;background:#fff;text-align:left;border-radius:0;min-width:0}
+.day:nth-child(7n+8){border-left:0}
+.day.out{background:#f7f7fa;color:#9a9cab}
+.day.today .dn{background:var(--rot);color:#fff}
+.day.pick{outline:3px solid var(--blau);outline-offset:-3px}
+.dn{font-weight:700;font-size:13px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
+.ci{font-size:12px;font-weight:600;border-radius:4px;padding:1px 5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--blau-hell);color:var(--blau);border-left:3px solid var(--blau)}
+.ci.ev{background:var(--gelb);color:var(--tinte);border-left-color:var(--tinte)}
+.ci.erledigt{background:var(--gut-hell);color:var(--gut);border-left-color:var(--gut);text-decoration:line-through}
+.ci.late{background:var(--rot-hell);color:#b3121a;border-left-color:var(--rot)}
+.more{font-size:12px;color:var(--text2)}
+/* Mitteilungen */
+.note{display:flex;gap:12px;padding:12px 8px;align-items:flex-start;cursor:pointer;text-align:left;width:100%;background:none;border:0}
+.note:hover{background:var(--grund)}
+.note.unread{background:var(--gelb-hell)}
+.note .ndot{width:10px;height:10px;border-radius:50%;background:var(--rot);margin-top:8px;flex:none}
+.note .ndot.r{background:transparent}
+/* Modal, Toast */
+.scrim{position:fixed;inset:0;background:rgba(35,31,32,.55);display:grid;place-items:center;padding:16px;z-index:20}
+.modal{background:#fff;border-radius:14px;padding:22px;width:min(560px,100%);max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:14px;border-top:6px solid var(--gelb)}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:180px;overflow:auto;border:1px solid var(--linie);border-radius:8px;padding:8px}
+.checks label{display:flex;gap:8px;align-items:center;font-size:15px}
+.err{color:#b3121a;font-weight:600;font-size:14px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tinte);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;z-index:30;max-width:90vw;display:none;border-left:6px solid var(--gelb)}
+.back{display:none}
+.demo{background:var(--gelb-hell);border:1px dashed #c9b400;border-radius:10px;padding:8px 12px;font-size:14px}
+@media (max-width:980px){
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .cols{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  #app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto}
+  #side{display:none}
+  #top{display:flex;align-items:center;gap:10px;background:var(--tinte);color:#fff;padding:8px 12px;border-bottom:4px solid var(--gelb)}
+  #top .logo{width:38px}
+  #top b{font:700 20px/1 var(--display);flex:1}
+  #top select{background:#3a3637;color:#fff;border:1px solid #5a5657;border-radius:8px;padding:6px;max-width:150px}
+  #tabs{display:flex;background:#fff;border-top:1px solid var(--linie)}
+  #tabs button{flex:1;background:none;border:0;padding:8px 2px 6px;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--text2);position:relative}
+  #tabs button[aria-current=page]{color:var(--blau);box-shadow:inset 0 3px 0 var(--gelb)}
+  #tabs .badge{position:absolute;top:2px;left:calc(50% + 6px)}
+  #main{padding:16px 16px 28px}
+  h1{font-size:28px}
+  .split{grid-template-columns:1fr}
+  .split.has-sel .tree{display:none}
+  .split:not(.has-sel) .detail{display:none}
+  .tree{position:static;max-height:none}
+  .back{display:inline-flex}
+  .day{min-height:64px}
+  .ci{font-size:10px;padding:0 3px}
+  .checks{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){.car svg{transition:transform .15s}}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="side" aria-label="Hauptmenü"></aside>
+  <header id="top"></header>
+  <main id="main"></main>
+  <nav id="tabs" aria-label="Hauptmenü"></nav>
+</div>
+<div id="modal"></div>
+<div id="toast" role="status"></div>
+<script>
+const LOGO='data:image/svg+xml;base64,__LOGO__';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const LOAD=Date.now(), BASE=new Date('2026-11-07T13:56:00'), TODAY='2026-11-07';
+const now=()=>new Date(BASE.getTime()+Date.now()-LOAD);
+const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const MS=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addDays=(s,n)=>{const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return iso(d)};
+const diff=s=>Math.round((new Date(s+'T00:00:00')-new Date(TODAY+'T00:00:00'))/864e5);
+const fmt=s=>{if(!s)return 'ohne Termin';const [y,m,d]=s.split('-');return (+d)+'. '+MS[m-1]+(y!=='2026'?' '+y:'')};
+const fmtTs=t=>{const d0=iso(t),n=iso(now());const hm=pad(t.getHours())+':'+pad(t.getMinutes());if(d0===n)return 'heute '+hm;if(d0===addDays(n,-1))return 'gestern '+hm;return pad(t.getDate())+'.'+pad(t.getMonth()+1)+'. '+hm};
+
+const ICON={
+ home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',
+ folder:'<path d="M3 6h6l2 2h10v11H3z"/>',
+ check:'<path d="M4 12l5 5L20 6"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ bell:'<path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M16 4.5a3.5 3.5 0 010 7M18 14c2.5.6 4 2.4 4 6"/>',
+ clip:'<path d="M20 11l-8.5 8.5a5 5 0 01-7-7L13 4a3.3 3.3 0 014.7 4.7L9.2 17.2a1.7 1.7 0 01-2.4-2.4L14 7.6"/>',
+ send:'<path d="M3 11l18-8-8 18-2-8z"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ caret:'<path d="M9 6l6 6-6 6"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/>'
+};
+const ic=(n,s=20)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+
+/* ---------- Pseudo-Daten ---------- */
+const USERS=[
+ {id:'u1',name:'Anna Berger',admin:true,c:0},{id:'u2',name:'Jonas Keller',c:1},{id:'u3',name:'Marlene Voss',c:2},
+ {id:'u4',name:'Tim Hartmann',c:3},{id:'u5',name:'Sabine Lorenz',c:4},{id:'u6',name:'Paul Reuter',c:5},
+ {id:'u7',name:'Katrin Elsner',c:0},{id:'u8',name:'Lukas Brandt',c:1},{id:'u9',name:'Nina Sommer',c:4}
+];
+const PENDING=[
+ {id:'p1',name:'Felix Maurer',mail:'felix.maurer@example.de',when:'06.11.2026'},
+ {id:'p2',name:'Hannah Wolf',mail:'hannah.wolf@example.de',when:'07.11.2026'}
+];
+const uid=id=>USERS.find(u=>u.id===id);
+const ini=n=>n.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();
+const av=id=>{const u=uid(id);return u?`<span class="av c${u.c}" title="${esc(u.name)}">${ini(u.name)}</span>`:''};
+
+let NID=0;const NODES=[];
+function n(parent,title,status,due,owners,extra){const id='n'+(++NID);NODES.push(Object.assign({id,parent,title,status,due,owners:owners||[],start:null,desc:'',members:[],lead:null,wish:''},extra||{}));return id}
+const e1=n(null,'11.11. Sessionseröffnung','arbeit','2026-11-11',[],{lead:'u1',members:['u1','u2','u3','u4','u5'],desc:'Frühstück, Bierwagen, Technik und Fan-Shop rund um den 11.11. auf dem Marktplatz.'});
+const a11=n(e1,'Frühstück','arbeit','2026-11-10',['u3']);
+const m111=n(a11,'Frühstücksplanung für 100 Personen','arbeit','2026-11-08',['u3'],{desc:'Kosten pro Person ca. 21,50 €. Liste mit Zu- und Absagen führen.'});
+n(a11,'Brötchen und Aufschnitt bestellen','offen','2026-11-09',[],{wish:'Vorschlag aus der Liste: Bäckerei-Team'});
+n(a11,'Kaffeemaschinen und Geschirr organisieren','offen','2026-11-10',['u5']);
+const a12=n(e1,'Bierwagen und Theken','arbeit','2026-11-10',['u4']);
+n(a12,'Getränke bestellen','erledigt','2026-11-02',['u4']);
+n(a12,'Thekenteam einteilen','arbeit','2026-11-09',['u4']);
+n(a12,'Preislisten drucken','offen','2026-11-09',[]);
+const a13=n(e1,'Technik und Beschallung','offen','2026-11-10',['u2']);
+n(a13,'Mikrofon und Hintergrundmusik','arbeit','2026-11-10',['u2']);
+n(a13,'Rednerpult aus der Scheune holen','offen','2026-11-10',[],{wish:'Vorschlag aus der Liste: Scheunen-Team'});
+const a14=n(e1,'Fan-Shop','offen','2026-11-11',['u5']);
+n(a14,'Sessionssticker und Artikel bestücken','offen','2026-11-10',['u5']);
+n(a14,'Wechselgeld und Kartenzahlung bereitstellen','offen','2026-11-10',[]);
+const e2=n(null,'Ordensfest','arbeit','2026-11-14',[],{lead:'u2',members:['u2','u1','u6','u7'],desc:'Wochenende nach dem 11.11. Bühne, Foyer, Künstler und Fotobox.'});
+const a21=n(e2,'Bühne und Foyer gestalten','arbeit','2026-11-13',['u6']);
+n(a21,'Helau-Buchstaben aufstellen','arbeit','2026-11-13',['u6']);
+n(a21,'Stehtische und Sofa ins Foyer','offen','2026-11-13',[]);
+const a22=n(e2,'Programm und Künstler','arbeit','2026-11-12',['u2']);
+const m221=n(a22,'Zusagen der Künstler einholen','arbeit','2026-11-10',['u2']);
+n(a22,'Fotobox bestätigen','erledigt','2026-11-05',['u7']);
+n(a22,'PowerPoint-Präsentation erstellen','offen','2026-11-12',['u7']);
+const e3=n(null,'Scheune und Wagenbau','arbeit','2027-01-15',[],{lead:'u6',members:['u6','u4','u8'],desc:'Wagen instand setzen, Bühnenbild für die Aula, Scheune ordnen.'});
+const a31=n(e3,'Elferratswagen instand setzen','offen','2027-01-10',['u4']);
+n(a31,'Bremsen und Beleuchtung prüfen','offen','2026-12-05',['u4']);
+n(a31,'Plane erneuern','offen','2026-12-20',[]);
+const a32=n(e3,'Präsidiumswagen reinigen und ausbessern','arbeit','2026-12-12',['u6']);
+n(a32,'Reinigung planen','arbeit','2026-11-28',['u6']);
+n(a32,'Epoxid-Behandlung vorbereiten','offen','2026-12-05',[]);
+const a33=n(e3,'Neues Bühnenbild Aula','offen','2027-01-08',[]);
+n(a33,'Entwurf skizzieren','offen','2026-11-30',['u8']);
+n(a33,'Material beschaffen','offen','2026-12-10',[]);
+const e4=n(null,'Kindersitzung','offen','2027-01-31',[],{lead:'u7',members:['u7','u9','u1'],desc:'Sonntag vor Altweiber.'});
+const a41=n(e4,'Auf- und Abbau','offen','2027-01-31',[]);
+n(a41,'Helfer für den Aufbau finden','offen','2027-01-20',[]);
+n(e4,'Besuch in Pflegeheimen','offen','2027-01-24',['u9']);
+const e5=n(null,'Altweiber','offen','2027-02-04',[],{lead:'u8',members:['u8','u3','u9'],desc:'Zugaufstellung, Anmeldungen und Stickerverkauf.'});
+const a51=n(e5,'Zuganmeldungen','offen','2027-01-15',['u8']);
+n(a51,'Anmeldeformular versenden','offen','2026-12-01',['u8']);
+n(a51,'Zug zusammenstellen','offen','2027-01-20',[]);
+n(e5,'Stickerverkauf','offen','2027-02-01',['u9']);
+const e6=n(null,'Rosenmontag','offen','2027-02-08',[],{lead:'u3',members:['u3','u1','u5','u8'],desc:'Umzug durch die Stadt, Wurfmaterial, Aufstellung.'});
+const a61=n(e6,'Wurfmaterial','offen','2026-12-15',['u3']);
+n(a61,'Wurfmaterial aussuchen und bestellen','offen','2026-12-10',['u3']);
+n(a61,'Gruppen und Schulklassen abfragen','offen','2027-01-10',[]);
+n(e6,'Aufstellung des Umzugs','offen','2027-01-25',['u8']);
+const e7=n(null,'Sommerfest 2027','offen','2027-06-19',[],{lead:'u1',members:['u1','u2','u3','u9'],desc:'Termin als Vorschlag eingetragen. Unterhaltung, Verpflegung, Infrastruktur.'});
+const a71=n(e7,'Unterhaltung','offen','2027-05-31',[]);
+n(a71,'Hüpfburg buchen','offen','2027-03-01',[]);
+n(a71,'Menschenkicker und Spieleparcours','offen','2027-03-15',['u2']);
+const a72=n(e7,'Verpflegung','offen','2027-05-15',['u3']);
+n(a72,'Essenswagen bestellen','offen','2027-03-15',[]);
+const a73=n(e7,'Infrastruktur','offen','2027-05-15',[]);
+n(a73,'Toilettenwagen bestellen','offen','2027-03-01',[]);
+n(a73,'Sonnensegel besorgen','offen','2027-04-15',[]);
+
+/* Zeiträume (Von bis Bis); ohne Startdatum gilt ein einzelner Termin */
+[[e1,'2026-11-09'],[e2,'2026-11-13'],[e3,'2026-11-16'],[e6,'2027-02-04'],[e7,'2027-06-18'],[a11,'2026-11-09'],[a12,'2026-11-09'],[a21,'2026-11-11'],[a33,'2026-12-01'],[a32,'2026-11-28'],[a61,'2026-11-20'],[a51,'2026-12-01']].forEach(([i,s])=>node(i).start=s);
+const T=(h,m)=>new Date(2026,10,h[0],h[1],m||0);
+const MSGS={};
+MSGS[e1]=[
+ {u:'u1',t:T([5,9],12),text:'Hallo zusammen, hier laufen alle Fäden für den 11.11. zusammen. Bitte tragt euch bei den offenen Aufgaben ein.'},
+ {u:'u4',t:T([5,18],40),text:'Getränke sind bestellt, Lieferung am 10.11. vormittags.'},
+ {u:'u5',t:T([6,20],5),text:'Wer kann am 10. beim Aufbau der Theken helfen? Wir brauchen vier Leute.'},
+ {u:'u3',t:T([7,8],30),text:'Ich kümmere mich ums Frühstück. Anmeldungen kommen bis Sonntag rein.'}
+];
+MSGS[m111]=[
+ {u:'u3',t:T([6,19],15),text:'Stand heute: 72 Anmeldungen. Ich hänge die Liste an.',att:{name:'Anmeldungen_Fruehstueck.xlsx',size:'38 KB',kind:'file'}},
+ {u:'u1',t:T([7,7],50),text:'Danke, Marlene. Reicht die Menge für 100?'}
+];
+MSGS[e2]=[
+ {u:'u2',t:T([4,16],0),text:'Ordensfest: Der Ablauf steht im Entwurf. Rückmeldungen bitte hier.',att:{name:'Programmablauf_Entwurf.pdf',size:'214 KB',kind:'file'}},
+ {u:'u6',t:T([6,12],45),text:'So soll das Foyer aussehen. Sofa links, Stehtische rechts.',att:{name:'Foyer_Skizze.jpg',size:'1,4 MB',kind:'img'}}
+];
+MSGS[m221]=[{u:'u2',t:T([7,15],20),text:'Zwei Zusagen fehlen noch, ich rufe morgen an.'}];
+
+const NOTES=[];let NN=0;
+function note(to,node,text){NOTES.unshift({id:++NN,to,node,text,t:now(),read:false})}
+NOTES.push(
+ {id:-1,to:'u1',node:m111,text:'Marlene Voss in „Frühstücksplanung für 100 Personen“: Danke, Marlene. Reicht die Menge für 100?',t:T([7,7],50),read:false},
+ {id:-2,to:'u1',node:e1,text:'Marlene Voss in „11.11. Sessionseröffnung“: Ich kümmere mich ums Frühstück.',t:T([7,8],30),read:false},
+ {id:-3,to:'u1',node:e2,text:'Paul Reuter in „Ordensfest“: So soll das Foyer aussehen.',t:T([6,12],45),read:true}
+);
+
+/* ---------- Zustand ---------- */
+const S={view:'home',user:'u1',sel:null,open:new Set([e1,e2]),cal:{y:2026,m:10},day:null,mineAll:false,draft:{},att:null,modal:null,err:''};
+
+/* ---------- Hilfsfunktionen Baum ---------- */
+function node(id){return NODES.find(x=>x.id===id)}
+const kids=id=>NODES.filter(x=>x.parent===id);
+const depth=id=>{let d=0,x=node(id);while(x&&x.parent){d++;x=node(x.parent)}return d};
+const TYPE=['Veranstaltung','Aufgabe','Mikroaufgabe'];
+const typeOf=d=>TYPE[d]||'Unteraufgabe (Ebene '+(d+1)+')';
+const anc=id=>{const r=[];let x=node(id);while(x){r.unshift(x);x=x.parent?node(x.parent):null}return r};
+const rootOf=id=>anc(id)[0];
+const leaves=id=>{const k=kids(id);return k.length?k.flatMap(c=>leaves(c.id)):[node(id)]};
+const progress=id=>{const l=leaves(id);return {done:l.filter(x=>x.status==='erledigt').length,all:l.length}};
+const pathText=id=>anc(id).slice(0,-1).map(x=>x.title).join(' › ');
+const people=id=>{const s=new Set();anc(id).forEach(x=>{x.owners.forEach(o=>s.add(o));x.members.forEach(o=>s.add(o))});return s};
+const isLeaf=x=>kids(x.id).length===0;
+const SL={offen:'Offen',arbeit:'In Arbeit',erledigt:'Erledigt'};
+
+function rangeText(x){
+  const s=x.start,e=x.due;
+  if(!s&&!e)return 'ohne Termin';
+  if(!s||!e||s===e)return fmt(e||s);
+  const [y1,m1,d1]=s.split('-'),[y2,m2,d2]=e.split('-');
+  if(y1===y2&&m1===m2)return (+d1)+'.–'+(+d2)+'. '+MS[m1-1]+(y1!=='2026'?' '+y1:'');
+  return fmt(s)+' – '+fmt(e);
+}
+const hits=(x,day)=>{const s=x.start||x.due,e=x.due||x.start;return s&&e&&s<=day&&day<=e};
+function duePill(x){
+  if(!x.due&&!x.start)return '<span class="pill">ohne Termin</span>';
+  const rg=x.start&&x.due&&x.start!==x.due;
+  if(x.status==='erledigt')return `<span class="pill gut">${rangeText(x)}</span>`;
+  const d=diff(x.due||x.start);
+  if(d<0)return `<span class="pill rot">überfällig, ${fmt(x.due||x.start)}</span>`;
+  if(rg&&diff(x.start)<=0)return `<span class="pill blau">läuft bis ${fmt(x.due)}</span>`;
+  if(d===0)return '<span class="pill rot">heute</span>';
+  if(rg)return `<span class="pill${d<=7?' gelb':''}">${rangeText(x)}</span>`;
+  if(d<=7)return `<span class="pill gelb">in ${d} ${d===1?'Tag':'Tagen'}</span>`;
+  return `<span class="pill">${fmt(x.due)}</span>`;
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3200)}
+const me=()=>uid(S.user);
+const unread=()=>NOTES.filter(x=>x.to===S.user&&!x.read).length;
+
+/* ---------- Ansichten ---------- */
+function side(){
+  const items=navItems();
+  return `<div class="brand"><img class="logo" src="${LOGO}" alt="Logo GKGR"><div><b>KooperationsTool</b><span>GKGR · Session 2026/27</span></div></div>
+  <div class="nav">${items.map(i=>`<button data-act="nav" data-id="${i.id}" ${S.view===i.id?'aria-current="page"':''}>${ic(i.ic)}${i.t}${i.b?`<span class="badge">${i.b}</span>`:''}</button>`).join('')}</div>
+  <div class="who"><label for="usel">Demo-Ansicht als</label>${userSel('usel')}</div>`;
+}
+function navItems(){
+  const a=[{id:'home',t:'Übersicht',ic:'home'},{id:'projects',t:'Projekte',ic:'folder'},{id:'mine',t:'Meine Aufgaben',ic:'check'},{id:'cal',t:'Kalender',ic:'cal'},{id:'notes',t:'Mitteilungen',ic:'bell',b:unread()}];
+  if(me().admin)a.push({id:'admin',t:'Mitglieder',ic:'users',b:PENDING.length});
+  return a;
+}
+function userSel(id){return `<select id="${id}" data-chg="user" aria-label="Angemeldet als">${USERS.map(u=>`<option value="${u.id}" ${u.id===S.user?'selected':''}>${esc(u.name)}${u.admin?' (Admin)':''}</option>`).join('')}</select>`}
+function topbar(){return `<img class="logo" src="${LOGO}" alt="Logo GKGR"><b>KooperationsTool</b>${userSel('usel2')}`}
+function tabs(){return navItems().map(i=>`<button data-act="nav" data-id="${i.id}" ${S.view===i.id?'aria-current="page"':''}>${ic(i.ic,22)}${i.id==='mine'?'Aufgaben':i.id==='notes'?'Mitteilungen':i.t}${i.b?`<span class="badge">${i.b}</span>`:''}</button>`).join('')}
+
+function row(x,showPath=true){
+  const o=x.owners.length?`<div class="avs">${x.owners.map(av).join('')}</div>`:'<span class="open-tag">unbesetzt</span>';
+  return `<div class="trow2"><button class="dot ${x.status}" data-act="cycle" data-id="${x.id}" title="Status: ${SL[x.status]}. Klicken zum Wechseln" aria-label="Status ${SL[x.status]}, wechseln">${x.status==='erledigt'?ic('check',14):''}</button>
+  <button class="grow" data-act="open" data-id="${x.id}" style="background:none;border:0;padding:0;text-align:left"><div class="t">${esc(x.title)}</div>${showPath?`<div class="p">${esc(pathText(x.id))}</div>`:''}</button>
+  ${duePill(x)}${o}</div>`;
+}
+
+function home(){
+  const all=NODES.filter(isLeaf);
+  const mine=all.filter(x=>x.owners.includes(S.user)&&x.status!=='erledigt');
+  const open=all.filter(x=>!x.owners.length&&x.status!=='erledigt');
+  const week=all.filter(x=>x.status!=='erledigt'&&x.due&&diff(x.due)<=7);
+  const next=mine.slice().sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')).slice(0,6);
+  const free=open.slice().sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')).slice(0,6);
+  const evs=NODES.filter(x=>!x.parent).sort((a,b)=>a.due.localeCompare(b.due));
+  return `<div class="page"><div class="page-head"><div><h1>Hallo, ${esc(me().name.split(' ')[0])}</h1><p class="sub">Samstag, 7. November 2026. Das sind die Stände im Verein.</p></div><button class="btn pri" data-act="newproj">${ic('plus')}Neues Projekt</button></div>
+  <div class="demo">Prototyp mit Beispieldaten. Alle Namen sind erfunden, nichts wird gespeichert. Oben links lässt sich die Ansicht auf andere Personen umstellen.</div>
+  <div class="tiles">
+   <button class="tile" data-act="nav" data-id="mine"><b>${mine.length}</b><span>Meine offenen Aufgaben</span></button>
+   <button class="tile warn" data-act="nav" data-id="projects"><b>${open.length}</b><span>Aufgaben ohne Verantwortliche</span></button>
+   <button class="tile gelb" data-act="nav" data-id="cal"><b>${week.length}</b><span>In den nächsten 7 Tagen fällig</span></button>
+   <button class="tile gut" data-act="nav" data-id="notes"><b>${unread()}</b><span>Neue Mitteilungen</span></button>
+  </div>
+  <div class="cols">
+   <section class="card"><h2>Als Nächstes für mich</h2><div class="list">${next.length?next.map(x=>row(x)).join(''):'<p class="empty">Keine offenen Aufgaben. Übernimm eine aus der Liste rechts.</p>'}</div></section>
+   <section class="card"><h2>Hier fehlt noch jemand</h2><div class="list">${free.map(x=>`<div class="trow2"><div class="grow"><button data-act="open" data-id="${x.id}" style="background:none;border:0;padding:0;text-align:left"><div class="t">${esc(x.title)}</div><div class="p">${esc(pathText(x.id))}${x.wish?' · '+esc(x.wish):''}</div></button></div>${duePill(x)}<button class="btn sm pri" data-act="own" data-id="${x.id}">Ich übernehme</button></div>`).join('')}</div></section>
+  </div>
+  <section><h2 style="margin-bottom:10px">Veranstaltungen</h2><div class="evgrid">${evs.map(e=>{const p=progress(e.id),pc=p.all?Math.round(p.done/p.all*100):0,d=diff(e.due);return `<button class="card evcard" data-act="open" data-id="${e.id}"><h3>${esc(e.title)}</h3><span class="hint">${rangeText(e)} · ${d<0?'vorbei':d===0?'heute':'in '+d+' Tagen'}</span><div class="bar"><i style="width:${pc}%"></i></div><span class="hint">${p.done} von ${p.all} Aufgaben erledigt</span></button>`}).join('')}</div></section></div>`;
+}
+
+function treeHTML(){
+  const roots=NODES.filter(x=>!x.parent);
+  const rec=(x,d)=>{
+    const k=kids(x.id),op=S.open.has(x.id),p=d===0?progress(x.id):null;
+    return `<div class="trow l${d} ${S.sel===x.id?'sel':''}" style="padding-left:${8+d*18}px" data-act="sel" data-id="${x.id}">
+    <button class="car ${k.length?(op?'open':''):'none'}" data-act="tog" data-id="${x.id}" aria-label="${op?'Zuklappen':'Aufklappen'}">${ic('caret',16)}</button>
+    <span class="sd ${x.status}" title="${SL[x.status]}"></span><span class="cn">${esc(x.title)}</span>${p?`<span class="cnt">${p.done}/${p.all}</span>`:''}${!x.owners.length&&isLeaf(x)&&x.status!=='erledigt'?'<span class="pill rot" style="padding:0 6px;font-size:11px">frei</span>':''}</div>`
+    +(k.length&&op?k.map(c=>rec(c,d+1)).join(''):'');
+  };
+  return roots.map(r=>rec(r,0)).join('');
+}
+function projects(){
+  return `<div class="page"><div class="page-head"><div><h1>Projekte</h1><p class="sub">Veranstaltung, Aufgabe und Mikroaufgabe. Jede Ebene hat ihren eigenen Chat.</p></div><button class="btn pri" data-act="newproj">${ic('plus')}Neues Projekt</button></div>
+  <div class="split ${S.sel?'has-sel':''}"><div class="card tree" id="tree">${treeHTML()}</div><div class="detail">${S.sel?detail(S.sel):'<div class="card empty">Wähle links eine Veranstaltung oder Aufgabe.</div>'}</div></div></div>`;
+}
+function detail(id){
+  const x=node(id);if(!x)return '';
+  const d=depth(id),k=kids(id),crumbs=anc(id);
+  const lead=x.lead?uid(x.lead):null;
+  const eff=[...people(id)].filter(u=>uid(u));
+  const addable=USERS.filter(u=>!x.owners.includes(u.id));
+  const addMem=USERS.filter(u=>!x.members.includes(u.id));
+  const p=k.length?progress(id):null;
+  return `<div class="stack">
+  <button class="btn sm back" data-act="back" style="align-self:flex-start">${ic('back',16)}Zur Übersicht</button>
+  <section class="card dhead">
+    <div class="crumbs">${crumbs.map((c,i)=>i<crumbs.length-1?`<button data-act="sel" data-id="${c.id}">${esc(c.title)}</button><span>›</span>`:`<span>${typeOf(d)}</span>`).join('')}</div>
+    <h1>${esc(x.title)}</h1>
+    ${x.desc?`<p style="margin:0">${esc(x.desc)}</p>`:''}
+    ${p?`<div><div class="bar"><i style="width:${p.all?Math.round(p.done/p.all*100):0}%"></i></div><span class="hint">${p.done} von ${p.all} Teilaufgaben erledigt</span></div>`:''}
+    <div class="meta">
+      <div class="field"><span class="lbl">Status</span><div class="seg" role="group" aria-label="Status">${['offen','arbeit','erledigt'].map(s=>`<button data-act="status" data-id="${id}" data-v="${s}" aria-pressed="${x.status===s}">${SL[s]}</button>`).join('')}</div></div>
+      <div class="field"><span class="lbl">Zeitraum</span><div class="addrow"><div style="flex:1"><label for="start" class="hint">Von</label><input type="date" id="start" data-chg="start" data-id="${id}" value="${x.start||''}"></div><div style="flex:1"><label for="due" class="hint">Bis</label><input type="date" id="due" data-chg="due" data-id="${id}" value="${x.due||''}"></div></div></div>
+    </div>
+    <div class="meta">
+      <div class="field"><span class="lbl">Verantwortlich</span><div class="chips">${x.owners.map(o=>`<span class="chip">${av(o)}${esc(uid(o).name)}<button data-act="unown" data-id="${id}" data-u="${o}" aria-label="${esc(uid(o).name)} entfernen">${ic('x',14)}</button></span>`).join('')||`<span class="open-tag">noch niemand${x.wish?' · '+esc(x.wish):''}</span>`}</div>
+        <div class="addrow" style="margin-top:8px">${x.owners.includes(S.user)?'':`<button class="btn sm pri" data-act="own" data-id="${id}">Ich übernehme</button>`}
+        <select data-chg="addowner" data-id="${id}" aria-label="Person zuordnen"><option value="">Person zuordnen …</option>${addable.map(u=>`<option value="${u.id}">${esc(u.name)}</option>`).join('')}</select></div></div>
+      ${d===0?`<div class="field"><span class="lbl">Mitglieder${lead?' · Leitung: '+esc(lead.name):''}</span><div class="chips">${x.members.map(o=>`<span class="chip">${av(o)}${esc(uid(o).name)}${o===x.lead?'':`<button data-act="unmem" data-id="${id}" data-u="${o}" aria-label="${esc(uid(o).name)} entfernen">${ic('x',14)}</button>`}</span>`).join('')}</div>
+        <div class="addrow" style="margin-top:8px"><select data-chg="addmem" data-id="${id}" aria-label="Mitglied hinzufügen"><option value="">Mitglied hinzufügen …</option>${addMem.map(u=>`<option value="${u.id}">${esc(u.name)}</option>`).join('')}</select></div></div>`
+      :`<div class="field"><span class="lbl">Im Chat benachrichtigt</span><div class="chips">${eff.map(o=>`<span class="chip">${av(o)}${esc(uid(o).name)}</span>`).join('')}</div></div>`}
+    </div>
+  </section>
+  ${true?`<section class="card kids"><div class="crow"><h2>${d===0?'Aufgaben':d===1?'Mikroaufgaben':'Unteraufgaben'}</h2><button class="btn sm" data-act="newproj" data-id="${id}">${ic('plus',16)}Hinzufügen</button></div><div class="list">${k.length?k.map(c=>kidRow(c)).join(''):'<p class="empty">Noch keine Einträge. Mit „Hinzufügen“ legst du die erste an.</p>'}</div></section>`:''}
+  ${chatHTML(id)}
+  </div>`;
+}
+function kidRow(c){
+  const kk=kids(c.id).length;
+  return `<div class="trow2"><button class="dot ${c.status}" data-act="cycle" data-id="${c.id}" title="Status: ${SL[c.status]}. Klicken zum Wechseln" aria-label="Status ${SL[c.status]}, wechseln">${c.status==='erledigt'?ic('check',14):''}</button>
+  <button class="grow" data-act="sel" data-id="${c.id}" style="background:none;border:0;padding:0;text-align:left"><div class="t">${esc(c.title)}</div>${kk?`<div class="p">${kk} ${kk===1?'Unteraufgabe':'Unteraufgaben'}</div>`:''}</button>${duePill(c)}
+  ${c.owners.length?`<div class="avs">${c.owners.map(av).join('')}</div>`:`<button class="btn sm pri" data-act="own" data-id="${c.id}">Übernehmen</button>`}</div>`;
+}
+function chatHTML(id){
+  const ms=MSGS[id]||[],a=S.att;
+  const rec=[...people(id)].filter(u=>u!==S.user).length;
+  return `<section class="card chat"><h2>Chat</h2>
+  <div class="chat-log" id="chatlog">${ms.length?ms.map(m=>{const u=uid(m.u),mine=m.u===S.user;return `<div class="msg ${mine?'me':''}">${av(m.u)}<div class="bub"><div class="h"><b>${esc(u.name)}</b> · ${fmtTs(m.t)}</div><p>${esc(m.text)}</p>${m.att?(m.att.url?`<img src="${m.att.url}" alt="${esc(m.att.name)}">`:'')+`<span class="file">${ic(m.att.kind==='img'?'img':'clip',16)}${esc(m.att.name)} <span class="hint">${esc(m.att.size)}</span></span>`:''}</div></div>`}).join(''):'<p class="empty">Noch keine Nachrichten. Schreib die erste.</p>'}</div>
+  <div class="compose">
+    ${a?`<div class="chips"><span class="chip">${ic(a.kind==='img'?'img':'clip',16)}${esc(a.name)}<button data-act="rmatt" aria-label="Anhang entfernen">${ic('x',14)}</button></span></div>`:''}
+    <label for="msg" class="lbl" style="margin:0">Nachricht</label>
+    <textarea id="msg" data-in="draft" data-id="${id}" placeholder="Nachricht schreiben. Enter sendet, Umschalt+Enter macht eine neue Zeile.">${esc(S.draft[id]||'')}</textarea>
+    <div class="crow"><div><label class="btn sm" for="file">${ic('clip',16)}Datei oder Bild</label><input type="file" id="file" data-chg="file" hidden> <span class="hint">${rec} ${rec===1?'Person bekommt':'Personen bekommen'} eine Mitteilung</span></div><button class="btn pri" data-act="send" data-id="${id}">${ic('send',16)}Senden</button></div>
+  </div></section>`;
+}
+
+function mine(){
+  let l=NODES.filter(x=>isLeaf(x)&&x.owners.includes(S.user)&&(S.mineAll||x.status!=='erledigt')).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
+  const g=[['Überfällig',x=>x.status!=='erledigt'&&x.due&&diff(x.due)<0],['Diese Woche',x=>x.status!=='erledigt'&&x.due&&diff(x.due)>=0&&diff(x.due)<=7],['Später',x=>x.status!=='erledigt'&&(!x.due||diff(x.due)>7)],['Erledigt',x=>x.status==='erledigt']];
+  return `<div class="page"><div class="page-head"><div><h1>Meine Aufgaben</h1><p class="sub">${esc(me().name)}</p></div><div class="seg" role="group" aria-label="Filter"><button data-act="mineflt" data-v="0" aria-pressed="${!S.mineAll}">Offen</button><button data-act="mineflt" data-v="1" aria-pressed="${S.mineAll}">Alle</button></div></div>
+  ${l.length?g.map(([t,f])=>{const r=l.filter(f);return r.length?`<section class="card"><h2>${t} <span class="hint">${r.length}</span></h2><div class="list">${r.map(x=>row(x)).join('')}</div></section>`:''}).join(''):'<div class="card empty">Dir sind keine Aufgaben zugeordnet. Auf der Übersicht stehen freie Aufgaben.</div>'}</div>`;
+}
+
+function cal(){
+  const {y,m}=S.cal,first=new Date(y,m,1),off=(first.getDay()+6)%7,dim=new Date(y,m+1,0).getDate();
+  let cells='';
+  for(let i=0;i<42;i++){
+    const dn=i-off+1,dt=new Date(y,m,dn),s=iso(dt),out=dt.getMonth()!==m;
+    const it=NODES.filter(x=>hits(x,s));
+    const show=it.sort((a,b)=>depth(a.id)-depth(b.id)).slice(0,3);
+    cells+=`<button class="day ${out?'out':''} ${s===TODAY?'today':''} ${S.day===s?'pick':''}" data-act="day" data-v="${s}" aria-label="${dt.getDate()}. ${MON[dt.getMonth()]}, ${it.length} Termine"><span class="dn">${dt.getDate()}</span>${show.map(x=>`<span class="ci ${depth(x.id)===0?'ev':''} ${x.status==='erledigt'?'erledigt':(diff(x.due||x.start)<0?'late':'')}">${(x.start||x.due)!==s?'↳ ':''}${esc(x.title)}</span>`).join('')}${it.length>3?`<span class="more">+${it.length-3} weitere</span>`:''}</button>`;
+    if(i>=off+dim-1&&(i+1)%7===0)break;
+  }
+  const dl=S.day?NODES.filter(x=>hits(x,S.day)):[];
+  return `<div class="page"><div class="page-head"><div><h1>Kalender</h1><p class="sub">Termine und Zeiträume. Mehrtägige Einträge laufen mit „↳“ über die Tage. Tag antippen für die Liste.</p></div>
+  <div class="crow" style="gap:10px"><button class="btn sm" data-act="calnav" data-v="-1" aria-label="Vorheriger Monat">${ic('back',16)}</button><b style="font:700 22px var(--display);min-width:140px;text-align:center">${MON[m]} ${y}</b><button class="btn sm" data-act="calnav" data-v="1" aria-label="Nächster Monat" style="transform:scaleX(-1)">${ic('back',16)}</button><button class="btn sm" data-act="caltoday">Heute</button></div></div>
+  <div class="calgrid">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(d=>`<div class="wd">${d}</div>`).join('')}${cells}</div>
+  ${S.day?`<section class="card"><h2>${fmt(S.day)}</h2><div class="list">${dl.length?dl.map(x=>row(x)).join(''):'<p class="empty">An diesem Tag ist nichts fällig.</p>'}</div></section>`:''}</div>`;
+}
+
+function notes(){
+  const l=NOTES.filter(x=>x.to===S.user);
+  return `<div class="page"><div class="page-head"><div><h1>Mitteilungen</h1><p class="sub">Neue Nachrichten und Zuordnungen in deinen Projekten. In der echten App kommen sie zusätzlich als Push aufs Handy.</p></div><button class="btn" data-act="readall">Alle als gelesen markieren</button></div>
+  <section class="card"><div class="list">${l.length?l.map(x=>`<button class="note ${x.read?'':'unread'}" data-act="note" data-id="${x.id}"><span class="ndot ${x.read?'r':''}"></span><span style="flex:1"><span style="display:block;font-weight:${x.read?400:600}">${esc(x.text)}</span><span class="hint">${fmtTs(x.t)}</span></span></button>`).join(''):'<p class="empty">Keine Mitteilungen.</p>'}</div></section></div>`;
+}
+
+function admin(){
+  return `<div class="page"><div class="page-head"><div><h1>Mitglieder</h1><p class="sub">Neue Registrierungen werden hier freigegeben.</p></div></div>
+  <section class="card"><h2>Wartet auf Freigabe <span class="hint">${PENDING.length}</span></h2><div class="list">${PENDING.length?PENDING.map(p=>`<div class="trow2"><div class="grow"><div class="t">${esc(p.name)}</div><div class="p">${esc(p.mail)} · registriert am ${p.when}</div></div><button class="btn sm pri" data-act="approve" data-id="${p.id}">Freigeben</button><button class="btn sm" data-act="reject" data-id="${p.id}">Ablehnen</button></div>`).join(''):'<p class="empty">Keine offenen Registrierungen.</p>'}</div></section>
+  <section class="card"><h2>Aktive Mitglieder <span class="hint">${USERS.length}</span></h2><div class="list">${USERS.map(u=>{const c=NODES.filter(x=>isLeaf(x)&&x.owners.includes(u.id)&&x.status!=='erledigt').length;return `<div class="trow2">${av(u.id)}<div class="grow"><div class="t">${esc(u.name)}</div></div>${u.admin?'<span class="pill blau">Admin</span>':''}<span class="pill">${c} offene Aufgaben</span></div>`}).join('')}</div></section></div>`;
+}
+
+function modal(){
+  if(!S.modal)return '';
+  const par=S.modal.parent||'';
+  const opts=NODES.map(x=>`<option value="${x.id}" ${x.id===par?'selected':''}>${'— '.repeat(depth(x.id))}${esc(x.title)}</option>`).join('');
+  return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+   <h2 id="mt">Neues Projekt anlegen</h2>
+   <div class="field"><label for="np-title">Titel</label><input type="text" id="np-title" placeholder="z. B. Kinderschminken am Sommerfest" autocomplete="off"></div>
+   <div class="field"><label for="np-parent">Gehört zu</label><select id="np-parent"><option value="">Neue Veranstaltung (oberste Ebene)</option>${opts}</select></div>
+   <div class="meta"><div class="field"><label for="np-start">Von</label><input type="date" id="np-start"></div><div class="field"><label for="np-due">Bis</label><input type="date" id="np-due"></div></div><p class="hint" style="margin:-6px 0 0">Für einen einzelnen Tag nur ein Feld ausfüllen.</p>
+   <div class="field"><span class="lbl">Personen zuordnen</span><div class="checks">${USERS.map(u=>`<label><input type="checkbox" id="np-u-${u.id}" ${u.id===S.user?'checked':''}>${esc(u.name)}</label>`).join('')}</div><p class="hint" style="margin:6px 0 0">Bei einer Veranstaltung werden sie Mitglieder, sonst Verantwortliche. Sie bekommen eine Mitteilung.</p></div>
+   <div class="err" id="np-err">${esc(S.err)}</div>
+   <div class="crow" style="justify-content:flex-end"><button class="btn" data-act="closemodal">Abbrechen</button><button class="btn pri" data-act="create">Anlegen</button></div></div></div>`;
+}
+
+const VIEWS={home,projects,mine,cal,notes,admin};
+function render(){
+  const st=$('#main').scrollTop;
+  $('#side').innerHTML=side();$('#top').innerHTML=topbar();$('#tabs').innerHTML=tabs();
+  if(S.view==='admin'&&!me().admin)S.view='home';
+  $('#main').innerHTML=VIEWS[S.view]();
+  $('#modal').innerHTML=modal();
+  $('#main').scrollTop=st;
+  const lg=$('#chatlog');if(lg)lg.scrollTop=lg.scrollHeight;
+}
+
+/* ---------- Aktionen ---------- */
+function openNode(id){S.view='projects';S.sel=id;anc(id).forEach(x=>S.open.add(x.id));$('#main').scrollTop=0;S.att=null}
+function postNote(nodeId,from,text,exclude){
+  const nd=node(nodeId);let c=0;
+  people(nodeId).forEach(u=>{if(u!==from&&uid(u)&&u!==exclude){note(u,nodeId,`${uid(from).name} in „${nd.title}“: ${text}`);c++}});
+  return c;
+}
+function assign(id,u,silent){
+  const x=node(id);if(x.owners.includes(u))return;
+  x.owners.push(u);
+  if(u!==S.user)note(u,id,`${me().name} hat dir „${x.title}“ zugeordnet.`);
+}
+function cycle(id){const x=node(id);x.status={offen:'arbeit',arbeit:'erledigt',erledigt:'offen'}[x.status];afterStatus(x)}
+function afterStatus(x){const c=postNote(x.id,S.user,`Status auf „${SL[x.status]}“ gesetzt.`);if(c)toast(`${c} ${c===1?'Person':'Personen'} benachrichtigt`)}
+
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-act]');if(!a)return;
+  const act=a.dataset.act,id=a.dataset.id,v=a.dataset.v;
+  switch(act){
+   case 'nav':S.view=id;if(id==='projects'&&!S.sel){}break;
+   case 'sel':S.sel=id;anc(id).forEach(x=>S.open.add(x.id));S.att=null;break;
+   case 'tog':e.stopPropagation();S.open.has(id)?S.open.delete(id):S.open.add(id);break;
+   case 'open':openNode(id);break;
+   case 'back':S.sel=null;break;
+   case 'cycle':cycle(id);break;
+   case 'status':{const x=node(id);if(x.status!==v){x.status=v;afterStatus(x)}break}
+   case 'own':{const x=node(id);assign(id,S.user);toast(`„${x.title}“ gehört jetzt dir`);break}
+   case 'unown':{const x=node(id);x.owners=x.owners.filter(o=>o!==a.dataset.u);break}
+   case 'unmem':{const x=node(id);x.members=x.members.filter(o=>o!==a.dataset.u);break}
+   case 'send':{
+     const ta=$('#msg'),text=ta.value.trim();
+     if(!text&&!S.att)return;
+     (MSGS[id]=MSGS[id]||[]).push({u:S.user,t:now(),text:text||'(Anhang)',att:S.att});
+     const c=postNote(id,S.user,text||'hat eine Datei geteilt.');
+     S.draft[id]='';S.att=null;
+     toast(c?`Gesendet. ${c} ${c===1?'Person bekommt':'Personen bekommen'} eine Mitteilung`:'Gesendet');break}
+   case 'rmatt':S.att=null;break;
+   case 'mineflt':S.mineAll=v==='1';break;
+   case 'calnav':{let {y,m}=S.cal;m+=+v;if(m<0){m=11;y--}if(m>11){m=0;y++}S.cal={y,m};break}
+   case 'caltoday':S.cal={y:2026,m:10};S.day=TODAY;break;
+   case 'day':S.day=S.day===v?null:v;break;
+   case 'note':{const x=NOTES.find(n=>String(n.id)===id);x.read=true;openNode(x.node);break}
+   case 'readall':NOTES.forEach(x=>{if(x.to===S.user)x.read=true});break;
+   case 'approve':{const i=PENDING.findIndex(p=>p.id===id),p=PENDING.splice(i,1)[0];USERS.push({id:'u'+(USERS.length+1),name:p.name,c:USERS.length%6});toast(`${p.name} ist freigegeben`);break}
+   case 'reject':{const i=PENDING.findIndex(p=>p.id===id);toast(`${PENDING[i].name} abgelehnt`);PENDING.splice(i,1);break}
+   case 'newproj':S.modal={parent:id||''};S.err='';break;
+   case 'closemodal':if(e.target!==a&&a.classList.contains('scrim'))return;S.modal=null;break;
+   case 'create':{
+     const t=$('#np-title').value.trim();
+     if(!t){$('#np-err').textContent='Bitte gib einen Titel ein.';$('#np-title').focus();return}
+     const par=$('#np-parent').value||null;let st=$('#np-start').value||null,due=$('#np-due').value||null;
+     if(st&&!due)due=st;
+     if(st&&due&&st>due){$('#np-err').textContent='„Von“ liegt nach „Bis“. Bitte Zeitraum prüfen.';return}
+     if(st===due)st=null;
+     const sel=USERS.filter(u=>$('#np-u-'+u.id).checked).map(u=>u.id);
+     let nidd;
+     if(!par){nidd=n(null,t,'offen',due,[],{start:st,lead:S.user,members:[...new Set([S.user,...sel])]});}
+     else{nidd=n(par,t,'offen',due,sel,{start:st});anc(par).forEach(x=>S.open.add(x.id))}
+     sel.filter(u=>u!==S.user).forEach(u=>note(u,nidd,`${me().name} hat dich zu „${t}“ hinzugefügt.`));
+     S.modal=null;openNode(nidd);toast(`„${t}“ angelegt, ${sel.filter(u=>u!==S.user).length} Personen benachrichtigt`);break}
+   default:return;
+  }
+  render();
+});
+document.addEventListener('change',e=>{
+  const t=e.target,k=t.dataset.chg;if(!k)return;
+  if(k==='user'){S.user=t.value;S.att=null;if(S.view==='admin'&&!me().admin)S.view='home';render()}
+  else if(k==='due'||k==='start'){const x=node(t.dataset.id);x[k]=t.value||null;
+    if(x.start&&x.due&&x.start>x.due){if(k==='start')x.due=x.start;else x.start=x.due;toast('Zeitraum angepasst: „Von“ liegt nicht nach „Bis“')}
+    render()}
+  else if(k==='addowner'&&t.value){assign(t.dataset.id,t.value);render()}
+  else if(k==='addmem'&&t.value){const x=node(t.dataset.id);x.members.push(t.value);if(t.value!==S.user)note(t.value,x.id,`${me().name} hat dich zu „${x.title}“ hinzugefügt.`);render()}
+  else if(k==='file'&&t.files[0]){const f=t.files[0],img=f.type.startsWith('image/');S.att={name:f.name,size:f.size>1e6?(f.size/1e6).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(f.size/1e3))+' KB',kind:img?'img':'file',url:img?URL.createObjectURL(f):null};render()}
+});
+document.addEventListener('input',e=>{if(e.target.dataset.in==='draft')S.draft[e.target.dataset.id]=e.target.value});
+document.addEventListener('keydown',e=>{
+  if(e.target.id==='msg'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();document.querySelector('[data-act="send"]').click()}
+  if(e.key==='Escape'&&S.modal){S.modal=null;render()}
+});
+S.day=TODAY;
+render();
+</script>
+</body>
+</html>

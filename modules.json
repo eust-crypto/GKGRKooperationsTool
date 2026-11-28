@@ -1,0 +1,730 @@
+{
+ "chat": [
+  "Chat",
+  "Nachrichten je Eintrag",
+  true,
+  1,
+  "2026-11-20",
+  "2.44.0"
+ ],
+ "rsvp": [
+  "Zu- und Absagen",
+  "Teilnahme-Abfrage",
+  true,
+  2,
+  "2026-11-20",
+  "2.44.0"
+ ],
+ "shifts": [
+  "Schichtplan",
+  "Dienste mit Zeit und Plätzen",
+  true,
+  3,
+  "2026-11-20",
+  "2.44.0"
+ ],
+ "checks": [
+  "Checklisten",
+  "Checkliste je Eintrag",
+  true,
+  4,
+  "2026-11-20",
+  "2.44.0"
+ ],
+ "polls": [
+  "Umfragen",
+  "Abstimmungen",
+  true,
+  5,
+  "2026-11-20",
+  "2.44.0"
+ ],
+ "feedback": [
+  "Rückmeldung",
+  "Feedback-Bogen für Veranstaltungen",
+  true,
+  6,
+  "2026-11-20",
+  "2.44.0"
+ ],
+ "notes": [
+  "Notizen kopieren",
+  "Option im Kopier-Dialog",
+  true,
+  7,
+  "2026-11-20",
+  "2.44.0"
+ ],
+ "suggest": [
+  "Verantwortliche vorschlagen",
+  "Vorjahres-Verantwortliche beim Kopieren",
+  true,
+  8,
+  "2026-11-20",
+  "2.44.0"
+ ],
+ "move": [
+  "Projekte verschieben",
+  "Zahnrad: Eintrag umhängen",
+  true,
+  9,
+  "2026-11-20",
+  "2.44.0"
+ ],
+ "heute": [
+  "Aktuell-Startseite",
+  "Zum Mitmachen: offene Anfragen (Zu-/Absagen mit Direktknöpfen, Umfragen, Vorschläge) und freie Aufgaben; Meins zeigt eigene Aufgaben und Schichten (2.45 Demo)",
+  true,
+  10,
+  "2026-11-26",
+  "2.45.0"
+ ],
+ "uebersicht": [
+  "Projekte statt Übersicht",
+  "Übersicht entfällt; Projekte hat Umschalter Baum / Karten / Kalender, freie Aufgaben in Aktuell, Persönliches in Meins (2.45 Demo)",
+  true,
+  11,
+  "2026-11-26",
+  "2.45.0"
+ ],
+ "wischen": [
+  "Wischen = erledigt",
+  "Mit Rückgängig (2.45 Demo)",
+  true,
+  12,
+  "2026-11-26",
+  "2.45.0"
+ ],
+ "syncstatus": [
+  "Speicher-Status",
+  "Gespeichert / Wird gesendet / Offline (2.45 Demo)",
+  true,
+  13,
+  "2026-11-26",
+  "2.45.0"
+ ],
+ "design": [
+  "Modernes Design",
+  "Luftiger Stil, runde Karten, schwebende Tab-Leiste, automatischer Dunkelmodus (2.45 Demo)",
+  true,
+  14,
+  "2026-11-26",
+  "2.45.0"
+ ],
+ "glas": [
+  "Glas-Stil",
+  "Milchglas-Karten mit Unschärfe und Farbverlauf-Hintergrund, setzt Modernes Design voraus (2.45 Demo)",
+  true,
+  15,
+  "2026-11-26",
+  "2.45.0"
+ ],
+ "konto": [
+  "Konto und Gruppen",
+  "Konto-Reiter mit Gruppen (austreten, anfragen, Admin bestätigt), Mitteilungen in Aktuell; braucht SQL 38 (2.45 Demo)",
+  true,
+  16,
+  "2026-11-26",
+  "2.45.0"
+ ],
+ "hidicon": [
+  "Ausgeblendet als Auge-Symbol",
+  "Hinweis 'n Einträge ausgeblendet' als Symbol mit Zahl am Seitenende von Aktuell",
+  true,
+  18,
+  "2026-11-26",
+  "2.46.0"
+ ],
+ "chatpos": [
+  "Chat unter Notizen",
+  "Im Projekt steht der Chat direkt unter den Notizen",
+  true,
+  19,
+  "2026-11-26",
+  "2.46.0"
+ ],
+ "meinsschicht": [
+  "Schichten unter Beteiligung",
+  "Meins: Meine Schichten bei Beteiligung, Meine Projekte nur Projektverantwortung",
+  true,
+  20,
+  "2026-11-26",
+  "2.46.0"
+ ],
+ "desktopmobil": [
+  "Desktop wie Handy",
+  "Desktop-Ansicht gleich der Android-Handy-Ansicht (untere Tab-Leiste, obere Leiste, einspaltig statt Seitenleiste)",
+  true,
+  21,
+  "2026-11-26",
+  "2.46.0"
+ ],
+ "sprache": [
+  "Spracheingabe Notizen und Chat",
+  "Notizen und Chat per Spracheingabe diktieren (Mikrofon-Knopf)",
+  true,
+  22,
+  "2026-11-26",
+  "2.46.0"
+ ],
+ "fbaus": [
+  "Rückmeldung ausblenden",
+  "Ist ein Projekt wieder offen oder in Arbeit, wird der Bereich Rückmeldung ausgeblendet (nur bei erledigt sichtbar)",
+  true,
+  23,
+  "2026-11-26",
+  "2.46.0"
+ ],
+ "admineinkl": [
+  "Admin einklappbar",
+  "Admin-Bereich: Gruppen und Aktive Mitglieder einklappbar",
+  true,
+  24,
+  "2026-11-26",
+  "2.46.0"
+ ],
+ "initialen": [
+  "Nur Initialen",
+  "Personen überall nur als Initialen-Avatar anzeigen, ganzer Name erscheint beim Antippen/Klicken; gilt auch bei Umfragen (unter den Antworten nur Initialen statt Namen); reicht der Platz nicht, rücken die Initialen-Kreise überlappend zusammen",
+  true,
+  25,
+  "2026-11-26",
+  "2.46.0"
+ ],
+ "symbolegross": [
+  "Symbolleiste größer",
+  "Symbole der Aktionsleiste (Drucken, Teilen, Kopieren, …) in Dunkel- und Hellmodus größer und kontrastreicher",
+  true,
+  26,
+  "2026-11-26",
+  "2.46.0"
+ ],
+ "kopffix": [
+  "Kopfzeile scrollt mit",
+  "Obere Leiste scrollt mit dem Inhalt weg (nicht fixiert), auch in der Desktop-Handy-Ansicht; ersetzt die frühere Idee „fest stehen“",
+  true,
+  27,
+  "2026-11-26",
+  "2.46.0"
+ ],
+ "zeile": [
+  "Listenzeile kompakt",
+  "Aufgabenzeilen (Pfeile, Status, Titel, Frist, Übernehmen) möglichst in einer Zeile statt mehrzeilig",
+  true,
+  28,
+  "2026-11-26",
+  "2.46.0"
+ ],
+ "korbleer": [
+  "Papierkorb und Archiv leeren",
+  "Papierkorb: Taste „alles endgültig löschen“; im Archiv ebenfalls Löschen möglich (jeweils mit Rückfrage)",
+  true,
+  29,
+  "2026-11-26",
+  "2.46.0"
+ ],
+ "mittleer": [
+  "Leere Mitteilungen ausblenden",
+  "Karte Mitteilungen in Aktuell nur anzeigen, wenn es Mitteilungen gibt",
+  true,
+  30,
+  "2026-11-26",
+  "2.46.0"
+ ],
+ "rsvpzahl": [
+  "Zu-/Absage: Zahl an den Knöpfen",
+  "Anzahl als kleiner Kreis (Badge) an der Taste Ja/Vielleicht/Nein statt als Zahl darüber; Kreise Zugesagt/Vielleicht/Abgesagt/Noch keine Antwort entfallen",
+  true,
+  31,
+  "2026-11-26",
+  "2.46.0"
+ ],
+ "checklinks": [
+  "Checklisten-Text linksbündig",
+  "Text der Checklistenpunkte linksbündig (steht bisher mittig neben dem Kästchen)",
+  true,
+  32,
+  "2026-11-26",
+  "2.46.0"
+ ],
+ "antwortfarbe": [
+  "Eigene Antwort farbig",
+  "Zu-/Absage: die gewählte Antwort (Ja/Vielleicht/Nein) farbig hinterlegt (grün/gelb/rot) statt nur weiß",
+  true,
+  33,
+  "2026-11-26",
+  "2.46.0"
+ ],
+ "dienstzeit": [
+  "Dienstzeit per Uhr wählen",
+  "Schichtplan: Zeit eines Dienstes per Uhr-Auswahl (Zeitfeld von–bis) statt Freitext; Korrektur: Zeitfelder zu schmal, Uhrzeit nicht sichtbar – Felder breiter machen (Zeiten in eigener Zeile oder mind. 90 px je Feld)",
+  true,
+  34,
+  "2026-11-26",
+  "2.46.0"
+ ],
+ "tasten": [
+  "Tasten einheitlich",
+  "Alle Tasten mit Beschriftung und/oder Icon prüfen und einheitlich gestalten (Größe, Abstand, Icon links, Stil für Hauptaktion/Nebenaktion/Gefahr)",
+  true,
+  35,
+  "2026-11-26",
+  "2.46.0"
+ ],
+ "doppelung": [
+  "Keine Doppelung Meine Schichten",
+  "Meins/Beteiligung: Schichten stehen doppelt (Karte Meine Schichten und unter dem Projekt); nur noch unter dem jeweiligen Projekt aufführen, Karte Meine Schichten entfällt",
+  true,
+  36,
+  "2026-11-26",
+  "2.47.0"
+ ],
+ "kompakt": [
+  "Kompakter in der Höhe",
+  "Allgemein alles etwas enger in der Höhe: Abstände zwischen Karten, Karten-Innenabstand, Zeilenhöhen und Tasten verringern",
+  true,
+  37,
+  "2026-11-26",
+  "2.47.0"
+ ],
+ "chipsrechts": [
+  "Typ-Chips rechts",
+  "Beteiligung: Typ-Kennzeichnung (Folgen, Checkliste, Schicht, Umfrage) nach rechts in die Zeile statt über dem Titel, Datum ebenfalls in derselben Zeile (spart Höhe)",
+  true,
+  38,
+  "2026-11-26",
+  "2.47.0"
+ ],
+ "chatzeile": [
+  "Chat-Leiste eine Zeile",
+  "Chat: Mikrofon, Datei oder Bild, Hinweis und Senden in einer Zeile statt untereinander (Mikrofon klein neben dem Eingabefeld)",
+  true,
+  39,
+  "2026-11-26",
+  "2.47.0"
+ ],
+ "kopfkomp": [
+  "Projektkopf kompakt",
+  "Projektseite: Breadcrumb, Titel, Verantwortliche, Status und „Nichts für mich“ in weniger Zeilen; Hinweistext zu „Nichts für mich“ entfällt",
+  true,
+  40,
+  "2026-11-26",
+  "2.47.0"
+ ],
+ "ohneerkl": [
+  "Alle Erklärtexte entfernen",
+  "Erklärtexte/Hinweise unter Überschriften und Feldern entfallen überall (z. B. Plätze belegt, Eine Antwort · Stimmen, X Personen bekommen eine Mitteilung); nötige Kurzinfos nur als Zahl in der Titelzeile",
+  true,
+  41,
+  "2026-11-26",
+  "2.47.0"
+ ],
+ "zeile3": [
+  "Zu-/Absage und Checkliste eine Zeile",
+  "Pfeile, Titel und Bearbeiten/Löschen in einer Zeile; Auf-/Ab-Pfeile nur im Bearbeitungsmodus",
+  true,
+  42,
+  "2026-11-26",
+  "2.47.0"
+ ],
+ "schichtkomp": [
+  "Schichtplan kompakt",
+  "Dienst, Zeit, Platzanzeige und Eintragen/Nein in zwei Zeilen; dünnerer Fortschrittsbalken",
+  true,
+  43,
+  "2026-11-26",
+  "2.47.0"
+ ],
+ "umfragekomp": [
+  "Umfragen kompakt",
+  "Antwortzeilen niedriger; Initialen-Kreise rechts in der Antwortzeile statt darunter",
+  true,
+  44,
+  "2026-11-26",
+  "2.47.0"
+ ],
+ "neuzu": [
+  "Neu-Bereiche zugeklappt",
+  "Neue Umfrage/Checkliste/Abfrage/Dienst bleiben zugeklappt, Öffnen per Plus-Taste",
+  true,
+  45,
+  "2026-11-26",
+  "2.47.0"
+ ],
+ "kopfschlank": [
+  "Schlanke obere Leiste",
+  "Obere Leiste: Logo, Sync-Punkt und Hell/Dunkel-Taste; Titel „KooperationsTool“ bleibt/kommt zurück (neben dem GKGR-Logo)",
+  true,
+  46,
+  "2026-11-26",
+  "2.47.0"
+ ],
+ "tabsicon": [
+  "Tab-Leiste ohne Text",
+  "Untere Leiste nur Icons, Beschriftung nur beim angewählten Reiter; Leiste niedriger",
+  true,
+  47,
+  "2026-11-26",
+  "2.47.0"
+ ],
+ "notizkomp": [
+  "Notizen kompakt",
+  "Autor, Zeit und Löschen in einer Zeile, Text direkt darunter ohne Trennlinie",
+  true,
+  48,
+  "2026-11-26",
+  "2.47.0"
+ ],
+ "gruss": [
+  "Begrüßung eine Zeile",
+  "Aktuell: „Hallo, Anna“ und Datum in einer Zeile",
+  true,
+  49,
+  "2026-11-26",
+  "2.47.0"
+ ],
+ "nfmliste": [
+  "Nichts für mich als Liste",
+  "Aktuell: statt Auge-Symbol (M18) unten mit Leerabstand ein Abschnitt „Nichts für mich“ mit den ausgeblendeten Einträgen (zum Wieder-Einblenden); ersetzt M18",
+  true,
+  50,
+  "2026-11-26",
+  "2.48.0"
+ ],
+ "kacheln": [
+  "Projekte als Kacheln",
+  "Projekte: Umschalter oben rechts zwischen Baum und Kacheln (erstmal nur zur Auswahl, Baum bleibt Standard); Kachel öffnet die Veranstaltung; Archiv und Papierkorb unten separat in einer Zeile nebeneinander",
+  true,
+  51,
+  "2026-11-26",
+  "2.48.0"
+ ],
+ "typgruppen": [
+  "Beteiligung nach Typ gruppiert",
+  "Beteiligung: unter der Veranstaltung keine Wiederholung des Projektnamens je Eintrag; Einträge nach Typ gruppiert (Schichten, Umfragen, Checklisten, Zu-/Absagen, Folgen) mit Gruppenüberschrift",
+  true,
+  52,
+  "2026-11-26",
+  "2.48.0"
+ ],
+ "schichtdatum": [
+  "Schicht: ein Datum mit Von/Bis",
+  "Schichtplan: je Dienst genau ein absolutes Datum plus Beginn- und Endzeit abfragen; in Beteiligung/Aktuell wird dieses Datum mit Zeit gezeigt statt des Veranstaltungszeitraums (braucht voraussichtlich SQL: Datumsfeld am Dienst)",
+  true,
+  53,
+  "2026-11-26",
+  "2.48.0"
+ ],
+ "symbolsprache": [
+  "Einheitliche Symbolsprache",
+  "Typen (Schicht, Umfrage, Checkliste, Zu-/Absage, Folgen) einheitlich als Symbole statt Text-Chips; Präfixe „Abgehakt:“ und „Zusage:“ entfallen, Typ ergibt sich aus der Gruppe",
+  true,
+  54,
+  "2026-11-26",
+  "2.48.0"
+ ],
+ "meinsanim": [
+  "Meins animiert bei heute fällig",
+  "Reiter Meins pulsiert/animiert, wenn für mich heute eine Aufgabe fällig ist (nur bei offenen eigenen Aufgaben mit Fälligkeit heute)",
+  true,
+  55,
+  "2026-11-26",
+  "2.48.0"
+ ],
+ "mitgliedetails": [
+  "Mitglieder: Details einklappbar",
+  "Mitgliederliste: „n offene Aufgaben“ (und weitere Angaben) nicht in der Zeile, sondern unter einem einklappbaren Punkt „Details“; Zeile bleibt Rolle, Auge, Sperren, Löschen",
+  true,
+  56,
+  "2026-11-26",
+  "2.48.0"
+ ],
+ "zeilenform": [
+  "Beteiligung: Symbol, Datum/Uhrzeit, Titel",
+  "Beteiligung: „Folgen“ wird nicht mehr aufgeführt; jede Zeile: Symbol, dahinter Datum (darunter Uhrzeit, falls vorhanden), dann Titel (Datum links statt rechts)",
+  true,
+  57,
+  "2026-11-26",
+  "2.48.0"
+ ],
+ "baldzeile": [
+  "Bald fällig einzeilig",
+  "Meins, Abschnitt „Bald fällig“: Aufgabenzeile einzeilig (Status-Kreis, Titel, Frist-Chip, Verantwortliche in einer Zeile; Pfad nur gekürzt)",
+  true,
+  58,
+  "2026-11-26",
+  "2.48.0"
+ ],
+ "tiefenlink": [
+  "Direkt zur passenden Stelle springen",
+  "Tippen auf einen Eintrag (Beteiligung, Aktuell, Meins, Mitteilungen u. a.) öffnet das Projekt und springt direkt zum passenden Abschnitt (Checkliste, Schichtplan, Umfrage, Zu-/Absage, Chat), klappt ihn auf und markiert die Stelle kurz",
+  true,
+  59,
+  "2026-11-26",
+  "2.48.0"
+ ],
+ "umbenennung": [
+  "Name: GKGR KooperationsTool",
+  "App-Name überall (Kopfzeile, Titel, Manifest, Login) in GKGR KooperationsTool umbenennen",
+  true,
+  60,
+  "2026-11-26",
+  "2.48.0"
+ ],
+ "leiste_voll": [
+  "Werkzeugleiste: immer alles darstellen",
+  "Buttons (Baum/Kacheln/Neues Projekt) nie abgeschnitten, bei Platzmangel Umbruch/Verkleinerung",
+  true,
+  61,
+  "2026-11-26",
+  "2.48.0"
+ ],
+ "schicht_leer": [
+  "„Noch nicht eingetragen“ entfernen",
+  "Hinweistext „Noch nicht eingetragen · n Dienste“ in der Schichtliste entfernen",
+  true,
+  62,
+  "2026-11-26",
+  "2.48.0"
+ ],
+ "chat_wa": [
+  "Chat wie WhatsApp",
+  "Eigene Nachrichten rechts, fremde links als Sprechblasen; Bearbeiten/Löschen platzsparend",
+  true,
+  63,
+  "2026-11-26",
+  "2.48.0"
+ ],
+ "farbleiste": [
+  "Projekt: Farbleiste links",
+  "Farbleiste links am Projekt-Kopf entfernen; Abschnitt Mikroaufgaben bekommt eine Farbleiste wie die anderen Abschnitte",
+  true,
+  64,
+  "2026-11-26",
+  "2.48.0"
+ ],
+ "baum_abstand": [
+  "Baum: Archiv/Papierkorb mit Abstand",
+  "Archiv und Papierkorb am Ende des Projektbaums mit deutlichem Abstand zu den Projekten absetzen",
+  true,
+  65,
+  "2026-11-26",
+  "2.48.0"
+ ],
+ "letzte_aktivitaet": [
+  "Mitglieder: letzte Aktivität",
+  "Letzte Aktivität je Mitglied protokollieren und anzeigen; Mitgliederliste auf-/absteigend danach sortierbar (braucht neue DB-Spalte)",
+  true,
+  66,
+  "2026-11-26",
+  "2.49.0"
+ ],
+ "db_speicher": [
+  "Admin: Speicherbelegung der Datenbank",
+  "Im Admin-Bereich Speicherbelegung der Datenbank anzeigen (Größe gesamt und je Tabelle, ggf. Anteil am Limit)",
+  true,
+  67,
+  "2026-11-26",
+  "2.49.0"
+ ],
+ "mitglieder_buttons": [
+  "Mitglieder: Tasten vereinheitlichen",
+  "Rollen-Auswahl, Details, Vorschau, Sperren, Löschen in gleicher Höhe, Form und Stil (einheitliche Tastenzeile)",
+  true,
+  68,
+  "2026-11-26",
+  "2.49.0"
+ ],
+ "github_export": [
+  "Projekt in Code exportieren, GitHub-Anbindung",
+  "App-Quellcode als GitHub-Repository bereitstellen (wie RSC-App), damit in Claude Code weiterentwickelt werden kann",
+  false,
+  69,
+  "2026-11-26",
+  null
+ ],
+ "meins_schmal": [
+  "Meins: Einträge schmaler",
+  "Meins ist breiter als der Handybildschirm (Karten, Überschriften, Titel rechts abgeschnitten): Seite auf Bildschirmbreite begrenzen, Titel umbrechen",
+  true,
+  70,
+  "2026-11-26",
+  "2.50.0"
+ ],
+ "sprung_genau": [
+  "Aktuelles: Sprung genau zur Abfrage",
+  "Klick auf Eintrag unter Aktuelles scrollt exakt zur jeweiligen Abfrage (Zu-/Absage, Umfrage, Schicht, Checkliste), landet nicht oben im Projekt",
+  true,
+  71,
+  "2026-11-26",
+  "2.50.0"
+ ],
+ "leer_kurz": [
+  "Leere Listen: kurz „Nichts zu tun“",
+  "Leere-Zustände unter Meins (offene Projekte, Beteiligung) statt langer Erklärtexte nur kurz: „Nichts zu tun“",
+  true,
+  72,
+  "2026-11-26",
+  "2.50.0"
+ ],
+ "neuprojekt_zeile": [
+  "„Neues Projekt“ in gleicher Zeile",
+  "Unter Projekte: Baum/Kacheln und „Neues Projekt“ in einer Zeile (Neues Projekt kompakt, z. B. nur Plus mit kurzem Text)",
+  true,
+  73,
+  "2026-11-26",
+  "2.50.0"
+ ],
+ "pfad_ueberlapp": [
+  "Projekt-Kopf: Pfad nicht überdeckt",
+  "Schließen-/Zahnrad-Tasten überdecken den Pfad (Projekte › … › Aufgabe); Pfad bekommt eigene Zeile bzw. Platz",
+  true,
+  74,
+  "2026-11-26",
+  "2.50.0"
+ ],
+ "admin_breite": [
+  "Mitglieder-Seite: Handybreite",
+  "Mitglieder-Seite (Admin) ist bei 360 px breiter als der Bildschirm (447 px, Gast-Zeile mit Datum/Rolle); auf Bildschirmbreite begrenzen",
+  true,
+  75,
+  "2026-11-26",
+  "2.50.0"
+ ],
+ "dunkel_aufgaben": [
+  "Dunkelmodus: Abschnittsfarben lesbar",
+  "Titel „Aufgaben/Mikroaufgaben“ (dunkelrot auf dunklem Grund) im Dunkelmodus lesbar machen; alle Abschnittsfarben im Dunkelmodus prüfen",
+  true,
+  76,
+  "2026-11-26",
+  "2.50.0"
+ ],
+ "beteiligung_linien": [
+  "Beteiligung: Trennlinien, Icon nur im Kopf",
+  "Zwischen den Gruppen (Schichten, Umfragen, Checklisten, Zu-/Absagen) Trennlinie; innerhalb einer Gruppe kleine Linie je Eintrag; Icon nur im Gruppenkopf, nicht je Zeile",
+  true,
+  77,
+  "2026-11-26",
+  "2.51.0"
+ ],
+ "projekt_kompakt": [
+  "Projekt-Seite: Größe an Breite anpassen",
+  "Projekt-Detailseite ist für die Handybreite zu groß (Schrift, Abstände, Karten); insgesamt kleiner/kompakter an Bildschirmbreite anpassen",
+  true,
+  78,
+  "2026-11-27",
+  "2.52.0"
+ ],
+ "chat_eingabe": [
+  "Chat: Eingabefeld nicht abgeschnitten",
+  "Eingabefeld im Chat wird abgeschnitten (nur ~2 Zeilen, langer Platzhalter); Feld vollständig sichtbar, Platzhalter kurz, wächst mit dem Text",
+  true,
+  79,
+  "2026-11-27",
+  "2.52.0"
+ ],
+ "aufgaben_kompakt": [
+  "Aufgaben: kompakter",
+  "Aufgabenliste im Projekt: jede Aufgabe einzeilig (Status, Titel, Termin, Person); „Übernehmen“ ohne eigene Zeile, geringere Zeilenhöhe",
+  true,
+  80,
+  "2026-11-27",
+  "2.52.0"
+ ],
+ "zusage_kompakt": [
+  "Zu-/Absagen: kompakter",
+  "Abschnitt Zu- und Absagen platzsparend: Titel und Bearbeiten/Löschen in einer Zeile, Ja/Vielleicht/Nein niedriger, weniger Abstand",
+  true,
+  81,
+  "2026-11-27",
+  "2.52.0"
+ ],
+ "loeschen_bearbeiten": [
+  "Löschen unter Bearbeiten",
+  "Überall wo Bearbeiten möglich ist, liegt Löschen im Bearbeiten-Modus (unter dem Bearbeiten-Feld), nicht als eigene Taste in der Zeile. Bestätigt: Notizen, Chat, Zu-/Absagen, Schichten, Umfragen, Checklisten, Feedback-Fragen, Projekt, Mitglieder/Gruppen",
+  true,
+  82,
+  "2026-11-27",
+  "2.52.0"
+ ],
+ "zoom_sperre": [
+  "Zoomen sperren",
+  "Nirgends zoomen (kein Zwei-Finger-/Doppeltipp-Zoom), in installierter App und Browser: Viewport maximum-scale=1, user-scalable=no; JS gegen gesture-/Doppeltipp-Zoom (iPhone); Eingabefelder auf dem Handy mindestens 16 px. Nur zusammen mit M84",
+  true,
+  83,
+  "2026-11-27",
+  "2.52.0"
+ ],
+ "rand_abschnitt": [
+  "Karten rechts abgeschnitten",
+  "Karten (z. B. „Preisschilder erstellen“, Beteiligung › Adventsmarkt ORGA) laufen über den rechten Rand (horizontaler Überlauf); muss vor oder mit M83 behoben werden, sonst ist der Teil nicht erreichbar",
+  true,
+  84,
+  "2026-11-27",
+  "2.52.0"
+ ],
+ "papierkorb_dunkel": [
+  "Papierkorb-Symbol im Dunkelmodus",
+  "Rotes Papierkorb-Symbol im Dunkelmodus schlecht lesbar: hellere Rotfarbe bzw. Kontrast",
+  true,
+  85,
+  "2026-11-27",
+  "2.52.0"
+ ],
+ "ruhiger": [
+  "Gesamtbild ruhiger",
+  "Gesamtbild ruhiger: Rahmen (farbige Rahmen um Tasten/Karten dünn/grau oder weg) und Badges (Zahlen-Kreise an Tasten/Zählern ruhiger) reduzieren; Farben bleiben",
+  true,
+  86,
+  "2026-11-27",
+  "2.52.0"
+ ],
+ "mitglied_einzeilig": [
+  "Mitglieder: einzeilig, Bearbeiten per Stift",
+  "Mitgliederzeile einzeilig (Initialen, Name, letzte Aktivität); Rolle, Details, Vorschau, Sperren, Löschen erst nach Klick auf Stift-Symbol (Bearbeiten) sichtbar",
+  true,
+  87,
+  "2026-11-27",
+  "2.52.0"
+ ],
+ "kacheln_leiste": [
+  "Kacheln: gleiche Leiste mit Neues Projekt",
+  "Bei Ansicht Kacheln dieselbe Werkzeugleiste wie beim Baum: Baum/Kacheln und „+ Neues Projekt“ in einer Zeile",
+  true,
+  88,
+  "2026-11-27",
+  "2.52.0"
+ ],
+ "gruppe_ein_stift": [
+  "Gruppen: ein Stift je Gruppe",
+  "In der Gruppenverwaltung (Admin) nur ein Stift pro Gruppe; der öffnet alles: Mitglieder entfernen, Person hinzufügen, Gruppe löschen. Keine Stifte an den einzelnen Mitgliedern",
+  true,
+  89,
+  "2026-11-27",
+  "2.52.0"
+ ],
+ "desktop_ansicht": [
+  "Desktop: eigene Büro-Ansicht",
+  "Eigene Desktop-Ansicht (breite Bildschirme, mehr Büroanwendung), Handy-Ansicht bleibt: feste Seitenleiste links statt Tableiste; zweispaltig (Projektbaum links, Details rechts); Tabellenansicht mit Spalten (Titel, Verantwortliche, Termin, Status), sortierbar",
+  true,
+  90,
+  "2026-11-27",
+  "2.54.0"
+ ],
+ "spaeter_titel": [
+  "Aktuell: Titel in „Später“ zu schmal",
+  "In Aktuell (Später/Offene Anfragen) wird der Titel durch Zähler, Datums-Pille und Initialen auf wenige Buchstaben pro Zeile gequetscht; Titel bekommt volle Breite, Rest rechts/unter dem Titel",
+  true,
+  91,
+  "2026-11-27",
+  "2.53.0"
+ ],
+ "backup": [
+  "Automatische Sicherung",
+  "Täglich 1x Sicherung aller Daten als JSON in der Datenbank (Tabelle backups), Ringspeicher 14 Tage (älteste wird überschrieben); Ausführung per pg_cron; nur Admin sieht/lädt herunter",
+  false,
+  92,
+  "2026-11-28",
+  null
+ ]
+}
