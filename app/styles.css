@@ -903,3 +903,25 @@ html,body{max-width:100%;overflow-x:hidden}
 /*M102b*/ .shall{margin:4px 0 8px}
 /*M103/M104*/ .grp.nein .grp-h{opacity:.8}.mkal .calgrid{margin-top:8px}.mkal{padding-bottom:10px}
 .mkal .day .dot{width:auto;min-width:20px;height:20px;border:0;border-radius:50%;display:grid;place-items:center;padding:0 4px;font:700 11px/1 var(--body);margin:2px auto 0}
+/*M106 Meins-Kalender modern*/
+.mkal .calgrid{border:0;background:var(--karte);border-radius:18px;padding:10px 6px 8px;gap:4px 2px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.mkal .calgrid .wd{background:none;color:var(--text2);font:600 12px var(--body);text-transform:uppercase;letter-spacing:.04em;padding:2px 0 6px}
+.mkal .day{min-height:46px;border:0;background:none;align-items:center;justify-content:flex-start;padding:4px 0;gap:2px;border-radius:12px}
+.mkal .day .dn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 15px var(--body);color:var(--text)}
+.mkal .day.out .dn{color:var(--text2);opacity:.45}
+.mkal .day.today .dn{background:#fee41b;color:#231f20}
+.mkal .day.pick,.mkal .day.mark{background:none;outline:0;box-shadow:none}
+.mkal .day.pick .dn{background:#254aa5;color:#fff}
+.mkal .day .dot{min-width:6px;width:6px;height:6px;padding:0;font-size:0;margin:0 auto;background:#ed1c24}
+.mkal .day:has(.dot) .dn{font-weight:800}
+.mkal .day .dot{width:auto;min-width:18px;height:16px;font:700 10px/16px var(--body);border-radius:8px;padding:0 4px;background:#254aa5;color:#fff}
+.mkal .day.pick .dot{background:#231f20}
+.mklist{display:flex;flex-direction:column}
+.mkit{display:flex;gap:12px;align-items:flex-start;text-align:left;background:none;border:0;border-top:1px solid var(--linie);padding:14px 4px;width:100%;color:inherit;font:inherit;cursor:pointer}
+.mkit:first-child{border-top:0;padding-top:4px}
+.mkic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--blau-hell,rgba(37,74,165,.1));color:#254aa5}
+.mkt{display:block;font:700 18px/1.25 var(--body);overflow-wrap:break-word}
+.mkd{display:block;font:600 16px/1.3 var(--body);color:#254aa5;margin-top:3px}
+.mkp{display:block;font-size:13.5px;color:var(--text2);margin-top:3px;overflow-wrap:break-word}
+.mkal .stack>.crow:first-child{flex-wrap:nowrap}.mkal .stack>.crow:first-child b{min-width:0!important;flex:1;font-size:19px!important}
+.mkhead b{min-width:0!important;flex:1;font-size:19px!important;white-space:nowrap}

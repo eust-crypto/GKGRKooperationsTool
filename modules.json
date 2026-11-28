@@ -830,5 +830,13 @@
   105,
   "2026-11-28",
   null
+ ],
+ "kal_design": [
+  "Meins-Kalender modern",
+  "Kalender moderner; Einträge darunter größer, Titel und Datum/Uhrzeit je in 2 Zeilen, mehrere Einträge mit Trennstrich",
+  false,
+  106,
+  "2026-11-28",
+  null
  ]
 }
