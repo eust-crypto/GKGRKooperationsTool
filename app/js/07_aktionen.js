@@ -89,7 +89,9 @@ async function act(a,e){
        if(!ds.length){toast('Im Zeitraum liegt kein passender Wochentag.');return}
        if(ds.length>=100)toast('Höchstens 100 Termine auf einmal, der Rest wurde nicht angelegt.')}
      const s0=SHIFTS.filter(s=>s.project_id===id).reduce((m,s)=>Math.max(m,s.sort||0),0);
-     await DB.run(sb.from('shifts').insert(ds.map((d,i)=>({project_id:id,title:ti,datum:d,zeit:ze,slots:n,sort:s0+10*(i+1)}))));['sh-t-','sh-d-','sh-z1-','sh-z2-','sh-n-','sh-r-','sh-u-','sh-w0-','sh-w1-','sh-w2-','sh-w3-','sh-w4-','sh-w5-','sh-w6-'].forEach(p=>delete S.draft[p+id]);await sync();if(ds.length>1)toast(ds.length+' Termine angelegt');break}
+     let zs=[ze];if(MOD_ON('schicht_teilen')&&$('#sh-a-'+id)&&$('#sh-a-'+id).checked){const L=shSplit(z1,z2,parseInt($('#sh-l-'+id).value)||60);if(!L){toast('Zum Aufteilen bitte Beginn und Ende eintragen.');return}zs=L.map(z=>`${z[0]}–${z[1]} Uhr`)}
+     let rows=[];ds.forEach(d=>zs.forEach(z=>rows.push({project_id:id,title:ti,datum:d,zeit:z,slots:n})));if(rows.length>200){rows=rows.slice(0,200);toast('Höchstens 200 Dienste auf einmal, der Rest wurde nicht angelegt.')}
+     await DB.run(sb.from('shifts').insert(rows.map((r,i)=>({...r,sort:s0+10*(i+1)}))));['sh-t-','sh-d-','sh-z1-','sh-z2-','sh-n-','sh-r-','sh-a-','sh-l-','sh-u-','sh-w0-','sh-w1-','sh-w2-','sh-w3-','sh-w4-','sh-w5-','sh-w6-'].forEach(p=>delete S.draft[p+id]);await sync();if(rows.length>1)toast(rows.length+' Dienste angelegt');break}
    case 'shiftjoin':try{await DB.run(sb.from('shift_signups').insert({shift_id:id,user_id:S.user}))}catch(err){toast(/voll/i.test(String(err.message))?'Diese Schicht ist schon voll.':String(err.message))}await sync();break;
    case 'shiftno':{const mine=NOS.some(z=>z.shift_id===id&&z.user_id===S.user);
      if(mine)await DB.run(sb.from('shift_nos').delete().eq('shift_id',id).eq('user_id',S.user));else await DB.run(sb.from('shift_nos').insert({shift_id:id,user_id:S.user}));await sync();break}
