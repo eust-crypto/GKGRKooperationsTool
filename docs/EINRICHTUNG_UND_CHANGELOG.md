@@ -617,3 +617,6 @@ M103 (Beteiligung: Absagen eingeklappt), M104 (Meins mit Kalender). Kein SQL nö
 
 ## 2.57.1
 M105 (Meins-Kalender nur eigene Projekte), M106 (Kalender modern), M107 (Nichts für mich unten, Helau-Meldung). Kein SQL nötig.
+
+## 2.57.2
+M108 (Kalender: eigene Dienste und Zusagen immer). Kein SQL nötig.
