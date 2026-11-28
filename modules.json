@@ -729,10 +729,10 @@
  ],
  "dashboard": [
   "Desktop-Dashboard für Projektleiter",
-  "Desktop-Dashboard (ab 1000 px) für Admin, Vorstand, Projektleiter: Modus Projekterstellung (eingerückte Liste mit Live-Vorschau, Termine/Personen/Module/Sichtbarkeit/Gruppen je Zeile, Vorlage aus bestehendem Projekt mit +1 Jahr) und Modus Projektbeobachtung (Fortschritt, überfällig, unbesetzt, offene Zu-/Absagen)",
-  false,
+  "Desktop-Dashboard (ab 1000 px) für Admin, Vorstand, Projektleiter: Modus Projekterstellung (eingerückte Liste mit Live-Vorschau, Termine/Personen/Module/Sichtbarkeit/Gruppen je Zeile, Vorlage aus bestehendem Projekt mit +1 Jahr) und Modus Projektbeobachtung (Fortschritt, überfällig, unbesetzt, offene Zu-/Absagen); danach Assistent: jeden Eintrag durchgehen und Module samt Inhalt (Dienste, Abfragen, Checklisten, Umfragen) einrichten, auch für bestehende Projekte über „Durchgehen“",
+  true,
   93,
   "2026-11-28",
-  null
+  "2.55.0"
  ]
 }
