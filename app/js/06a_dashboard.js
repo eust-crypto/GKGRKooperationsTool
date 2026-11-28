@@ -29,7 +29,7 @@ function dkDue(rd,m){
 function dashView(){
   const d=DK();
   const head=`<div class="page-head ovhead"><div><h1>Dashboard</h1></div><div class="ovtools"><div class="seg" role="group" aria-label="Modus"><button data-act="dkmode" data-v="neu" aria-pressed="${d.mode==='neu'}">${ic('plus',18)}Projekterstellung</button><button data-act="dkmode" data-v="blick" aria-pressed="${d.mode==='blick'}">${ic('eye',18)}Projektbeobachtung</button></div></div></div>`;
-  const body=!canRoot()?'<div class="card empty">Das Dashboard ist für Admin, Vorstand und Projektleiter.</div>':d.mode==='blick'?dkBlick():dkNeu();
+  const body=!canRoot()?'<div class="card empty">Das Dashboard ist für Admin, Vorstand und Projektleiter.</div>':d.wiz&&node(d.wiz.root)?dkWiz():d.mode==='blick'?dkBlick():dkNeu();
   return `<div class="page"><div class="card empty dkmob">Das Dashboard gibt es nur am PC (Fenster ab 1000 px breit).</div><div class="dkwrap">${head}${body}</div></div>`;
 }
 
@@ -111,7 +111,7 @@ async function dkCreate(){
     if(d.grp.length)await DB.run(sb.from('project_groups').insert(d.grp.map(g=>({project_id:ids[0],group_id:g}))));
     await sync();if(await ensureLead(ids[0]))await sync();
   }finally{S.busy=false}
-  S.dash=null;openNode(ids[0]);toast(`„${L[0].t}“ angelegt: ${rows.length} ${rows.length===1?'Eintrag':'Einträge'}`);
+  const mine=d.mine;S.dash=null;DK().mine=mine;dkWizStart(ids[0]);toast(`„${L[0].t}“ angelegt: ${rows.length} ${rows.length===1?'Eintrag':'Einträge'}. Jetzt die Module einrichten.`);
 }
 
 /* ----- Modus Projektbeobachtung ----- */
@@ -128,11 +128,11 @@ function dkBlick(){
   const tile=(n,l,c)=>`<div class="card dktile${n&&c?' '+c:''}"><b>${n}</b><span>${l}</span></div>`;
   const pct=s=>s.all?Math.round(s.done/s.all*100):0;
   const num=(n,c)=>n?`<span class="pill ${c}">${n}</span>`:'<span class="hint">–</span>';
-  const tr=st.map(s=>`<tr data-act="open" data-id="${s.r.id}"><td class="tt">${esc(s.r.title)} <span class="pill">${VISL[s.r.vis]}</span></td><td>${duePill(s.r)}</td><td><div class="dkbar" title="${s.done} von ${s.all} erledigt"><i style="width:${pct(s)}%"></i></div><span class="hint">${s.done}/${s.all}</span></td><td>${num(s.ov,'rot')}</td><td>${num(s.fr,'gelb')}</td><td>${num(s.rs,'blau')}</td><td>${s.r.leads.length?`<span class="avs">${s.r.leads.map(u=>av(u)).join('')}</span>`:'<span class="hint">–</span>'}</td></tr>`).join('');
+  const tr=st.map(s=>`<tr data-act="open" data-id="${s.r.id}"><td class="tt">${esc(s.r.title)} <span class="pill">${VISL[s.r.vis]}</span></td><td>${duePill(s.r)}</td><td><div class="dkbar" title="${s.done} von ${s.all} erledigt"><i style="width:${pct(s)}%"></i></div><span class="hint">${s.done}/${s.all}</span></td><td>${num(s.ov,'rot')}</td><td>${num(s.fr,'gelb')}</td><td>${num(s.rs,'blau')}</td><td>${s.r.leads.length?`<span class="avs">${s.r.leads.map(u=>av(u)).join('')}</span>`:'<span class="hint">–</span>'}</td><td>${isLead(s.r)||isAdm()||isVor()?`<button class="btn sm" data-act="dkwiz" data-id="${s.r.id}" title="Alle Einträge der Reihe nach durchgehen und Module einrichten">Durchgehen</button>`:''}</td></tr>`).join('');
   const lst=(L,empty)=>L.length?`<div class="list">${L.sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')).slice(0,40).map(x=>row(x)).join('')}</div>`:`<p class="empty">${empty}</p>`;
   return `<div class="crow dkfilter"><label><input type="checkbox" data-dk="mine" ${d.mine?'checked':''}> Nur Veranstaltungen, bei denen ich dabei bin</label></div>
    <div class="dktiles">${tile(R.length,'Veranstaltungen')}${tile(OV.length,'überfällig','rot')}${tile(FR.length,'ohne Verantwortliche','gelb')}${tile(rsAll,'Antworten offen (Zu-/Absagen)','blau')}</div>
-   <div class="card tblwrap">${R.length?`<table class="dtable"><thead><tr><th><span class="dkth">Veranstaltung</span></th><th><span class="dkth">Termin</span></th><th><span class="dkth">Fortschritt</span></th><th><span class="dkth">Überfällig</span></th><th><span class="dkth">Unbesetzt</span></th><th><span class="dkth">Antworten offen</span></th><th><span class="dkth">Leitung</span></th></tr></thead><tbody>${tr}</tbody></table>`:'<p class="empty">Keine laufenden Veranstaltungen.</p>'}</div>
+   <div class="card tblwrap">${R.length?`<table class="dtable"><thead><tr><th><span class="dkth">Veranstaltung</span></th><th><span class="dkth">Termin</span></th><th><span class="dkth">Fortschritt</span></th><th><span class="dkth">Überfällig</span></th><th><span class="dkth">Unbesetzt</span></th><th><span class="dkth">Antworten offen</span></th><th><span class="dkth">Leitung</span></th><th><span class="dkth">Module einrichten</span></th></tr></thead><tbody>${tr}</tbody></table>`:'<p class="empty">Keine laufenden Veranstaltungen.</p>'}</div>
    <div class="dkgrid2"><section class="card"><h2>Überfällig <span class="hint">${OV.length}</span></h2>${lst(OV,'Nichts überfällig.')}</section><section class="card"><h2>Ohne Verantwortliche <span class="hint">${FR.length}</span></h2>${lst(FR,'Alles besetzt.')}</section></div>`;
 }
 
@@ -145,6 +145,10 @@ async function dashAct(a,e,id,v){
     case 'dkunown':{const m=dkMeta(id);m.own=m.own.filter(z=>z!==v);return true}
     case 'dkclear':if(d.text.trim()&&!confirm('Alles im Dashboard leeren?'))return false;S.dash={mode:'neu',text:'',meta:{},start:'',due:'',vis:'offen',grp:[],tpl:'',err:'',mine:d.mine};return true;
     case 'dkcreate':await dkCreate();return true;
+    case 'dkwiz':dkWizStart(id);return true;
+    case 'dkstep':dkGo(Number(v));return true;
+    case 'dkend':{const r=d.wiz&&d.wiz.root;d.wiz=null;if(r&&node(r))openNode(r);return true}
+    case 'dkback':d.wiz=null;return true;
   }
   return false;
 }
@@ -172,4 +176,24 @@ document.addEventListener('keydown',e=>{
   else return;
   t.dispatchEvent(new Event('input',{bubbles:true}));
 });
+/* ----- Assistent: nach dem Anlegen jeden Eintrag durchgehen und Module mit Inhalt füllen ----- */
+const dkTree=id=>{const ord=p=>kids(p).filter(c=>!c.del).sort((a,b)=>a.sort-b.sort||String(a.cr).localeCompare(String(b.cr)));const o=[];const w=x=>{o.push(x.id);ord(x.id).forEach(w)};w(node(id));return o};
+function dkWizStart(root){const d=DK();S.view='dash';d.wiz={root,i:0,seen:[]};dkGo(0);$('#main').scrollTop=0}
+function dkGo(i){const d=DK(),w=d.wiz;if(!w)return;const L=dkTree(w.root);w.i=Math.max(0,Math.min(L.length-1,i));const id=L[w.i];if(!w.seen.includes(id))w.seen.push(id);
+  ['rsvp:','shift:','check:','poll:'].forEach(k=>S.xm.set(k+id,true));['nq:','ns:','nc:','np:'].forEach(k=>S.gx.add('tog:'+k+id));$('#main').scrollTop=0}
+function dkWiz(){
+  const w=DK().wiz,L=dkTree(w.root);if(w.i>=L.length)w.i=L.length-1;const id=L[w.i],x=node(id),dp=depth(id),isRoot=!x.parent;
+  const side=L.map((n,i)=>{const y=node(n),dd=depth(n),ms=[...y.mods].filter(m=>MC[m]&&MODS.some(z=>z[0]===m));
+    return `<button class="dkstep${i===w.i?' on':''}" data-act="dkstep" data-v="${i}" style="padding-left:${10+dd*18}px" ${i===w.i?'aria-current="step"':''}><span class="dkck">${w.seen.includes(n)?ic('check',14):''}</span><span class="grow"><span class="dktype">${typeOf(dd)}</span>${esc(y.title)}</span>${ms.map(m=>`<i class="dkdot" style="background:${MC[m][2]}" title="${esc(DKMOD[m])}"></i>`).join('')}</button>`}).join('');
+  const tg=MODS.filter(m=>m[0]!=='feedback'||isRoot).map(m=>{const on=x.mods.has(m[0]),n=on?modCount(id,m[0]):0,c=MC[m[0]];
+    return `<button class="modtg" data-act="modbtn" data-id="${id}" data-m="${m[0]}" aria-pressed="${on}" ${on?`style="background:${c[0]};color:${c[1]};border-color:${c[2]}"`:''} ${n?'title="Enthält Einträge, nicht abschaltbar"':''}>${n?ic('lock',14):''}${m[1]}</button>`}).join('');
+  const ex=extrasHTML(id),chat=x.mods.has('chat')?'<p class="hint">Chat ist eingeschaltet. Dafür ist nichts einzurichten.</p>':'';
+  const last=w.i>=L.length-1;
+  return `<div class="dkgrid dkwiz"><section class="card dkleft"><h2 style="margin-top:0">${esc(node(w.root).title)}</h2><p class="hint">Schritt ${w.i+1} von ${L.length}. Klick auf einen Eintrag, um direkt dorthin zu springen.</p><div class="dksteps">${side}</div>
+    <div class="crow" style="margin-top:12px"><button class="btn" data-act="dkback">Zurück zum Dashboard</button></div></section>
+   <section class="dkright"><div class="card"><span class="dktype">${typeOf(dp)}${x.parent?' · '+esc(pathText(id)):''}</span><h2 style="margin:2px 0 10px">${esc(x.title)}</h2>
+    <div class="field"><span class="lbl">Module</span><div class="chips">${tg}</div><span class="hint">Schalte ein, was dieser Eintrag braucht. Darunter legst du gleich die Inhalte an: Dienste, Abfragen, Checklisten, Umfragen.</span></div>${chat}</div>
+    ${ex||'<div class="card empty">Noch kein Modul mit Inhalt eingeschaltet. Wenn nichts nötig ist: einfach weiter.</div>'}
+    <div class="crow dkfoot"><button class="btn" data-act="dkstep" data-v="${w.i-1}" ${w.i?'':'disabled'}>${ic('back',16)}Zurück</button><span class="grow"></span>${last?'':`<button class="btn" data-act="dkend">Fertig, Projekt öffnen</button>`}<button class="btn pri" data-act="${last?'dkend':'dkstep'}" data-v="${w.i+1}">${last?'Fertig, Projekt öffnen':'Weiter'}</button></div></section></div>`;
+}
 VIEWS.dash=dashView;
