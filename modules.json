@@ -790,5 +790,13 @@
   100,
   "2026-11-28",
   "2.56.0"
+ ],
+ "aktuell_gruppe": [
+  "Aktuell: Zu-/Absagen auch über Gruppen",
+  "Offene Zu-/Absagen erscheinen in Aktuell auch, wenn man nur über eine Gruppe Zugriff hat (nicht nur bei direktem Eintrag)",
+  true,
+  101,
+  "2026-11-28",
+  "2.56.1"
  ]
 }

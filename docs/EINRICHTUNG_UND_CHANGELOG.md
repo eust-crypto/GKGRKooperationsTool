@@ -605,3 +605,6 @@ M93 Desktop-Dashboard (Projekterstellung, Assistent, Projektbeobachtung). Kein S
 
 ## 2.56.0
 M94–M100 (siehe CHANGELOG). Datenbank: supabase/42_projektleiter_gruppen.sql und 43_abfrage_mindestzahl.sql.
+
+## 2.56.1
+M101 (Aktuell: Zu-/Absagen auch über Gruppen). Kein SQL nötig.
