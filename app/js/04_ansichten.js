@@ -8,6 +8,7 @@ function navItems(){
   const a=[{id:'today',t:'Aktuell',ic:'cal',b:(NOEXT?0:openItems().length)+unread()+(isAdm()?GREQ.length:0)},{id:'projects',t:'Projekte',ic:'folder'},{id:'meins',t:'Meins',ic:'check',b:myEsc(),pulse:NODES.some(x=>x.owners.includes(S.user)&&x.status!=='erledigt'&&(x.due===TODAY||x.start===TODAY))},{id:'konto',t:'Konto',ic:'users'}];
   if(canRoot()&&MOD_ON('dashboard'))a.splice(2,0,{id:'dash',t:'Dashboard',ic:'dash',desk:1});
   if(isAdm()||isVor())a.push({id:'admin',t:'Mitglieder',ic:'users',b:PENDING.length});
+  else if(isPLG())a.push({id:'admin',t:'Gruppen',ic:'grp'});
   return a;
 }
 function topbar(){return `<img class="logo" src="${LOGO}" alt="Logo GKGR"><b class="ttl">GKGR KooperationsTool</b><span class="grow"></span>${syncHTML()}${themeBtn()}`}

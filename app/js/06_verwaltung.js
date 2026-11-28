@@ -60,7 +60,7 @@ function exportJSON(){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:'application/json'}));a.download=`KooperationsTool_Export_${TODAY}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
 }
 const myEsc=()=>{const e=new Set(escList().map(x=>x.id));return NODES.filter(x=>x.owners.includes(S.user)&&x.status!=='erledigt'&&e.has(x.id)).length};
-const ovSeg=v=>`<div class="seg" role="group" aria-label="Ansicht"><button data-act="nav" data-id="projects" aria-pressed="${v==='projects'}" title="Baum">${ic('list',18)}Baum</button><button data-act="nav" data-id="home" aria-pressed="${v==='home'}" title="Kacheln">${ic('home',18)}Kacheln</button><button class="deskonly" data-act="nav" data-id="table" aria-pressed="${v==='table'}" title="Tabelle">${ic('list',18)}Tabelle</button></div>
+const ovSeg=v=>`<div class="seg" role="group" aria-label="Ansicht"><button data-act="nav" data-id="projects" aria-pressed="${v==='projects'}" title="Baum">${ic('list',18)}Baum</button>${MOD_ON('kacheln_weg')?'':`<button data-act="nav" data-id="home" aria-pressed="${v==='home'}" title="Kacheln">${ic('home',18)}Kacheln</button>`}<button class="deskonly" data-act="nav" data-id="table" aria-pressed="${v==='table'}" title="Tabelle">${ic('list',18)}Tabelle</button></div>
 `;
 function myCalItems(){
   // Einträge, an denen ich beteiligt bin: Aufgaben, Dienste, Zusagen (ja/vielleicht), Umfragen. Datum aus dem Eintrag.
@@ -183,9 +183,11 @@ async function pushSubscribe(){
     const j=sub.toJSON();const r=await sb.from('push_subscriptions').upsert({endpoint:j.endpoint,user_id:S.user,p256dh:j.keys.p256dh,auth:j.keys.auth});
     return !r.error}catch(e){return false}}
 const DELS=['ndel','msgdel','rqdel','shiftdel','polldel','ckdel','cldel','fbqdel','delproj'],HASED={ndel:'nedit',rqdel:'rqlimit'};
+function enhanceTbMenu(root){root.querySelectorAll('.tbmenu .rbtn').forEach(b=>{if(b.querySelector('.tbl'))return;b.classList.remove('rbtn','sm');b.classList.add('tbi');b.setAttribute('role','menuitem');const l=document.createElement('span');l.className='tbl';l.textContent=b.title||b.getAttribute('aria-label')||'';b.appendChild(l);if(b.dataset.act==='delproj')b.classList.add('danger')})}
 function enhanceDelete(root){
   if(!S.ed)S.ed=new Set();
   root.querySelectorAll(DELS.map(a=>`[data-act="${a}"]`).join()).forEach(b=>{
+    if(b.closest('.tbmenu'))return;
     const a=b.dataset.act,k=a+':'+(b.dataset.id||'')+':'+(b.dataset.i||'')+':'+(b.dataset.p||''),open=S.ed.has(k),row=b.parentElement;
     const ex=HASED[a]&&row.querySelector(`[data-act="${HASED[a]}"]`);
     if(ex)ex.dataset.edk=k;
@@ -255,13 +257,14 @@ function render(){
   const st=main.scrollTop,lg0=$('#chatlog'),lgTop=lg0?lg0.scrollTop:0,lgNear=lg0?(lg0.scrollHeight-lg0.scrollTop-lg0.clientHeight<80):true;
   app.classList.toggle('auth',!!S.auth);
   if(S.auth){main.innerHTML=authView();$('#modal').innerHTML='';document.title='GKGR KooperationsTool';return}
-  if(S.view==='admin'&&!(isAdm()||isVor()))S.view='today';
+  if(S.view==='home'&&MOD_ON('kacheln_weg'))S.view='projects';
+  if(S.view==='admin'&&!(isAdm()||isVor()||isPLG()))S.view='today';
   if(S.sel&&!/^(__|stub:)/.test(S.sel)&&!node(S.sel))S.sel=null;
   {const hk=S.view+'|'+(S.view==='projects'?(S.sel||''):'');
    if(S.hk!==hk){try{if(S.hk===undefined)history.replaceState({hk},'',location.pathname);else history.pushState({hk},'',location.pathname)}catch(e){}S.hk=hk}}
   $('#side').innerHTML=side();$('#top').innerHTML=topbar();$('#corner').innerHTML=S.auth?'':syncHTML()+themeBtn();$('#tabs').innerHTML=tabs();
   main.innerHTML=VIEWS[S.view]();
-  $('#modal').innerHTML=modal();enhanceExplain(main);jumpTo(main);enhanceDelete(main);enhanceInitials(main);enhanceVoice(main);document.body.classList.toggle('sortmode',!!S.sortmode);enhanceButtons(main);fitAvatars(main);enhanceCombos(main);enhanceCombos($('#modal'));
+  $('#modal').innerHTML=modal();enhanceExplain(main);jumpTo(main);enhanceDelete(main);enhanceTbMenu(main);enhanceInitials(main);enhanceVoice(main);document.body.classList.toggle('sortmode',!!S.sortmode);enhanceButtons(main);fitAvatars(main);enhanceCombos(main);enhanceCombos($('#modal'));
   main.scrollTop=st;
   const lg=$('#chatlog');if(lg){lg.scrollTop=(lgNear||S.lastSel!==S.sel)?lg.scrollHeight:lgTop}
   S.lastSel=S.sel;syncChip();

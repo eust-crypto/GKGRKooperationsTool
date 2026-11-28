@@ -16,10 +16,12 @@ async function loadAud(q){
 }
 async function act(a,e){
   const id=a.dataset.id,v=a.dataset.v;
+  if(a.closest('.tbmenu'))S.tbm=null;
   if(a.dataset.edk){if(!S.ed)S.ed=new Set();S.ed.has(a.dataset.edk)?S.ed.delete(a.dataset.edk):S.ed.add(a.dataset.edk)}
   if(RO_ACTS.has(a.dataset.act)&&id&&node(id)&&roFor(id)){toast(roMsg());return}
   if((a.dataset.act==='cycle'||a.dataset.act==='status')&&id&&node(id)&&!canStatus(node(id))){toast('Den Status ändern nur die Verantwortlichen dieses Eintrags und die Leitung.');return}
   switch(a.dataset.act){
+   case 'tbmenu':S.tbm=S.tbm===id?null:id;break;
    case 'tsort':{const t=S.tsort||(S.tsort={k:'d',d:1});if(t.k===id)t.d=-t.d;else{t.k=id;t.d=1}break}
    case 'nav':S.view=id;if(a.dataset.sel)S.sel=a.dataset.sel;break;
    case 'grpreq':{const r=await sb.rpc('request_group',{p_group:id});if(r.error){toast(r.error.message);return}await sync();toast('Anfrage an den Admin gesendet.');break}
