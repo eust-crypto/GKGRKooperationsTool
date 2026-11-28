@@ -21,6 +21,7 @@ async function act(a,e){
   if(RO_ACTS.has(a.dataset.act)&&id&&node(id)&&roFor(id)){toast(roMsg());return}
   if((a.dataset.act==='cycle'||a.dataset.act==='status')&&id&&node(id)&&!canStatus(node(id))){toast('Den Status ändern nur die Verantwortlichen dieses Eintrags und die Leitung.');return}
   switch(a.dataset.act){
+   case 'share':await doShare(id);return;
    case 'tbmenu':S.tbm=S.tbm===id?null:id;break;
    case 'tsort':{const t=S.tsort||(S.tsort={k:'d',d:1});if(t.k===id)t.d=-t.d;else{t.k=id;t.d=1}break}
    case 'nav':S.view=id;if(a.dataset.sel)S.sel=a.dataset.sel;break;

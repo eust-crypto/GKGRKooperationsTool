@@ -758,5 +758,13 @@
   96,
   "2026-11-28",
   null
+ ],
+ "teilen_fix": [
+  "Teilen-Knopf ohne Funktion",
+  "Teilen in der Projekt-Symbolleiste tat nichts: Klick-Aktion fehlte im Handler (doShare wurde nie aufgerufen)",
+  false,
+  97,
+  "2026-11-28",
+  null
  ]
 }
