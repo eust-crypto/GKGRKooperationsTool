@@ -45,7 +45,13 @@ async function act(a,e){
      await sync();break}
    case 'rqadd':{const t=($('#rq-t-'+id).value||'').trim();if(!t){toast('Bitte eine Überschrift eingeben.');return}
      const mx=RQS.filter(z=>z.project_id===id).reduce((m,z)=>Math.max(m,z.sort),0);
-     const pn=s=>{const n=parseInt(s);return n>0?n:null};await DB.run(sb.from('rsvp_queries').insert({project_id:id,title:t,sort:mx+1,created_by:S.user,max_ja:pn($('#rq-j-'+id)&&$('#rq-j-'+id).value),max_nein:pn($('#rq-n-'+id)&&$('#rq-n-'+id).value)}));['rq-t-','rq-j-','rq-n-'].forEach(k=>delete S.draft[k+id]);S.gx.delete('tog:nq:'+id);await sync();toast('Abfrage angelegt');break}
+     let ts=[t];if(MOD_ON('rsvp_serie')&&$('#rq-r-'+id)&&$('#rq-r-'+id).checked){const da=$('#rq-d-'+id).value,un=$('#rq-u-'+id).value;
+       if(!da||!un){toast('Bitte „ab“ und „bis“ wählen.');return}if(un<da){toast('„bis“ liegt vor „ab“.');return}if(t.length>100){toast('Die Überschrift ist für eine Serie zu lang (höchstens 100 Zeichen).');return}
+       let wd=[0,1,2,3,4,5,6].filter(i=>$('#rq-w'+i+'-'+id)&&$('#rq-w'+i+'-'+id).checked);if(!wd.length)wd=[new Date(da+'T12:00').getDay()];
+       const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];ts=[];for(let z=new Date(da+'T12:00');iso(z)<=un&&ts.length<100;z.setDate(z.getDate()+1))if(wd.includes(z.getDay()))ts.push(`${t} · ${WD[z.getDay()]}., ${String(z.getDate()).padStart(2,'0')}.${String(z.getMonth()+1).padStart(2,'0')}.${z.getFullYear()!==new Date().getFullYear()?z.getFullYear():''}`);
+       if(!ts.length){toast('Im Zeitraum liegt kein passender Wochentag.');return}}
+     const pn=s=>{const n=parseInt(s);return n>0?n:null},mj=pn($('#rq-j-'+id)&&$('#rq-j-'+id).value),mn=pn($('#rq-n-'+id)&&$('#rq-n-'+id).value);
+     await DB.run(sb.from('rsvp_queries').insert(ts.map((tt,i)=>({project_id:id,title:tt,sort:mx+1+i,created_by:S.user,max_ja:mj,max_nein:mn}))));['rq-t-','rq-j-','rq-n-','rq-r-','rq-d-','rq-u-','rq-w0-','rq-w1-','rq-w2-','rq-w3-','rq-w4-','rq-w5-','rq-w6-'].forEach(k=>delete S.draft[k+id]);S.gx.delete('tog:nq:'+id);await sync();toast(ts.length>1?ts.length+' Abfragen angelegt':'Abfrage angelegt');break}
    case 'rqlimit':{const pn=s=>{const n=parseInt(s);return n>0?n:null};
      await DB.run(sb.from('rsvp_queries').update({max_ja:pn($('#rl-j-'+id).value),max_nein:pn($('#rl-n-'+id).value)}).eq('id',id));
      delete S.draft['rl-j-'+id];delete S.draft['rl-n-'+id];S.gx.delete('tog:rl:'+id);await sync();toast('Anzahl gespeichert');break}

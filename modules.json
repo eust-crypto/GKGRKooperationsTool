@@ -774,5 +774,13 @@
   98,
   "2026-11-28",
   null
+ ],
+ "rsvp_serie": [
+  "Zu-/Absagen als Serie",
+  "Abfragen mit Wiederholung anlegen (Wochentage, bis Datum; Datum im Titel) und unter einer Überschrift zusammenfassen",
+  false,
+  99,
+  "2026-11-28",
+  null
  ]
 }
