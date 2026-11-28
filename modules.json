@@ -727,9 +727,9 @@
   "2026-11-28",
   null
  ],
- "desk-dashboard": [
+ "dashboard": [
   "Desktop-Dashboard für Projektleiter",
-  "Desktop-Ansicht (ab 1000 px), mit der vor allem Projektleiter neue Projekte bequemer anlegen; Details nach Rückfragen",
+  "Desktop-Dashboard (ab 1000 px) für Admin, Vorstand, Projektleiter: Modus Projekterstellung (eingerückte Liste mit Live-Vorschau, Termine/Personen/Module/Sichtbarkeit/Gruppen je Zeile, Vorlage aus bestehendem Projekt mit +1 Jahr) und Modus Projektbeobachtung (Fortschritt, überfällig, unbesetzt, offene Zu-/Absagen)",
   false,
   93,
   "2026-11-28",
