@@ -16,10 +16,14 @@ async function loadAud(q){
 }
 async function act(a,e){
   const id=a.dataset.id,v=a.dataset.v;
+  if(a.closest('.tbmenu'))S.tbm=null;
   if(a.dataset.edk){if(!S.ed)S.ed=new Set();S.ed.has(a.dataset.edk)?S.ed.delete(a.dataset.edk):S.ed.add(a.dataset.edk)}
   if(RO_ACTS.has(a.dataset.act)&&id&&node(id)&&roFor(id)){toast(roMsg());return}
   if((a.dataset.act==='cycle'||a.dataset.act==='status')&&id&&node(id)&&!canStatus(node(id))){toast('Den Status ändern nur die Verantwortlichen dieses Eintrags und die Leitung.');return}
   switch(a.dataset.act){
+   case 'share':await doShare(id);return;
+   case 'shrep':S.draft[a.id]=a.checked;break;
+   case 'tbmenu':S.tbm=S.tbm===id?null:id;break;
    case 'tsort':{const t=S.tsort||(S.tsort={k:'d',d:1});if(t.k===id)t.d=-t.d;else{t.k=id;t.d=1}break}
    case 'nav':S.view=id;if(a.dataset.sel)S.sel=a.dataset.sel;break;
    case 'grpreq':{const r=await sb.rpc('request_group',{p_group:id});if(r.error){toast(r.error.message);return}await sync();toast('Anfrage an den Admin gesendet.');break}
@@ -41,10 +45,18 @@ async function act(a,e){
      await sync();break}
    case 'rqadd':{const t=($('#rq-t-'+id).value||'').trim();if(!t){toast('Bitte eine Überschrift eingeben.');return}
      const mx=RQS.filter(z=>z.project_id===id).reduce((m,z)=>Math.max(m,z.sort),0);
-     const pn=s=>{const n=parseInt(s);return n>0?n:null};await DB.run(sb.from('rsvp_queries').insert({project_id:id,title:t,sort:mx+1,created_by:S.user,max_ja:pn($('#rq-j-'+id)&&$('#rq-j-'+id).value),max_nein:pn($('#rq-n-'+id)&&$('#rq-n-'+id).value)}));['rq-t-','rq-j-','rq-n-'].forEach(k=>delete S.draft[k+id]);S.gx.delete('tog:nq:'+id);await sync();toast('Abfrage angelegt');break}
+     let ts=[t];if(MOD_ON('rsvp_serie')&&$('#rq-r-'+id)&&$('#rq-r-'+id).checked){const da=$('#rq-d-'+id).value,un=$('#rq-u-'+id).value;
+       if(!da||!un){toast('Bitte „ab“ und „bis“ wählen.');return}if(un<da){toast('„bis“ liegt vor „ab“.');return}if(t.length>100){toast('Die Überschrift ist für eine Serie zu lang (höchstens 100 Zeichen).');return}
+       let wd=[0,1,2,3,4,5,6].filter(i=>$('#rq-w'+i+'-'+id)&&$('#rq-w'+i+'-'+id).checked);if(!wd.length)wd=[new Date(da+'T12:00').getDay()];
+       const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];ts=[];for(let z=new Date(da+'T12:00');iso(z)<=un&&ts.length<100;z.setDate(z.getDate()+1))if(wd.includes(z.getDay()))ts.push(`${t} · ${WD[z.getDay()]}., ${String(z.getDate()).padStart(2,'0')}.${String(z.getMonth()+1).padStart(2,'0')}.${z.getFullYear()!==new Date().getFullYear()?z.getFullYear():''}`);
+       if(!ts.length){toast('Im Zeitraum liegt kein passender Wochentag.');return}}
+     const pn=s=>{const n=parseInt(s);return n>0?n:null},mj=pn($('#rq-j-'+id)&&$('#rq-j-'+id).value),mn=pn($('#rq-n-'+id)&&$('#rq-n-'+id).value);const mi=MOD_ON('rsvp_minmax')?pn($('#rq-m-'+id)&&$('#rq-m-'+id).value):undefined;if(mi&&mj&&mi>mj){toast('Die Mindestzahl ist größer als die Höchstzahl.');return}
+     await DB.run(sb.from('rsvp_queries').insert(ts.map((tt,i)=>({project_id:id,title:tt,sort:mx+1+i,created_by:S.user,max_ja:mj,max_nein:mn,...(mi!==undefined?{min_ja:mi}:{})}))));['rq-t-','rq-j-','rq-n-','rq-m-','rq-r-','rq-d-','rq-u-','rq-w0-','rq-w1-','rq-w2-','rq-w3-','rq-w4-','rq-w5-','rq-w6-'].forEach(k=>delete S.draft[k+id]);S.gx.delete('tog:nq:'+id);await sync();toast(ts.length>1?ts.length+' Abfragen angelegt':'Abfrage angelegt');break}
    case 'rqlimit':{const pn=s=>{const n=parseInt(s);return n>0?n:null};
-     await DB.run(sb.from('rsvp_queries').update({max_ja:pn($('#rl-j-'+id).value),max_nein:pn($('#rl-n-'+id).value)}).eq('id',id));
-     delete S.draft['rl-j-'+id];delete S.draft['rl-n-'+id];S.gx.delete('tog:rl:'+id);await sync();toast('Anzahl gespeichert');break}
+     if(MOD_ON('rsvp_minmax')){const mi=pn($('#rl-m-'+id).value),ma=pn($('#rl-j-'+id).value);if(mi&&ma&&mi>ma){toast('Die Mindestzahl ist größer als die Höchstzahl.');return}
+       await DB.run(sb.from('rsvp_queries').update({min_ja:mi,max_ja:ma,max_nein:null}).eq('id',id))}
+     else await DB.run(sb.from('rsvp_queries').update({max_ja:pn($('#rl-j-'+id).value),max_nein:pn($('#rl-n-'+id).value)}).eq('id',id));
+     delete S.draft['rl-j-'+id];delete S.draft['rl-n-'+id];delete S.draft['rl-m-'+id];S.gx.delete('tog:rl:'+id);await sync();toast('Anzahl gespeichert');break}
    case 'rqmv':{const q=RQS.find(z=>z.id===id);if(!q)break;
      const sib=RQS.filter(z=>z.project_id===q.project_id).sort((a,b)=>a.sort-b.sort||String(a.created_at).localeCompare(String(b.created_at))),i=sib.findIndex(z=>z.id===id),j=i+(+v);
      if(j<0||j>=sib.length)break;[sib[i],sib[j]]=[sib[j],sib[i]];
@@ -62,11 +74,25 @@ async function act(a,e){
    case 'shiftadd':{const da=$('#sh-d-'+id).value,ti=$('#sh-t-'+id).value.trim(),z1=$('#sh-z1-'+id).value,z2=$('#sh-z2-'+id).value,ze=z1&&z2?`${z1}–${z2} Uhr`:z1?`ab ${z1} Uhr`:z2?`bis ${z2} Uhr`:'',n=Math.max(1,Math.min(100,parseInt($('#sh-n-'+id).value)||1));
      if(!ti){toast('Bitte einen Dienst benennen.');return}
      if(!da){toast('Bitte ein Datum wählen.');return}
-     await DB.run(sb.from('shifts').insert({project_id:id,title:ti,datum:da,zeit:ze,slots:n,sort:SHIFTS.filter(s=>s.project_id===id).reduce((m,s)=>Math.max(m,s.sort||0),0)+10}));['sh-t-','sh-d-','sh-z1-','sh-z2-','sh-n-'].forEach(p=>delete S.draft[p+id]);await sync();break}
+     let ds=[da];const rep=MOD_ON('schicht_serie')&&$('#sh-r-'+id)&&$('#sh-r-'+id).checked;
+     if(rep){const un=$('#sh-u-'+id).value;if(!un){toast('Bitte „bis“ wählen.');return}if(un<da){toast('„bis“ liegt vor dem ersten Termin.');return}
+       let wd=[0,1,2,3,4,5,6].filter(i=>$('#sh-w'+i+'-'+id)&&$('#sh-w'+i+'-'+id).checked);if(!wd.length)wd=[new Date(da+'T12:00').getDay()];
+       ds=[];for(let z=new Date(da+'T12:00');iso(z)<=un&&ds.length<100;z.setDate(z.getDate()+1))if(wd.includes(z.getDay()))ds.push(iso(z));
+       if(!ds.length){toast('Im Zeitraum liegt kein passender Wochentag.');return}
+       if(ds.length>=100)toast('Höchstens 100 Termine auf einmal, der Rest wurde nicht angelegt.')}
+     const s0=SHIFTS.filter(s=>s.project_id===id).reduce((m,s)=>Math.max(m,s.sort||0),0);
+     await DB.run(sb.from('shifts').insert(ds.map((d,i)=>({project_id:id,title:ti,datum:d,zeit:ze,slots:n,sort:s0+10*(i+1)}))));['sh-t-','sh-d-','sh-z1-','sh-z2-','sh-n-','sh-r-','sh-u-','sh-w0-','sh-w1-','sh-w2-','sh-w3-','sh-w4-','sh-w5-','sh-w6-'].forEach(p=>delete S.draft[p+id]);await sync();if(ds.length>1)toast(ds.length+' Termine angelegt');break}
    case 'shiftjoin':try{await DB.run(sb.from('shift_signups').insert({shift_id:id,user_id:S.user}))}catch(err){toast(/voll/i.test(String(err.message))?'Diese Schicht ist schon voll.':String(err.message))}await sync();break;
    case 'shiftno':{const mine=NOS.some(z=>z.shift_id===id&&z.user_id===S.user);
      if(mine)await DB.run(sb.from('shift_nos').delete().eq('shift_id',id).eq('user_id',S.user));else await DB.run(sb.from('shift_nos').insert({shift_id:id,user_id:S.user}));await sync();break}
    case 'shiftleave':await DB.run(sb.from('shift_signups').delete().eq('shift_id',id).eq('user_id',S.user));await sync();break;
+   case 'serdel':{const t=a.dataset.t,rt=rootOf(id),lead=isLead(rt);
+     if(v==='shift'){const L=SHIFTS.filter(s=>s.project_id===id&&s.title.trim()===t&&(canEdit({created_by:s.created_by})||lead)),n=SIGNUPS.filter(z=>L.some(s=>s.id===z.shift_id)).length;
+       if(!L.length)return;if(!confirm(`Serie „${t}“ mit ${L.length} Terminen${n?' und '+n+' Eintragungen':''} löschen?`))return;
+       await DB.run(sb.from('shifts').delete().in('id',L.map(s=>s.id)));await sync();toast(L.length+' Termine gelöscht');break}
+     const L=RQS.filter(q=>q.project_id===id&&(q.title.match(RQSER)||[])[1]===t&&(q.created_by===S.user||isAdm()||lead)),n=RSVPS.filter(r=>L.some(q=>q.id===r.query_id)).length;
+     if(!L.length)return;if(!confirm(`Serie „${t}“ mit ${L.length} Abfragen${n?' und '+n+' Antworten':''} löschen?`))return;
+     await DB.run(sb.from('rsvp_queries').delete().in('id',L.map(q=>q.id)));await sync();toast(L.length+' Abfragen gelöscht');break}
    case 'shiftdel':if(!confirm('Diesen Dienst mit allen Eintragungen löschen?'))return;await DB.run(sb.from('shifts').delete().eq('id',id));await sync();break;
    case 'ckadd':{const tx=$('#ck-'+id).value.trim();if(!tx)return;const l=CKL.find(z=>z.id===id);if(!l)return;const mx=CHECKS.filter(c=>c.list_id===id).reduce((m,c)=>Math.max(m,c.sort),0);
      await DB.run(sb.from('checklist_items').insert({project_id:l.project_id,list_id:id,text:tx,sort:mx+1}));delete S.draft['ck-'+id];await sync();setTimeout(()=>{const el=$('#ck-'+id);if(el)el.focus()},0);break}

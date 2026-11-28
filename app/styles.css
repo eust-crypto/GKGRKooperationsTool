@@ -880,3 +880,21 @@ html,body{max-width:100%;overflow-x:hidden}
 
 /*M93 Dashboard: auf dem Handy nur Hinweis*/
 .dkwrap{display:none}
+/*M96 Symbole unter Bearbeiten (Stift)*/
+.rbtn.on{border-color:var(--blau);color:var(--blau);background:var(--blau-hell)}
+.addrow.icons.tbright{justify-content:flex-end}
+.tbmenu{display:flex;flex-direction:column;gap:2px;margin:6px 0 4px auto;padding:6px;border:1px solid var(--linie);border-radius:12px;background:var(--karte);max-width:320px}
+.tbmenu .tbi{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:6px 10px;border:0;border-radius:8px;background:none;color:var(--text);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.tbmenu .tbi:hover{background:var(--blau-hell)}
+.tbmenu .tbi svg{flex:none}
+.tbmenu .tbi.danger{color:var(--rot)}
+/*M98 Schichten als Serie*/
+.shrep{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.shwd{display:flex;flex-wrap:wrap;gap:4px 12px}
+.shwd .chk{gap:4px}
+.shgrp{border-bottom:1px solid var(--linie);padding:4px 0}
+.shgh{margin:0}
+.shgb{padding-left:14px;border-left:3px solid var(--gelb);margin:4px 0 6px 8px}
+/*M100 Abfrage Mindestzahl*/
+.rqmin{margin:6px 0 0;padding:4px 10px;border-radius:8px;background:var(--gelb-hell);color:var(--text);font-size:14px;font-weight:600}
+.serdel{margin:6px 0 2px;justify-content:flex-end}

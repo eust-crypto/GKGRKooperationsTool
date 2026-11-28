@@ -1,4 +1,5 @@
 /* ---------- M93 Desktop-Dashboard für Projektleiter (nur ab 1000 px) ---------- */
+ICON.grp='<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c.6-.3 1.3-.5 2-.5 2.8 0 5 2.2 5 5"/>';
 ICON.dash='<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>';
 const DK=()=>S.dash||(S.dash={mode:'neu',text:'',meta:{},start:'',due:'',vis:'offen',grp:[],tpl:'',err:'',mine:true});
 const dkMeta=k=>{const d=DK();return d.meta[k]||(d.meta[k]={off:'',dir:'vor',own:[],mods:[]})};
@@ -28,8 +29,8 @@ function dkDue(rd,m){
 
 function dashView(){
   const d=DK();
-  const head=`<div class="page-head ovhead"><div><h1>Dashboard</h1></div><div class="ovtools"><div class="seg" role="group" aria-label="Modus"><button data-act="dkmode" data-v="neu" aria-pressed="${d.mode==='neu'}">${ic('plus',18)}Projekterstellung</button><button data-act="dkmode" data-v="blick" aria-pressed="${d.mode==='blick'}">${ic('eye',18)}Projektbeobachtung</button></div></div></div>`;
-  const body=!canRoot()?'<div class="card empty">Das Dashboard ist für Admin, Vorstand und Projektleiter.</div>':d.wiz&&node(d.wiz.root)?dkWiz():d.mode==='blick'?dkBlick():dkNeu();
+  const head=`<div class="page-head ovhead"><div><h1>Dashboard</h1></div><div class="ovtools"><div class="seg" role="group" aria-label="Modus"><button data-act="dkmode" data-v="neu" aria-pressed="${d.mode==='neu'}">${ic('plus',18)}Projekterstellung</button><button data-act="dkmode" data-v="blick" aria-pressed="${d.mode==='blick'}">${ic('eye',18)}Projektbeobachtung</button>${MOD_ON('pl_gruppen')?`<button data-act="dkmode" data-v="grp" aria-pressed="${d.mode==='grp'}">${ic('grp',18)}Gruppen</button>`:''}</div></div></div>`;
+  const body=!canRoot()?'<div class="card empty">Das Dashboard ist für Admin, Vorstand und Projektleiter.</div>':d.wiz&&node(d.wiz.root)?dkWiz():d.mode==='blick'?dkBlick():d.mode==='grp'&&MOD_ON('pl_gruppen')?`<section class="card">${grpBody()}</section>`:dkNeu();
   return `<div class="page"><div class="card empty dkmob">Das Dashboard gibt es nur am PC (Fenster ab 1000 px breit).</div><div class="dkwrap">${head}${body}</div></div>`;
 }
 

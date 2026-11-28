@@ -734,5 +734,61 @@
   93,
   "2026-11-28",
   "2.55.0"
+ ],
+ "kacheln_weg": [
+  "Kacheln-Ansicht entfernen",
+  "Umschalter Baum/Kacheln: Kacheln wieder entfernen (nur Baum, Tabelle am Desktop)",
+  true,
+  94,
+  "2026-11-28",
+  "2.56.0"
+ ],
+ "pl_gruppen": [
+  "Projektleiter erstellen Gruppen",
+  "Projektleiter (und Vorstand) dürfen alle Gruppen anlegen, ändern, löschen und Mitglieder zuordnen; Menüpunkt „Gruppen“ und Dashboard-Bereich „Gruppen“ (SQL 42)",
+  true,
+  95,
+  "2026-11-28",
+  "2.56.0"
+ ],
+ "symbole_stift": [
+  "Symbole unter Bearbeiten",
+  "Projekt-Symbolleiste (Reihenfolge, Drucken, Teilen, Kopieren, Bearbeiten, Verlauf) in ein Menü unter dem Stift zusammenfassen",
+  true,
+  96,
+  "2026-11-28",
+  "2.56.0"
+ ],
+ "teilen_fix": [
+  "Teilen-Knopf ohne Funktion",
+  "Teilen in der Projekt-Symbolleiste tat nichts: Klick-Aktion fehlte im Handler (doShare wurde nie aufgerufen)",
+  true,
+  97,
+  "2026-11-28",
+  "2.56.0"
+ ],
+ "schicht_serie": [
+  "Schichten als Serie",
+  "Dienste mit Wiederholung anlegen (Wochentage, bis Datum) und gleichnamige Dienste unter einer Überschrift zusammenfassen; ab/bis wie bei Abfragen; ganze Serie und einzelne Termine löschbar",
+  true,
+  98,
+  "2026-11-28",
+  "2.56.0"
+ ],
+ "rsvp_serie": [
+  "Zu-/Absagen als Serie",
+  "Abfragen mit Wiederholung anlegen (Wochentage, bis Datum; Datum im Titel) und unter einer Überschrift zusammenfassen; Serie zählt in Aktuell als eine Anfrage; ganze Serie löschbar",
+  true,
+  99,
+  "2026-11-28",
+  "2.56.0"
+ ],
+ "rsvp_minmax": [
+  "Abfrage: ein Stift, Min/Max",
+  "Abfrage bearbeiten: ein Stift statt zwei (Löschen im Bearbeiten-Bereich), Mindest- und Höchstzahl Zusagen, Absagen-Grenze entfällt (SQL 43: min_ja)",
+  true,
+  100,
+  "2026-11-28",
+  "2.56.0"
  ]
 }
