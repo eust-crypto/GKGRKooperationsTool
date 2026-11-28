@@ -838,5 +838,13 @@
   106,
   "2026-11-28",
   null
+ ],
+ "nfm_unten": [
+  "Nichts für mich unten, Narren-Meldung",
+  "Aktuell: „Nichts für mich“ eingeklappt in der unteren Bildschirmhälfte; ist oben nichts offen, erscheint eine karnevalistische Meldung",
+  false,
+  107,
+  "2026-11-28",
+  null
  ]
 }

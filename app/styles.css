@@ -925,3 +925,5 @@ html,body{max-width:100%;overflow-x:hidden}
 .mkp{display:block;font-size:13.5px;color:var(--text2);margin-top:3px;overflow-wrap:break-word}
 .mkal .stack>.crow:first-child{flex-wrap:nowrap}.mkal .stack>.crow:first-child b{min-width:0!important;flex:1;font-size:19px!important}
 .mkhead b{min-width:0!important;flex:1;font-size:19px!important;white-space:nowrap}
+/*M107*/ .aktop{min-height:48vh}.nfmlow{margin-top:14px;opacity:.9}.nfmlow .grp-h{padding:2px 0}
+.narr{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:26px 18px}.narr b{font:800 22px var(--display);color:#ed1c24}.narr span{font-size:16px}.narr-ic{font-size:40px;line-height:1}
