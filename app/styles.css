@@ -901,3 +901,5 @@ html,body{max-width:100%;overflow-x:hidden}
 /*M102 Serie in Aktuell*/
 .rsall{flex-basis:100%;font-size:14px;color:var(--text2);margin-top:4px;gap:6px}
 /*M102b*/ .shall{margin:4px 0 8px}
+/*M103/M104*/ .grp.nein .grp-h{opacity:.8}.mkal .calgrid{margin-top:8px}.mkal{padding-bottom:10px}
+.mkal .day .dot{width:auto;min-width:20px;height:20px;border:0;border-radius:50%;display:grid;place-items:center;padding:0 4px;font:700 11px/1 var(--body);margin:2px auto 0}
