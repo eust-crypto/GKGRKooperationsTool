@@ -826,25 +826,25 @@
  "meins_eigene": [
   "Meins-Kalender nur eigene Projekte",
   "Mein Kalender und Tagesliste zeigen nur Einträge aus Projekten, in denen man verantwortlich oder Mitglied ist; Dienste/Zusagen als eigene Zeile statt Aufgabe mit unbesetzt",
-  false,
+  true,
   105,
   "2026-11-28",
-  null
+  "2.57.1"
  ],
  "kal_design": [
   "Meins-Kalender modern",
   "Kalender moderner; Einträge darunter größer, Titel und Datum/Uhrzeit je in 2 Zeilen, mehrere Einträge mit Trennstrich",
-  false,
+  true,
   106,
   "2026-11-28",
-  null
+  "2.57.1"
  ],
  "nfm_unten": [
   "Nichts für mich unten, Narren-Meldung",
   "Aktuell: „Nichts für mich“ eingeklappt in der unteren Bildschirmhälfte; ist oben nichts offen, erscheint eine karnevalistische Meldung",
-  false,
+  true,
   107,
   "2026-11-28",
-  null
+  "2.57.1"
  ]
 }

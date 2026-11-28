@@ -614,3 +614,6 @@ M102 (Serien in Aktuell: nächster Termin, Antwort für alle; Dienste wie Abfrag
 
 ## 2.57.0
 M103 (Beteiligung: Absagen eingeklappt), M104 (Meins mit Kalender). Kein SQL nötig.
+
+## 2.57.1
+M105 (Meins-Kalender nur eigene Projekte), M106 (Kalender modern), M107 (Nichts für mich unten, Helau-Meldung). Kein SQL nötig.
