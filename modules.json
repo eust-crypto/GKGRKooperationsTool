@@ -846,5 +846,13 @@
   107,
   "2026-11-28",
   "2.57.1"
+ ],
+ "kal_beteiligung": [
+  "Kalender: eigene Zusagen immer",
+  "Mein Kalender zeigt eingetragene Dienste und Ja/Vielleicht immer, auch aus Projekten, in denen man nicht Mitglied ist (Korrektur M105)",
+  false,
+  108,
+  "2026-11-28",
+  null
  ]
 }
