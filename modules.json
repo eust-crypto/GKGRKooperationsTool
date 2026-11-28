@@ -798,5 +798,13 @@
   101,
   "2026-11-28",
   "2.56.1"
+ ],
+ "serie_aktuell": [
+  "Serie in Aktuell: nächster Termin, Antwort für alle",
+  "Aktuell zeigt bei einer Serie den nächsten offenen Termin mit Datum (+N weitere); Schalter „für alle N Termine“ beantwortet alle offenen Termine auf einmal",
+  false,
+  102,
+  "2026-11-28",
+  null
  ]
 }

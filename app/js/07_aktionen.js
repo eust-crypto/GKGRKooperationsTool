@@ -43,6 +43,9 @@ async function act(a,e){
      if(mine&&mine.answer===v)await DB.run(sb.from('rsvps').delete().eq('query_id',id).eq('user_id',S.user));
      else await DB.run(sb.from('rsvps').upsert({query_id:id,project_id:q.project_id,user_id:S.user,answer:v,updated_at:new Date().toISOString()},{onConflict:'query_id,user_id'}));
      await sync();break}
+   case 'rsalltog':S.rsall=a.checked?id:null;break;
+   case 'rsvpall':{const ids=id.split(','),now=new Date().toISOString(),rows=ids.map(i=>RQS.find(z=>z.id===i)).filter(Boolean).map(q=>({query_id:q.id,project_id:q.project_id,user_id:S.user,answer:v,updated_at:now}));if(!rows.length)return;
+     await DB.run(sb.from('rsvps').upsert(rows,{onConflict:'query_id,user_id'}));S.rsall=null;await sync();toast(`${rows.length} Termine: ${({ja:'Ja',vielleicht:'Vielleicht',nein:'Nein'})[v]}`);break}
    case 'rqadd':{const t=($('#rq-t-'+id).value||'').trim();if(!t){toast('Bitte eine Überschrift eingeben.');return}
      const mx=RQS.filter(z=>z.project_id===id).reduce((m,z)=>Math.max(m,z.sort),0);
      let ts=[t];if(MOD_ON('rsvp_serie')&&$('#rq-r-'+id)&&$('#rq-r-'+id).checked){const da=$('#rq-d-'+id).value,un=$('#rq-u-'+id).value;
