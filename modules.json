@@ -822,5 +822,13 @@
   104,
   "2026-11-28",
   "2.57.0"
+ ],
+ "meins_eigene": [
+  "Meins-Kalender nur eigene Projekte",
+  "Mein Kalender und Tagesliste zeigen nur Einträge aus Projekten, in denen man verantwortlich oder Mitglied ist; Dienste/Zusagen als eigene Zeile statt Aufgabe mit unbesetzt",
+  false,
+  105,
+  "2026-11-28",
+  null
  ]
 }
