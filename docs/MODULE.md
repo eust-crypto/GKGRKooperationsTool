@@ -103,3 +103,4 @@
 | M98 | Schichten als Serie | 2026-11-28 | 2.56.0 | Dienste mit Wiederholung anlegen (Wochentage, bis Datum) und gleichnamige Dienste unter einer Überschrift zusammenfassen; ab/bis wie bei Abfragen; ganze Serie und einzelne Termine löschbar |
 | M99 | Zu-/Absagen als Serie | 2026-11-28 | 2.56.0 | Abfragen mit Wiederholung anlegen (Wochentage, bis Datum; Datum im Titel) und unter einer Überschrift zusammenfassen; Serie zählt in Aktuell als eine Anfrage; ganze Serie löschbar |
 | M100 | Abfrage: ein Stift, Min/Max | 2026-11-28 | 2.56.0 | Abfrage bearbeiten: ein Stift statt zwei (Löschen im Bearbeiten-Bereich), Mindest- und Höchstzahl Zusagen, Absagen-Grenze entfällt (SQL 43: min_ja) |
+| M101 | Aktuell: Zu-/Absagen auch über Gruppen | 2026-11-28 | 2.56.1 | Offene Zu-/Absagen erscheinen in Aktuell auch, wenn man nur über eine Gruppe Zugriff hat (nicht nur bei direktem Eintrag) |
