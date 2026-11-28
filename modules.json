@@ -862,5 +862,13 @@
   109,
   "2026-11-28",
   null
+ ],
+ "termin_erben": [
+  "Unteraufgaben erben Zeitraum",
+  "Neue Unterprojekte/Aufgaben übernehmen beim Anlegen Start und Fälligkeit des übergeordneten Projekts als Vorgabe",
+  false,
+  110,
+  "2026-11-28",
+  null
  ]
 }

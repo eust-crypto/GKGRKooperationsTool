@@ -336,7 +336,7 @@ document.addEventListener('change',async e=>{
       const v=n===''?null:(d==='nach'?1:-1)*Math.min(3650,Math.abs(Math.round(Number(n))||0));
       await DB.updateProject(x.id,{due_offset:v});await sync();render();
     }
-    else if(k==='nppar'){const f=$('#np-multi-f');if(f){f.hidden=!t.value;if(!t.value&&$('#np-multi'))$('#np-multi').value=''}const of=$('#np-off-f'),df=$('#np-dt-f');if(of)of.hidden=!t.value;if(df)df.hidden=!!t.value;const dh=$('#np-dt-h');if(dh)dh.hidden=!!t.value}
+    else if(k==='nppar'){const f=$('#np-multi-f');if(f){f.hidden=!t.value;if(!t.value&&$('#np-multi'))$('#np-multi').value=''}const of=$('#np-off-f'),df=$('#np-dt-f');if(of)of.hidden=!t.value;if(df)df.hidden=!!t.value;const dh=$('#np-dt-h');if(dh)dh.hidden=!!t.value;if(MOD_ON('termin_erben')&&t.value&&$('#np-offn')){const o=inhOff(t.value);$('#np-offn').value=o==null?'':Math.abs(o);$('#np-offd').value=o!=null&&o>=0?'nach':'vor'}}
     else if(k==='npfill'){const to=$('#'+t.dataset.to);if(to&&t.value&&!to.value)to.value=t.dataset.h?plusH(t.value):t.value}
     else if(k==='bcgrp'){const m=S.modal;if(m&&m.bc){m.title=$('#bc-title').value;m.text=$('#bc-text').value;m.sel=t.checked?[...new Set([...m.sel,t.dataset.id])]:m.sel.filter(x=>x!==t.dataset.id)}return}
     else if(k==='notes'){const id=t.dataset.id;await DB.updateProject(id,{notes:t.value});await sync();delete S.draft['n:'+id];toast('Notizen gespeichert')}
