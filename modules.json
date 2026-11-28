@@ -810,17 +810,17 @@
  "beteiligung_nein": [
   "Beteiligung ohne Absagen",
   "Zu-/Absagen und Dienste, die man mit Nein beantwortet hat, erscheinen unter Meins › Beteiligung nicht mehr",
-  false,
+  true,
   103,
   "2026-11-28",
-  null
+  "2.57.0"
  ],
  "meins_kalender": [
   "Meins mit Kalender",
   "Meins: Umschalter Liste/Kalender; Kalender zeigt nur Einträge, bei denen man dabei ist; Kalender vorgewählt",
-  false,
+  true,
   104,
   "2026-11-28",
-  null
+  "2.57.0"
  ]
 }

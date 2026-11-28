@@ -105,3 +105,5 @@
 | M100 | Abfrage: ein Stift, Min/Max | 2026-11-28 | 2.56.0 | Abfrage bearbeiten: ein Stift statt zwei (Löschen im Bearbeiten-Bereich), Mindest- und Höchstzahl Zusagen, Absagen-Grenze entfällt (SQL 43: min_ja) |
 | M101 | Aktuell: Zu-/Absagen auch über Gruppen | 2026-11-28 | 2.56.1 | Offene Zu-/Absagen erscheinen in Aktuell auch, wenn man nur über eine Gruppe Zugriff hat (nicht nur bei direktem Eintrag) |
 | M102 | Serie in Aktuell: nächster Termin, Antwort für alle | 2026-11-28 | 2.56.2 | Aktuell zeigt bei Serien den nächsten offenen Termin (+N weitere) mit Häkchen „für alle offenen Termine“; gilt für Zu-/Absagen und Dienste; offene Dienste erscheinen in Aktuell; im Schichtplan „Für alle freien Termine eintragen“ |
+| M103 | Beteiligung ohne Absagen | 2026-11-28 | 2.57.0 | Nein-Antworten (Zu-/Absagen und Dienste) stehen unter Beteiligung eingeklappt als „Abgesagt (N)“ |
+| M104 | Meins mit Kalender | 2026-11-28 | 2.57.0 | Meins zeigt oben einen Kalender mit Kreis und Zahl je Tag (Aufgaben, Dienste, Ja/Vielleicht), darunter die Liste |
