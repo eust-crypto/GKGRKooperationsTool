@@ -766,5 +766,13 @@
   97,
   "2026-11-28",
   null
+ ],
+ "schicht_serie": [
+  "Schichten als Serie",
+  "Dienste mit Wiederholung anlegen (Wochentage, bis Datum) und gleichnamige Dienste unter einer Überschrift zusammenfassen",
+  false,
+  98,
+  "2026-11-28",
+  null
  ]
 }

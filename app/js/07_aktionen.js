@@ -22,6 +22,7 @@ async function act(a,e){
   if((a.dataset.act==='cycle'||a.dataset.act==='status')&&id&&node(id)&&!canStatus(node(id))){toast('Den Status ändern nur die Verantwortlichen dieses Eintrags und die Leitung.');return}
   switch(a.dataset.act){
    case 'share':await doShare(id);return;
+   case 'shrep':S.draft[a.id]=a.checked;break;
    case 'tbmenu':S.tbm=S.tbm===id?null:id;break;
    case 'tsort':{const t=S.tsort||(S.tsort={k:'d',d:1});if(t.k===id)t.d=-t.d;else{t.k=id;t.d=1}break}
    case 'nav':S.view=id;if(a.dataset.sel)S.sel=a.dataset.sel;break;
@@ -65,7 +66,14 @@ async function act(a,e){
    case 'shiftadd':{const da=$('#sh-d-'+id).value,ti=$('#sh-t-'+id).value.trim(),z1=$('#sh-z1-'+id).value,z2=$('#sh-z2-'+id).value,ze=z1&&z2?`${z1}–${z2} Uhr`:z1?`ab ${z1} Uhr`:z2?`bis ${z2} Uhr`:'',n=Math.max(1,Math.min(100,parseInt($('#sh-n-'+id).value)||1));
      if(!ti){toast('Bitte einen Dienst benennen.');return}
      if(!da){toast('Bitte ein Datum wählen.');return}
-     await DB.run(sb.from('shifts').insert({project_id:id,title:ti,datum:da,zeit:ze,slots:n,sort:SHIFTS.filter(s=>s.project_id===id).reduce((m,s)=>Math.max(m,s.sort||0),0)+10}));['sh-t-','sh-d-','sh-z1-','sh-z2-','sh-n-'].forEach(p=>delete S.draft[p+id]);await sync();break}
+     let ds=[da];const rep=MOD_ON('schicht_serie')&&$('#sh-r-'+id)&&$('#sh-r-'+id).checked;
+     if(rep){const un=$('#sh-u-'+id).value;if(!un){toast('Bitte „bis“ wählen.');return}if(un<da){toast('„bis“ liegt vor dem ersten Termin.');return}
+       let wd=[0,1,2,3,4,5,6].filter(i=>$('#sh-w'+i+'-'+id)&&$('#sh-w'+i+'-'+id).checked);if(!wd.length)wd=[new Date(da+'T12:00').getDay()];
+       ds=[];for(let z=new Date(da+'T12:00');iso(z)<=un&&ds.length<100;z.setDate(z.getDate()+1))if(wd.includes(z.getDay()))ds.push(iso(z));
+       if(!ds.length){toast('Im Zeitraum liegt kein passender Wochentag.');return}
+       if(ds.length>=100)toast('Höchstens 100 Termine auf einmal, der Rest wurde nicht angelegt.')}
+     const s0=SHIFTS.filter(s=>s.project_id===id).reduce((m,s)=>Math.max(m,s.sort||0),0);
+     await DB.run(sb.from('shifts').insert(ds.map((d,i)=>({project_id:id,title:ti,datum:d,zeit:ze,slots:n,sort:s0+10*(i+1)}))));['sh-t-','sh-d-','sh-z1-','sh-z2-','sh-n-','sh-r-','sh-u-','sh-w0-','sh-w1-','sh-w2-','sh-w3-','sh-w4-','sh-w5-','sh-w6-'].forEach(p=>delete S.draft[p+id]);await sync();if(ds.length>1)toast(ds.length+' Termine angelegt');break}
    case 'shiftjoin':try{await DB.run(sb.from('shift_signups').insert({shift_id:id,user_id:S.user}))}catch(err){toast(/voll/i.test(String(err.message))?'Diese Schicht ist schon voll.':String(err.message))}await sync();break;
    case 'shiftno':{const mine=NOS.some(z=>z.shift_id===id&&z.user_id===S.user);
      if(mine)await DB.run(sb.from('shift_nos').delete().eq('shift_id',id).eq('user_id',S.user));else await DB.run(sb.from('shift_nos').insert({shift_id:id,user_id:S.user}));await sync();break}

@@ -888,3 +888,10 @@ html,body{max-width:100%;overflow-x:hidden}
 .tbmenu .tbi:hover{background:var(--blau-hell)}
 .tbmenu .tbi svg{flex:none}
 .tbmenu .tbi.danger{color:var(--rot)}
+/*M98 Schichten als Serie*/
+.shrep{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.shwd{display:flex;flex-wrap:wrap;gap:4px 12px}
+.shwd .chk{gap:4px}
+.shgrp{border-bottom:1px solid var(--linie);padding:4px 0}
+.shgh{margin:0}
+.shgb{padding-left:14px;border-left:3px solid var(--gelb);margin:4px 0 6px 8px}
