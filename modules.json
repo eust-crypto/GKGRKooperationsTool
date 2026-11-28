@@ -854,5 +854,13 @@
   108,
   "2026-11-28",
   "2.57.2"
+ ],
+ "schicht_teilen": [
+  "Dienste: Zeitraum aufteilen",
+  "Schichtplan: Zeitraum von Beginn bis Ende in Dienste mit festem Intervall teilen, Restzeit geht an den letzten Dienst; kombinierbar mit Wiederholung (M98)",
+  false,
+  109,
+  "2026-11-28",
+  null
  ]
 }
