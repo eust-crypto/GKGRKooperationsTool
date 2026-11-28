@@ -620,3 +620,6 @@ M105 (Meins-Kalender nur eigene Projekte), M106 (Kalender modern), M107 (Nichts 
 
 ## 2.57.2
 M108 (Kalender: eigene Dienste und Zusagen immer). Kein SQL nötig.
+
+## 2.58.0
+M109 (Dienste: Zeitraum aufteilen), M110 (Unteraufgaben übernehmen den Termin darüber). Kein SQL nötig.

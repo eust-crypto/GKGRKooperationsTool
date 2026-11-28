@@ -857,18 +857,18 @@
  ],
  "schicht_teilen": [
   "Dienste: Zeitraum aufteilen",
-  "Schichtplan: Zeitraum von Beginn bis Ende in Dienste mit festem Intervall teilen, Restzeit geht an den letzten Dienst; kombinierbar mit Wiederholung (M98)",
-  false,
+  "Schichtplan: Zeitraum von Beginn bis Ende mit fester Dauer je Dienst (15-Minuten-Schritte) aufteilen, Restzeit geht an den letzten Dienst; kombinierbar mit Wiederholung (M98); Beschriftung „Anzahl“ vor der Platzzahl",
+  true,
   109,
   "2026-11-28",
-  null
+  "2.58.0"
  ],
  "termin_erben": [
   "Unteraufgaben erben Zeitraum",
-  "Neue Unterprojekte/Aufgaben übernehmen beim Anlegen Start und Fälligkeit des übergeordneten Projekts als Vorgabe",
-  false,
+  "Neue Unteraufgaben übernehmen beim Anlegen den Termin (Abstand zum Start) des Eintrags darüber als Vorgabe",
+  true,
   110,
   "2026-11-28",
-  null
+  "2.58.0"
  ]
 }
