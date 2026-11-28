@@ -750,5 +750,13 @@
   95,
   "2026-11-28",
   null
+ ],
+ "symbole_stift": [
+  "Symbole unter Bearbeiten",
+  "Projekt-Symbolleiste (Reihenfolge, Drucken, Teilen, Kopieren, Bearbeiten, Verlauf) in ein Menü unter dem Stift zusammenfassen",
+  false,
+  96,
+  "2026-11-28",
+  null
  ]
 }
