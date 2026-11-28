@@ -734,5 +734,21 @@
   93,
   "2026-11-28",
   "2.55.0"
+ ],
+ "kacheln_weg": [
+  "Kacheln-Ansicht entfernen",
+  "Umschalter Baum/Kacheln: Kacheln wieder entfernen (nur Baum, Tabelle am Desktop)",
+  false,
+  94,
+  "2026-11-28",
+  null
+ ],
+ "pl_gruppen": [
+  "Projektleiter erstellen Gruppen",
+  "Projektleiter dürfen Gruppen anlegen (Rechte in RLS, SQL nötig); Details nach Rückfrage",
+  false,
+  95,
+  "2026-11-28",
+  null
  ]
 }
