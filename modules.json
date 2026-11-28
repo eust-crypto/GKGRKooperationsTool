@@ -870,5 +870,13 @@
   110,
   "2026-11-28",
   "2.58.0"
+ ],
+ "mitglied_rechte": [
+  "Mitgliederrechte je Projekt",
+  "Ersteller legt fest, ob Mitglieder hinzufügen/löschen/ändern dürfen; vererbt sich nach unten; Ersteller einer Unteraufgabe kann für sich und darunter abweichen",
+  false,
+  111,
+  "2026-11-28",
+  null
  ]
 }
