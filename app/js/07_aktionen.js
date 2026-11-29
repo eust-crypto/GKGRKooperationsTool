@@ -38,7 +38,7 @@ async function act(a,e){
    case 'msort':S.msort=v;break;
    case 'open':openNode(id);if(a.dataset.jump){S.xm.set(a.dataset.jump+':'+id,true);S.jump=a.dataset.jump+':'+id}break;
    case 'gtog':S.gx.has(id)?S.gx.delete(id):S.gx.add(id);break;
-   case 'secjump':S.xm.set(id,true);S.jump=id;break;
+   case 'secjump':{const pid=id.slice(id.indexOf(':')+1);Object.keys(XOP).forEach(k=>{if(k!==id&&k.endsWith(':'+pid))S.xm.set(k,false)})}S.xm.set(id,true);S.jump=id;break;
    case 'secshow':S.xshow.add(id);if(MOD_ON('leerweg')&&id.startsWith('rsvp:'))S.gx.add('tog:nq:'+id.slice(5));S.xm.set(id,true);S.jump=id;break;
    case 'xtog':{if(id in XOP)S.xm.set(id,!XOP[id]);else{const kk='tog:'+id;S.gx.has(kk)?S.gx.delete(kk):S.gx.add(kk)}break}
    case 'rsvp':{const q=RQS.find(z=>z.id===id);if(!q)return;const mine=RSVPS.find(r=>r.query_id===id&&r.user_id===S.user);
