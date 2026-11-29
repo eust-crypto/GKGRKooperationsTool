@@ -958,5 +958,13 @@
   121,
   "2026-11-29",
   "2.61.0"
+ ],
+ "pickertasten": [
+  "Dienst: Datum/Zeit als Symboltasten",
+  "Neuer Dienst: Datum, Beginn und Ende als Symboltasten (Kalender; Uhr mit Pfeil rechts = Beginn; Uhr mit Pfeil links = Ende), die den Datums-/Zeitwähler öffnen; alle in einer Zeile über dem Dienstnamen",
+  false,
+  122,
+  "2026-11-29",
+  null
  ]
 }
