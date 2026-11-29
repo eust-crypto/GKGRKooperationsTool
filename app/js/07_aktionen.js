@@ -16,6 +16,7 @@ async function loadAud(q){
 }
 async function act(a,e){
   const id=a.dataset.id,v=a.dataset.v;
+  if(a.dataset.tip&&MOD_ON('symbole'))toast(a.dataset.tip);
   if(a.closest('.tbmenu'))S.tbm=null;
   if(a.dataset.edk){if(!S.ed)S.ed=new Set();S.ed.has(a.dataset.edk)?S.ed.delete(a.dataset.edk):S.ed.add(a.dataset.edk)}
   if(RO_ACTS.has(a.dataset.act)&&id&&node(id)&&roFor(id)){toast(roMsg());return}

@@ -22,7 +22,7 @@ function dbSec(){
 function msorted(){const l=[...USERS],t=u=>u.last_active?new Date(u.last_active).getTime():0;if(S.msort==='desc')l.sort((a,b)=>t(b)-t(a));else if(S.msort==='asc')l.sort((a,b)=>t(a)-t(b));return l}
 function xsec(id,key,title,badge,open,body){
   const k=key+':'+id,op=S.xm.has(k)?S.xm.get(k):open;XOP[k]=op;
-  return `<section class="card xs"><button class="grp-h"${modHead(MODKEY[key]||(key==='kids'?'kids':''))} data-act="xtog" data-id="${k}" aria-expanded="${op}"><span class="car ${op?'open':''}">${ic('caret',16)}</span><span class="gt">${title}</span>${badge?`<span class="pill${key==='shift'||key==='kids'?' plain':''}">${badge}</span>`:''}</button>${op?`<div class="xb">${body}</div>`:''}</section>`;
+  return `<section class="card xs"><button class="grp-h"${modHead(MODKEY[key]||(key==='kids'?'kids':''))} data-act="xtog" data-id="${k}" aria-expanded="${op}"><span class="car ${op?'open':''}">${ic('caret',16)}</span>${MOD_ON('symbole')&&SECIC[key]?`<span class="secic mneu">${ic(SECIC[key],18)}</span>`:''}<span class="gt">${title}</span>${badge?`<span class="pill${key==='shift'||key==='kids'?' plain':''}">${badge}</span>`:''}</button>${op?`<div class="xb">${body}</div>`:''}</section>`;
 }
 const RQSER=/^(.*) · (?:Mo|Di|Mi|Do|Fr|Sa|So)\., \d\d\.\d\d\.(?:\d{4})?$/;
 function rsvpBody(id,x){
@@ -98,7 +98,7 @@ function modBar(id,x,det,ro){
   const isRoot=!x.parent,acc=isRoot?accessHTML(id,x,true):'';
   if(x.arch&&!acc&&!det)return '';
   const mods=x.arch?'':`<div class="field"><span class="lbl">Module dieses Eintrags</span><div class="chips">${MODS.filter(m=>m[0]!=='feedback'||isRoot).map(m=>{const on=x.mods.has(m[0]),n=on?modCount(id,m[0]):0,c=MC[m[0]];
-    return `<button class="modtg" data-act="modbtn" data-id="${id}" data-m="${m[0]}" aria-pressed="${on}" ${on?`style="background:${c[0]};color:${c[1]};border-color:${c[2]}"`:''} ${n?'title="Enthält Einträge, nicht abschaltbar"':''}>${n?ic('lock',14):''}${m[1]}</button>`}).join('')}</div><span class="hint">Module mit Einträgen bleiben eingeschaltet. Abgeschaltete Module sind für alle ausgeblendet.</span></div>`;
+    return `<button class="modtg${MOD_ON('symbole')?' mneu':''}" data-act="modbtn" data-id="${id}" data-m="${m[0]}" aria-pressed="${on}" data-tip="${esc(m[1])}: ${on?'aus':'ein'}" title="${esc(m[1])}" ${on?`style="background:${c[0]};color:${c[1]};border-color:${c[2]}"`:''} ${n?'title="Enthält Einträge, nicht abschaltbar"':''}>${n?ic('lock',14):''}${MOD_ON('symbole')&&SECIC[m[0]]?`${ic(SECIC[m[0]],20)}<span class="sr">${m[1]}</span>`:m[1]}</button>`}).join('')}</div><span class="hint">Module mit Einträgen bleiben eingeschaltet. Abgeschaltete Module sind für alle ausgeblendet.</span></div>`;
   const mvF=MOD_ON('move')&&!isRoot&&!x.arch&&!NOEXT?moveHTML(id,x):'';
   const nq=isRoot&&isLead(x)?JREQ.filter(r=>r.project_id===id&&r.status==='offen'&&uid(r.user_id)).length:0;
   return `<section class="card"><h2 style="margin:0 0 8px;font-size:18px">${isRoot?'Details, Module, Zugriff und Sichtbarkeit':'Details und Module'}${nq?` <span class="pill rot">${nq} ${nq===1?'Anfrage':'Anfragen'}</span>`:''}</h2><div class="stack" style="gap:14px"><fieldset class="ro" ${ro?'disabled':''}><div class="stack" style="gap:14px">${det||''}</div></fieldset>${mods}${mvF}${fbEditor(id,x)}${acc}</div></section>`;
@@ -109,7 +109,7 @@ function extrasHTML(id){
   const l=RSVPS.filter(r=>r.project_id===id),ja=l.filter(r=>r.answer==='ja').length,nq=RQS.filter(r=>r.project_id===id).length;
   const sh=SHIFTS.filter(s=>s.project_id===id),fill=sh.reduce((a,s)=>a+SIGNUPS.filter(z=>z.shift_id===s.id).length,0),tot=sh.reduce((a,s)=>a+s.slots,0);
   const ck=CHECKS.filter(c=>c.project_id===id),nl=CKL.filter(c=>c.project_id===id).length,pl=POLLS.filter(q=>q.project_id===id).length;
-  return (x.mods.has('rsvp')?xsec(id,'rsvp','Zu- und Absagen',nq>1?`${nq} Abfragen`:`${ja} ja`,true,rsvpBody(id,x)):'')
+  return (x.mods.has('rsvp')?xsec(id,'rsvp',RSN(),nq>1?`${nq} Abfragen`:`${ja} ja`,true,rsvpBody(id,x)):'')
    +(x.mods.has('shifts')?xsec(id,'shift','Schichtplan',sh.length?`${fill}/${tot}`:'',sh.length>0,shiftBody(id)):'')
    +(x.mods.has('checks')?xsec(id,'check','Checklisten',nl>1?`${nl} Listen · ${ck.filter(c=>c.done).length}/${ck.length}`:ck.length?`${ck.filter(c=>c.done).length}/${ck.length}`:'',nl>0,checkBody(id)):'')
    +(x.mods.has('polls')?xsec(id,'poll','Umfragen',pl||'',pl>0,pollBody(id)):'')
@@ -187,8 +187,8 @@ function detail(id){
   const tbBottom=EIN?'':!MOD_ON('symbole_stift')?`<div class="addrow icons">${T}</div>`:`<div class="addrow icons tbright"><button class="rbtn${opM?' on':''}" data-act="tbmenu" data-id="${id}" title="Bearbeiten" aria-label="Bearbeiten" aria-expanded="${opM}">${ic('pencil',22)}</button></div>${opM?`<div class="tbmenu" role="menu">${T}</div>`:''}`;
   const SECS=projSecs(id,x,rt0,ro,k,d),edit=!isGuest()&&!ro&&!rt0.arch;
   const shown=SECS.filter(s=>!LEER||s.n||s.always||S.xshow.has(s.k+':'+id)),hid=LEER&&edit?SECS.filter(s=>!shown.includes(s)&&s.add):[];
-  const jumpH=SPR&&shown.length>1?`<nav class="jbar mneu" aria-label="Abschnitte">${shown.map(s=>`<button data-act="secjump" data-id="${s.k}:${id}">${esc(s.j)}${s.n?`<b>${s.jb||s.n}</b>`:''}</button>`).join('')}</nav>`:'';
-  const addH=hid.length?`<div class="secadd mneu"><span class="hint">Hinzufügen:</span>${hid.map(s=>s.k==='kids'?`<button class="btn sm" data-act="newproj" data-id="${id}">${ic('plus',14)}${esc(s.add)}</button>`:`<button class="btn sm" data-act="secshow" data-id="${s.k}:${id}">${ic('plus',14)}${esc(s.add)}</button>`).join('')}</div>`:'';
+  const jumpH=SPR&&shown.length>1?`<nav class="jbar mneu" aria-label="Abschnitte">${shown.map(s=>{const I=MOD_ON('symbole')&&SECIC[s.k];return `<button data-act="secjump" data-id="${s.k}:${id}"${I?` data-tip="${esc(s.j)}" title="${esc(s.j)}" aria-label="${esc(s.j)}"`:''}>${I?ic(SECIC[s.k],18):esc(s.j)}${s.n?`<b>${s.jb||s.n}</b>`:''}</button>`}).join('')}</nav>`:'';
+  const addH=hid.length?`<div class="secadd mneu"><span class="hint">Hinzufügen:</span>${hid.map(s=>{const I=MOD_ON('symbole')&&SECIC[s.k],L=I?ic(SECIC[s.k],18):esc(s.add),T=I?` data-tip="${esc(s.add)} hinzufügen" title="${esc(s.add)} hinzufügen" aria-label="${esc(s.add)} hinzufügen"`:'';return s.k==='kids'?`<button class="btn sm" data-act="newproj" data-id="${id}"${T}>${ic('plus',14)}${L}</button>`:`<button class="btn sm" data-act="secshow" data-id="${s.k}:${id}"${T}>${ic('plus',14)}${L}</button>`}).join('')}</div>`:'';
   return `<div class="stack">
   ${KOPF?'':`<button class="btn sm back" data-act="back" style="align-self:flex-start">${ic('back',16)}Zurück</button>`}${banner}
   <section class="card dhead${KOPF?' dk':''}">
@@ -223,7 +223,7 @@ function projSecs(id,x,rt0,ro,k,d){
   const sh=SHIFTS.filter(s=>s.project_id===id),fill=sh.reduce((a,s)=>a+SIGNUPS.filter(z=>z.shift_id===s.id).length,0),tot=sh.reduce((a,s)=>a+s.slots,0);
   const ck=CHECKS.filter(c=>c.project_id===id),nl=CKL.filter(c=>c.project_id===id).length,pl=POLLS.filter(q=>q.project_id===id).length;
   const ex=[];
-  if(x.mods.has('rsvp'))ex.push({k:'rsvp',j:'Zu-/Absagen',n:nq,add:'Zu-/Absage',html:w(xsec(id,'rsvp','Zu- und Absagen',nq>1?`${nq} Abfragen`:`${ja} ja`,true,rsvpBody(id,x)))});
+  if(x.mods.has('rsvp'))ex.push({k:'rsvp',j:MOD_ON('symbole')?'Anwesenheit':'Zu-/Absagen',n:nq,add:MOD_ON('symbole')?'Anwesenheit':'Zu-/Absage',html:w(xsec(id,'rsvp',RSN(),nq>1?`${nq} Abfragen`:`${ja} ja`,true,rsvpBody(id,x)))});
   if(x.mods.has('shifts'))ex.push({k:'shift',j:'Dienste',n:sh.length,jb:sh.length?`${fill}/${tot}`:'',add:'Dienst',html:w(xsec(id,'shift','Schichtplan',sh.length?`${fill}/${tot}`:'',sh.length>0,shiftBody(id)))});
   const exPoll=x.mods.has('polls')?{k:'poll',j:'Umfragen',n:pl,add:'Umfrage',html:w(xsec(id,'poll','Umfragen',pl||'',pl>0,pollBody(id)))}:null;
   const exChk=x.mods.has('checks')?{k:'check',j:'Checklisten',n:ck.length||nl,add:'Checkliste',html:w(xsec(id,'check','Checklisten',nl>1?`${nl} Listen · ${ck.filter(c=>c.done).length}/${ck.length}`:ck.length?`${ck.filter(c=>c.done).length}/${ck.length}`:'',nl>0,checkBody(id)))}:null;
@@ -307,7 +307,7 @@ function pushSet(){
 }
 const sDate=q=>q&&q.datum?new Date(q.datum+'T12:00').toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'}):'';
 const sWhen=q=>[sDate(q),q&&q.zeit?String(q.zeit).replace(/ Uhr$/,''):''].filter(Boolean).join(' · ');
-const TYORD=['Schicht','Umfrage','Checkliste','Zu-/Absage'],TYN={'Schicht':'Schichten','Umfrage':'Umfragen','Checkliste':'Checklisten','Zu-/Absage':'Zu- und Absagen','Folgen':'Folgen'};
+const TYORD=['Schicht','Umfrage','Checkliste','Zu-/Absage'],TYN={'Schicht':'Schichten','Umfrage':'Umfragen','Checkliste':'Checklisten','Zu-/Absage':RSN(),'Folgen':'Folgen'};
 const tIc=(k,z=18)=>k==='Schicht'?ic('clock',z):k==='Umfrage'?ic('list',z):k==='Checkliste'?ic('checks',z):k==='Folgen'?ic('bell',z):ic('users',z);
 function notesSec(){
   const l=NOTES.filter(x=>x.to===S.user);if(!l.length)return '';

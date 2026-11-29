@@ -942,5 +942,13 @@
   119,
   "2026-11-29",
   null
+ ],
+ "symbole": [
+  "Symbole statt Text, Anwesenheit",
+  "Einheitliche Symbole für alle Abschnitte (auch Chat, Notizen): Abschnittsköpfe mit Symbol vorn, Sprungleiste/Hinzufügen/Modul-Schalter nur Symbol, Tippen blendet die Beschreibung ein; „Zu- und Absagen“ heißt „Anwesenheit“",
+  false,
+  120,
+  "2026-11-29",
+  null
  ]
 }

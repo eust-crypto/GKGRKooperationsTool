@@ -122,3 +122,4 @@
 | M117 | Sprungleiste im Projekt | 2026-11-29 | offen | Chips oben im Projekt (Dienste 3/5, Umfragen 1, Chat 1), Tipp springt zum Abschnitt |
 | M118 | Ein Ort für Projekteinstellungen | 2026-11-29 | offen | Zahnrad und Stift-Menü (M96) zu einem Knopf zusammenlegen |
 | M119 | Feste Reihenfolge der Abschnitte | 2026-11-29 | offen | Erst Mitmach-Abschnitte (Dienste, Zu-/Absagen, Umfragen), dann Chat, zuletzt Notizen und Unteraufgaben |
+| M120 | Symbole statt Text, Anwesenheit | 2026-11-29 | offen | Einheitliche Symbole für alle Abschnitte (auch Chat, Notizen): Abschnittsköpfe mit Symbol vorn, Sprungleiste/Hinzufügen/Modul-Schalter nur Symbol, Tippen blendet die Beschreibung ein; „Zu- und Absagen“ heißt „Anwesenheit“ |

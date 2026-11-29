@@ -955,3 +955,8 @@ html,body{max-width:100%;overflow-x:hidden}
 .secadd{padding:0}
 /*M114c Handy: weniger Rand*/
 @media (max-width:999px){#main{padding-left:8px!important;padding-right:8px!important}.page{padding-left:4px!important;padding-right:4px!important}}
+/*M120 Symbole*/
+.secic{flex:none;display:inline-flex;align-items:center;padding:3px;margin-right:-2px;opacity:.9}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.modtg svg{flex:none}
+.jbar button{min-width:44px;justify-content:center}
