@@ -20,6 +20,8 @@ async function act(a,e){
   if(a.closest('.tbmenu'))S.tbm=null;
   if(a.dataset.edk){if(!S.ed)S.ed=new Set();S.ed.has(a.dataset.edk)?S.ed.delete(a.dataset.edk):S.ed.add(a.dataset.edk)}
   if(RO_ACTS.has(a.dataset.act)&&id&&node(id)&&roFor(id)){toast(roMsg());return}
+  if(MOD_ON('mitglied_rechte')){const g=rightsGate(a);if(g){toast(g);return}
+    if(S.rdraft&&Object.keys(S.rdraft).length&&['sel','nav','back','open','modpanel','note','mcnav','day','mday'].includes(a.dataset.act)&&!(a.dataset.act==='modpanel'&&S.modp!==id))await rightsLeave()}
   if((a.dataset.act==='cycle'||a.dataset.act==='status')&&id&&node(id)&&!canStatus(node(id))){toast('Den Status ändern nur die Verantwortlichen dieses Eintrags und die Leitung.');return}
   switch(a.dataset.act){
    case 'share':await doShare(id);return;
@@ -267,6 +269,10 @@ async function act(a,e){
    case 'auth':S.auth=v;if(v==='register'&&!REGG.length){try{const r=await sb.rpc('registration_groups');if(!r.error&&Array.isArray(r.data))REGG=r.data}catch(e){}}break;
    case 'logout':await sb.auth.signOut();await sb.removeAllChannels();NODES=[];NOTES=[];PROFILES=[];USERS=[];Object.keys(MSGS).forEach(k=>delete MSGS[k]);S.user=null;S.sel=null;S.view='home';S.auth='login';break;
    case 'recheck':S.auth='loading';render();await enter();return;
+   case 'rset':{if(!S.rdraft)S.rdraft={};const d=S.rdraft[id]||(S.rdraft[id]={}),x=node(id),cur=(x&&x.mr)||{},k=a.dataset.k,nv=v===''?null:v==='true';d[k]=nv;
+     if(Object.keys(d).every(q=>(d[q]===null?!(q in cur):cur[q]===d[q])))delete S.rdraft[id];break}
+   case 'rsave':await rightsSave(id);break;
+   case 'rdrop':delete S.rdraft[id];break;
    case 'modpanel':S.modp=S.modp===id?null:id;break;
    case 'modbtn':{const x=node(id),m=a.dataset.m,set=new Set(x.mods);
      let on=false;
@@ -327,6 +333,7 @@ document.addEventListener('click',e=>{const mi=e.target.closest('[data-mic]');if
 document.addEventListener('change',async e=>{
   const t=e.target,k=t.dataset.chg;if(!k)return;
   try{
+    if(MOD_ON('mitglied_rechte')&&RCHG[k]&&t.dataset.id&&node(t.dataset.id)&&!mayR(t.dataset.id,RCHG[k])){toast(rMsg(RCHG[k]));await sync();render();return}
     if(['due','start','off','notes','addowner','addlead','addmem','modtog'].includes(k)&&t.dataset.id&&node(t.dataset.id)&&roFor(t.dataset.id)){toast(roMsg());await sync();render();return}
     if(k==='due'||k==='start'){
       const x=node(t.dataset.id);let s=x.start,d=x.due;
