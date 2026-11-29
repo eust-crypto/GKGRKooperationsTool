@@ -961,7 +961,7 @@
  ],
  "pickertasten": [
   "Dienst: Datum/Zeit als Symboltasten",
-  "Neuer Dienst: Datum, Beginn und Ende als Symboltasten (Kalender; Uhr mit Pfeil rechts = Beginn; Uhr mit Pfeil links = Ende), die den Datums-/Zeitwähler öffnen; alle in einer Zeile über dem Dienstnamen",
+  "Neuer Dienst: Datum, Beginn und Ende als Symboltasten (Kalender; Uhr mit Pfeil rechts = Beginn; Uhr mit Pfeil links = Ende), die den Datums-/Zeitwähler öffnen; alle in einer Zeile über dem Dienstnamen; alle übrigen Datums- und Zeitfelder der App ebenfalls als Symboltasten (Pfeil rechts = Beginn/von, Pfeil links = Ende/bis), gleiche Breite",
   false,
   122,
   "2026-11-29",
