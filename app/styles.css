@@ -933,3 +933,39 @@ html,body{max-width:100%;overflow-x:hidden}
 .rights .rrow .grow{flex:1 1 160px;min-width:0}
 .rights .rrow .t{font-weight:600}
 .rights .seg button{white-space:nowrap}
+/*M112 Tableiste beschriftet*/
+#tabs button:has(.tlall){flex-direction:column;gap:2px;padding:6px 2px;font-size:11.5px;line-height:1.1}
+#tabs button .tl.tlall{display:block;font-weight:600;white-space:nowrap}
+/*M113 Baum-Knopf auf dem Handy weg*/
+@media (max-width:999px){.seg.nobaum{display:none}}
+/*M114 Projektkopf straffer*/
+.crumbs.ck{align-items:center}
+.ckback{flex:none;display:grid;place-items:center;width:32px;height:32px;margin:-4px 2px -4px -6px;border:0;border-radius:50%;background:var(--grund);color:var(--blau);cursor:pointer}
+.stline{margin-top:8px}
+.stline .seg button{min-height:32px;padding:4px 12px;font-size:14px}
+/*M117 Sprungleiste*/
+.jbar{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none}
+.jbar::-webkit-scrollbar{display:none}
+.jbar button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 12px;border:1px solid var(--linie);border-radius:17px;background:var(--karte);color:var(--text);font:600 14px var(--body);cursor:pointer}
+.jbar button b{font-size:12px;color:var(--blau)}
+/*M115 Leere Abschnitte: Hinzufügen*/
+.secadd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 2px}
+/*M118 Menü im Kopf*/
+.dhead .tbmenu{margin:8px 0 0 auto}
+.gearbtn.on{background:var(--blau-hell);color:var(--blau)}
+/*M114b Pfad ohne Versatz, einheitliche Breite*/
+.dhead .crumbs.ck{flex-wrap:nowrap;align-items:flex-start;padding-right:48px}
+.crumbs.ck .ckt{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;flex:1;min-width:0;padding-top:6px}
+.crumbs.ck .ckback{margin:0 6px 0 -4px}
+.jbar{padding:0;margin:0}
+.secadd{padding:0}
+/*M114c Handy: weniger Rand*/
+@media (max-width:999px){#main{padding-left:8px!important;padding-right:8px!important}.page{padding-left:4px!important;padding-right:4px!important}}
+/*M120 Symbole*/
+.secic{flex:none;display:inline-flex;align-items:center;padding:3px;margin-right:-2px;opacity:.9}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.modtg svg{flex:none}
+.jbar button{min-width:44px;justify-content:center}
+.npsrch{margin:4px 0 6px}
+/*M113b Neues Projekt in der Kopfzeile rechts*/
+@media (max-width:999px){.page-head.ovhead{flex-wrap:nowrap!important;align-items:center}.ovhead>div:first-child{flex:1 1 auto}.ovhead .ovtools{flex:0 0 auto;justify-content:flex-end}}

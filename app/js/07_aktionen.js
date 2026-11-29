@@ -16,6 +16,7 @@ async function loadAud(q){
 }
 async function act(a,e){
   const id=a.dataset.id,v=a.dataset.v;
+  if(a.dataset.tip&&MOD_ON('symbole'))toast(a.dataset.tip);
   if(a.closest('.tbmenu'))S.tbm=null;
   if(a.dataset.edk){if(!S.ed)S.ed=new Set();S.ed.has(a.dataset.edk)?S.ed.delete(a.dataset.edk):S.ed.add(a.dataset.edk)}
   if(RO_ACTS.has(a.dataset.act)&&id&&node(id)&&roFor(id)){toast(roMsg());return}
@@ -40,6 +41,8 @@ async function act(a,e){
    case 'msort':S.msort=v;break;
    case 'open':openNode(id);if(a.dataset.jump){S.xm.set(a.dataset.jump+':'+id,true);S.jump=a.dataset.jump+':'+id}break;
    case 'gtog':S.gx.has(id)?S.gx.delete(id):S.gx.add(id);break;
+   case 'secjump':{const pid=id.slice(id.indexOf(':')+1);Object.keys(XOP).forEach(k=>{if(k!==id&&k.endsWith(':'+pid))S.xm.set(k,false)})}S.xm.set(id,true);S.jump=id;break;
+   case 'secshow':S.xshow.add(id);if(MOD_ON('leerweg')&&id.startsWith('rsvp:'))S.gx.add('tog:nq:'+id.slice(5));S.xm.set(id,true);S.jump=id;break;
    case 'xtog':{if(id in XOP)S.xm.set(id,!XOP[id]);else{const kk='tog:'+id;S.gx.has(kk)?S.gx.delete(kk):S.gx.add(kk)}break}
    case 'rsvp':{const q=RQS.find(z=>z.id===id);if(!q)return;const mine=RSVPS.find(r=>r.query_id===id&&r.user_id===S.user);
      if(mine&&mine.answer===v)await DB.run(sb.from('rsvps').delete().eq('query_id',id).eq('user_id',S.user));
@@ -254,7 +257,7 @@ async function act(a,e){
      if(st===due)st=null;
      const offN=$('#np-offn')?$('#np-offn').value:'',off=par&&offN!==''?($('#np-offd').value==='nach'?1:-1)*Math.min(3650,Math.abs(Number(offN)||0)):null;
      if(par){st=null;due=null}
-     const sel=USERS.filter(u=>$('#np-u-'+u.id).checked).map(u=>u.id);
+     const sel=USERS.filter(u=>{const e=$('#np-u-'+u.id);return e&&e.checked}).map(u=>u.id);
      const vis=!par&&$('#np-vis')?$('#np-vis').value:null;
      let sort0=par?kids(par).reduce((m,z)=>Math.max(m,z.sort),0)+10:0,p=null;
      for(const tt of [t,...multi]){
@@ -276,7 +279,8 @@ async function act(a,e){
      if(set.has(m)){if(modCount(id,m)>0){toast(m==='rsvp'?'Es haben sich schon Personen eingetragen. Das Modul kann nicht abgeschaltet werden.':'Dieses Modul enthält schon Einträge und kann nicht abgeschaltet werden.');break}set.delete(m)}else{set.add(m);on=true}
      await DB.updateProject(id,{modules:[...set]});
      if(m==='rsvp'){
-       if(on&&!RQS.some(z=>z.project_id===id))await DB.run(sb.from('rsvp_queries').insert({project_id:id,title:'Ich mach mit',sort:1,created_by:S.user}));
+       if(on&&MOD_ON('leerweg')){S.xshow.add('rsvp:'+id);S.xm.set('rsvp:'+id,true);S.gx.add('tog:nq:'+id);S.jump='rsvp:'+id}
+       if(on&&!MOD_ON('leerweg')&&!RQS.some(z=>z.project_id===id))await DB.run(sb.from('rsvp_queries').insert({project_id:id,title:'Ich mach mit',sort:1,created_by:S.user}));
        if(!on)await DB.run(sb.from('rsvp_queries').delete().eq('project_id',id));
      }
      await sync();break}

@@ -626,3 +626,6 @@ M109 (Dienste: Zeitraum aufteilen), M110 (Unteraufgaben übernehmen den Termin d
 
 ## 2.59.0
 M111 (Mitgliederrechte je Projekt). Datenbank: supabase/44_mitglied_rechte.sql im SQL Editor ausführen (vor oder mit dem Hochladen).
+
+## 2.60.0
+M112–M120 (Bedienung: Tableiste beschriftet, Projektkopf, Stift-Menü, Sprungleiste, leere Abschnitte ausblenden, Reihenfolge, Symbole, „Anwesenheit“ statt Zu-/Absagen ohne Vorgabe-Abfrage, Zuordnen mit Suche). Kein SQL nötig.
