@@ -962,17 +962,17 @@
  "pickertasten": [
   "Dienst: Datum/Zeit als Symboltasten",
   "Neuer Dienst: Datum, Beginn und Ende als Symboltasten (Kalender; Uhr mit Pfeil rechts = Beginn; Uhr mit Pfeil links = Ende), die den Datums-/Zeitwähler öffnen; alle in einer Zeile über dem Dienstnamen; alle übrigen Datums- und Zeitfelder der App ebenfalls als Symboltasten (Pfeil rechts = Beginn/von, Pfeil links = Ende/bis), gleiche Breite",
-  false,
+  true,
   122,
   "2026-11-29",
-  null
+  "2.62.0"
  ],
  "rsvpbadge": [
   "Anwesenheit: Zahl als Kreis",
   "Ja/Vielleicht/Nein ohne Emojis; Anzahl als kleiner Kreis rechts an der Taste statt darunter",
-  false,
+  true,
   123,
   "2026-11-29",
-  null
+  "2.62.0"
  ]
 }

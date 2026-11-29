@@ -124,5 +124,5 @@
 | M119 | Feste Reihenfolge der Abschnitte | 2026-11-29 | 2.60.0 | Erst Mitmach-Abschnitte (Dienste, Zu-/Absagen, Umfragen), dann Chat, zuletzt Notizen und Unteraufgaben |
 | M120 | Symbole statt Text, Anwesenheit | 2026-11-29 | 2.60.0 | Einheitliche Symbole für alle Abschnitte (auch Chat, Notizen): Abschnittsköpfe mit Symbol vorn, Sprungleiste/Hinzufügen/Modul-Schalter nur Symbol, Tippen blendet die Beschreibung ein; „Zu- und Absagen“ heißt „Anwesenheit“ |
 | M121 | Anwahltasten größer | 2026-11-29 | 2.61.0 | Sprungleiste und Hinzufügen-Tasten 20 % größer, mehr Abstand oben und unten; Symboltasten überall in der Abschnittsfarbe |
-| M122 | Dienst: Datum/Zeit als Symboltasten | 2026-11-29 | offen | Neuer Dienst: Datum, Beginn und Ende als Symboltasten (Kalender; Uhr mit Pfeil rechts = Beginn; Uhr mit Pfeil links = Ende), die den Datums-/Zeitwähler öffnen; alle in einer Zeile über dem Dienstnamen |
-| M123 | Anwesenheit: Zahl als Kreis | 2026-11-29 | offen | Ja/Vielleicht/Nein ohne Emojis; Anzahl als kleiner Kreis rechts an der Taste statt darunter |
+| M122 | Dienst: Datum/Zeit als Symboltasten | 2026-11-29 | 2.62.0 | Neuer Dienst: Datum, Beginn und Ende als Symboltasten (Kalender; Uhr mit Pfeil rechts = Beginn; Uhr mit Pfeil links = Ende), die den Datums-/Zeitwähler öffnen; alle in einer Zeile über dem Dienstnamen |
+| M123 | Anwesenheit: Zahl als Kreis | 2026-11-29 | 2.62.0 | Ja/Vielleicht/Nein ohne Emojis; Anzahl als kleiner Kreis rechts an der Taste statt darunter |
