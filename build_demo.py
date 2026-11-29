@@ -17,7 +17,7 @@ sw='''<style>#demobar{position:fixed;bottom:8px;left:8px;z-index:9999;background
 <script>(function(){var s=document.getElementById('demorole');window.__DEMO.users.forEach(function(u){var o=document.createElement('option');o.value=u[1];o.textContent=u[0]+' ('+u[2].split(' ')[0]+')';if(u[1]===window.__DEMO.start)o.selected=true;s.appendChild(o)});
 s.onchange=function(){window.__U=s.value;S.sel=null;S.view='today';S.hk=undefined;S.modal=null;enter()}})();</script>'''
 import sys
-NEU='<style>/*Demo: Neues hellblau*/.mneu{background:#cfe8ff!important;box-shadow:0 0 0 2px #7cc0ff!important;border-radius:10px;color:#123}.tl.mneu{padding:0 4px;border-radius:6px}</style>' if '--neu' in sys.argv else ''
+NEU='<style>/*Demo: Neues hellblau*/.mneu{background:#cfe8ff!important;box-shadow:inset 0 0 0 1.5px #7cc0ff!important;border-radius:10px;color:#123}.tl.mneu{padding:0 4px;border-radius:6px}</style>' if '--neu' in sys.argv else ''
 app=app.replace('</body>',sw+NEU+'</body>')
 os.makedirs(O,exist_ok=True)
 open(O+'/index.html','w',encoding='utf-8').write(app)

@@ -947,3 +947,11 @@ html,body{max-width:100%;overflow-x:hidden}
 /*M118 Menü im Kopf*/
 .dhead .tbmenu{margin:8px 0 0 auto}
 .gearbtn.on{background:var(--blau-hell);color:var(--blau)}
+/*M114b Pfad ohne Versatz, einheitliche Breite*/
+.dhead .crumbs.ck{flex-wrap:nowrap;align-items:flex-start;padding-right:48px}
+.crumbs.ck .ckt{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;flex:1;min-width:0;padding-top:6px}
+.crumbs.ck .ckback{margin:0 6px 0 -4px}
+.jbar{padding:0;margin:0}
+.secadd{padding:0}
+/*M114c Handy: weniger Rand*/
+@media (max-width:999px){#main{padding-left:8px!important;padding-right:8px!important}.page{padding-left:4px!important;padding-right:4px!important}}
