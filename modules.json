@@ -873,10 +873,10 @@
  ],
  "mitglied_rechte": [
   "Mitgliederrechte je Projekt",
-  "Ersteller legt fest, ob Mitglieder hinzufügen/löschen/ändern dürfen; vererbt sich nach unten; Ersteller einer Unteraufgabe kann für sich und darunter abweichen",
-  false,
+  "Ersteller legt im Zahnrad fest, ob Mitglieder hinzufügen, löschen und ändern dürfen (drei Schalter); vererbt sich nach unten; Ersteller einer Unteraufgabe kann für sich und darunter abweichen; Änderungen erst mit Übernehmen oder Nachfrage beim Verlassen; Durchsetzung per Trigger (SQL 44)",
+  true,
   111,
   "2026-11-28",
-  null
+  "2.59.0"
  ]
 }
