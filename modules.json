@@ -990,5 +990,13 @@
   125,
   "2026-11-29",
   "2.63.0"
+ ],
+ "sprungoben": [
+  "Sprungleiste: Gewähltes direkt darunter",
+  "Der über die Sprungleiste gewählte Abschnitt steht immer direkt unter der Leiste (Details nach Rückfrage)",
+  false,
+  126,
+  "2026-11-29",
+  null
  ]
 }
