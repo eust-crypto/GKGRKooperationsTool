@@ -71,7 +71,7 @@
 | M66 | Mitglieder: letzte Aktivität | 2026-11-26 | 2.49.0 | Letzte Aktivität je Mitglied protokollieren und anzeigen; Mitgliederliste auf-/absteigend danach sortierbar (braucht neue DB-Spalte) |
 | M67 | Admin: Speicherbelegung der Datenbank | 2026-11-26 | 2.49.0 | Im Admin-Bereich Speicherbelegung der Datenbank anzeigen (Größe gesamt und je Tabelle, ggf. Anteil am Limit) |
 | M68 | Mitglieder: Tasten vereinheitlichen | 2026-11-26 | 2.49.0 | Rollen-Auswahl, Details, Vorschau, Sperren, Löschen in gleicher Höhe, Form und Stil (einheitliche Tastenzeile) |
-| M69 | Projekt in Code exportieren, GitHub-Anbindung | 2026-11-26 | offen | App-Quellcode als GitHub-Repository bereitstellen (wie RSC-App), damit in Claude Code weiterentwickelt werden kann |
+| M69 | Projekt in Code exportieren, GitHub-Anbindung | 2026-11-26 | Repo 2026-11-28 | App-Quellcode als GitHub-Repository bereitstellen (wie RSC-App), damit in Claude Code weiterentwickelt werden kann |
 | M70 | Meins: Einträge schmaler | 2026-11-26 | 2.50.0 | Meins ist breiter als der Handybildschirm (Karten, Überschriften, Titel rechts abgeschnitten): Seite auf Bildschirmbreite begrenzen, Titel umbrechen |
 | M71 | Aktuelles: Sprung genau zur Abfrage | 2026-11-26 | 2.50.0 | Klick auf Eintrag unter Aktuelles scrollt exakt zur jeweiligen Abfrage (Zu-/Absage, Umfrage, Schicht, Checkliste), landet nicht oben im Projekt |
 | M72 | Leere Listen: kurz „Nichts zu tun“ | 2026-11-26 | 2.50.0 | Leere-Zustände unter Meins (offene Projekte, Beteiligung) statt langer Erklärtexte nur kurz: „Nichts zu tun“ |

@@ -538,10 +538,10 @@
  "github_export": [
   "Projekt in Code exportieren, GitHub-Anbindung",
   "App-Quellcode als GitHub-Repository bereitstellen (wie RSC-App), damit in Claude Code weiterentwickelt werden kann",
-  false,
+  true,
   69,
   "2026-11-26",
-  null
+  "Repo 2026-11-28"
  ],
  "meins_schmal": [
   "Meins: Einträge schmaler",

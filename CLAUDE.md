@@ -40,4 +40,4 @@ Deutsche Mehrbenutzer-PWA für den Karnevalsverein GKGR (Grafschafter Karnevalsg
 - Nicht auf echtem Gerät verifiziert: Zoom-Gesten, echter `db_groesse()`-Aufruf, `last_active`-Logging, einige M82-Fälle.
 
 ## Offene Module
-Siehe `docs/MODULE.md` (Spalte „offen"): M69 (dieses GitHub-Repo, damit erledigt sobald angelegt), M92 Automatische Sicherung (täglich JSON-Backup in der DB, Ringspeicher 14 Tage; Grundlage: `public.backup_all()` existiert schon, noch kein Zeitplan/Tabelle; pg_cron wird für Erinnerungen schon genutzt).
+Siehe `docs/MODULE.md` (Spalte „offen"): M92 Automatische Sicherung (täglich JSON-Backup in der DB, Ringspeicher 14 Tage; Grundlage: `public.backup_all()` existiert schon, noch kein Zeitplan/Tabelle; pg_cron wird für Erinnerungen schon genutzt).
