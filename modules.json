@@ -990,5 +990,13 @@
   125,
   "2026-11-29",
   "2.63.0"
+ ],
+ "vereinskalender": [
+  "Vereinskalender mit Zusagen",
+  "Einfacher Kalender neben den Projekten: Termine ohne Unterprojekte, Mitglieder sagen zu (Ja/Vielleicht/Nein). Optional Anbindung Google-Kalender.",
+  false,
+  126,
+  "2026-11-29",
+  null
  ]
 }
