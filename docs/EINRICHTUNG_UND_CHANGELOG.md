@@ -635,3 +635,6 @@ M121 (Symboltasten größer, in Abschnittsfarbe). Kein SQL nötig.
 
 ## 2.62.0
 M122 (Datum/Zeit als Symboltasten), M123 (Anwesenheit: Zahl als Kreis, ohne Emojis). Kein SQL nötig.
+
+## 2.63.0
+M125 (Hinweis je Anwesenheits-Abfrage und je Dienst). Datenbank: zuerst supabase/45_hinweis_abfrage_dienst.sql im SQL Editor ausführen, dann App hochladen.
