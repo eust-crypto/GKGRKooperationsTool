@@ -255,7 +255,7 @@ async function act(a,e){
      if(st===due)st=null;
      const offN=$('#np-offn')?$('#np-offn').value:'',off=par&&offN!==''?($('#np-offd').value==='nach'?1:-1)*Math.min(3650,Math.abs(Number(offN)||0)):null;
      if(par){st=null;due=null}
-     const sel=USERS.filter(u=>$('#np-u-'+u.id).checked).map(u=>u.id);
+     const sel=USERS.filter(u=>{const e=$('#np-u-'+u.id);return e&&e.checked}).map(u=>u.id);
      const vis=!par&&$('#np-vis')?$('#np-vis').value:null;
      let sort0=par?kids(par).reduce((m,z)=>Math.max(m,z.sort),0)+10:0,p=null;
      for(const tt of [t,...multi]){
