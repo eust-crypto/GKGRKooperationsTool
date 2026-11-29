@@ -982,5 +982,13 @@
   124,
   "2026-11-29",
   null
+ ],
+ "notizje": [
+  "Notiz je Teilnahme und Schicht",
+  "Je Anwesenheits-Antwort und je Schicht-Eintrag eine Notiz hinterlegen können (Details nach Rückfrage)",
+  false,
+  125,
+  "2026-11-29",
+  null
  ]
 }

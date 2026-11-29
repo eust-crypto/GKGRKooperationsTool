@@ -126,3 +126,4 @@
 | M121 | Anwahltasten größer | 2026-11-29 | 2.61.0 | Sprungleiste und Hinzufügen-Tasten 20 % größer, mehr Abstand oben und unten; Symboltasten überall in der Abschnittsfarbe |
 | M122 | Dienst: Datum/Zeit als Symboltasten | 2026-11-29 | 2.62.0 | Neuer Dienst: Datum, Beginn und Ende als Symboltasten (Kalender; Uhr mit Pfeil rechts = Beginn; Uhr mit Pfeil links = Ende), die den Datums-/Zeitwähler öffnen; alle in einer Zeile über dem Dienstnamen |
 | M123 | Anwesenheit: Zahl als Kreis | 2026-11-29 | 2.62.0 | Ja/Vielleicht/Nein ohne Emojis; Anzahl als kleiner Kreis rechts an der Taste statt darunter |
+| M125 | Notiz je Teilnahme und Schicht | 2026-11-29 | offen | Je Anwesenheits-Antwort und je Schicht-Eintrag eine Notiz hinterlegen können (Details nach Rückfrage) |
