@@ -123,4 +123,4 @@
 | M118 | Ein Ort für Projekteinstellungen | 2026-11-29 | 2.60.0 | Zahnrad und Stift-Menü (M96) zu einem Knopf zusammenlegen |
 | M119 | Feste Reihenfolge der Abschnitte | 2026-11-29 | 2.60.0 | Erst Mitmach-Abschnitte (Dienste, Zu-/Absagen, Umfragen), dann Chat, zuletzt Notizen und Unteraufgaben |
 | M120 | Symbole statt Text, Anwesenheit | 2026-11-29 | 2.60.0 | Einheitliche Symbole für alle Abschnitte (auch Chat, Notizen): Abschnittsköpfe mit Symbol vorn, Sprungleiste/Hinzufügen/Modul-Schalter nur Symbol, Tippen blendet die Beschreibung ein; „Zu- und Absagen“ heißt „Anwesenheit“ |
-| M121 | Anwahltasten größer | 2026-11-29 | offen | Sprungleiste und Hinzufügen-Tasten 20 % größer, mehr Abstand oben und unten; Symboltasten überall in der Abschnittsfarbe |
+| M121 | Anwahltasten größer | 2026-11-29 | 2.61.0 | Sprungleiste und Hinzufügen-Tasten 20 % größer, mehr Abstand oben und unten; Symboltasten überall in der Abschnittsfarbe |

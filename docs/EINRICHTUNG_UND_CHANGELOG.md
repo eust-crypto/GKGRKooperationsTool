@@ -629,3 +629,6 @@ M111 (Mitgliederrechte je Projekt). Datenbank: supabase/44_mitglied_rechte.sql i
 
 ## 2.60.0
 M112–M120 (Bedienung: Tableiste beschriftet, Projektkopf, Stift-Menü, Sprungleiste, leere Abschnitte ausblenden, Reihenfolge, Symbole, „Anwesenheit“ statt Zu-/Absagen ohne Vorgabe-Abfrage, Zuordnen mit Suche). Kein SQL nötig.
+
+## 2.61.0
+M121 (Symboltasten größer, in Abschnittsfarbe). Kein SQL nötig.
