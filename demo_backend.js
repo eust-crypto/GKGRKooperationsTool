@@ -50,13 +50,14 @@ const DATA={
  polls:[{id:'q1',project_id:'p5',question:'Welches Fass nehmen wir?',multi:false,closed:false,created_by:U.max,created_at:ts(-3)}],
  poll_options:[{id:'o1',poll_id:'q1',text:'Pils',sort:0},{id:'o2',poll_id:'q1',text:'Kölsch',sort:1},{id:'o3',poll_id:'q1',text:'Alkoholfrei',sort:2}],
  poll_votes:[{option_id:'o2',poll_id:'q1',user_id:U.petra},{option_id:'o2',poll_id:'q1',user_id:U.max}],
- termine:[{id:'t1',title:'Jahreshauptversammlung',datum:iso(6),beginn:'19:30',ende:'22:00',ort:'Vereinsheim',beschreibung:'Tagesordnung kommt per Mitteilung. Danach gemütliches Beisammensein.',umfrage:'Isst du danach mit?',multi:false,closed:false,created_by:U.vera,created_at:ts(-5)},
-  {id:'t2',title:'Stammtisch',datum:iso(1),beginn:'20:00',ende:null,ort:'Gaststätte Zur Post',beschreibung:null,umfrage:null,multi:false,closed:false,created_by:U.petra,created_at:ts(-4)},
-  {id:'t3',title:'Ordensfest der Garde',datum:iso(13),beginn:'18:00',ende:'23:00',ort:'Bürgerhaus',beschreibung:'Weiße Handschuhe mitbringen.',umfrage:'Wer hilft beim Aufbau?',multi:true,closed:false,created_by:U.petra,created_at:ts(-3)},
-  {id:'t4',title:'Helau-Frühschoppen',datum:iso(22),beginn:'11:00',ende:'14:00',ort:'Marktplatz',beschreibung:null,umfrage:null,multi:false,closed:false,created_by:U.bernd,created_at:ts(-2)}],
+ termine:[{id:'t1',title:'Jahreshauptversammlung',datum:iso(6),beginn:'19:30',ende:'22:00',ort:'Vereinsheim',beschreibung:'Tagesordnung kommt per Mitteilung. Danach gemütliches Beisammensein.',created_by:U.vera,created_at:ts(-5)},
+  {id:'t2',title:'Stammtisch',datum:iso(1),beginn:'20:00',ende:null,ort:'Gaststätte Zur Post',beschreibung:null,created_by:U.petra,created_at:ts(-4)},
+  {id:'t3',title:'Ordensfest der Garde',datum:iso(13),beginn:'18:00',ende:'23:00',ort:'Bürgerhaus',beschreibung:'Weiße Handschuhe mitbringen.',created_by:U.petra,created_at:ts(-3)},
+  {id:'t4',title:'Helau-Frühschoppen',datum:iso(22),beginn:'11:00',ende:'14:00',ort:'Marktplatz',beschreibung:null,created_by:U.bernd,created_at:ts(-2)}],
  termin_groups:[{termin_id:'t3',group_id:'g1'}],
- termin_options:[{id:'to1',termin_id:'t1',text:'Ja',sort:0},{id:'to2',termin_id:'t1',text:'Nein',sort:1},{id:'to3',termin_id:'t3',text:'Freitag',sort:0},{id:'to4',termin_id:'t3',text:'Samstag früh',sort:1}],
- termin_votes:[{option_id:'to1',termin_id:'t1',user_id:U.petra},{option_id:'to1',termin_id:'t1',user_id:U.vera},{option_id:'to2',termin_id:'t1',user_id:U.max}],
+ termin_polls:[{id:'tp1',termin_id:'t1',question:'Isst du danach mit?',multi:false,closed:false,sort:0,created_by:U.vera,created_at:ts(-5)},{id:'tp2',termin_id:'t1',question:'Brauchst du eine Mitfahrgelegenheit?',multi:false,closed:false,sort:1,created_by:U.vera,created_at:ts(-5)},{id:'tp3',termin_id:'t3',question:'Wer hilft beim Aufbau?',multi:true,closed:false,sort:0,created_by:U.petra,created_at:ts(-3)}],
+ termin_options:[{id:'to1',poll_id:'tp1',termin_id:'t1',text:'Ja',sort:0},{id:'to2',poll_id:'tp1',termin_id:'t1',text:'Nein',sort:1},{id:'to5',poll_id:'tp2',termin_id:'t1',text:'Ja, bitte',sort:0},{id:'to6',poll_id:'tp2',termin_id:'t1',text:'Nein',sort:1},{id:'to7',poll_id:'tp2',termin_id:'t1',text:'Ich kann jemanden mitnehmen',sort:2},{id:'to3',poll_id:'tp3',termin_id:'t3',text:'Freitag',sort:0},{id:'to4',poll_id:'tp3',termin_id:'t3',text:'Samstag früh',sort:1}],
+ termin_votes:[{option_id:'to1',poll_id:'tp1',termin_id:'t1',user_id:U.petra},{option_id:'to1',poll_id:'tp1',termin_id:'t1',user_id:U.vera},{option_id:'to2',poll_id:'tp1',termin_id:'t1',user_id:U.max},{option_id:'to7',poll_id:'tp2',termin_id:'t1',user_id:U.vera}],
  messages:[{id:'m1',project_id:'p1',user_id:U.petra,body:'Willkommen zur Session! Hier koordinieren wir alles.',created_at:ts(-2,10)},{id:'m2',project_id:'p2',user_id:U.anna,body:'Ich bin ab 8 Uhr da.',created_at:ts(-1,18)},{id:'m3',project_id:'p5',user_id:U.max,body:'Die Fässer kommen am Freitag.',created_at:ts(-1,12)}],
  notifications:[],audit_log:[],project_notes:[{id:'n1',project_id:'p2',user_id:U.anna,body:'Bäckerei bestellt bis Donnerstag, Tel. 0123 456',created_at:ts(-2)},{id:'n2',project_id:'p2',user_id:U.max,body:'Kaffeemaschine steht im Keller.',created_at:ts(-1)}]};
 DATA.profiles.filter(p=>p.role!=='gast'&&p.status==='active').forEach(p=>DATA.group_members.push({group_id:'g0',user_id:p.id}));
@@ -86,7 +87,7 @@ function visible(table,r){
  if(table==='shift_signups'||table==='shift_nos'){const s=DATA.shifts.find(x=>x.id===r.shift_id);return s&&vis(s.project_id)}
  if(table==='poll_options'||table==='poll_votes'){const q=DATA.polls.find(x=>x.id===(r.poll_id));return q&&vis(q.project_id)}
  if(table==='termine')return tmVis(r);
- if(table==='termin_groups'||table==='termin_options'||table==='termin_votes'){const t=DATA.termine.find(x=>x.id===r.termin_id);return t&&tmVis(t)}
+ if(table==='termin_groups'||table==='termin_polls'||table==='termin_options'||table==='termin_votes'){const t=DATA.termine.find(x=>x.id===r.termin_id);return t&&tmVis(t)}
  if(table==='notifications'||table==='free_hidden'||table==='push_prefs')return r.user_id===cur();
  if(table==='group_requests')return r.user_id===cur()||me().role==='admin';
  return true}
@@ -98,7 +99,7 @@ function B(table){DATA[table]=DATA[table]||[];const f=[];const b={_op:'select',_
  const m=r=>f.every(g=>g(r));
  const defaults=(r)=>{const id=r.id||('x'+(++N)+'-'+Math.random().toString(36).slice(2,6));const base={id,created_at:new Date().toISOString(),...(['shifts','polls','rsvp_queries','checklists','project_notes'].includes(table)?{created_by:cur()}:{})};
   if(table==='projects'){Object.assign(base,{description:'',notes:'',status:'offen',wish:'',created_by:cur(),sort:0,visibility:'offen',archived_at:null,deleted_at:null,modules:[],start_date:null,due_date:null})}
-  if(table==='messages')base.user_id=cur();if(table==='termine'){base.created_by=cur();base.closed=false;base.multi=false;base.umfrage=null}if(table==='polls'){base.created_by=cur();base.closed=false;base.multi=false}
+  if(table==='messages')base.user_id=cur();if(table==='termine')base.created_by=cur();if(table==='termin_polls'){base.created_by=cur();base.closed=false;base.multi=false}if(table==='polls'){base.created_by=cur();base.closed=false;base.multi=false}
   if(table==='checklist_items'){base.done=false}if(table==='join_requests'){base.user_id=cur();base.status='offen'}
   if(table==='project_members')base.added_at=new Date().toISOString();
   return Object.assign(base,r)};
@@ -115,7 +116,7 @@ function B(table){DATA[table]=DATA[table]||[];const f=[];const b={_op:'select',_
    return {data:b._s?rows[0]:rows,error:null}}
   if(b._op==='upsert'){[].concat(b._r).forEach(r=>{const key=table==='rsvps'?z=>z.query_id===r.query_id&&z.user_id===r.user_id:table==='project_members'?z=>z.project_id===r.project_id&&z.user_id===r.user_id:table==='push_prefs'?z=>z.user_id===r.user_id:null;const k=key?T.findIndex(key):-1;if(k>=0){if(!(b._u&&b._u.ignoreDuplicates))T[k]={...T[k],...r}}else T.push(defaults(r))});return {error:null}}
   if(b._op==='update'){T.forEach(r=>{if(m(r)){const clr=table==='projects'&&'due_offset' in b._r&&b._r.due_offset==null&&r.due_offset!=null&&!('due_date' in b._r);Object.assign(r,b._r);if(clr){r.due_date=null;r.start_date=null}if(table==='projects')fbInvite(r);if(table==='checklist_items'&&'done' in b._r){r.done_by=b._r.done?cur():null;r.done_at=b._r.done?new Date().toISOString():null}if(table==='projects'&&'modules' in b._r){const have=x=>({rsvp:DATA.rsvps.some(q=>q.project_id===r.id),shifts:DATA.shifts.some(q=>q.project_id===r.id),checks:DATA.checklist_items.some(q=>q.project_id===r.id),polls:DATA.polls.some(q=>q.project_id===r.id),chat:DATA.messages.some(q=>q.project_id===r.id)})[x]}}});if(table==='projects')derive();return {error:null}}
-  if(b._op==='delete'){const del=T.filter(m);DATA[table]=T.filter(r=>!m(r));if(table==='termine')del.forEach(d=>['termin_groups','termin_options','termin_votes'].forEach(k=>{DATA[k]=DATA[k].filter(x=>x.termin_id!==d.id)}));if(table==='projects'){del.forEach(d=>{DATA.project_members=DATA.project_members.filter(x=>x.project_id!==d.id)})}return {error:null}}
+  if(b._op==='delete'){const del=T.filter(m);DATA[table]=T.filter(r=>!m(r));if(table==='termine')del.forEach(d=>['termin_groups','termin_polls','termin_options','termin_votes'].forEach(k=>{DATA[k]=DATA[k].filter(x=>x.termin_id!==d.id)}));if(table==='termin_polls')del.forEach(d=>['termin_options','termin_votes'].forEach(k=>{DATA[k]=DATA[k].filter(x=>x.poll_id!==d.id)}));if(table==='projects'){del.forEach(d=>{DATA.project_members=DATA.project_members.filter(x=>x.project_id!==d.id)})}return {error:null}}
   return {error:null}}
  return b}
 window.__fake={auth:{getSession:async()=>({data:{session:{user:{id:cur()}}}}),onAuthStateChange(){},signOut:async()=>({}),signInWithPassword:async()=>({data:{session:{}}}),signUp:async()=>({}),resetPasswordForEmail:async()=>({}),updateUser:async()=>({})},

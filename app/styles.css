@@ -1027,3 +1027,7 @@ html,body{max-width:100%;overflow-x:hidden}
 :root[data-theme=dark] .tmd{color:#8fb0ff}
 .tmcard>.crow{justify-content:flex-start;flex-wrap:nowrap}.tmcard>.crow>.grow{flex:1 1 auto;min-width:0}
 .tmakth b{font-size:17px}.tmakth{text-decoration:none}
+.tmpf{display:flex;flex-direction:column;gap:8px}
+.tmpold{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--linie)}
+.tmpnew{padding:10px;border:1.5px dashed var(--linie);border-radius:12px}.tmpnew .crow>input{flex:1;min-width:0}
+.tmpoll>.crow{flex-wrap:nowrap;gap:8px}.tmpoll>.crow>b{min-width:0;overflow-wrap:break-word}
