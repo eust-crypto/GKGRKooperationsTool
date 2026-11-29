@@ -19,6 +19,8 @@ async function act(a,e){
   if(a.closest('.tbmenu'))S.tbm=null;
   if(a.dataset.edk){if(!S.ed)S.ed=new Set();S.ed.has(a.dataset.edk)?S.ed.delete(a.dataset.edk):S.ed.add(a.dataset.edk)}
   if(RO_ACTS.has(a.dataset.act)&&id&&node(id)&&roFor(id)){toast(roMsg());return}
+  if(MOD_ON('mitglied_rechte')){const g=rightsGate(a);if(g){toast(g);return}
+    if(S.rdraft&&Object.keys(S.rdraft).length&&['sel','nav','back','open','modpanel','note','mcnav','day','mday'].includes(a.dataset.act)&&!(a.dataset.act==='modpanel'&&S.modp!==id))await rightsLeave()}
   if((a.dataset.act==='cycle'||a.dataset.act==='status')&&id&&node(id)&&!canStatus(node(id))){toast('Den Status ändern nur die Verantwortlichen dieses Eintrags und die Leitung.');return}
   switch(a.dataset.act){
    case 'share':await doShare(id);return;
@@ -89,7 +91,9 @@ async function act(a,e){
        if(!ds.length){toast('Im Zeitraum liegt kein passender Wochentag.');return}
        if(ds.length>=100)toast('Höchstens 100 Termine auf einmal, der Rest wurde nicht angelegt.')}
      const s0=SHIFTS.filter(s=>s.project_id===id).reduce((m,s)=>Math.max(m,s.sort||0),0);
-     await DB.run(sb.from('shifts').insert(ds.map((d,i)=>({project_id:id,title:ti,datum:d,zeit:ze,slots:n,sort:s0+10*(i+1)}))));['sh-t-','sh-d-','sh-z1-','sh-z2-','sh-n-','sh-r-','sh-u-','sh-w0-','sh-w1-','sh-w2-','sh-w3-','sh-w4-','sh-w5-','sh-w6-'].forEach(p=>delete S.draft[p+id]);await sync();if(ds.length>1)toast(ds.length+' Termine angelegt');break}
+     let zs=[ze];if(MOD_ON('schicht_teilen')&&$('#sh-a-'+id)&&$('#sh-a-'+id).checked){const L=shSplit(z1,z2,parseInt($('#sh-l-'+id).value)||60);if(!L){toast('Zum Aufteilen bitte Beginn und Ende eintragen.');return}zs=L.map(z=>`${z[0]}–${z[1]} Uhr`)}
+     let rows=[];ds.forEach(d=>zs.forEach(z=>rows.push({project_id:id,title:ti,datum:d,zeit:z,slots:n})));if(rows.length>200){rows=rows.slice(0,200);toast('Höchstens 200 Dienste auf einmal, der Rest wurde nicht angelegt.')}
+     await DB.run(sb.from('shifts').insert(rows.map((r,i)=>({...r,sort:s0+10*(i+1)}))));['sh-t-','sh-d-','sh-z1-','sh-z2-','sh-n-','sh-r-','sh-a-','sh-l-','sh-u-','sh-w0-','sh-w1-','sh-w2-','sh-w3-','sh-w4-','sh-w5-','sh-w6-'].forEach(p=>delete S.draft[p+id]);await sync();if(rows.length>1)toast(rows.length+' Dienste angelegt');break}
    case 'shiftjoin':try{await DB.run(sb.from('shift_signups').insert({shift_id:id,user_id:S.user}))}catch(err){toast(/voll/i.test(String(err.message))?'Diese Schicht ist schon voll.':String(err.message))}await sync();break;
    case 'shiftno':{const mine=NOS.some(z=>z.shift_id===id&&z.user_id===S.user);
      if(mine)await DB.run(sb.from('shift_nos').delete().eq('shift_id',id).eq('user_id',S.user));else await DB.run(sb.from('shift_nos').insert({shift_id:id,user_id:S.user}));await sync();break}
@@ -262,6 +266,10 @@ async function act(a,e){
    case 'auth':S.auth=v;if(v==='register'&&!REGG.length){try{const r=await sb.rpc('registration_groups');if(!r.error&&Array.isArray(r.data))REGG=r.data}catch(e){}}break;
    case 'logout':await sb.auth.signOut();await sb.removeAllChannels();NODES=[];NOTES=[];PROFILES=[];USERS=[];Object.keys(MSGS).forEach(k=>delete MSGS[k]);S.user=null;S.sel=null;S.view='home';S.auth='login';break;
    case 'recheck':S.auth='loading';render();await enter();return;
+   case 'rset':{if(!S.rdraft)S.rdraft={};const d=S.rdraft[id]||(S.rdraft[id]={}),x=node(id),cur=(x&&x.mr)||{},k=a.dataset.k,nv=v===''?null:v==='true';d[k]=nv;
+     if(Object.keys(d).every(q=>(d[q]===null?!(q in cur):cur[q]===d[q])))delete S.rdraft[id];break}
+   case 'rsave':await rightsSave(id);break;
+   case 'rdrop':delete S.rdraft[id];break;
    case 'modpanel':S.modp=S.modp===id?null:id;break;
    case 'modbtn':{const x=node(id),m=a.dataset.m,set=new Set(x.mods);
      let on=false;
@@ -321,6 +329,7 @@ document.addEventListener('click',e=>{const mi=e.target.closest('[data-mic]');if
 document.addEventListener('change',async e=>{
   const t=e.target,k=t.dataset.chg;if(!k)return;
   try{
+    if(MOD_ON('mitglied_rechte')&&RCHG[k]&&t.dataset.id&&node(t.dataset.id)&&!mayR(t.dataset.id,RCHG[k])){toast(rMsg(RCHG[k]));await sync();render();return}
     if(['due','start','off','notes','addowner','addlead','addmem','modtog'].includes(k)&&t.dataset.id&&node(t.dataset.id)&&roFor(t.dataset.id)){toast(roMsg());await sync();render();return}
     if(k==='due'||k==='start'){
       const x=node(t.dataset.id);let s=x.start,d=x.due;
@@ -334,7 +343,7 @@ document.addEventListener('change',async e=>{
       const v=n===''?null:(d==='nach'?1:-1)*Math.min(3650,Math.abs(Math.round(Number(n))||0));
       await DB.updateProject(x.id,{due_offset:v});await sync();render();
     }
-    else if(k==='nppar'){const f=$('#np-multi-f');if(f){f.hidden=!t.value;if(!t.value&&$('#np-multi'))$('#np-multi').value=''}const of=$('#np-off-f'),df=$('#np-dt-f');if(of)of.hidden=!t.value;if(df)df.hidden=!!t.value;const dh=$('#np-dt-h');if(dh)dh.hidden=!!t.value}
+    else if(k==='nppar'){const f=$('#np-multi-f');if(f){f.hidden=!t.value;if(!t.value&&$('#np-multi'))$('#np-multi').value=''}const of=$('#np-off-f'),df=$('#np-dt-f');if(of)of.hidden=!t.value;if(df)df.hidden=!!t.value;const dh=$('#np-dt-h');if(dh)dh.hidden=!!t.value;if(MOD_ON('termin_erben')&&t.value&&$('#np-offn')){const o=inhOff(t.value);$('#np-offn').value=o==null?'':Math.abs(o);$('#np-offd').value=o!=null&&o>=0?'nach':'vor'}}
     else if(k==='npfill'){const to=$('#'+t.dataset.to);if(to&&t.value&&!to.value)to.value=t.dataset.h?plusH(t.value):t.value}
     else if(k==='bcgrp'){const m=S.modal;if(m&&m.bc){m.title=$('#bc-title').value;m.text=$('#bc-text').value;m.sel=t.checked?[...new Set([...m.sel,t.dataset.id])]:m.sel.filter(x=>x!==t.dataset.id)}return}
     else if(k==='notes'){const id=t.dataset.id;await DB.updateProject(id,{notes:t.value});await sync();delete S.draft['n:'+id];toast('Notizen gespeichert')}

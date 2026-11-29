@@ -620,3 +620,9 @@ M105 (Meins-Kalender nur eigene Projekte), M106 (Kalender modern), M107 (Nichts 
 
 ## 2.57.2
 M108 (Kalender: eigene Dienste und Zusagen immer). Kein SQL nötig.
+
+## 2.58.0
+M109 (Dienste: Zeitraum aufteilen), M110 (Unteraufgaben übernehmen den Termin darüber). Kein SQL nötig.
+
+## 2.59.0
+M111 (Mitgliederrechte je Projekt). Datenbank: supabase/44_mitglied_rechte.sql im SQL Editor ausführen (vor oder mit dem Hochladen).
