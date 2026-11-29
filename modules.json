@@ -958,5 +958,13 @@
   121,
   "2026-11-29",
   "2.61.0"
+ ],
+ "eskalation_ohne_admin": [
+  "Eskalation nicht an Admins",
+  "Tägliche Eskalation geht nicht mehr an alle Admins, sondern nur an die Leitung des Projekts und die Verantwortlichen der betroffenen Aufgabe. Projekte ohne Leitung und ohne Verantwortliche melden niemandem (Bernds Wahl 29.11.2026). Braucht neue SQL-Datei (daily_jobs_notify).",
+  false,
+  124,
+  "2026-11-29",
+  null
  ]
 }
