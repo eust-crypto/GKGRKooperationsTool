@@ -878,5 +878,69 @@
   111,
   "2026-11-28",
   null
+ ],
+ "tablabels": [
+  "Tableiste mit Beschriftung",
+  "Alle Tabs unten zeigen Symbol und Text, nicht nur der aktive",
+  false,
+  112,
+  "2026-11-29",
+  null
+ ],
+ "nobaum": [
+  "Baum-Knopf auf dem Handy weg",
+  "Umschalter Baum ohne Funktion (seit M94) auf dem Handy ausblenden",
+  false,
+  113,
+  "2026-11-29",
+  null
+ ],
+ "projkopf": [
+  "Projektkopf straffer",
+  "Pfad mit Zurück-Pfeil statt Zurück-Taste und X; Status als kleine Pille neben dem Titel",
+  false,
+  114,
+  "2026-11-29",
+  null
+ ],
+ "leerweg": [
+  "Leere Abschnitte ausblenden",
+  "Abschnitte ohne Inhalt nicht anzeigen, stattdessen Knopf „+ Hinzufügen“",
+  false,
+  115,
+  "2026-11-29",
+  null
+ ],
+ "aktsym": [
+  "Aktuell: Symbol statt Präfix",
+  "In Aktuell kleines Symbol statt „Zu-/Absage:“ / „Dienst:“ vor dem Titel",
+  false,
+  116,
+  "2026-11-29",
+  null
+ ],
+ "sprung": [
+  "Sprungleiste im Projekt",
+  "Chips oben im Projekt (Dienste 3/5, Umfragen 1, Chat 1), Tipp springt zum Abschnitt",
+  false,
+  117,
+  "2026-11-29",
+  null
+ ],
+ "einst1": [
+  "Ein Ort für Projekteinstellungen",
+  "Zahnrad und Stift-Menü (M96) zu einem Knopf zusammenlegen",
+  false,
+  118,
+  "2026-11-29",
+  null
+ ],
+ "secorder": [
+  "Feste Reihenfolge der Abschnitte",
+  "Erst Mitmach-Abschnitte (Dienste, Zu-/Absagen, Umfragen), dann Chat, zuletzt Notizen und Unteraufgaben",
+  false,
+  119,
+  "2026-11-29",
+  null
  ]
 }

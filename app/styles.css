@@ -927,3 +927,23 @@ html,body{max-width:100%;overflow-x:hidden}
 .mkhead b{min-width:0!important;flex:1;font-size:19px!important;white-space:nowrap}
 /*M107*/ .aktop{min-height:48vh}.nfmlow{margin-top:14px;opacity:.9}.nfmlow .grp-h{padding:2px 0}
 .narr{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:26px 18px}.narr b{font:800 22px var(--display);color:#ed1c24}.narr span{font-size:16px}.narr-ic{font-size:40px;line-height:1}
+/*M112 Tableiste beschriftet*/
+#tabs button:has(.tlall){flex-direction:column;gap:2px;padding:6px 2px;font-size:11.5px;line-height:1.1}
+#tabs button .tl.tlall{display:block;font-weight:600;white-space:nowrap}
+/*M113 Baum-Knopf auf dem Handy weg*/
+@media (max-width:999px){.seg.nobaum{display:none}}
+/*M114 Projektkopf straffer*/
+.crumbs.ck{align-items:center}
+.ckback{flex:none;display:grid;place-items:center;width:32px;height:32px;margin:-4px 2px -4px -6px;border:0;border-radius:50%;background:var(--grund);color:var(--blau);cursor:pointer}
+.stline{margin-top:8px}
+.stline .seg button{min-height:32px;padding:4px 12px;font-size:14px}
+/*M117 Sprungleiste*/
+.jbar{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none}
+.jbar::-webkit-scrollbar{display:none}
+.jbar button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 12px;border:1px solid var(--linie);border-radius:17px;background:var(--karte);color:var(--text);font:600 14px var(--body);cursor:pointer}
+.jbar button b{font-size:12px;color:var(--blau)}
+/*M115 Leere Abschnitte: Hinzufügen*/
+.secadd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 2px}
+/*M118 Menü im Kopf*/
+.dhead .tbmenu{margin:8px 0 0 auto}
+.gearbtn.on{background:var(--blau-hell);color:var(--blau)}

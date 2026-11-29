@@ -113,3 +113,12 @@
 | M108 | Kalender: eigene Zusagen immer | 2026-11-28 | 2.57.2 | Eingetragene Dienste und Ja/Vielleicht erscheinen im Kalender immer, auch aus Projekten ohne Mitgliedschaft (Korrektur M105) |
 | M109 | Dienste: Zeitraum aufteilen | 2026-11-28 | 2.58.0 | Beginn–Ende mit Dauer je Dienst (15-Minuten-Schritte) aufteilen, Restzeit an den letzten Dienst, mit Wiederholen kombinierbar, über Mitternacht möglich; „Anzahl“ vor der Platzzahl |
 | M110 | Unteraufgaben erben Zeitraum | 2026-11-28 | 2.58.0 | Neue Unteraufgaben übernehmen den Termin (Abstand zum Start) des Eintrags darüber als Vorgabe |
+| M111 | Mitgliederrechte je Projekt | 2026-11-28 | offen | Ersteller legt fest, ob Mitglieder hinzufügen/löschen/ändern dürfen; vererbt sich nach unten; Ersteller einer Unteraufgabe kann für sich und darunter abweichen |
+| M112 | Tableiste mit Beschriftung | 2026-11-29 | offen | Alle Tabs unten zeigen Symbol und Text, nicht nur der aktive |
+| M113 | Baum-Knopf auf dem Handy weg | 2026-11-29 | offen | Umschalter Baum ohne Funktion (seit M94) auf dem Handy ausblenden |
+| M114 | Projektkopf straffer | 2026-11-29 | offen | Pfad mit Zurück-Pfeil statt Zurück-Taste und X; Status als kleine Pille neben dem Titel |
+| M115 | Leere Abschnitte ausblenden | 2026-11-29 | offen | Abschnitte ohne Inhalt nicht anzeigen, stattdessen Knopf „+ Hinzufügen“ |
+| M116 | Aktuell: Symbol statt Präfix | 2026-11-29 | offen | In Aktuell kleines Symbol statt „Zu-/Absage:“ / „Dienst:“ vor dem Titel |
+| M117 | Sprungleiste im Projekt | 2026-11-29 | offen | Chips oben im Projekt (Dienste 3/5, Umfragen 1, Chat 1), Tipp springt zum Abschnitt |
+| M118 | Ein Ort für Projekteinstellungen | 2026-11-29 | offen | Zahnrad und Stift-Menü (M96) zu einem Knopf zusammenlegen |
+| M119 | Feste Reihenfolge der Abschnitte | 2026-11-29 | offen | Erst Mitmach-Abschnitte (Dienste, Zu-/Absagen, Umfragen), dann Chat, zuletzt Notizen und Unteraufgaben |
