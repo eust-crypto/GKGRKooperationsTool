@@ -969,3 +969,13 @@ html,body{max-width:100%;overflow-x:hidden}
 .npsrch{margin:4px 0 6px}
 /*M113b Neues Projekt in der Kopfzeile rechts*/
 @media (max-width:999px){.page-head.ovhead{flex-wrap:nowrap!important;align-items:center}.ovhead>div:first-child{flex:1 1 auto}.ovhead .ovtools{flex:0 0 auto;justify-content:flex-end}}
+/*M121 Anwahltasten größer, mehr Abstand*/
+.jbar,.secadd{margin:10px 0!important}
+.jbar button{min-height:42px;padding:5px 15px;border-radius:21px;font-size:16px;gap:7px}
+.jbar button b{font-size:14px}
+.secadd .btn.sm{min-height:42px;padding:5px 15px;font-size:16px;gap:6px}
+.secadd .btn.sm svg:first-child{width:17px;height:17px}
+.secic[style]{border:1px solid;border-radius:50%;padding:4px;margin-right:2px}
+.jbar button[style],.secadd .btn[style]{border-width:1.5px;border-style:solid}
+:root[data-theme=dark] .jbar button[style],:root[data-theme=dark] .secadd .btn[style],:root[data-theme=dark] .secic[style]{filter:brightness(.9)}
+.jbar button[style] b{color:inherit}

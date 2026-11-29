@@ -950,5 +950,13 @@
   120,
   "2026-11-29",
   "2.60.0"
+ ],
+ "tasten12": [
+  "Anwahltasten größer",
+  "Sprungleiste und Hinzufügen-Tasten 20 % größer, mehr Abstand oben und unten; Symboltasten überall in der Abschnittsfarbe (Sprungleiste, Hinzufügen ohne Text, Abschnittskopf, Modul-Schalter)",
+  true,
+  121,
+  "2026-11-29",
+  "2.61.0"
  ]
 }
