@@ -961,3 +961,5 @@ html,body{max-width:100%;overflow-x:hidden}
 .modtg svg{flex:none}
 .jbar button{min-width:44px;justify-content:center}
 .npsrch{margin:4px 0 6px}
+/*M113b Neues Projekt in der Kopfzeile rechts*/
+@media (max-width:999px){.page-head.ovhead{flex-wrap:nowrap!important;align-items:center}.ovhead>div:first-child{flex:1 1 auto}.ovhead .ovtools{flex:0 0 auto;justify-content:flex-end}}
