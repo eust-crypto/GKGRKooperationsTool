@@ -996,3 +996,11 @@ html,body{max-width:100%;overflow-x:hidden}
 .pkb{display:inline-flex!important;align-items:center!important;justify-content:center;text-transform:none!important;letter-spacing:0!important;margin:0!important}
 .pkb .pkv{text-transform:none;letter-spacing:0}
 .pkb{position:relative!important}.pkb input{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;opacity:0!important;margin:0!important;padding:0!important}
+/*M123 Anwesenheit: Zahl als Kreis an der Taste*/
+.rcol:has(.rcnt.rb){position:relative;display:block!important}
+.rcol .rcnt.rb{position:absolute!important;top:-7px;right:-5px;margin:0!important;min-width:22px;height:22px;padding:0 6px!important;border-radius:11px;display:grid;place-items:center;background:#254aa5!important;color:#fff!important;font:700 12px/1 var(--body)!important;box-shadow:0 1px 3px rgba(0,0,0,.2)!important;z-index:1}
+.rcol .rcnt.rb.z{background:#9aa1ad!important}
+.rcol .rcnt.rb small{font-size:10px;opacity:.85}
+.rcol .rcnt.rb{top:50%!important;right:8px!important;transform:translateY(-50%)}.rcol:has(.rcnt.rb) .seg button{padding-right:30px!important}
+.rcol .rcnt.rb{display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap;gap:0}
+.rcol .rcnt.rb small{color:#fff!important;opacity:.85}

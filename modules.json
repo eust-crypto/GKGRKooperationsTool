@@ -966,5 +966,13 @@
   122,
   "2026-11-29",
   null
+ ],
+ "rsvpbadge": [
+  "Anwesenheit: Zahl als Kreis",
+  "Ja/Vielleicht/Nein ohne Emojis; Anzahl als kleiner Kreis rechts an der Taste statt darunter",
+  false,
+  123,
+  "2026-11-29",
+  null
  ]
 }
