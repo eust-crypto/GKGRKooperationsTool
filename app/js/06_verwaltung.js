@@ -188,6 +188,18 @@ async function pushSubscribe(){
     const j=sub.toJSON();const r=await sb.from('push_subscriptions').upsert({endpoint:j.endpoint,user_id:S.user,p256dh:j.keys.p256dh,auth:j.keys.auth});
     return !r.error}catch(e){return false}}
 const DELS=['ndel','msgdel','rqdel','shiftdel','polldel','ckdel','cldel','fbqdel','delproj'],HASED={ndel:'nedit',rqdel:'rqlimit'};
+/* M122: alle Datums-/Zeitfelder als Symboltasten mit Wähler */
+function enhancePickers(root){if(!root)return;
+  root.querySelectorAll('input[type=date],input[type=time]').forEach(i=>{if(i.closest('.pkb'))return;
+    const k=((i.id||'')+' '+(i.getAttribute('aria-label')||'')+' '+(i.dataset.chg||'')+' '+(i.dataset.dk||'')),dt=i.type==='date';
+    const L=/(^|[-\s])(due|u|z2)([-\s]|$)|bis|Ende/i.test(k),R=!L&&/start|von|erster|beginn|z1/i.test(k);
+    const b=document.createElement('label');b.className='pkb pkg mneu';const lab=i.getAttribute('aria-label')||(dt?'Datum':'Uhrzeit');b.title=lab;
+    const v=document.createElement('span');v.className='pkv';
+    const sh=()=>{v.textContent=i.value?(dt?fmt(i.value):i.value):'';b.classList.toggle('has',!!i.value)};
+    const a=d=>`<svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${PKAR[d]}</svg>`,I=ic(dt?'cal':'clock',24);
+    i.parentNode.insertBefore(b,i);b.innerHTML=L?a('l')+I:R?I+a('r'):I;b.appendChild(v);b.appendChild(i);i.style.width='';
+    i.addEventListener('click',()=>{try{i.showPicker()}catch(e){}});i.addEventListener('input',sh);i.addEventListener('change',sh);sh();
+  })}
 function enhanceTbMenu(root){root.querySelectorAll('.tbmenu .rbtn').forEach(b=>{if(b.querySelector('.tbl'))return;b.classList.remove('rbtn','sm');b.classList.add('tbi');b.setAttribute('role','menuitem');const l=document.createElement('span');l.className='tbl';l.textContent=b.title||b.getAttribute('aria-label')||'';b.appendChild(l);if(b.dataset.act==='delproj')b.classList.add('danger')})}
 function enhanceDelete(root){
   if(!S.ed)S.ed=new Set();
@@ -269,7 +281,7 @@ function render(){
    if(S.hk!==hk){try{if(S.hk===undefined)history.replaceState({hk},'',location.pathname);else history.pushState({hk},'',location.pathname)}catch(e){}S.hk=hk}}
   $('#side').innerHTML=side();$('#top').innerHTML=topbar();$('#corner').innerHTML=S.auth?'':syncHTML()+themeBtn();$('#tabs').innerHTML=tabs();
   main.innerHTML=VIEWS[S.view]();
-  $('#modal').innerHTML=modal();enhanceExplain(main);jumpTo(main);rightsHide(main);enhanceDelete(main);enhanceTbMenu(main);enhanceInitials(main);enhanceVoice(main);document.body.classList.toggle('sortmode',!!S.sortmode);enhanceButtons(main);fitAvatars(main);enhanceCombos(main);enhanceCombos($('#modal'));
+  $('#modal').innerHTML=modal();enhanceExplain(main);jumpTo(main);rightsHide(main);enhanceDelete(main);enhanceTbMenu(main);if(MOD_ON('pickertasten')){enhancePickers(main);enhancePickers($('#modal'))}enhanceInitials(main);enhanceVoice(main);document.body.classList.toggle('sortmode',!!S.sortmode);enhanceButtons(main);fitAvatars(main);enhanceCombos(main);enhanceCombos($('#modal'));
   main.scrollTop=st;
   const lg=$('#chatlog');if(lg){lg.scrollTop=(lgNear||S.lastSel!==S.sel)?lg.scrollHeight:lgTop}
   S.lastSel=S.sel;syncChip();
