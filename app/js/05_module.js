@@ -53,8 +53,8 @@ function pkBtn(fid,t,icon,lab,v){
   return `<label class="pkb mneu${v?' has':''}" title="${lab}" aria-label="${lab}">${icon}<span class="pkv">${esc(pkFmt(t,v))}</span><input type="${t}" id="${fid}" data-in="gen" value="${esc(v||'')}" aria-label="${lab}" onclick="try{this.showPicker()}catch(e){}" oninput="const b=this.closest('.pkb');b.querySelector('.pkv').textContent=this.value?(this.type==='date'?fmt(this.value):this.value):'';b.classList.toggle('has',!!this.value)"></label>`;
 }
 function pkRow(id){
-  const ser=MOD_ON('schicht_serie')&&S.draft['sh-r-'+id],arr=d=>`<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${PKAR[d]}</svg>`;
-  return `<div class="pkrow" style="margin-top:10px">${ser?'':pkBtn('sh-d-'+id,'date',ic('cal',20),'Datum',dv('sh-d-'+id))}${pkBtn('sh-z1-'+id,'time',ic('clock',20)+arr('r'),'Beginn',dv('sh-z1-'+id))}${pkBtn('sh-z2-'+id,'time',arr('l')+ic('clock',20),'Ende',dv('sh-z2-'+id))}</div>`;
+  const ser=MOD_ON('schicht_serie')&&S.draft['sh-r-'+id],arr=d=>`<svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${PKAR[d]}</svg>`;
+  return `<div class="pkrow" style="margin-top:10px">${ser?'':pkBtn('sh-d-'+id,'date',ic('cal',24),'Datum',dv('sh-d-'+id))}${pkBtn('sh-z1-'+id,'time',ic('clock',24)+arr('r'),'Beginn',dv('sh-z1-'+id))}${pkBtn('sh-z2-'+id,'time',arr('l')+ic('clock',24),'Ende',dv('sh-z2-'+id))}</div>`;
 }
 function shiftBody(id){
   const l=SHIFTS.filter(s=>s.project_id===id).sort(SRT.shift);
