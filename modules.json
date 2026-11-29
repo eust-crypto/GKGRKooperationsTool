@@ -985,7 +985,7 @@
  ],
  "notizje": [
   "Notiz je Teilnahme und Schicht",
-  "Je Anwesenheits-Antwort und je Schicht-Eintrag eine Notiz hinterlegen können (Details nach Rückfrage)",
+  "Ersteller hinterlegt je Anwesenheits-Abfrage und je Dienst einen Hinweis (beim Anlegen und Bearbeiten), alle sehen ihn unter dem Titel; SQL 45",
   false,
   125,
   "2026-11-29",
