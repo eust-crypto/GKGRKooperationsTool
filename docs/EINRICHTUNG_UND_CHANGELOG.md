@@ -632,3 +632,6 @@ M112–M120 (Bedienung: Tableiste beschriftet, Projektkopf, Stift-Menü, Sprungl
 
 ## 2.61.0
 M121 (Symboltasten größer, in Abschnittsfarbe). Kein SQL nötig.
+
+## 2.62.0
+M122 (Datum/Zeit als Symboltasten), M123 (Anwesenheit: Zahl als Kreis, ohne Emojis). Kein SQL nötig.

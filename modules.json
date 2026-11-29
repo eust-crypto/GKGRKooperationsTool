@@ -959,6 +959,22 @@
   "2026-11-29",
   "2.61.0"
  ],
+ "pickertasten": [
+  "Dienst: Datum/Zeit als Symboltasten",
+  "Neuer Dienst: Datum, Beginn und Ende als Symboltasten (Kalender; Uhr mit Pfeil rechts = Beginn; Uhr mit Pfeil links = Ende), die den Datums-/Zeitwähler öffnen; alle in einer Zeile über dem Dienstnamen; alle übrigen Datums- und Zeitfelder der App ebenfalls als Symboltasten (Pfeil rechts = Beginn/von, Pfeil links = Ende/bis), gleiche Breite",
+  true,
+  122,
+  "2026-11-29",
+  "2.62.0"
+ ],
+ "rsvpbadge": [
+  "Anwesenheit: Zahl als Kreis",
+  "Ja/Vielleicht/Nein ohne Emojis; Anzahl als kleiner Kreis rechts an der Taste statt darunter",
+  true,
+  123,
+  "2026-11-29",
+  "2.62.0"
+ ],
  "eskalation_ohne_admin": [
   "Eskalation nicht an Admins",
   "Tägliche Eskalation geht nicht mehr an alle Admins, sondern nur an die Leitung des Projekts und die Verantwortlichen der betroffenen Aufgabe. Projekte ohne Leitung und ohne Verantwortliche melden niemandem (Bernds Wahl 29.11.2026). Braucht neue SQL-Datei (daily_jobs_notify).",
