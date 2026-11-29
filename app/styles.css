@@ -1004,3 +1004,6 @@ html,body{max-width:100%;overflow-x:hidden}
 .rcol .rcnt.rb{top:50%!important;right:8px!important;transform:translateY(-50%)}.rcol:has(.rcnt.rb) .seg button{padding-right:30px!important}
 .rcol .rcnt.rb{display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap;gap:0}
 .rcol .rcnt.rb small{color:#fff!important;opacity:.85}
+/*M125 Hinweis je Abfrage und Dienst*/
+.qnote{display:flex;gap:6px;align-items:flex-start;margin:4px 0 6px;padding:6px 10px;border-radius:10px;background:var(--grund);color:var(--text2);font-size:14px;line-height:1.35;overflow-wrap:break-word}
+.qnote svg{flex:none;margin-top:1px}
