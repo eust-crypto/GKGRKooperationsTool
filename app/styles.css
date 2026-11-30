@@ -1034,3 +1034,4 @@ html,body{max-width:100%;overflow-x:hidden}
 .tmmute{opacity:.55}.tmmute .tmbell{opacity:1}
 .tmbell{color:#254aa5}.tmbell.off{color:var(--text2)}
 .tmt{hyphens:auto}
+.tmcard .tmbell{min-width:41px;min-height:48px;margin-right:8px;flex:none}
