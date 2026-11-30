@@ -38,6 +38,7 @@ function mlRow(i){
   return `<div class="mlrow${op?' op':''}"><div class="mlr"><button class="mkit mlit${i.over?' mlover':''}${i.done?' mldone':''}${i.mute?' tmmute':''}${i.ty==='Termin'?' mltmr':''}" data-act="xtog" data-id="${key}" aria-expanded="${op}"><span class="car ${op?'open':''}">${ic('caret',14)}</span><span class="mkic">${icn}</span><span class="grow"><span class="mkt">${esc(i.t)}</span>${sub?`<span class="mkd">${esc(sub)}</span>`:''}<span class="mkp">${esc(ty)}${i.p?' · '+esc(i.p):''}</span></span>${i.done?`<span class="mlok" title="Erledigt" aria-label="Erledigt">${ic('check',16)}</span>`:''}</button>${go}</div>${op?`<div class="mlx">${mlBody(i)}</div>`:''}</div>`;
 }
 function mlDays(L,anchor){
+  if(MOD_ON('zugweg'))return zwDays(L,anchor);
   const by=new Map();L.forEach(i=>(by.get(i.d)||by.set(i.d,[]).get(i.d)).push(i));
   let first=true;
   return [...by.entries()].map(([d,l])=>{const isA=anchor&&first&&d>=TODAY;if(isA)first=false;
@@ -69,7 +70,7 @@ function mlMode(){if(!S.mmode){let v=null;try{v=localStorage.getItem('kt-mmode')
 function meinsML(){
   const md=mlMode(),seg=`<div class="seg mlseg" role="group" aria-label="Ansicht"><button data-act="mlmode" data-v="liste" aria-pressed="${md==='liste'}">${ic('list',18)}Liste</button><button data-act="mlmode" data-v="kal" aria-pressed="${md==='kal'}">${ic('cal',18)}Kalender</button></div>`;
   const tb=MOD_ON('termintaste')&&typeof tmNew==='function'&&tmNew()?`<button class="rbtn mltmnew mneu" data-act="tmnew" data-v="${md==='kal'&&S.mday?S.mday:TODAY}" title="Neuer Termin" aria-label="Neuer Termin">${ic('tm',18)}</button>`:'';
-  return `<div class="page meinsml"><div class="page-head"><div><h1>Meins</h1><p class="sub">${esc(me().name)}</p></div><div class="mltop">${seg}${tb}</div></div>${md==='kal'?mlCal():mlList()}</div>`;
+  return `<div class="page meinsml${MOD_ON('zugweg')?' zw':''}"><div class="page-head"><div><h1>Meins</h1><p class="sub">${esc(me().name)}</p></div><div class="mltop">${seg}${tb}</div></div>${md==='kal'?mlCal():mlList()}</div>`;
 }
 // Liste beim Öffnen auf „heute“ stellen
 function mlScrollTo(root){
@@ -77,4 +78,17 @@ function mlScrollTo(root){
   if(S._mlIn)return;S._mlIn=1;const a=root.querySelector('#mlanchor');if(!a)return;
   const go=()=>{const y=a.getBoundingClientRect().top+scrollY-70;scrollTo(0,Math.max(0,y));const mm=$('#main');if(mm&&mm.scrollHeight>mm.clientHeight+4)mm.scrollTop=Math.max(0,a.offsetTop-70)};
   go();[80,300].forEach(t=>setTimeout(go,t));
+}
+
+/*M137 Datumsspalte: Tageszahl und Wochentag links, Einträge rechts*/
+const zwMon=d=>MON[+d.slice(5,7)-1]+(d.slice(0,4)!==TODAY.slice(0,4)?' '+d.slice(0,4):'');
+function zwDate(d){const t=new Date(d+'T12:00');return `<div class="zwd" aria-hidden="true"><span class="zwn">${t.getDate()}</span><span class="zww">${t.toLocaleDateString('de-DE',{weekday:'short'}).replace('.','')}</span>${d===TODAY?'<span class="zwh">Heute</span>':''}</div>`}
+function zwDays(L,anchor){
+  const by=new Map();L.forEach(i=>(by.get(i.d)||by.set(i.d,[]).get(i.d)).push(i));
+  let first=true,lm=null,o='';
+  const mh=d=>{const m=d.slice(0,7);if(m===lm)return '';const show=lm!==null||anchor;lm=m;return show?`<div class="zwmon">${esc(zwMon(d))}</div>`:''};
+  [...by.entries()].forEach(([d,l])=>{const isA=anchor&&first&&d>=TODAY;if(isA)first=false;
+    if(isA&&d>TODAY)o+=mh(TODAY)+`<div class="zwday heute" id="mlanchor"><div class="zwr">${zwDate(TODAY)}<p class="zwnix">Heute steht nichts an.</p></div></div>`;
+    o+=mh(d)+`<div class="zwday${d===TODAY?' heute':''}${d<TODAY?' vorbei':''}"${isA&&d===TODAY?' id="mlanchor"':''} aria-label="${esc(tmWdL(d))}"><div class="zwr">${zwDate(d)}<div class="mklist">${l.map(mlRow).join('')}</div></div></div>`});
+  return `<div class="zwweg">${o}</div>`;
 }
