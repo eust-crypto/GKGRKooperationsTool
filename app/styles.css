@@ -1097,3 +1097,46 @@ html,body{max-width:100%;overflow-x:hidden}
 .zwday.heute .zwn{font-size:30px;padding:4px 4px 2px}.zwnix{margin-left:10px}
 /*M137 Häkchen bündig: Textspalte füllt die Zeile*/.mkit>.grow{flex:1 1 auto;min-width:0}
 /*M137 Überfällig ohne Versatz: roter Rand als Schatten, Inhalt bleibt in der Flucht*/.mlit.mlover{border-left:0!important;padding-left:4px!important;box-shadow:inset 4px 0 0 #ed1c24}.zw .zwr .mlit.mlover{padding-left:0!important}
+
+/*M138 Projektbaum: Datumsspalte wie Meins, Projektfarbe als Streifen, Fortschrittsbalken, Baumlinien*/
+:root{--plakat:'Big Shoulders Display','Barlow Condensed','Arial Narrow',sans-serif}
+.tree:has(.tzweg){padding:10px 10px 6px}
+.tzweg{display:flex;flex-direction:column;gap:6px}
+.tzp{border-left:4px solid var(--pc);border-radius:4px 12px 12px 4px;padding:2px 0 4px 2px}
+.tzp+.tzp{border-top:0}
+.tzg{display:grid;grid-template-columns:40px 1fr;gap:2px;align-items:start}
+.tzd{padding-top:6px;color:var(--text2)}
+.tzd .zwn{font-size:30px}
+.tzp.vorbei .tzd,.tzp.vorbei .tzr.l0 .cn{opacity:.55}
+.tzm{min-width:0}
+.tree .tzr{display:flex;align-items:center;gap:6px;padding:6px 4px 6px 0;border-radius:10px;min-height:40px}
+.tree .tzr .cn{flex:1 1 auto;min-width:0;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+.tree .tzr.l0 .cn{font:700 18px/1.2 var(--body)}
+.tree .tzr:not(.l0) .cn{font:600 15.5px/1.25 var(--body)}
+.tzr .car{flex:none;width:24px;height:24px;display:grid;place-items:center}
+.tzr .car.none{visibility:hidden}
+.tzr .cnt{flex:none;min-width:30px;text-align:right;font:700 13px/1 var(--body);color:var(--text2)}
+.tzok{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--gut);color:#fff;margin-left:auto}
+.tzst{flex:none;font-size:12px;font-weight:600;color:var(--blau);background:var(--blau-hell);border-radius:6px;padding:2px 6px}
+.tzlock .tzst{color:var(--text2);background:var(--grund)}
+.tzfrei{flex:none;padding:0 6px!important;font-size:11px!important}
+.tzr .wt{flex:none}
+.tzbar{display:flex;align-items:center;gap:8px;padding:0 4px 6px 30px;cursor:pointer}
+.tzb{flex:0 0 88px;height:6px;border-radius:3px;background:var(--linie);overflow:hidden}
+.tzb i{display:block;height:100%;background:var(--pc);border-radius:3px}
+.tzbt{font-size:13px;color:var(--text2);font-weight:600}
+/* Baumlinien */
+.tzkids{margin:0 0 4px 14px}
+.tzi{position:relative;padding-left:14px;border-left:2px solid var(--linie)}
+.tzi:last-child{border-left-color:transparent}
+.tzi::before{content:"";position:absolute;left:-2px;top:0;height:21px;width:11px;border-left:2px solid var(--linie);border-bottom:2px solid var(--linie);border-bottom-left-radius:7px}
+.tzi>.tzkids{margin-left:10px}
+.tzvh{font:700 15px/1 var(--body);color:var(--text2);padding:14px 0 4px 6px;border-top:1px solid var(--linie);margin-top:6px}
+.tzlock .tzr{cursor:pointer}
+/* Archiv und Papierkorb klein unten */
+.tzfoot{display:flex;gap:8px;margin-top:14px;padding-top:10px;border-top:1px solid var(--linie)}
+.tzf{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--linie);border-radius:10px;padding:6px 10px;font-size:14px;color:var(--text2)}
+.tzf b{color:var(--text)}
+.tzf.sel{background:var(--blau-hell);border-color:var(--blau);color:var(--blau)}
+.tzi,.tzi::before{border-color:color-mix(in srgb,var(--text2) 35%,transparent)}.tzi:last-child{border-left-color:transparent}
+.tzi:has(>.tzr>.car.none)::before{width:34px}

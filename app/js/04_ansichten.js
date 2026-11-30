@@ -68,6 +68,7 @@ function escHTML(){
    return `<div class="grp"><button class="grp-h" data-act="open" data-id="${e.id}"><span>${esc(e.title)}</span><span class="pill rot">${g.length}</span></button>${g.map(row).join('')}</div>`}).join('')}</div>`:'<p class="empty">Nichts eskaliert. Alles im grünen Bereich.</p>'}</div>`;
 }
 function treeHTML(){
+  if(MOD_ON('baumdesign'))return treeZW();
   const roots=NODES.filter(x=>!x.parent).sort((a,b)=>(a.start||a.due||'9').localeCompare(b.start||b.due||'9'));
   const rec=(x,d)=>{
     const k=kids(x.id),op=S.open.has(x.id),p=d===0?progress(x.id):null;
@@ -80,6 +81,23 @@ function treeHTML(){
   const lockrow=z=>`<div class="trow l0 ${S.sel==='stub:'+z.id?'sel':''}" style="padding-left:8px" data-act="sel" data-id="stub:${z.id}"><span class="sd lk" title="Geschlossen: Beitritt anfragen" aria-hidden="true">${ic('lock',16)}</span><span class="cn">${esc(z.title)}<span class="sr-only"> (geschlossen)</span></span></div>`;
   const sp=(id,ico,txt,n)=>`<div class="trow l0 ${S.sel===id?'sel':''}" style="padding-left:8px" data-act="sel" data-id="${id}"><span class="sd" style="background:#9a9a9a"></span><span class="cn">${ic(ico,14)} ${txt}</span><span class="cnt">${n}</span></div>`;
   return roots.map(r=>rec(r,0)).join('')+STUBS.map(lockrow).join('')+'<div style="height:30px"></div>'+sp(ARCH,'box','Archiv',ARCHR.length)+sp(TRSH,'trash','Papierkorb',TRASH.length);
+}
+/*M138 Projektbaum: Datumsspalte, Farbstreifen, Fortschrittsbalken, Baumlinien*/
+function treeZW(){
+  const em=escMap(),end=x=>x.due||x.start||'',beg=x=>x.start||x.due||'';
+  const all=NODES.filter(x=>!x.parent),fut=all.filter(x=>!end(x)||end(x)>=TODAY).sort((a,b)=>(beg(a)||'9').localeCompare(beg(b)||'9')),past=all.filter(x=>end(x)&&end(x)<TODAY).sort((a,b)=>end(b).localeCompare(end(a)));
+  const dcol=d=>{if(!d)return '<div class="zwd tzd" aria-hidden="true"><span class="zww">–</span></div>';const t=new Date(d+'T12:00');return `<div class="zwd tzd" aria-hidden="true"><span class="zwn">${t.getDate()}</span><span class="zww">${MON[t.getMonth()].slice(0,3)}</span></div>`};
+  const ok=`<span class="tzok" title="Erledigt" aria-label="Erledigt">${ic('check',14)}</span>`;
+  const car=(x,k,op)=>k.length?`<button class="car ${op?'open':''}" data-act="tog" data-id="${x.id}" aria-label="${op?'Zuklappen':'Aufklappen'}" aria-expanded="${op}">${ic('caret',16)}</button>`:'<span class="car none"></span>';
+  const side=x=>{const k=kids(x.id);if(x.status==='erledigt'&&!k.length)return ok;if(k.length){const p=progress(x.id);return p.all&&p.done===p.all?ok:`<span class="cnt">${p.done}/${p.all}</span>`}
+    return x.status==='inarbeit'||x.status==='in_arbeit'||x.status==='arbeit'?`<span class="tzst">${esc(SL[x.status]||'')}</span>`:''};
+  const sub=x=>{const k=kids(x.id),op=S.open.has(x.id);
+    return `<div class="tzi"><div class="trow tzr ${S.sel===x.id?'sel':''}" data-act="sel" data-id="${x.id}">${car(x,k,op)}<span class="cn">${esc(x.title)}</span>${!x.owners.length&&isLeaf(x)&&x.status!=='erledigt'?'<span class="pill rot tzfrei">frei</span>':''}${escMark(x.id,15,em)}${side(x)}</div>${k.length&&op?`<div class="tzkids">${k.map(sub).join('')}</div>`:''}</div>`};
+  const root=x=>{const k=kids(x.id),op=S.open.has(x.id),p=progress(x.id),fertig=x.status==='erledigt'||(p.all&&p.done===p.all),pr=p.all?Math.round(p.done/p.all*100):0;
+    return `<div class="tzp${end(x)&&end(x)<TODAY?' vorbei':''}" style="--pc:${evColor(x.id)}"><div class="tzg">${dcol(beg(x))}<div class="tzm"><div class="trow l0 tzr ${S.sel===x.id?'sel':''}" data-act="sel" data-id="${x.id}">${car(x,k,op)}<span class="cn">${esc(x.title)}</span>${escMark(x.id,16,em)}${fertig?ok:''}</div>${p.all&&!fertig?`<div class="tzbar" data-act="sel" data-id="${x.id}"><span class="tzb" role="progressbar" aria-valuemin="0" aria-valuemax="${p.all}" aria-valuenow="${p.done}" aria-label="Fortschritt"><i style="width:${pr}%"></i></span><span class="tzbt">${p.done} von ${p.all} erledigt</span></div>`:''}${k.length&&op?`<div class="tzkids">${k.map(sub).join('')}</div>`:''}</div></div></div>`};
+  const lock=z=>`<div class="tzp tzlock" style="--pc:transparent"><div class="tzg"><div class="zwd tzd" aria-hidden="true">${ic('lock',18)}</div><div class="tzm"><div class="trow l0 tzr ${S.sel==='stub:'+z.id?'sel':''}" data-act="sel" data-id="stub:${z.id}"><span class="cn">${esc(z.title)}</span><span class="tzst">geschlossen</span></div></div></div></div>`;
+  const foot=`<div class="tzfoot"><button class="tzf ${S.sel===ARCH?'sel':''}" data-act="sel" data-id="${ARCH}">${ic('box',16)}Archiv <b>${ARCHR.length}</b></button><button class="tzf ${S.sel===TRSH?'sel':''}" data-act="sel" data-id="${TRSH}">${ic('trash',16)}Papierkorb <b>${TRASH.length}</b></button></div>`;
+  return `<div class="tzweg">${fut.map(root).join('')}${STUBS.map(lock).join('')}${past.length?`<div class="tzvh">Vergangen</div>${past.map(root).join('')}`:''}</div>${foot}`;
 }
 function projects(){
   return `<div class="page"><div class="page-head ovhead"><div><h1>Projekte</h1></div><div class="ovtools">${ovSeg('projects')}${isGuest()?'':`<button class="btn pri" data-act="newproj">${ic('plus')}Neues Projekt</button>`}</div></div>
