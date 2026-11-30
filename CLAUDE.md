@@ -10,6 +10,7 @@ Deutsche Mehrbenutzer-PWA für den Karnevalsverein GKGR (Grafschafter Karnevalsg
 
 ## Befehle
 - Demo bauen (Fake-Backend `demo_backend.js` mit Beispieldaten, eine HTML-Datei): `python3 build_demo.py` → `_build/demo/index.html`; mit `--neu` werden Elemente mit Klasse `mneu` hellblau markiert (Bernd: Neues in Demos hellblau)
+- Hilfe-Seiten (M132): `python3 build_hilfe.py` → Screenshots aus der Demo (Mitglied Anna, Projektleiterin Petra mit Präfix pl_) nach `app/hilfe/img/`, Einzeldateien `_build/hilfe/GKGR_Hilfe_<Rolle>.html`; Rollen-Seiten `app/hilfe/<rolle>.html`
 - Release-ZIP: `python3 make_release.py [--ohne chat,polls]` → `KooperationsTool_X.Y.Z.zip` (enthält nur `app/`)
 - Modulregister: `python3 modul.py` (Liste) · `python3 modul.py neu key "Stichwort" "Beschreibung"` · `python3 modul.py release X.Y.Z`
 - Tests (Playwright, Chrome): `NODE_PATH=$(npm root -g) node tests/sweep.js` (Seitendurchlauf), `tests/m21.js` (Breitentest). Demo-Rolle über `#demorole` (IDs `00000000-0000-4000-8000-00000000000N`: 1 Admin Bernd, 2 Vorstand Vera, 3 Projektleiterin Petra, 4 Mitglied Anna, 6 Gast Gerd).
