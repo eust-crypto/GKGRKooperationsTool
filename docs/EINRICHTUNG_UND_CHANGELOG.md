@@ -644,3 +644,11 @@ M126 (Vereinskalender), M127 (Sprungleiste: Gewähltes direkt darunter), M128 (M
 
 ## 2.65.0
 M129 (Meins: Termin-Taste oben), M130 (Termin ohne Dopplung), M131 (Symboltasten einheitlich). Kein SQL nötig.
+
+## 2.66.0
+M132 und M134 (Hilfe-Seiten für Mitglieder und Projektleiter unter hilfe/), M137 (Meins: Datumsspalte), M138 (Projektbaum neu), M139 (Aktuell nach Tagen), M140 (Projektseite: Kopf mit Datum und Fortschritt, Dienste mit Datum), M141 (Konto und Mitglieder aufgeräumt). Kein SQL nötig.
+
+## 2.67.0
+M124 (Eskalation nur an Leitung der Projektkette und Verantwortliche der Aufgabe, nicht mehr an alle Admins), M133 (Konto: Link „Info“ zur Hilfe je Rolle), M135 (Taste „Passwort vergessen“ entfernt: Supabase verschickt ohne eigenen SMTP-Server keine Mails an Mitglieder; Hinweis „Melde dich beim Admin“), M136 („Neue Mitteilung“ in Aktuell immer sichtbar). Service-Worker-Cache `kt-v149`.
+
+**SQL:** `supabase/47_eskalation_ohne_admin.sql` (ersetzt `daily_jobs_notify()`, idempotent) im SQL Editor ausführen.
