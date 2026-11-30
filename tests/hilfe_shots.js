@@ -59,4 +59,11 @@ const ANNA='00000000-0000-4000-8000-000000000004',PETRA='00000000-0000-4000-8000
  await go(p,'admin');await shot(p,'pl_gruppen');
  await go(p,'projects','__arch');await shot(p,'pl_archiv');
  await go(p,'projects','p1');await set({modal:{copy:'p1'}});await shot(p,'pl_kopieren');
+ // Dashboard am PC (1280 px)
+ p=await b.newPage({viewport:{width:1280,height:800},deviceScaleFactor:1.5});await p.goto(DEMO);await p.waitForTimeout(600);await p.selectOption('#demorole',PETRA);await p.waitForTimeout(400);
+ await p.addStyleTag({content:'#demobar{display:none!important}'});
+ const dk=async o=>{await p.evaluate(o=>{S.view='dash';S.sel=null;S.modal=null;const d=DK();Object.assign(d,o);render()},o);await p.waitForTimeout(400)};
+ await dk({mode:'neu',text:'Adventssingen 2027\n  Theke\n    Glühwein\n    Kasse\n  Garderobe\n  Werbung\n    Plakate'});await p.evaluate(()=>{const t=document.querySelector('#main textarea');if(t)t.dispatchEvent(new Event('input',{bubbles:true}))});await p.waitForTimeout(400);await shot(p,'pl_dash_neu');
+ await dk({mode:'blick'});await shot(p,'pl_dash_blick');
+ await dk({mode:'blick'});const w=p.locator('[data-act="dkwiz"]').nth(1);if(await w.count()){await w.click();await p.waitForTimeout(500);await shot(p,'pl_dash_wiz')}
  await b.close()})();
