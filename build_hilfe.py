@@ -20,4 +20,5 @@ for f in sorted(glob.glob(H+'/*.html')):
     s=re.sub(r'src="img/([\w-]+\.jpg)"',lambda m:'src="'+uri(H+'/img/'+m.group(1),'image/jpeg')+'"',s)
     ico=uri(R+'/app/icon-192.png','image/png');s=s.replace('src="../icon-192.png"','src="'+ico+'"').replace('href="../icon-192.png"','href="'+ico+'"')
     s=s.replace('<a class="zu" href="../">Zur App</a>','')
+    for r,n in NAME.items():s=s.replace(f'href="{r}.html"',f'href="GKGR_Hilfe_{n}.html"')
     o=f"{OUT}/GKGR_Hilfe_{NAME.get(k,k)}.html";open(o,'w').write(s);print(o,len(s)//1024,'KB')
