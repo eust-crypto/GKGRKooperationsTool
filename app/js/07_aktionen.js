@@ -323,7 +323,7 @@ async function act(a,e){
      await DB.run(sb.from('groups').insert({name:n}));delete S.draft['grp-new'];await sync();toast('Gruppe angelegt');break}
    case 'grpdel':{const g=GROUPS.find(q=>q.id===id);if(!confirm(`Gruppe „${g.name}“ löschen? Mitglieder verlieren den Zugriff, den sie nur über diese Gruppe hatten.`))return;await DB.run(sb.from('groups').delete().eq('id',id));await sync();break}
    case 'gmdel':await DB.run(sb.from('group_members').delete().eq('group_id',id).eq('user_id',a.dataset.u));await sync();break;
-   default:if(typeof dashAct==='function'&&await dashAct(a,e,id,v))break;return;
+   default:if(typeof dashAct==='function'&&await dashAct(a,e,id,v))break;if(typeof tmAct==='function'&&await tmAct(a,e,id,v))break;return;
   }
   render();
 }
