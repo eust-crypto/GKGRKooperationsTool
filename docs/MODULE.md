@@ -130,3 +130,6 @@
 | M126 | Vereinskalender | 2026-11-29 | 2.64.0 | Vereinstermine mit Zielgruppe, optionalen Umfragen, Erinnerung am Vortag, Entfolgen, CSV-Export/-Import (SQL 46) |
 | M127 | Sprungleiste: Gewähltes direkt darunter | 2026-11-29 | 2.64.0 | Gewählter Abschnitt wird nach oben unter die Sprungleiste geholt und geöffnet; vorher geöffnete bleiben offen und rutschen nach unten |
 | M128 | Meins: Liste/Kalender | 2026-11-30 | 2.64.0 | Oben Liste oder Kalender (zuletzt gewählte bleibt); alle Einträge chronologisch nach Tagen, „Ohne Termin“ oben, Überfälliges rot, Erledigtes mit Häkchen; Einträge klappen Projektinhalt auf (nur eigener Dienst/eigene Checkliste), Pfeil ins Projekt erst im geöffneten Eintrag |
+| M129 | Meins: Termin-Taste oben | 2026-11-30 | 2.65.0 | Taste „Neuer Termin“ oben neben Liste/Kalender in beiden Ansichten; „Alle Termine, Export und Import“ als Link im Formular |
+| M130 | Meins: Termin ohne Dopplung | 2026-11-30 | 2.65.0 | Aufgeklappter Vereinstermin zeigt nur Zielgruppe, Beschreibung, Umfragen, Glocke und Stift |
+| M131 | Symboltasten einheitlich | 2026-11-30 | 2.65.0 | Alle reinen Symboltasten 40×40, abgerundet, weiß mit feinem Rand, dunkles Symbol 18 px; aktiv blau hinterlegt |

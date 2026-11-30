@@ -21,7 +21,7 @@ function mlItems(){
 const ML_TY={Aufgabe:'Aufgabe',Schicht:'Dienst','Zu-/Absage':'Anwesenheit',Umfrage:'Umfrage',Checkliste:'Checkliste',Termin:'Vereinstermin'};
 // Inhalt aus dem Projekt zum Aufklappen
 function mlBody(i){
-  if(i.tmid){const t=TMS.find(z=>z.id===i.tmid);return t?tmCard(t):''}
+  if(i.tmid){const t=TMS.find(z=>z.id===i.tmid);return t?tmCard(t,{nohead:1}):''}
   const x=node(i.id);if(!x)return '';
   const only=(get,set,f,fn)=>{const a=get();set(a.filter(f));try{return fn()}finally{set(a)}};
   if(i.ty==='Schicht'&&x.mods.has('shifts'))return only(()=>SHIFTS,v=>{SHIFTS=v},z=>z.id===i.sid,()=>shiftBody(i.id));
@@ -34,8 +34,8 @@ function mlBody(i){
 function mlRow(i){
   const icn=i.ty==='Aufgabe'?ic('check',20):i.ty==='Termin'?ic('tm',20):tIc(i.ty,20),key='mlx:'+i.k,op=S.gx.has('tog:'+key);
   const sub=[i.tm,i.over?'überfällig':''].filter(Boolean).join(' · '),ty=(ML_TY[i.ty]||i.ty)+(i.lb?': '+i.lb:'')+(i.mute?' · entfolgt':'');
-  const go=i.tmid||!op?'':`<button class="rbtn mlgo mneu" data-act="open" data-id="${i.id}"${i.jump?` data-jump="${i.jump}"`:''} title="Ins Projekt" aria-label="${esc(i.t)}: ins Projekt">${ic('back',18)}</button>`;
-  return `<div class="mlrow${op?' op':''}"><div class="mlr"><button class="mkit mlit${i.over?' mlover':''}${i.done?' mldone':''}${i.mute?' tmmute':''}${i.ty==='Termin'?' mltmr':''}" data-act="xtog" data-id="${key}" aria-expanded="${op}"><span class="car ${op?'open':''}">${ic('caret',14)}</span><span class="mkic">${icn}</span><span class="grow"><span class="mkt">${esc(i.t)}</span>${sub?`<span class="mkd">${esc(sub)}</span>`:''}<span class="mkp">${esc(ty)}${i.p?' · '+esc(i.p):''}</span></span>${i.done?`<span class="mlok" title="Erledigt" aria-label="Erledigt">${ic('check',16)}</span>`:''}</button>${go}</div>${op?`<div class="mlx mneu">${mlBody(i)}</div>`:''}</div>`;
+  const go=i.tmid||!op?'':`<button class="rbtn mlgo" data-act="open" data-id="${i.id}"${i.jump?` data-jump="${i.jump}"`:''} title="Ins Projekt" aria-label="${esc(i.t)}: ins Projekt">${ic('back',18)}</button>`;
+  return `<div class="mlrow${op?' op':''}"><div class="mlr"><button class="mkit mlit${i.over?' mlover':''}${i.done?' mldone':''}${i.mute?' tmmute':''}${i.ty==='Termin'?' mltmr':''}" data-act="xtog" data-id="${key}" aria-expanded="${op}"><span class="car ${op?'open':''}">${ic('caret',14)}</span><span class="mkic">${icn}</span><span class="grow"><span class="mkt">${esc(i.t)}</span>${sub?`<span class="mkd">${esc(sub)}</span>`:''}<span class="mkp">${esc(ty)}${i.p?' · '+esc(i.p):''}</span></span>${i.done?`<span class="mlok" title="Erledigt" aria-label="Erledigt">${ic('check',16)}</span>`:''}</button>${go}</div>${op?`<div class="mlx">${mlBody(i)}</div>`:''}</div>`;
 }
 function mlDays(L,anchor){
   const by=new Map();L.forEach(i=>(by.get(i.d)||by.set(i.d,[]).get(i.d)).push(i));
@@ -47,9 +47,9 @@ function mlDays(L,anchor){
 const tmWdL=d=>new Date(d+'T12:00').toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',year:d.slice(0,4)!==TODAY.slice(0,4)?'numeric':undefined});
 function mlList(){
   const L=mlItems(),nd=L.filter(i=>!i.d),dd=L.filter(i=>i.d),op=S.gx.has('tog:mlnod');
-  const nodH=nd.length?`<section class="card mlnod mneu"><button class="grp-h" data-act="xtog" data-id="mlnod" aria-expanded="${op}"><span class="car ${op?'open':''}">${ic('caret',16)}</span><span class="gt">Ohne Termin</span><span class="pill">${nd.length}</span></button>${op?`<div class="mklist">${nd.map(mlRow).join('')}</div>`:''}</section>`:'';
+  const nodH=nd.length?`<section class="card mlnod"><button class="grp-h" data-act="xtog" data-id="mlnod" aria-expanded="${op}"><span class="car ${op?'open':''}">${ic('caret',16)}</span><span class="gt">Ohne Termin</span><span class="pill">${nd.length}</span></button>${op?`<div class="mklist">${nd.map(mlRow).join('')}</div>`:''}</section>`:'';
   const hasA=dd.some(i=>i.d>=TODAY);
-  return `${nodH}<section class="card mllist mneu">${dd.length?mlDays(dd,1)+(hasA?'':'<p class="hint" id="mlanchor" style="margin:8px 0 0">Ab heute steht nichts mehr an.</p>'):'<p class="empty" style="margin:0">Du hast noch keine Termine.</p>'}</section>`;
+  return `${nodH}<section class="card mllist">${dd.length?mlDays(dd,1)+(hasA?'':'<p class="hint" id="mlanchor" style="margin:8px 0 0">Ab heute steht nichts mehr an.</p>'):'<p class="empty" style="margin:0">Du hast noch keine Termine.</p>'}</section>`;
 }
 function mlCal(){
   const {y,m}=S.mcal,first=new Date(y,m,1),off=(first.getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),L=mlItems().filter(i=>i.d),mp=`${y}-${String(m+1).padStart(2,'0')}`;
@@ -61,14 +61,15 @@ function mlCal(){
   }
   const day=S.mday&&S.mday.startsWith(mp)?S.mday:null,dl=day?L.filter(e=>e.d===day):L.filter(e=>e.d.startsWith(mp));
   const add=day&&typeof tmNew==='function'&&tmNew()?`<div class="addrow tmadd"><button class="btn sm pri" data-act="tmnew" data-v="${day}">${ic('plus',16)}Termin anlegen</button></div>`:'';
-  return `<div class="tint gelb mkal"><div class="stack"><div class="crow mkhead" style="gap:8px;flex-wrap:nowrap"><button class="btn sm" data-act="mcnav" data-v="-1" aria-label="Vorheriger Monat">${ic('back',16)}</button><b style="font:700 20px var(--display);min-width:140px;text-align:center">${MON[m]} ${y}</b><button class="btn sm" data-act="mcnav" data-v="1" aria-label="Nächster Monat" style="transform:scaleX(-1)">${ic('back',16)}</button><button class="btn sm" data-act="mctoday">Heute</button>${typeof tmHeadBtn==='function'?tmHeadBtn():''}</div>
+  return `<div class="tint gelb mkal"><div class="stack"><div class="crow mkhead" style="gap:8px;flex-wrap:nowrap"><button class="btn sm" data-act="mcnav" data-v="-1" aria-label="Vorheriger Monat">${ic('back',16)}</button><b style="font:700 20px var(--display);min-width:140px;text-align:center">${MON[m]} ${y}</b><button class="btn sm" data-act="mcnav" data-v="1" aria-label="Nächster Monat" style="transform:scaleX(-1)">${ic('back',16)}</button><button class="btn sm" data-act="mctoday">Heute</button>${MOD_ON('termintaste')?'':(typeof tmHeadBtn==='function'?tmHeadBtn():'')}</div>
   <div class="calgrid">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(d=>`<div class="wd">${d}</div>`).join('')}${cells}</div></div></div>
-  <section class="card mllist mneu"><h2 class="mlh">${day?esc(tmWdL(day)):esc(MON[m]+' '+y)}<span class="hint">${dl.length}</span></h2>${dl.length?(day?`<div class="mklist">${dl.map(mlRow).join('')}</div>`:mlDays(dl,0)):`<p class="empty" style="margin:0">${day?'An diesem Tag bist du nirgends beteiligt.':'In diesem Monat steht nichts an.'}</p>`}${add}</section>`;
+  <section class="card mllist"><h2 class="mlh">${day?esc(tmWdL(day)):esc(MON[m]+' '+y)}<span class="hint">${dl.length}</span></h2>${dl.length?(day?`<div class="mklist">${dl.map(mlRow).join('')}</div>`:mlDays(dl,0)):`<p class="empty" style="margin:0">${day?'An diesem Tag bist du nirgends beteiligt.':'In diesem Monat steht nichts an.'}</p>`}${add}</section>`;
 }
 function mlMode(){if(!S.mmode){let v=null;try{v=localStorage.getItem('kt-mmode')}catch(e){}S.mmode=v==='kal'?'kal':'liste'}return S.mmode}
 function meinsML(){
-  const md=mlMode(),seg=`<div class="seg mlseg mneu" role="group" aria-label="Ansicht"><button data-act="mlmode" data-v="liste" aria-pressed="${md==='liste'}">${ic('list',18)}Liste</button><button data-act="mlmode" data-v="kal" aria-pressed="${md==='kal'}">${ic('cal',18)}Kalender</button></div>`;
-  return `<div class="page meinsml"><div class="page-head"><div><h1>Meins</h1><p class="sub">${esc(me().name)}</p></div>${seg}</div>${md==='kal'?mlCal():mlList()}</div>`;
+  const md=mlMode(),seg=`<div class="seg mlseg" role="group" aria-label="Ansicht"><button data-act="mlmode" data-v="liste" aria-pressed="${md==='liste'}">${ic('list',18)}Liste</button><button data-act="mlmode" data-v="kal" aria-pressed="${md==='kal'}">${ic('cal',18)}Kalender</button></div>`;
+  const tb=MOD_ON('termintaste')&&typeof tmNew==='function'&&tmNew()?`<button class="rbtn mltmnew mneu" data-act="tmnew" data-v="${md==='kal'&&S.mday?S.mday:TODAY}" title="Neuer Termin" aria-label="Neuer Termin">${ic('tm',18)}</button>`:'';
+  return `<div class="page meinsml"><div class="page-head"><div><h1>Meins</h1><p class="sub">${esc(me().name)}</p></div><div class="mltop">${seg}${tb}</div></div>${md==='kal'?mlCal():mlList()}</div>`;
 }
 // Liste beim Öffnen auf „heute“ stellen
 function mlScrollTo(root){

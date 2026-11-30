@@ -641,3 +641,6 @@ M125 (Hinweis je Anwesenheits-Abfrage und je Dienst). Datenbank: zuerst supabase
 
 ## 2.64.0
 M126 (Vereinskalender), M127 (Sprungleiste: Gewähltes direkt darunter), M128 (Meins: Liste/Kalender mit aufklappbaren Einträgen). Datenbank: zuerst supabase/46_vereinskalender.sql im SQL Editor ausführen, dann App hochladen.
+
+## 2.65.0
+M129 (Meins: Termin-Taste oben), M130 (Termin ohne Dopplung), M131 (Symboltasten einheitlich). Kein SQL nötig.

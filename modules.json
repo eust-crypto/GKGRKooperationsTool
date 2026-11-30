@@ -1014,5 +1014,29 @@
   128,
   "2026-11-30",
   "2.64.0"
+ ],
+ "termintaste": [
+  "Meins: Termin-Taste oben",
+  "Taste für Vereinstermine oben neben Liste/Kalender statt neben Heute (Details nach Rückfrage)",
+  true,
+  129,
+  "2026-11-30",
+  "2.65.0"
+ ],
+ "termindopplung": [
+  "Meins: Termin ohne Dopplung",
+  "Aufgeklappter Vereinstermin in Meins wiederholt Titel, Uhrzeit und Ort nicht mehr; zeigt nur Zielgruppe, Beschreibung, Umfragen, Glocke und Stift",
+  true,
+  130,
+  "2026-11-30",
+  "2.65.0"
+ ],
+ "symbolgleich": [
+  "Symboltasten einheitlich",
+  "Alle reinen Symboltasten im gleichen Stil (Standard nach Rückfrage); Abweichungen: Glocke, kleine Stifte, Monatspfeile, Bearbeiten in Anwesenheit, Zahnrad im Kopf, Zurück-Pfeil, Pfeil ins Projekt",
+  true,
+  131,
+  "2026-11-30",
+  "2.65.0"
  ]
 }
