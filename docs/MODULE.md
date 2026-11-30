@@ -133,3 +133,5 @@
 | M129 | Meins: Termin-Taste oben | 2026-11-30 | 2.65.0 | Taste „Neuer Termin“ oben neben Liste/Kalender in beiden Ansichten; „Alle Termine, Export und Import“ als Link im Formular |
 | M130 | Meins: Termin ohne Dopplung | 2026-11-30 | 2.65.0 | Aufgeklappter Vereinstermin zeigt nur Zielgruppe, Beschreibung, Umfragen, Glocke und Stift |
 | M131 | Symboltasten einheitlich | 2026-11-30 | 2.65.0 | Alle reinen Symboltasten 40×40, abgerundet, weiß mit feinem Rand, dunkles Symbol 18 px; aktiv blau hinterlegt |
+| M132 | Hilfe für Mitglieder | 2026-11-30 | offen | Benutzerdoku als HTML aus Sicht eines Mitglieds: `app/hilfe/mitglied.html` (+ `hilfe.css`, Bilder in `app/hilfe/img/`), nachschlagen pro Bildschirm, Installation und Push für iPhone/Android, Beispiele, FAQ; `build_hilfe.py` erzeugt Screenshots aus der Demo und eine Einzeldatei zum Weitergeben. Weitere Rollen-Seiten (vorstand, leitung, admin) passen daneben |
+| M133 | Konto: Link „Info“ | 2026-11-30 | offen | Unter Konto ein Link „Info“, der je nach Rolle die passende Hilfe-Seite aus `app/hilfe/` öffnet |
