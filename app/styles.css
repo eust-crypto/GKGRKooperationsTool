@@ -1054,3 +1054,14 @@ html,body{max-width:100%;overflow-x:hidden}
 .mlok{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--gut,#2e8b57);color:#fff;align-self:center}
 .mltmc{padding:0 0 10px 34px}
 .calgrid .dot.mlov{background:#ed1c24;color:#fff}
+
+/*M128b Einträge aufklappen*/
+.mlrow{border-top:1px solid var(--linie)}.mklist>.mlrow:first-child{border-top:0}
+.mlr{display:flex;align-items:center;gap:6px}
+.mlr .mkit{border-top:0;flex:1;min-width:0}
+.mlit .car{align-self:center;flex:none}
+.mlgo{flex:none;width:44px;height:44px}.mlgo svg{transform:scaleX(-1)}
+.mlx{padding:4px 0 12px 8px}
+.mlx .newpoll,.mlx .mvs{display:none!important}
+.mltask{display:flex;flex-direction:column;gap:8px}
+.mldesc{margin:0;white-space:pre-wrap;overflow-wrap:break-word}

@@ -5,26 +5,36 @@ function mlItems(){
   const pD=id=>{const x=node(id),r=rootOf(id);return (x&&(x.due||x.start))||(r&&(r.due||r.start))||''};
   const pth=(id,self)=>{const a=anc(id).map(z=>z.title);return (self?a:a.slice(0,-1)).join(' › ')};
   NODES.filter(x=>x.owners.includes(u)&&ok(x.id)).forEach(x=>{const done=x.status==='erledigt',d=x.due||x.start||'';
-    L.push({d,tm:'',ty:'Aufgabe',t:x.title,p:pth(x.id),id:x.id,done,over:!done&&!!x.due&&x.due<TODAY})});
+    L.push({k:'a'+x.id,d,tm:'',ty:'Aufgabe',t:x.title,p:pth(x.id),id:x.id,done,over:!done&&!!x.due&&x.due<TODAY})});
   if(!NOEXT){
     SIGNUPS.filter(z=>z.user_id===u).forEach(z=>{const s=SHIFTS.find(q=>q.id===z.shift_id);if(!s||!ok(s.project_id))return;
-      L.push({d:s.datum||pD(s.project_id),tm:s.zeit?String(s.zeit).replace(/ Uhr$/,''):'',ty:'Schicht',t:s.title,p:pth(s.project_id,1),id:s.project_id,jump:'shift'})});
+      L.push({k:'s'+s.id,d:s.datum||pD(s.project_id),tm:s.zeit?String(s.zeit).replace(/ Uhr$/,''):'',ty:'Schicht',t:s.title,p:pth(s.project_id,1),id:s.project_id,jump:'shift'})});
     RSVPS.filter(r=>r.user_id===u&&r.answer!=='nein'&&ok(r.project_id)).forEach(r=>{const q=RQS.find(z=>z.id===r.query_id),tt=q?q.title.replace(/ · [A-Z][a-z]\., .*$/,''):'Anwesenheit';
-      L.push({d:(q&&rqDate(q.title))||pD(r.project_id),tm:'',ty:'Zu-/Absage',lb:r.answer==='ja'?'Ja':'Vielleicht',t:tt,p:pth(r.project_id,1),id:r.project_id,jump:'rsvp'})});
+      L.push({k:'r'+r.query_id,d:(q&&rqDate(q.title))||pD(r.project_id),tm:'',ty:'Zu-/Absage',lb:r.answer==='ja'?'Ja':'Vielleicht',t:tt,p:pth(r.project_id,1),id:r.project_id,jump:'rsvp'})});
     const pv=new Set();VOTES.filter(v=>v.user_id===u).forEach(v=>{if(pv.has(v.poll_id))return;pv.add(v.poll_id);const q=POLLS.find(z=>z.id===v.poll_id);if(!q||!ok(q.project_id))return;
-      L.push({d:pD(q.project_id),tm:'',ty:'Umfrage',t:q.question,p:pth(q.project_id,1),id:q.project_id,jump:'poll',done:!!q.closed})});
-    CHECKS.filter(c=>c.done&&c.done_by===u&&ok(c.project_id)).forEach(c=>L.push({d:pD(c.project_id),tm:'',ty:'Checkliste',t:c.text,p:pth(c.project_id,1),id:c.project_id,jump:'check',done:1}));
+      L.push({k:'p'+q.id,d:pD(q.project_id),tm:'',ty:'Umfrage',t:q.question,p:pth(q.project_id,1),id:q.project_id,jump:'poll',done:!!q.closed})});
+    CHECKS.filter(c=>c.done&&c.done_by===u&&ok(c.project_id)).forEach(c=>L.push({k:'c'+c.id,d:pD(c.project_id),tm:'',ty:'Checkliste',t:c.text,p:pth(c.project_id,1),id:c.project_id,jump:'check',done:1}));
   }
-  if(typeof tmAll==='function'&&MOD_ON('vereinskalender')&&!NOEXT)tmAll().filter(t=>tmFor(t)).forEach(t=>L.push({d:t.datum,tm:t.beginn?tmZeit(t).replace(/ Uhr$/,''):'',ty:'Termin',t:t.title,p:t.ort||'',tmid:t.id,mute:tmMuted(t)}));
+  if(typeof tmAll==='function'&&MOD_ON('vereinskalender')&&!NOEXT)tmAll().filter(t=>tmFor(t)).forEach(t=>L.push({k:'t'+t.id,d:t.datum,tm:t.beginn?tmZeit(t).replace(/ Uhr$/,''):'',ty:'Termin',t:t.title,p:t.ort||'',tmid:t.id,mute:tmMuted(t)}));
   return L.sort((a,b)=>(a.d+(a.tm||'99')).localeCompare(b.d+(b.tm||'99')));
 }
 const ML_TY={Aufgabe:'Aufgabe',Schicht:'Dienst','Zu-/Absage':'Anwesenheit',Umfrage:'Umfrage',Checkliste:'Checkliste',Termin:'Vereinstermin'};
+// Inhalt aus dem Projekt zum Aufklappen
+function mlBody(i){
+  if(i.tmid){const t=TMS.find(z=>z.id===i.tmid);return t?tmCard(t):''}
+  const x=node(i.id);if(!x)return '';
+  if(i.ty==='Schicht'&&x.mods.has('shifts'))return shiftBody(i.id);
+  if(i.ty==='Zu-/Absage'&&x.mods.has('rsvp'))return rsvpBody(i.id,x);
+  if(i.ty==='Umfrage'&&x.mods.has('polls'))return pollBody(i.id);
+  if(i.ty==='Checkliste')return checkBody(i.id);
+  const k=kids(i.id);
+  return `<div class="mltask"><div class="crow"><span class="pill${x.status==='erledigt'?' gut':''}">${esc(SL[x.status]||x.status)}</span>${x.start||x.due?`<span class="pill plain">${esc(rangeText(x))}</span>`:''}</div>${x.owners.length?`<div class="ownrow"><span class="lbl">Verantwortlich</span><span class="avs">${x.owners.map(o=>`<span class="oa">${av(o)}<span>${esc(uid(o).name)}</span></span>`).join('')}</span></div>`:''}${x.desc?`<p class="mldesc">${esc(x.desc)}</p>`:''}${k.length?`<div class="list">${k.map(c=>row(c,false)).join('')}</div>`:''}${!x.desc&&!k.length?'<p class="hint" style="margin:4px 0 0">Keine weiteren Inhalte.</p>':''}</div>`;
+}
 function mlRow(i){
-  const icn=i.ty==='Aufgabe'?ic('check',20):i.ty==='Termin'?ic('tm',20):tIc(i.ty,20),k='tog:mltm:'+i.tmid,op=i.tmid&&S.gx.has(k);
+  const icn=i.ty==='Aufgabe'?ic('check',20):i.ty==='Termin'?ic('tm',20):tIc(i.ty,20),key='mlx:'+i.k,op=S.gx.has('tog:'+key);
   const sub=[i.tm,i.over?'überfällig':''].filter(Boolean).join(' · '),ty=(ML_TY[i.ty]||i.ty)+(i.lb?': '+i.lb:'')+(i.mute?' · entfolgt':'');
-  const at=i.tmid?`data-act="xtog" data-id="mltm:${i.tmid}" aria-expanded="${!!op}"`:`data-act="open" data-id="${i.id}"${i.jump?` data-jump="${i.jump}"`:''}`;
-  const t=i.tmid&&op?(TMS.find(z=>z.id===i.tmid)):null;
-  return `<button class="mkit mlit${i.over?' mlover':''}${i.done?' mldone':''}${i.mute?' tmmute':''}${i.ty==='Termin'?' mltmr':''}" ${at}><span class="mkic">${icn}</span><span class="grow"><span class="mkt">${esc(i.t)}</span>${sub?`<span class="mkd">${esc(sub)}</span>`:''}<span class="mkp">${esc(ty)}${i.p?' · '+esc(i.p):''}</span></span>${i.done?`<span class="mlok" title="Erledigt" aria-label="Erledigt">${ic('check',16)}</span>`:''}</button>${t?`<div class="mltmc">${tmCard(t)}</div>`:''}`;
+  const go=i.tmid?'':`<button class="rbtn mlgo mneu" data-act="open" data-id="${i.id}"${i.jump?` data-jump="${i.jump}"`:''} title="Ins Projekt" aria-label="${esc(i.t)}: ins Projekt">${ic('back',18)}</button>`;
+  return `<div class="mlrow${op?' op':''}"><div class="mlr"><button class="mkit mlit${i.over?' mlover':''}${i.done?' mldone':''}${i.mute?' tmmute':''}${i.ty==='Termin'?' mltmr':''}" data-act="xtog" data-id="${key}" aria-expanded="${op}"><span class="car ${op?'open':''}">${ic('caret',14)}</span><span class="mkic">${icn}</span><span class="grow"><span class="mkt">${esc(i.t)}</span>${sub?`<span class="mkd">${esc(sub)}</span>`:''}<span class="mkp">${esc(ty)}${i.p?' · '+esc(i.p):''}</span></span>${i.done?`<span class="mlok" title="Erledigt" aria-label="Erledigt">${ic('check',16)}</span>`:''}</button>${go}</div>${op?`<div class="mlx mneu">${mlBody(i)}</div>`:''}</div>`;
 }
 function mlDays(L,anchor){
   const by=new Map();L.forEach(i=>(by.get(i.d)||by.set(i.d,[]).get(i.d)).push(i));
