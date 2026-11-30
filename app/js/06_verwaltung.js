@@ -104,7 +104,7 @@ function meins(){
   let body;
   if(f==='erl')body=fin.length?sec('Erledigt',fin):'<div class="card empty">Noch nichts erledigt.</div>';
   else body=open.length?[['Überfällig',x=>x.due&&diff(x.due)<0],['Bald fällig (7 Tage)',x=>x.due&&diff(x.due)>=0&&diff(x.due)<=7],['Später',x=>!x.due||diff(x.due)>7]].map(([t,g])=>sec(t,open.filter(g))).join(''):'<div class="card empty">Nichts zu tun.</div>';
-  return `<div class="page"><div class="page-head"><div><h1>Meins</h1><p class="sub">${esc(me().name)}</p></div></div>${MOD_ON('meins_kalender')&&!NOEXT?`${MOD_ON('leerweg')?'':'<div class="band gelb">Mein Kalender</div>'}<div class="tint gelb mkal">${mcal()}</div>`:''}<div class="band gruen${MOD_ON('vereinskalender')?' mneu':''}" style="margin-top:10px">Beteiligung</div><div class="tint gruen">${ant}</div>${typeof tmNext==='function'?tmNext():''}${MOD_ON('leerweg')&&!open.length&&f!=='erl'?'':`<div class="band blau mrow" style="margin-top:10px"><span>Meine Projekte</span><div class="seg" role="group" aria-label="Filter">${chips.map(c=>`<button data-act="mf" data-v="${c[0]}" aria-pressed="${f===c[0]}">${c[1]}${c[2]?' '+c[2]:''}</button>`).join('')}</div></div><div class="tint blau">${body}</div>`}</div>`;
+  return `<div class="page"><div class="page-head"><div><h1>Meins</h1><p class="sub">${esc(me().name)}</p></div></div>${MOD_ON('meins_kalender')&&!NOEXT?`${MOD_ON('leerweg')?'':'<div class="band gelb">Mein Kalender</div>'}<div class="tint gelb mkal">${mcal()}</div>`:''}<div class="band gruen${MOD_ON('vereinskalender')?'':''}" style="margin-top:10px">Beteiligung</div><div class="tint gruen">${ant}</div>${typeof tmNext==='function'?tmNext():''}${MOD_ON('leerweg')&&!open.length&&f!=='erl'?'':`<div class="band blau mrow" style="margin-top:10px"><span>Meine Projekte</span><div class="seg" role="group" aria-label="Filter">${chips.map(c=>`<button data-act="mf" data-v="${c[0]}" aria-pressed="${f===c[0]}">${c[1]}${c[2]?' '+c[2]:''}</button>`).join('')}</div></div><div class="tint blau">${body}</div>`}</div>`;
 }
 const VIEWS={today,home,projects,mine,acts,cal,notes:today,konto,admin,meins,table:tableView};
 function authView(){
@@ -194,7 +194,7 @@ function enhancePickers(root){if(!root)return;
   root.querySelectorAll('input[type=date],input[type=time]').forEach(i=>{if(i.closest('.pkb'))return;
     const k=((i.id||'')+' '+(i.getAttribute('aria-label')||'')+' '+(i.dataset.chg||'')+' '+(i.dataset.dk||'')),dt=i.type==='date';
     const L=/(^|[-\s])(due|u|z2)([-\s]|$)|bis|Ende/i.test(k),R=!L&&/start|von|erster|beginn|z1/i.test(k);
-    const b=document.createElement('label');b.className='pkb pkg mneu';const lab=i.getAttribute('aria-label')||(dt?'Datum':'Uhrzeit');b.title=lab;
+    const b=document.createElement('label');b.className='pkb pkg';const lab=i.getAttribute('aria-label')||(dt?'Datum':'Uhrzeit');b.title=lab;
     const v=document.createElement('span');v.className='pkv';
     const sh=()=>{v.textContent=i.value?(dt?fmt(i.value):i.value):'';b.classList.toggle('has',!!i.value)};
     const a=d=>`<svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${PKAR[d]}</svg>`,I=ic(dt?'cal':'clock',24);

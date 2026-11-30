@@ -38,26 +38,27 @@ function tmPoll(t,q){
 }
 function tmCard(t,o={}){
   const meta=[o.d?tmWd(t.datum):'',tmZeit(t)].filter(Boolean).join(' · ');
-  const mu=tmMuted(t),bell=tmFor(t)&&!NOEXT?`<button class="rbtn sm tmbell mneu${mu?' off':''}" data-act="tmfollow" data-id="${t.id}" title="${mu?'Wieder folgen':'Nicht mehr folgen'}" aria-label="${mu?'Wieder folgen':'Nicht mehr folgen'}" aria-pressed="${!mu}">${ic(mu?'belloff':'bell',22)}</button>`:'';
-  return `<div class="tmcard mneu${mu?' tmmute':''}"><div class="crow" style="gap:10px;align-items:flex-start"><span class="tpill tmic">${ic('tm',18)}</span><div class="grow" style="min-width:0"><b class="tmt">${esc(t.title)}</b>${meta?`<span class="tmd">${esc(meta)}</span>`:''}${t.ort?`<span class="tmd">${ic('pin',14)} ${esc(t.ort)}</span>`:''}<span class="tmp">Für: ${esc(tmGn(t))}${mu?' · entfolgt':''}</span></div>${bell}${tmEdit(t)?ib('tmedit','Termin bearbeiten','pencil',{id:t.id,sm:1}):''}</div>${t.beschreibung?`<p class="tmb">${esc(t.beschreibung)}</p>`:''}${tmPolls(t).map(q=>tmPoll(t,q)).join('')}</div>`;
+  const mu=tmMuted(t),bell=tmFor(t)&&!NOEXT?`<button class="rbtn sm tmbell${mu?' off':''}" data-act="tmfollow" data-id="${t.id}" title="${mu?'Wieder folgen':'Nicht mehr folgen'}" aria-label="${mu?'Wieder folgen':'Nicht mehr folgen'}" aria-pressed="${!mu}">${ic(mu?'belloff':'bell',22)}</button>`:'';
+  if(o.nohead)return `<div class="tmcard tmsub mneu${mu?' tmmute':''}"><div class="crow" style="gap:10px;align-items:center"><span class="tmp grow">Für: ${esc(tmGn(t))}${mu?' · entfolgt':''}</span>${bell}${tmEdit(t)?ib('tmedit','Termin bearbeiten','pencil',{id:t.id,sm:1}):''}</div>${t.beschreibung?`<p class="tmb">${esc(t.beschreibung)}</p>`:''}${tmPolls(t).map(q=>tmPoll(t,q)).join('')}</div>`;
+  return `<div class="tmcard${mu?' tmmute':''}"><div class="crow" style="gap:10px;align-items:flex-start"><span class="tpill tmic">${ic('tm',18)}</span><div class="grow" style="min-width:0"><b class="tmt">${esc(t.title)}</b>${meta?`<span class="tmd">${esc(meta)}</span>`:''}${t.ort?`<span class="tmd">${ic('pin',14)} ${esc(t.ort)}</span>`:''}<span class="tmp">Für: ${esc(tmGn(t))}${mu?' · entfolgt':''}</span></div>${bell}${tmEdit(t)?ib('tmedit','Termin bearbeiten','pencil',{id:t.id,sm:1}):''}</div>${t.beschreibung?`<p class="tmb">${esc(t.beschreibung)}</p>`:''}${tmPolls(t).map(q=>tmPoll(t,q)).join('')}</div>`;
 }
 // Tageskarte im Meins-Kalender
 function tmDay(d){
   if(!TM_ON())return '';const L=tmOn(d);
-  return `${L.map(t=>tmCard(t)).join('')}${tmNew()?`<div class="addrow tmadd"><button class="btn sm pri mneu" data-act="tmnew" data-v="${d}">${ic('plus',16)}Termin anlegen</button></div>`:''}`;
+  return `${L.map(t=>tmCard(t)).join('')}${tmNew()?`<div class="addrow tmadd"><button class="btn sm pri" data-act="tmnew" data-v="${d}">${ic('plus',16)}Termin anlegen</button></div>`:''}`;
 }
 // Nächste Termine unter dem Kalender, wenn kein Tag gewählt ist
 function tmNext(){
   if(!TM_ON())return '';const L=tmAll().filter(t=>t.datum>=TODAY&&tmFor(t)).slice(0,3);if(!L.length)return '';
-  return `<section class="card tmnext mneu"><h2 style="margin:0 0 6px">Nächste Termine</h2>${L.map(t=>`<button class="mkit${tmMuted(t)?' tmmute':''}" data-act="tmgo" data-v="${t.datum}"><span class="mkic tmic">${ic('tm',20)}</span><span class="grow"><span class="mkt">${esc(t.title)}</span><span class="mkd">${esc(tmWd(t.datum)+(t.beginn?' · '+tmZeit(t):''))}${t.ort?' · '+esc(t.ort):''}</span>${(n=>tmMuted(t)?'<span class="mkp">entfolgt</span>':n?`<span class="mkp">${n===1?'Umfrage':n+' Umfragen'} offen</span>`:'')(tmPolls(t).filter(tmPOpen).length)}</span></button>`).join('')}</section>`;
+  return `<section class="card tmnext"><h2 style="margin:0 0 6px">Nächste Termine</h2>${L.map(t=>`<button class="mkit${tmMuted(t)?' tmmute':''}" data-act="tmgo" data-v="${t.datum}"><span class="mkic tmic">${ic('tm',20)}</span><span class="grow"><span class="mkt">${esc(t.title)}</span><span class="mkd">${esc(tmWd(t.datum)+(t.beginn?' · '+tmZeit(t):''))}${t.ort?' · '+esc(t.ort):''}</span>${(n=>tmMuted(t)?'<span class="mkp">entfolgt</span>':n?`<span class="mkp">${n===1?'Umfrage':n+' Umfragen'} offen</span>`:'')(tmPolls(t).filter(tmPOpen).length)}</span></button>`).join('')}</section>`;
 }
 // Abschnitt unter Aktuell: offene Umfragen zu Terminen, direkt abstimmen
 function tmAkt(){
   const L=tmOpen();if(!L.length)return '';
-  return `<section class="card mneu"><h2>Umfragen zu Terminen <span class="hint">${L.length}</span></h2>${[...new Set(L.map(x=>x.t))].slice(0,6).map(t=>`<div class="tmakt"><button class="tmakth" data-act="tmgo" data-v="${t.datum}"><span class="tpill tmic">${ic('tm',16)}</span><span class="grow"><b>${esc(t.title)}</b><span class="hint"> · ${esc(tmWd(t.datum))}${t.beginn?' · '+esc(tmZeit(t)):''}</span></span></button>${L.filter(x=>x.t===t).map(x=>tmPoll(t,x.p)).join('')}</div>`).join('')}</section>`;
+  return `<section class="card"><h2>Umfragen zu Terminen <span class="hint">${L.length}</span></h2>${[...new Set(L.map(x=>x.t))].slice(0,6).map(t=>`<div class="tmakt"><button class="tmakth" data-act="tmgo" data-v="${t.datum}"><span class="tpill tmic">${ic('tm',16)}</span><span class="grow"><b>${esc(t.title)}</b><span class="hint"> · ${esc(tmWd(t.datum))}${t.beginn?' · '+esc(tmZeit(t)):''}</span></span></button>${L.filter(x=>x.t===t).map(x=>tmPoll(t,x.p)).join('')}</div>`).join('')}</section>`;
 }
 // Kopf des Meins-Kalenders: Liste aller Termine (Export/Import) für Admin, Vorstand, Projektleiter
-const tmHeadBtn=()=>tmNew()?`<button class="btn sm mneu" data-act="tmlist" title="Alle Termine, Excel-Export und Import" aria-label="Alle Termine">${ic('tm',16)}</button>`:'';
+const tmHeadBtn=()=>tmNew()?`<button class="btn sm" data-act="tmlist" title="Alle Termine, Excel-Export und Import" aria-label="Alle Termine">${ic('tm',16)}</button>`:'';
 
 /* ----- Formular ----- */
 function tmForm(){

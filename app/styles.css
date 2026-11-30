@@ -1066,3 +1066,4 @@ html,body{max-width:100%;overflow-x:hidden}
 .mltask{display:flex;flex-direction:column;gap:8px}
 .mldesc{margin:0;white-space:pre-wrap;overflow-wrap:break-word}
 .mlx .addrow:has(> input[type=text]){display:none!important}
+/*M130*/.tmcard.tmsub{padding-top:6px}
