@@ -1054,5 +1054,29 @@
   138,
   "2026-11-30",
   null
+ ],
+ "aktuellstil": [
+  "Aktuell: neuer Stil",
+  "Offene Anfragen mit Datumsspalte nach Tagen geordnet, Projektfarbe als Streifen",
+  false,
+  139,
+  "2026-11-30",
+  null
+ ],
+ "projektstil": [
+  "Projektseite: neuer Stil",
+  "Kopf mit Datum, Farbstreifen und Fortschrittsbalken; Dienste mit Datumsspalte und Belegungsbalken; ruhige Abschnittsköpfe",
+  false,
+  140,
+  "2026-11-30",
+  null
+ ],
+ "kontostil": [
+  "Konto und Mitglieder: Feinschliff",
+  "Zeilen und Tasten in einer Flucht, gleiche Abstände, Nebensachen klein unten",
+  false,
+  141,
+  "2026-11-30",
+  null
  ]
 }

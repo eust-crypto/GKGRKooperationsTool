@@ -1140,3 +1140,38 @@ html,body{max-width:100%;overflow-x:hidden}
 .tzf.sel{background:var(--blau-hell);border-color:var(--blau);color:var(--blau)}
 .tzi,.tzi::before{border-color:color-mix(in srgb,var(--text2) 35%,transparent)}.tzi:last-child{border-left-color:transparent}
 .tzi:has(>.tzr>.car.none)::before{width:34px}
+
+/*M139 Aktuell: offene Anfragen nach Tagen, Datumsspalte wie Meins*/
+.akw .zwday{border-bottom:1px solid var(--linie)}.akw .zwday:last-child{border-bottom:0}
+.akw .zwmon{margin-top:4px}
+.akw .akl{min-width:0;gap:0}
+.akw .akl>.trow2{border-top:1px solid var(--linie);padding-left:0;padding-right:0}.akw .akl>.trow2:first-child{border-top:0}
+.akw .zwr{grid-template-columns:40px 1fr;gap:6px}
+.akw .zwday.heute .zwn{background:var(--gelb);color:#231f20;border-radius:10px;padding:4px 4px 2px;font-size:30px}
+.akz{display:block}
+
+/*M140 Projektseite: Kopf mit Datum, Farbstreifen, Fortschritt; Dienste mit Datumsspalte*/
+.dhead.pjs{border-left:4px solid var(--pc)!important}
+.pjh{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:start;margin-top:4px}
+.pjh.nod{grid-template-columns:1fr}
+.pjh .zwd{padding-top:4px}.pjh .zwn{font-size:40px}
+.pjt{min-width:0}.pjt h1{margin:0}
+.pjr{display:block;color:var(--text2);font-size:14px;font-weight:600;margin-top:2px}
+.pjbar{padding:8px 0 2px;--pc:inherit}
+.dhead.pjs .tzb i{background:var(--pc)}
+.pjsh{display:grid;grid-template-columns:40px 1fr;gap:6px;align-items:start;border-top:1px solid var(--linie);padding-top:4px}
+.pjsh:first-child{border-top:0}
+.pjsh .zwd{padding-top:10px}
+.pjsh>.shift{min-width:0;border-top:0!important;margin:0}
+.pjsh.heute .zwn{background:var(--gelb);color:#231f20;border-radius:10px;padding:4px 4px 2px;font-size:30px}
+.pjsh.vorbei .zwn,.pjsh.vorbei .zww{opacity:.5}
+.pjt h1{font-size:26px;line-height:1.12}
+
+/*M141 Konto und Mitglieder: Feinschliff*/
+.kfoot{display:flex;flex-direction:column;gap:12px}
+.kf1{display:flex;align-items:center;gap:12px}.kf1 .grow{min-width:0}
+.kdel{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:4px 0;color:var(--rot);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.mweit .trow2{align-items:center}.mweit .trow2+.trow2{border-top:1px solid var(--linie)}
+.mweit .p{font-size:13px}.mweit code{font-size:12px}
+.mweit .trow2{border-radius:0}
+.qrcard .qrbox{width:148px!important;max-width:148px!important;padding:8px!important}.qrcard .qrbox svg{width:100%!important;height:auto!important}
