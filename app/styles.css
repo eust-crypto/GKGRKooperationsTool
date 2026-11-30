@@ -1077,7 +1077,7 @@ html,body{max-width:100%;overflow-x:hidden}
 .mkhead>b{min-width:0!important;flex:1 1 auto;font-size:18px!important;white-space:nowrap}.mkhead{gap:6px!important}
 /*M129*/.mltop{display:flex;align-items:center;gap:8px}.tmalle{align-self:flex-start;margin:-4px 0 8px}
 
-/*M132 Meins im Zugweg-Design: Plakatschrift, Datumsspalte, Rautenband bei Heute, Nachtblau dunkel*/
+/*M137 Meins im Zugweg-Design: Plakatschrift, Datumsspalte, Rautenband bei Heute, Nachtblau dunkel*/
 .zw{--zwg:#eef1f8;--zwk:#fff;--zwl:#dde2ee;--zwt:#231f20;--zwt2:#5c6072;--zwb:#254aa5;--zwbh:#e3e9f8;--zwr:#ed1c24;--zwrh:#fde8e9;--zwy:#fee41b;--zwok:#1d7a45;
  --karte:var(--zwk);--linie:var(--zwl);--plakat:'Big Shoulders Display','Barlow Condensed','Arial Narrow',sans-serif;color:var(--zwt)}
 :root[data-theme=dark] .zw{--zwg:#12162b;--zwk:#1c2240;--zwl:#2b3256;--zwt:#f1f2f8;--zwt2:#a7aecb;--zwb:#7d9cf0;--zwbh:#26305a;--zwrh:#3a1a2a;--zwok:#4cc27f}

@@ -80,7 +80,7 @@ function mlScrollTo(root){
   go();[80,300].forEach(t=>setTimeout(go,t));
 }
 
-/*M132 Zugweg: Datumsspalte links, Einträge rechts, Rautenband bei Heute*/
+/*M137 Zugweg: Datumsspalte links, Einträge rechts, Rautenband bei Heute*/
 const zwMon=d=>MON[+d.slice(5,7)-1]+(d.slice(0,4)!==TODAY.slice(0,4)?' '+d.slice(0,4):'');
 function zwDate(d){const t=new Date(d+'T12:00');return `<div class="zwd" aria-hidden="true"><span class="zwn">${t.getDate()}</span><span class="zww">${t.toLocaleDateString('de-DE',{weekday:'short'}).replace('.','')}</span></div>`}
 function zwHeute(){const t=new Date(TODAY+'T12:00');return `<div class="zwband" role="presentation"><b>Heute</b><span>${esc(t.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'}))}</span></div>`}
