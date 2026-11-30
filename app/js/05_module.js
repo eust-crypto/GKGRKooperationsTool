@@ -160,7 +160,7 @@ function followBtn(id,x){
 }
 /*M140 Projektkopf: Datum links, Titel, Fortschrittsbalken*/
 function pjHead(id,x){const d=x.start||x.due||'',p=progress(id),k=kids(id).length,pr=p.all?Math.round(p.done/p.all*100):0;
-  const dc=d&&typeof zwDate==='function'?zwDate(d):'';const rng=x.start&&x.due&&x.start!==x.due?rangeText(x):'';
+  const dc=MOD_ON('spanne')&&x.start&&x.due&&x.due>x.start&&typeof zwSpan==='function'?zwSpan(x.start,x.due,'mon'):d&&typeof zwDate==='function'?zwDate(d):'';const rng=x.start&&x.due&&x.start!==x.due&&!MOD_ON('spanne')?rangeText(x):'';
   return `<div class="pjh${dc?'':' nod'}">${dc}<div class="pjt"><h1>${esc(x.title)}${escMark(id,22)}</h1>${rng?`<span class="pjr">${esc(rng)}</span>`:''}${k&&p.all?`<div class="tzbar pjbar"><span class="tzb" role="progressbar" aria-valuemin="0" aria-valuemax="${p.all}" aria-valuenow="${p.done}" aria-label="Fortschritt"><i style="width:${pr}%"></i></span><span class="tzbt">${p.done} von ${p.all} erledigt</span></div>`:''}</div></div>`}
 function detail(id){
   const x=node(id);if(!x)return '';

@@ -5,7 +5,7 @@ function mlItems(){
   const pD=id=>{const x=node(id),r=rootOf(id);return (x&&(x.due||x.start))||(r&&(r.due||r.start))||''};
   const pth=(id,self)=>{const a=anc(id).map(z=>z.title);return (self?a:a.slice(0,-1)).join(' › ')};
   NODES.filter(x=>x.owners.includes(u)&&ok(x.id)).forEach(x=>{const done=x.status==='erledigt',d=x.due||x.start||'';
-    L.push({k:'a'+x.id,d,tm:'',ty:'Aufgabe',t:x.title,p:pth(x.id),id:x.id,done,over:!done&&!!x.due&&x.due<TODAY})});
+    const sp=MOD_ON('spanne')&&x.start&&x.due&&x.due>x.start;L.push({k:'a'+x.id,d:sp?x.start:d,e:sp?x.due:'',tm:'',ty:'Aufgabe',t:x.title,p:pth(x.id),id:x.id,done,over:!done&&!!x.due&&x.due<TODAY})});
   if(!NOEXT){
     SIGNUPS.filter(z=>z.user_id===u).forEach(z=>{const s=SHIFTS.find(q=>q.id===z.shift_id);if(!s||!ok(s.project_id))return;
       L.push({k:'s'+s.id,sid:s.id,d:s.datum||pD(s.project_id),tm:s.zeit?String(s.zeit).replace(/ Uhr$/,''):'',ty:'Schicht',t:s.title,p:pth(s.project_id,1),id:s.project_id,jump:'shift'})});
@@ -16,6 +16,7 @@ function mlItems(){
     CHECKS.filter(c=>c.done&&c.done_by===u&&ok(c.project_id)).forEach(c=>L.push({k:'c'+c.id,lid:c.list_id,d:pD(c.project_id),tm:'',ty:'Checkliste',t:c.text,p:pth(c.project_id,1),id:c.project_id,jump:'check',done:1}));
   }
   if(typeof tmAll==='function'&&MOD_ON('vereinskalender')&&!NOEXT)tmAll().filter(t=>tmFor(t)).forEach(t=>L.push({k:'t'+t.id,d:t.datum,tm:t.beginn?tmZeit(t).replace(/ Uhr$/,''):'',ty:'Termin',t:t.title,p:t.ort||'',tmid:t.id,mute:tmMuted(t)}));
+  if(MOD_ON('spanne'))L.filter(i=>i.e).forEach(i=>{const a=new Date(i.d+'T12:00'),n=Math.round((new Date(i.e+'T12:00')-a)/864e5)+1;for(let j=1;j<n;j++){const t=new Date(a);t.setDate(a.getDate()+j);L.push({...i,k:i.k+'@'+j,d:iso(t),e:'',part:'Tag '+(j+1)+' von '+n})}});
   return L.sort((a,b)=>(a.d+(a.tm||'99')).localeCompare(b.d+(b.tm||'99')));
 }
 const ML_TY={Aufgabe:'Aufgabe',Schicht:'Dienst','Zu-/Absage':'Anwesenheit',Umfrage:'Umfrage',Checkliste:'Checkliste',Termin:'Vereinstermin'};
@@ -33,7 +34,7 @@ function mlBody(i){
 }
 function mlRow(i){
   const icn=i.ty==='Aufgabe'?ic('check',20):i.ty==='Termin'?ic('tm',20):tIc(i.ty,20),key='mlx:'+i.k,op=S.gx.has('tog:'+key);
-  const sub=[i.tm,i.over?'überfällig':''].filter(Boolean).join(' · '),ty=(ML_TY[i.ty]||i.ty)+(i.lb?': '+i.lb:'')+(i.mute?' · entfolgt':'');
+  const sub=[i.tm,i.over?'überfällig':''].filter(Boolean).join(' · '),ty=(i.part?i.part+' · ':'')+(ML_TY[i.ty]||i.ty)+(i.lb?': '+i.lb:'')+(i.mute?' · entfolgt':'');
   const go=i.tmid||!op?'':`<button class="rbtn mlgo" data-act="open" data-id="${i.id}"${i.jump?` data-jump="${i.jump}"`:''} title="Ins Projekt" aria-label="${esc(i.t)}: ins Projekt">${ic('back',18)}</button>`;
   return `<div class="mlrow${op?' op':''}"><div class="mlr"><button class="mkit mlit${i.over?' mlover':''}${i.done?' mldone':''}${i.mute?' tmmute':''}${i.ty==='Termin'?' mltmr':''}" data-act="xtog" data-id="${key}" aria-expanded="${op}"><span class="car ${op?'open':''}">${ic('caret',14)}</span><span class="mkic">${icn}</span><span class="grow"><span class="mkt">${esc(i.t)}</span>${sub?`<span class="mkd">${esc(sub)}</span>`:''}<span class="mkp">${esc(ty)}${i.p?' · '+esc(i.p):''}</span></span>${i.done?`<span class="mlok" title="Erledigt" aria-label="Erledigt">${ic('check',16)}</span>`:''}</button>${go}</div>${op?`<div class="mlx">${mlBody(i)}</div>`:''}</div>`;
 }
@@ -83,12 +84,16 @@ function mlScrollTo(root){
 /*M137 Datumsspalte: Tageszahl und Wochentag links, Einträge rechts*/
 const zwMon=d=>MON[+d.slice(5,7)-1]+(d.slice(0,4)!==TODAY.slice(0,4)?' '+d.slice(0,4):'');
 function zwDate(d){const t=new Date(d+'T12:00');return `<div class="zwd" aria-hidden="true"><span class="zwn">${t.getDate()}</span><span class="zww">${t.toLocaleDateString('de-DE',{weekday:'short'}).replace('.','')}</span>${d===TODAY?'<span class="zwh">Heute</span>':''}</div>`}
+/*M142 Spanne: Start oben, Linie mit Tagesanzahl, Ende unten*/
+function zwSpan(d1,d2,mode){const a=new Date(d1+'T12:00'),b=new Date(d2+'T12:00'),n=Math.round((b-a)/864e5)+1,sm=d1.slice(0,7)===d2.slice(0,7),mo=t=>MON[t.getMonth()].slice(0,3);
+  const top=mode==='wd'?a.toLocaleDateString('de-DE',{weekday:'short'}).replace('.',''):(sm?'':mo(a));
+  return `<div class="zwd zws" aria-hidden="true"><span class="zwn">${a.getDate()}</span>${top?`<span class="zww">${top}</span>`:''}${d1===TODAY?'<span class="zwh">Heute</span>':''}<span class="zwl"><i></i><small>${n} T</small><i></i></span><span class="zwn zwe">${b.getDate()}</span><span class="zww">${mo(b)}</span></div><span class="sr-only">${n} Tage bis ${b.getDate()}. ${MON[b.getMonth()]}</span>`}
 function zwDays(L,anchor){
   const by=new Map();L.forEach(i=>(by.get(i.d)||by.set(i.d,[]).get(i.d)).push(i));
   let first=true,lm=null,o='';
   const mh=d=>{const m=d.slice(0,7);if(m===lm)return '';const show=lm!==null||anchor;lm=m;return show?`<div class="zwmon">${esc(zwMon(d))}</div>`:''};
   [...by.entries()].forEach(([d,l])=>{const isA=anchor&&first&&d>=TODAY;if(isA)first=false;
     if(isA&&d>TODAY)o+=mh(TODAY)+`<div class="zwday heute" id="mlanchor"><div class="zwr">${zwDate(TODAY)}<p class="zwnix">Heute steht nichts an.</p></div></div>`;
-    o+=mh(d)+`<div class="zwday${d===TODAY?' heute':''}${d<TODAY?' vorbei':''}"${isA&&d===TODAY?' id="mlanchor"':''} aria-label="${esc(tmWdL(d))}"><div class="zwr">${zwDate(d)}<div class="mklist">${l.map(mlRow).join('')}</div></div></div>`});
+    o+=mh(d)+`<div class="zwday${d===TODAY?' heute':''}${d<TODAY?' vorbei':''}"${isA&&d===TODAY?' id="mlanchor"':''} aria-label="${esc(tmWdL(d))}">${(()=>{const pl=l.filter(i=>!i.e),sp=l.filter(i=>i.e);return (pl.length?`<div class="zwr">${zwDate(d)}<div class="mklist">${pl.map(mlRow).join('')}</div></div>`:'')+sp.map(i=>`<div class="zwr">${zwSpan(d,i.e,'wd')}<div class="mklist">${mlRow(i)}</div></div>`).join('')})()}</div>`});
   return `<div class="zwweg">${o}</div>`;
 }
