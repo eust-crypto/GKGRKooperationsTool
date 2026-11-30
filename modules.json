@@ -538,10 +538,10 @@
  "github_export": [
   "Projekt in Code exportieren, GitHub-Anbindung",
   "App-Quellcode als GitHub-Repository bereitstellen (wie RSC-App), damit in Claude Code weiterentwickelt werden kann",
-  false,
+  true,
   69,
   "2026-11-26",
-  null
+  "Repo 2026-11-28"
  ],
  "meins_schmal": [
   "Meins: Einträge schmaler",
@@ -990,5 +990,29 @@
   125,
   "2026-11-29",
   "2.63.0"
+ ],
+ "vereinskalender": [
+  "Vereinskalender mit Zusagen",
+  "Einfacher Kalender neben den Projekten: Termine ohne Unterprojekte, Mitglieder sagen zu (Ja/Vielleicht/Nein). Optional Anbindung Google-Kalender.",
+  true,
+  126,
+  "2026-11-29",
+  "2.64.0"
+ ],
+ "sprungoben": [
+  "Sprungleiste: Gewähltes direkt darunter",
+  "Der über die Sprungleiste gewählte Abschnitt steht immer direkt unter der Leiste (Details nach Rückfrage)",
+  true,
+  127,
+  "2026-11-29",
+  "2.64.0"
+ ],
+ "meinsliste": [
+  "Meins: Liste/Kalender umschaltbar",
+  "Oben 2 Tasten Liste/Kalender. Liste: alle Termine chronologisch (Aufgaben, Beteiligungen, Kalendereinträge), ohne Termin oben in eigenem Expander mit Anzahl. Kalender: Monat, darunter Liste des gewählten Tages.",
+  true,
+  128,
+  "2026-11-30",
+  "2.64.0"
  ]
 }

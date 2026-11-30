@@ -1007,3 +1007,62 @@ html,body{max-width:100%;overflow-x:hidden}
 /*M125 Hinweis je Abfrage und Dienst*/
 .qnote{display:flex;gap:6px;align-items:flex-start;margin:4px 0 6px;padding:6px 10px;border-radius:10px;background:var(--grund);color:var(--text2);font-size:14px;line-height:1.35;overflow-wrap:break-word}
 .qnote svg{flex:none;margin-top:1px}
+/*M126 Vereinskalender*/
+.tmcard{padding:10px 0;border-top:1px solid var(--linie)}.card>h2+.tmcard,.tmcard:first-child{border-top:0}
+.tmic{background:#FCE4E5!important;color:#ed1c24!important}
+.tmt{display:block;font:700 17px/1.25 var(--body);overflow-wrap:break-word}
+.tmd{display:flex;gap:4px;align-items:center;font:600 15px/1.3 var(--body);color:#254aa5;margin-top:2px}
+.tmp{display:block;font-size:13px;color:var(--text2);margin-top:2px}
+.tmb{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:break-word}
+.tmpoll{border-top:0;padding:6px 0 0}
+.day .dot.tmdot{background:#ed1c24}
+.tmadd{margin:6px 0 4px}
+.tmakt{border-top:1px solid var(--linie);padding-top:8px;margin-top:8px}.card>h2+.tmakt{border-top:0;margin-top:0;padding-top:0}
+.tmakth{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.tmg{display:flex;flex-wrap:wrap;gap:6px}
+.tmchip{min-height:38px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--linie);background:var(--karte);color:var(--text);font:600 15px var(--body);cursor:pointer}
+.tmchip.on{background:#254aa5;border-color:#254aa5;color:#fff}
+.tmform .pkrow{margin:4px 0 12px}
+.tmnext{margin-top:10px}
+:root[data-theme=dark] .tmd{color:#8fb0ff}
+.tmcard>.crow{justify-content:flex-start;flex-wrap:nowrap}.tmcard>.crow>.grow{flex:1 1 auto;min-width:0}
+.tmakth b{font-size:17px}.tmakth{text-decoration:none}
+.tmpf{display:flex;flex-direction:column;gap:8px}
+.tmpold{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--linie)}
+.tmpnew{padding:10px;border:1.5px dashed var(--linie);border-radius:12px}.tmpnew .crow>input{flex:1;min-width:0}
+.tmpoll>.crow{flex-wrap:nowrap;gap:8px}.tmpoll>.crow>b{min-width:0;overflow-wrap:break-word}
+.tmmute{opacity:.55}.tmmute .tmbell{opacity:1}
+.tmbell{color:#254aa5}.tmbell.off{color:var(--text2)}
+.tmt{hyphens:auto}
+.tmcard .tmbell{min-width:41px;min-height:48px;margin-right:8px;flex:none}
+
+/*M128 Meins Liste/Kalender*/
+.meinsml .page-head{align-items:center;flex-wrap:wrap;gap:8px}
+.mlseg button{display:inline-flex;align-items:center;gap:6px}
+.mlnod{padding:6px 10px}.mlnod>.grp-h{width:100%}
+.mllist{padding:10px 14px}
+.mlh{display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.mlday+.mlday{margin-top:6px}
+.mldh{display:flex;align-items:center;gap:8px;padding:10px 0 4px;border-bottom:2px solid var(--linie);font:700 17px var(--display)}
+.mlday.heute .mldh{border-bottom-color:#fee41b;border-bottom-width:3px}
+.mlday.vorbei .mldh b{opacity:.65}
+.mlit .mkic{color:#254aa5}
+.mlit.mltmr .mkic{color:#ed1c24}
+.mlit.mlover{border-left:4px solid #ed1c24;padding-left:8px;background:rgba(237,28,36,.07)}
+.mlit.mlover .mkt,.mlit.mlover .mkd{color:#ed1c24}
+.mlit.mldone .mkt{opacity:.7}
+.mlok{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--gut,#2e8b57);color:#fff;align-self:center}
+.mltmc{padding:0 0 10px 34px}
+.calgrid .dot.mlov{background:#ed1c24;color:#fff}
+
+/*M128b Einträge aufklappen*/
+.mlrow{border-top:1px solid var(--linie)}.mklist>.mlrow:first-child{border-top:0}
+.mlr{display:flex;align-items:center;gap:6px}
+.mlr .mkit{border-top:0;flex:1;min-width:0}
+.mlit .car{align-self:center;flex:none}
+.mlgo{flex:none;width:44px;height:44px}.mlgo svg{transform:scaleX(-1)}
+.mlx{padding:4px 0 12px 8px}
+.mlx .newpoll,.mlx .mvs{display:none!important}
+.mltask{display:flex;flex-direction:column;gap:8px}
+.mldesc{margin:0;white-space:pre-wrap;overflow-wrap:break-word}
+.mlx .addrow:has(> input[type=text]){display:none!important}

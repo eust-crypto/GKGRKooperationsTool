@@ -198,8 +198,8 @@ function detail(id){
   const tbBottom=EIN?'':!MOD_ON('symbole_stift')?`<div class="addrow icons">${T}</div>`:`<div class="addrow icons tbright"><button class="rbtn${opM?' on':''}" data-act="tbmenu" data-id="${id}" title="Bearbeiten" aria-label="Bearbeiten" aria-expanded="${opM}">${ic('pencil',22)}</button></div>${opM?`<div class="tbmenu" role="menu">${T}</div>`:''}`;
   const SECS=projSecs(id,x,rt0,ro,k,d),edit=!isGuest()&&!ro&&!rt0.arch;
   const shown=SECS.filter(s=>!LEER||s.n||s.always||S.xshow.has(s.k+':'+id)),hid=LEER&&edit?SECS.filter(s=>!shown.includes(s)&&s.add):[];
-  const jumpH=SPR&&shown.length>1?`<nav class="jbar mneu" aria-label="Abschnitte">${shown.map(s=>{const I=MOD_ON('symbole')&&SECIC[s.k];return `<button data-act="secjump" data-id="${s.k}:${id}"${I?secSty(s.k):''}${I?` data-tip="${esc(s.j)}" title="${esc(s.j)}" aria-label="${esc(s.j)}"`:''}>${I?ic(SECIC[s.k],MOD_ON('tasten12')?22:18):esc(s.j)}${s.n?`<b>${s.jb||s.n}</b>`:''}</button>`}).join('')}</nav>`:'';
-  const addH=hid.length?`<div class="secadd mneu">${MOD_ON('tasten12')?'':'<span class="hint">Hinzufügen:</span>'}${hid.map(s=>{const I=MOD_ON('symbole')&&SECIC[s.k],L=I?ic(SECIC[s.k],MOD_ON('tasten12')?22:18):esc(s.add),T=I?` data-tip="${esc(s.add)} hinzufügen" title="${esc(s.add)} hinzufügen" aria-label="${esc(s.add)} hinzufügen"`:'';return s.k==='kids'?`<button class="btn sm" data-act="newproj" data-id="${id}"${T}${I?secSty(s.k):''}>${ic('plus',14)}${L}</button>`:`<button class="btn sm" data-act="secshow" data-id="${s.k}:${id}"${T}${I?secSty(s.k):''}>${ic('plus',14)}${L}</button>`}).join('')}</div>`:'';
+  const jumpH=SPR&&shown.length>1?`<nav class="jbar" aria-label="Abschnitte">${shown.map(s=>{const I=MOD_ON('symbole')&&SECIC[s.k];return `<button data-act="secjump" data-id="${s.k}:${id}"${I?secSty(s.k):''}${I?` data-tip="${esc(s.j)}" title="${esc(s.j)}" aria-label="${esc(s.j)}"`:''}>${I?ic(SECIC[s.k],MOD_ON('tasten12')?22:18):esc(s.j)}${s.n?`<b>${s.jb||s.n}</b>`:''}</button>`}).join('')}</nav>`:'';
+  const addH=hid.length?`<div class="secadd">${MOD_ON('tasten12')?'':'<span class="hint">Hinzufügen:</span>'}${hid.map(s=>{const I=MOD_ON('symbole')&&SECIC[s.k],L=I?ic(SECIC[s.k],MOD_ON('tasten12')?22:18):esc(s.add),T=I?` data-tip="${esc(s.add)} hinzufügen" title="${esc(s.add)} hinzufügen" aria-label="${esc(s.add)} hinzufügen"`:'';return s.k==='kids'?`<button class="btn sm" data-act="newproj" data-id="${id}"${T}${I?secSty(s.k):''}>${ic('plus',14)}${L}</button>`:`<button class="btn sm" data-act="secshow" data-id="${s.k}:${id}"${T}${I?secSty(s.k):''}>${ic('plus',14)}${L}</button>`}).join('')}</div>`:'';
   return `<div class="stack">
   ${KOPF?'':`<button class="btn sm back" data-act="back" style="align-self:flex-start">${ic('back',16)}Zurück</button>`}${banner}
   <section class="card dhead${KOPF?' dk':''}">
@@ -215,7 +215,7 @@ function detail(id){
   </section>
   ${modBar(id,x,detBody,ro)}
   ${jumpH}
-  ${shown.map(s=>s.html).join('')}
+  ${(MOD_ON('sprungoben')&&S.secOrd[id]?.length?[...shown].sort((a,b)=>{const O=S.secOrd[id],i=O.indexOf(a.k+':'+id),j=O.indexOf(b.k+':'+id);return (i<0?1e3:i)-(j<0?1e3:j)}).map(s=>S.secOrd[id].includes(s.k+':'+id)?s.html.replace('<section class="card xs"','<section class="card xs mneu"'):s.html):shown.map(s=>s.html)).join('')}
   ${addH}
   ${(!isGuest()&&(!rt0.arch||(isRoot&&isLead(rt0))))?'':`<fieldset class="ro" ${ro?'disabled':''}>${xsec(id,'det','Details','',false,detBody)}</fieldset>`}
   ${tbBottom}
@@ -366,6 +366,7 @@ function admin(){
 const descIds=id=>[id,...kids(id).flatMap(c=>descIds(c.id))];
 function modal(){
   if(!S.modal)return '';
+  if(S.modal.tm&&typeof tmForm==='function')return tmForm();if(S.modal.tmlist&&typeof tmListModal==='function')return tmListModal();
   if(S.modal.log)return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}<h2 id="mt">Was ist neu? · Version ${APP_VERSION}</h2>${CHANGELOG.map(c=>`<div class="field"><b>${c[0]}</b><p style="margin:2px 0 0">${esc(c[1])}</p></div>`).join('')}<p class="hint" style="margin:0">Datenbank-Version: ${esc(SCHEMA||'unbekannt')}. Die vorherige Version bleibt bei Netlify unter „Deploys“ erhalten und kann dort mit „Publish deploy“ wieder aktiv gesetzt werden.</p></div></div>`;
   if(S.modal.hist!==undefined||S.modal.persons){const L=S.AUD,canRev=n=>n&&!isGuest()&&!roFor(n.id);
     return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt" style="max-width:640px">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}<h2 id="mt">${S.modal.persons?'Verlauf der Personen':'Änderungsverlauf'}</h2>

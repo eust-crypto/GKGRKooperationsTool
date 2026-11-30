@@ -42,8 +42,8 @@ async function act(a,e){
    case 'open':openNode(id);if(a.dataset.jump){S.xm.set(a.dataset.jump+':'+id,true);S.jump=a.dataset.jump+':'+id}break;
    case 'gtog':S.gx.has(id)?S.gx.delete(id):S.gx.add(id);break;
    case 'shnote':{const v=($('#shn-'+id).value||'').trim()||null;await DB.run(sb.from('shifts').update({note:v}).eq('id',id));delete S.draft['shn-'+id];S.gx.delete('tog:shn:'+id);await sync();toast(v?'Hinweis gespeichert':'Hinweis entfernt');break}
-   case 'secjump':{const pid=id.slice(id.indexOf(':')+1);Object.keys(XOP).forEach(k=>{if(k!==id&&k.endsWith(':'+pid))S.xm.set(k,false)})}S.xm.set(id,true);S.jump=id;break;
-   case 'secshow':S.xshow.add(id);if(MOD_ON('leerweg')&&id.startsWith('rsvp:'))S.gx.add('tog:nq:'+id.slice(5));S.xm.set(id,true);S.jump=id;break;
+   case 'secjump':{const pid=id.slice(id.indexOf(':')+1);if(MOD_ON('sprungoben')){const o=(S.secOrd[pid]||[]).filter(k=>k!==id);o.unshift(id);S.secOrd[pid]=o}else Object.keys(XOP).forEach(k=>{if(k!==id&&k.endsWith(':'+pid))S.xm.set(k,false)})}S.xm.set(id,true);S.jump=id;break;
+   case 'secshow':S.xshow.add(id);if(MOD_ON('sprungoben')){const pid=id.slice(id.indexOf(':')+1),o=(S.secOrd[pid]||[]).filter(k=>k!==id);o.unshift(id);S.secOrd[pid]=o}if(MOD_ON('leerweg')&&id.startsWith('rsvp:'))S.gx.add('tog:nq:'+id.slice(5));S.xm.set(id,true);S.jump=id;break;
    case 'xtog':{if(id in XOP)S.xm.set(id,!XOP[id]);else{const kk='tog:'+id;S.gx.has(kk)?S.gx.delete(kk):S.gx.add(kk)}break}
    case 'rsvp':{const q=RQS.find(z=>z.id===id);if(!q)return;const mine=RSVPS.find(r=>r.query_id===id&&r.user_id===S.user);
      if(mine&&mine.answer===v)await DB.run(sb.from('rsvps').delete().eq('query_id',id).eq('user_id',S.user));
@@ -180,6 +180,7 @@ async function act(a,e){
    case 'mineflt':S.mineAll=v==='1';break;
    case 'mcnav':{let {y,m}=S.mcal;m+=+v;if(m<0){m=11;y--}if(m>11){m=0;y++}S.mcal={y,m};break}
    case 'mctoday':{const d=new Date();S.mcal={y:d.getFullYear(),m:d.getMonth()};S.mday=TODAY;break}
+   case 'mlmode':S.mmode=v==='kal'?'kal':'liste';S._mlIn=0;try{localStorage.setItem('kt-mmode',S.mmode)}catch(e){}if(S.mmode==='kal'){const d=new Date();S.mcal={y:d.getFullYear(),m:d.getMonth()};S.mday=null}break;
    case 'mday':S.mday=S.mday===v?null:v;break
    case 'calnav':{let {y,m}=S.cal;m+=+v;if(m<0){m=11;y--}if(m>11){m=0;y++}S.cal={y,m};break}
    case 'caltoday':{const d=new Date();S.cal={y:d.getFullYear(),m:d.getMonth()};S.day=TODAY;break}
@@ -323,7 +324,7 @@ async function act(a,e){
      await DB.run(sb.from('groups').insert({name:n}));delete S.draft['grp-new'];await sync();toast('Gruppe angelegt');break}
    case 'grpdel':{const g=GROUPS.find(q=>q.id===id);if(!confirm(`Gruppe „${g.name}“ löschen? Mitglieder verlieren den Zugriff, den sie nur über diese Gruppe hatten.`))return;await DB.run(sb.from('groups').delete().eq('id',id));await sync();break}
    case 'gmdel':await DB.run(sb.from('group_members').delete().eq('group_id',id).eq('user_id',a.dataset.u));await sync();break;
-   default:if(typeof dashAct==='function'&&await dashAct(a,e,id,v))break;return;
+   default:if(typeof dashAct==='function'&&await dashAct(a,e,id,v))break;if(typeof tmAct==='function'&&await tmAct(a,e,id,v))break;return;
   }
   render();
 }

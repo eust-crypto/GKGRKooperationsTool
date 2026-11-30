@@ -638,3 +638,6 @@ M122 (Datum/Zeit als Symboltasten), M123 (Anwesenheit: Zahl als Kreis, ohne Emoj
 
 ## 2.63.0
 M125 (Hinweis je Anwesenheits-Abfrage und je Dienst). Datenbank: zuerst supabase/45_hinweis_abfrage_dienst.sql im SQL Editor ausführen, dann App hochladen.
+
+## 2.64.0
+M126 (Vereinskalender), M127 (Sprungleiste: Gewähltes direkt darunter), M128 (Meins: Liste/Kalender mit aufklappbaren Einträgen). Datenbank: zuerst supabase/46_vereinskalender.sql im SQL Editor ausführen, dann App hochladen.

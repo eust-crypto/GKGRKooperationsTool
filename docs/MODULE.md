@@ -71,7 +71,7 @@
 | M66 | Mitglieder: letzte Aktivität | 2026-11-26 | 2.49.0 | Letzte Aktivität je Mitglied protokollieren und anzeigen; Mitgliederliste auf-/absteigend danach sortierbar (braucht neue DB-Spalte) |
 | M67 | Admin: Speicherbelegung der Datenbank | 2026-11-26 | 2.49.0 | Im Admin-Bereich Speicherbelegung der Datenbank anzeigen (Größe gesamt und je Tabelle, ggf. Anteil am Limit) |
 | M68 | Mitglieder: Tasten vereinheitlichen | 2026-11-26 | 2.49.0 | Rollen-Auswahl, Details, Vorschau, Sperren, Löschen in gleicher Höhe, Form und Stil (einheitliche Tastenzeile) |
-| M69 | Projekt in Code exportieren, GitHub-Anbindung | 2026-11-26 | offen | App-Quellcode als GitHub-Repository bereitstellen (wie RSC-App), damit in Claude Code weiterentwickelt werden kann |
+| M69 | Projekt in Code exportieren, GitHub-Anbindung | 2026-11-26 | Repo 2026-11-28 | App-Quellcode als GitHub-Repository bereitstellen (wie RSC-App), damit in Claude Code weiterentwickelt werden kann |
 | M70 | Meins: Einträge schmaler | 2026-11-26 | 2.50.0 | Meins ist breiter als der Handybildschirm (Karten, Überschriften, Titel rechts abgeschnitten): Seite auf Bildschirmbreite begrenzen, Titel umbrechen |
 | M71 | Aktuelles: Sprung genau zur Abfrage | 2026-11-26 | 2.50.0 | Klick auf Eintrag unter Aktuelles scrollt exakt zur jeweiligen Abfrage (Zu-/Absage, Umfrage, Schicht, Checkliste), landet nicht oben im Projekt |
 | M72 | Leere Listen: kurz „Nichts zu tun“ | 2026-11-26 | 2.50.0 | Leere-Zustände unter Meins (offene Projekte, Beteiligung) statt langer Erklärtexte nur kurz: „Nichts zu tun“ |
@@ -127,3 +127,6 @@
 | M122 | Dienst: Datum/Zeit als Symboltasten | 2026-11-29 | 2.62.0 | Neuer Dienst: Datum, Beginn und Ende als Symboltasten (Kalender; Uhr mit Pfeil rechts = Beginn; Uhr mit Pfeil links = Ende), die den Datums-/Zeitwähler öffnen; alle in einer Zeile über dem Dienstnamen |
 | M123 | Anwesenheit: Zahl als Kreis | 2026-11-29 | 2.62.0 | Ja/Vielleicht/Nein ohne Emojis; Anzahl als kleiner Kreis rechts an der Taste statt darunter |
 | M125 | Notiz je Teilnahme und Schicht | 2026-11-29 | 2.63.0 | Ersteller hinterlegt je Anwesenheits-Abfrage und je Dienst einen Hinweis, alle sehen ihn unter dem Titel; SQL 45 |
+| M126 | Vereinskalender | 2026-11-29 | 2.64.0 | Vereinstermine mit Zielgruppe, optionalen Umfragen, Erinnerung am Vortag, Entfolgen, CSV-Export/-Import (SQL 46) |
+| M127 | Sprungleiste: Gewähltes direkt darunter | 2026-11-29 | 2.64.0 | Gewählter Abschnitt wird nach oben unter die Sprungleiste geholt und geöffnet; vorher geöffnete bleiben offen und rutschen nach unten |
+| M128 | Meins: Liste/Kalender | 2026-11-30 | 2.64.0 | Oben Liste oder Kalender (zuletzt gewählte bleibt); alle Einträge chronologisch nach Tagen, „Ohne Termin“ oben, Überfälliges rot, Erledigtes mit Häkchen; Einträge klappen Projektinhalt auf (nur eigener Dienst/eigene Checkliste), Pfeil ins Projekt erst im geöffneten Eintrag |
