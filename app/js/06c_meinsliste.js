@@ -33,7 +33,7 @@ function mlBody(i){
 function mlRow(i){
   const icn=i.ty==='Aufgabe'?ic('check',20):i.ty==='Termin'?ic('tm',20):tIc(i.ty,20),key='mlx:'+i.k,op=S.gx.has('tog:'+key);
   const sub=[i.tm,i.over?'überfällig':''].filter(Boolean).join(' · '),ty=(ML_TY[i.ty]||i.ty)+(i.lb?': '+i.lb:'')+(i.mute?' · entfolgt':'');
-  const go=i.tmid?'':`<button class="rbtn mlgo mneu" data-act="open" data-id="${i.id}"${i.jump?` data-jump="${i.jump}"`:''} title="Ins Projekt" aria-label="${esc(i.t)}: ins Projekt">${ic('back',18)}</button>`;
+  const go=i.tmid||!op?'':`<button class="rbtn mlgo mneu" data-act="open" data-id="${i.id}"${i.jump?` data-jump="${i.jump}"`:''} title="Ins Projekt" aria-label="${esc(i.t)}: ins Projekt">${ic('back',18)}</button>`;
   return `<div class="mlrow${op?' op':''}"><div class="mlr"><button class="mkit mlit${i.over?' mlover':''}${i.done?' mldone':''}${i.mute?' tmmute':''}${i.ty==='Termin'?' mltmr':''}" data-act="xtog" data-id="${key}" aria-expanded="${op}"><span class="car ${op?'open':''}">${ic('caret',14)}</span><span class="mkic">${icn}</span><span class="grow"><span class="mkt">${esc(i.t)}</span>${sub?`<span class="mkd">${esc(sub)}</span>`:''}<span class="mkp">${esc(ty)}${i.p?' · '+esc(i.p):''}</span></span>${i.done?`<span class="mlok" title="Erledigt" aria-label="Erledigt">${ic('check',16)}</span>`:''}</button>${go}</div>${op?`<div class="mlx mneu">${mlBody(i)}</div>`:''}</div>`;
 }
 function mlDays(L,anchor){
