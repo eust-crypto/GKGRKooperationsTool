@@ -55,6 +55,7 @@ function tmNext(){
 // Abschnitt unter Aktuell: offene Umfragen zu Terminen, direkt abstimmen
 function tmAkt(){
   const L=tmOpen();if(!L.length)return '';
+  if(MOD_ON('aktuellstil')&&typeof zwDate==='function')return `<section class="card"><h2>Umfragen zu Terminen <span class="hint">${L.length}</span></h2><div class="zwweg akw">${[...new Set(L.map(x=>x.t))].slice(0,6).map(t=>`<div class="zwday${t.datum===TODAY?' heute':''}"><div class="zwr">${zwDate(t.datum)}<div class="tmakt akl"><button class="tmakth" data-act="tmgo" data-v="${t.datum}"><span class="tpill tmic">${ic('tm',16)}</span><span class="grow"><b>${esc(t.title)}</b>${t.beginn?`<span class="hint akz">${esc(tmZeit(t))}</span>`:''}</span></button>${L.filter(x=>x.t===t).map(x=>tmPoll(t,x.p)).join('')}</div></div></div>`).join('')}</div></section>`;
   return `<section class="card"><h2>Umfragen zu Terminen <span class="hint">${L.length}</span></h2>${[...new Set(L.map(x=>x.t))].slice(0,6).map(t=>`<div class="tmakt"><button class="tmakth" data-act="tmgo" data-v="${t.datum}"><span class="tpill tmic">${ic('tm',16)}</span><span class="grow"><b>${esc(t.title)}</b><span class="hint"> · ${esc(tmWd(t.datum))}${t.beginn?' · '+esc(tmZeit(t)):''}</span></span></button>${L.filter(x=>x.t===t).map(x=>tmPoll(t,x.p)).join('')}</div>`).join('')}</section>`;
 }
 // Kopf des Meins-Kalenders: Liste aller Termine (Export/Import) für Admin, Vorstand, Projektleiter
