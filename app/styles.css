@@ -1065,3 +1065,4 @@ html,body{max-width:100%;overflow-x:hidden}
 .mlx .newpoll,.mlx .mvs{display:none!important}
 .mltask{display:flex;flex-direction:column;gap:8px}
 .mldesc{margin:0;white-space:pre-wrap;overflow-wrap:break-word}
+.mlx .addrow:has(> input[type=text]){display:none!important}
