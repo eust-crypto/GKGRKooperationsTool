@@ -80,16 +80,15 @@ function mlScrollTo(root){
   go();[80,300].forEach(t=>setTimeout(go,t));
 }
 
-/*M137 Zugweg: Datumsspalte links, Einträge rechts, Rautenband bei Heute*/
+/*M137 Datumsspalte: Tageszahl und Wochentag links, Einträge rechts*/
 const zwMon=d=>MON[+d.slice(5,7)-1]+(d.slice(0,4)!==TODAY.slice(0,4)?' '+d.slice(0,4):'');
-function zwDate(d){const t=new Date(d+'T12:00');return `<div class="zwd" aria-hidden="true"><span class="zwn">${t.getDate()}</span><span class="zww">${t.toLocaleDateString('de-DE',{weekday:'short'}).replace('.','')}</span></div>`}
-function zwHeute(){const t=new Date(TODAY+'T12:00');return `<div class="zwband" role="presentation"><b>Heute</b><span>${esc(t.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'}))}</span></div>`}
+function zwDate(d){const t=new Date(d+'T12:00');return `<div class="zwd" aria-hidden="true"><span class="zwn">${t.getDate()}</span><span class="zww">${t.toLocaleDateString('de-DE',{weekday:'short'}).replace('.','')}</span>${d===TODAY?'<span class="zwh">Heute</span>':''}</div>`}
 function zwDays(L,anchor){
   const by=new Map();L.forEach(i=>(by.get(i.d)||by.set(i.d,[]).get(i.d)).push(i));
   let first=true,lm=null,o='';
   const mh=d=>{const m=d.slice(0,7);if(m===lm)return '';const show=lm!==null||anchor;lm=m;return show?`<div class="zwmon">${esc(zwMon(d))}</div>`:''};
   [...by.entries()].forEach(([d,l])=>{const isA=anchor&&first&&d>=TODAY;if(isA)first=false;
-    if(isA&&d>TODAY){o+=mh(TODAY)+`<div class="zwday heute leer" id="mlanchor">${zwHeute()}<p class="zwnix">Heute steht nichts an.</p></div>`}
-    o+=mh(d)+`<div class="zwday${d===TODAY?' heute':''}${d<TODAY?' vorbei':''}"${isA&&d===TODAY?' id="mlanchor"':''} aria-label="${esc(tmWdL(d))}">${d===TODAY?zwHeute():''}<div class="zwr">${zwDate(d)}<div class="mklist">${l.map(mlRow).join('')}</div></div></div>`});
+    if(isA&&d>TODAY)o+=mh(TODAY)+`<div class="zwday heute" id="mlanchor"><div class="zwr">${zwDate(TODAY)}<p class="zwnix">Heute steht nichts an.</p></div></div>`;
+    o+=mh(d)+`<div class="zwday${d===TODAY?' heute':''}${d<TODAY?' vorbei':''}"${isA&&d===TODAY?' id="mlanchor"':''} aria-label="${esc(tmWdL(d))}"><div class="zwr">${zwDate(d)}<div class="mklist">${l.map(mlRow).join('')}</div></div></div>`});
   return `<div class="zwweg">${o}</div>`;
 }

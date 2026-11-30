@@ -1077,85 +1077,21 @@ html,body{max-width:100%;overflow-x:hidden}
 .mkhead>b{min-width:0!important;flex:1 1 auto;font-size:18px!important;white-space:nowrap}.mkhead{gap:6px!important}
 /*M129*/.mltop{display:flex;align-items:center;gap:8px}.tmalle{align-self:flex-start;margin:-4px 0 8px}
 
-/*M137 Meins im Zugweg-Design: Plakatschrift, Datumsspalte, Rautenband bei Heute, Nachtblau dunkel*/
-.zw{--zwg:#eef1f8;--zwk:#fff;--zwl:#dde2ee;--zwt:#231f20;--zwt2:#5c6072;--zwb:#254aa5;--zwbh:#e3e9f8;--zwr:#ed1c24;--zwrh:#fde8e9;--zwy:#fee41b;--zwok:#1d7a45;
- --karte:var(--zwk);--linie:var(--zwl);--plakat:'Big Shoulders Display','Barlow Condensed','Arial Narrow',sans-serif;color:var(--zwt)}
-:root[data-theme=dark] .zw{--zwg:#12162b;--zwk:#1c2240;--zwl:#2b3256;--zwt:#f1f2f8;--zwt2:#a7aecb;--zwb:#7d9cf0;--zwbh:#26305a;--zwrh:#3a1a2a;--zwok:#4cc27f}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .zw{--zwg:#12162b;--zwk:#1c2240;--zwl:#2b3256;--zwt:#f1f2f8;--zwt2:#a7aecb;--zwb:#7d9cf0;--zwbh:#26305a;--zwrh:#3a1a2a;--zwok:#4cc27f}}
-body:has(.meinsml.zw){background:#eef1f8}body:has(.meinsml.zw)::before{display:none}
-:root[data-theme=dark] body:has(.meinsml.zw){background:#12162b}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) body:has(.meinsml.zw){background:#12162b}}
-/* Kopf */
-.zw.page{gap:14px}
-.zw .page-head h1{font:900 52px/.9 var(--plakat);letter-spacing:.005em;color:var(--zwt)}
-.zw .page-head .sub{font-weight:600;color:var(--zwt2);margin-top:4px}
-.zw .mlseg{background:var(--zwk);border:1px solid var(--zwl);border-radius:14px;padding:3px}
-.zw .mlseg button{border-radius:11px;color:var(--zwt2);font-weight:700;background:transparent!important;box-shadow:none!important}
-.zw .mlseg button[aria-pressed=true]{background:var(--zwb)!important;color:#fff!important}
-:root[data-theme=dark] .zw .mlseg button[aria-pressed=true]{background:#254aa5!important}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .zw .mlseg button[aria-pressed=true]{background:#254aa5!important}}
-/* Ohne Termin: gestrichelt = noch nicht eingeplant */
-.zw .mlnod{background:transparent;border:2px dashed var(--zwl);box-shadow:none;border-radius:16px;padding:4px 8px;-webkit-backdrop-filter:none;backdrop-filter:none}
-.zw .mlnod>.grp-h{background:transparent;font:800 22px/1.1 var(--plakat);color:var(--zwt);padding:8px 4px}
-.zw .mlnod .pill{background:var(--zwb);color:#fff;font:800 15px/1 var(--plakat);padding:4px 8px;border-radius:8px}
-.zw .mlnod .mklist{background:var(--zwk);border-radius:12px;margin:0 0 6px;padding:0 6px}
-/* Weg */
-.zw .mllist{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;-webkit-backdrop-filter:none;backdrop-filter:none}
-.zwweg{display:flex;flex-direction:column;gap:10px}
-.zwmon{font:900 30px/1 var(--plakat);color:var(--zwt);padding:14px 0 2px 2px}
+/*M137 Meins: Datumsspalte links (Tageszahl in Plakatschrift), Einträge rechts*/
+.zw{--plakat:'Big Shoulders Display','Barlow Condensed','Arial Narrow',sans-serif}
+.zwweg{display:flex;flex-direction:column}
+.zwmon{font:700 18px/1.2 var(--display);padding:12px 0 6px;border-bottom:2px solid var(--linie)}
 .zwmon:first-child{padding-top:2px}
-.zwr{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:start}
-.zwd{display:flex;flex-direction:column;align-items:center;padding-top:6px;position:sticky;top:0}
-.zwn{font:900 40px/.85 var(--plakat);color:var(--zwt);font-variant-numeric:tabular-nums}
-.zww{font:700 14px/1 var(--plakat);color:var(--zwt2);margin-top:4px;letter-spacing:.04em}
-.zwday.vorbei .zwn,.zwday.vorbei .zww{color:var(--zwt2);opacity:.6}
-.zw .zwr .mklist{background:var(--zwk);border:1px solid var(--zwl);border-radius:14px;padding:0 8px 0 2px;min-width:0}
-.zw .mlrow{border-top:1px solid var(--zwl)}.zw .mklist>.mlrow:first-child{border-top:0}
-.zw .mkit{padding:12px 2px;gap:10px;align-items:center;border-top:0}.zw .mkit:first-child{padding-top:12px}
-.zw .mkic{width:36px;height:36px;border-radius:11px;background:var(--zwbh);color:var(--zwb)}
-.zw .mlit.mltmr .mkic{background:var(--zwrh);color:var(--zwr)}
-.zw .mkt{font:700 17px/1.2 var(--body);color:var(--zwt)}
-.zw .mkd{font:800 19px/1.1 var(--plakat);color:var(--zwb);margin-top:2px;letter-spacing:.02em}
-.zw .mkp{color:var(--zwt2);font-size:14px}
-.zw .mlit .car{color:var(--zwt2)}
-/* Überfällig: rote Kerbe, kein Flächenrot */
-.zw .mlit.mlover{border-left:0;background:none;padding-left:2px;position:relative}
-.zw .mlrow:has(.mlover){box-shadow:inset 4px 0 0 var(--zwr);border-radius:0}
-.zw .mklist>.mlrow:has(.mlover):first-child{border-top-left-radius:14px}.zw .mklist>.mlrow:has(.mlover):last-child{border-bottom-left-radius:14px}
-.zw .mlit.mlover .mkt{color:var(--zwr)}
-.zw .mlit.mlover .mkd{color:var(--zwr);font-size:17px}
-/* Erledigt: leiser */
-.zw .mlit.mldone .mkt{opacity:1;color:var(--zwt2);text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:color-mix(in srgb,var(--zwt2) 60%,transparent)}
-.zw .mlok{width:24px;height:24px;background:var(--zwok)}
-/* Heute: das Rautenband */
-.zwband{display:flex;align-items:baseline;gap:10px;padding:22px 2px 8px;position:relative;margin-bottom:8px}
-.zwband::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;border-radius:3px;
- background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='12'%3E%3Cpath d='M0 6 6 0 12 6 6 12z' fill='%23fee41b'/%3E%3Cpath d='M12 6 18 0 24 6 18 12z' fill='%23ed1c24'/%3E%3Cpath d='M24 6 30 0 36 6 30 12z' fill='%23254aa5'/%3E%3C/svg%3E") repeat-x left center/36px 12px}
-.zwband b{font:900 34px/1 var(--plakat);color:var(--zwt)}
-.zwband span{font-weight:600;color:var(--zwt2)}
-.zwday.heute .zwr .mklist{border:2px solid var(--zwy);box-shadow:0 0 0 4px color-mix(in srgb,var(--zwy) 22%,transparent)}
-.zwday.heute .zwn{color:var(--zwt)}
-.zwnix{margin:0 0 4px 2px;color:var(--zwt2)}
-/* Aufgeklappt */
-.zw .mlx{padding:2px 4px 12px 8px}
-/* Kalender */
-.zw .mkal{background:var(--zwk)!important;border:1px solid var(--zwl);border-left:1px solid var(--zwl)!important;border-radius:18px;padding:12px 10px 10px;box-shadow:none}
-.zw .mkal .calgrid{background:transparent!important;padding:0;gap:2px}
-.zw .mkhead>b{font:900 30px/1 var(--plakat)!important;color:var(--zwt);text-align:left!important;padding-left:4px}
-.zw .mkhead [data-act=mctoday]{font:800 17px/1 var(--plakat);border-radius:12px;background:var(--zwy)!important;color:#231f20!important;border:0!important;height:40px;padding:0 12px}
-.zw .calgrid .wd{font:800 15px/1 var(--plakat);color:var(--zwt2);text-transform:none;letter-spacing:.04em;padding:6px 0}
-.zw .calgrid .day{background:transparent!important;border:0!important;border-radius:14px;min-height:52px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--zwt)}
-.zw .calgrid .day .dn{font:800 24px/1 var(--plakat);width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:transparent!important;color:inherit!important}
-.zw .calgrid .day.out{opacity:.35}
-.zw .calgrid .day.today .dn{background:var(--zwy)!important;color:#231f20!important}
-.zw .calgrid .day.pick .dn{box-shadow:0 0 0 3px var(--zwb);}
-.zw .calgrid .day.pick{outline:0!important}
-.zw .calgrid .dot{position:static;min-width:18px;height:18px;padding:0 5px;border-radius:9px;font:800 13px/18px var(--plakat)!important;background:#254aa5!important;color:#fff!important;margin:0;display:inline-block;text-align:center}
-.zw .calgrid .dot.mlov{background:#ed1c24!important}
-.zw .calgrid .day{min-height:60px!important;justify-content:flex-start!important;padding-top:4px!important}
-.zw .mlh{font:900 30px/1 var(--plakat);color:var(--zwt);margin:6px 0 10px}
-.zw .mlh .hint{font:800 16px/1 var(--plakat);background:var(--zwb);color:#fff;border-radius:8px;padding:4px 8px}
-.zw .mllist .mklist:not(.zwr .mklist){background:var(--zwk);border:1px solid var(--zwl);border-radius:14px;padding:0 8px 0 2px}
-@media (prefers-reduced-motion:no-preference){.zwday.heute .zwr .mklist{animation:zwglow 1.6s ease-out 1}@keyframes zwglow{from{box-shadow:0 0 0 12px color-mix(in srgb,var(--zwy) 45%,transparent)}}}
+.zwday{border-bottom:1px solid var(--linie)}.zwday:last-child{border-bottom:0}
+.zwr{display:grid;grid-template-columns:40px 1fr;gap:2px;align-items:start;padding:6px 0}
+.zwd{display:flex;flex-direction:column;align-items:center;padding-top:8px}
+.zwn{font:900 36px/.85 var(--plakat);color:var(--text);font-variant-numeric:tabular-nums}
+.zww{font:700 14px/1 var(--plakat);color:var(--text2);margin-top:4px;letter-spacing:.04em}
+.zwh{font:700 11px/1 var(--body);background:var(--gelb);color:#231f20;border-radius:6px;padding:3px 5px;margin-top:5px}
+.zwday.heute .zwn{background:var(--gelb);color:#231f20;border-radius:10px;padding:4px 5px 2px}
+.zwday.vorbei .zwn,.zwday.vorbei .zww{opacity:.5}
+.zw .zwr .mklist{min-width:0}.zw .zwr .mkit:first-child{padding-top:10px}
 .zw .mkit .grow{min-width:0}.zw .mkt{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
-.zw .mkal .calgrid{box-shadow:none!important;border:0!important}
+.zwnix{margin:12px 0 4px;color:var(--text2)}
+.zw .zwr .mkit{gap:8px;padding-left:0;padding-right:0}.zw .mllist{padding-left:10px;padding-right:10px}.zw .zwr .mlgo{margin-left:-2px}
+.zwday.heute .zwn{font-size:30px;padding:4px 4px 2px}.zwnix{margin-left:10px}

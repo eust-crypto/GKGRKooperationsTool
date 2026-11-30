@@ -1040,10 +1040,18 @@
   "2.65.0"
  ],
  "zugweg": [
-  "Meins: Zugweg-Design",
-  "Meins neu gestaltet: Liste als Zugweg mit Datumsspalte (Plakatschrift), Rautenband bei Heute, Kalender in gleicher Schrift, Nachtblau im Dunkelmodus",
+  "Meins: Datumsspalte",
+  "Meins-Liste mit Datumsspalte: Tageszahl (Plakatschrift) und Wochentag links, Einträge rechts, Monatsköpfe",
   false,
   137,
+  "2026-11-30",
+  null
+ ],
+ "baumdesign": [
+  "Projekte: Baum neu gestalten",
+  "Baumansicht unter Projekte optisch überarbeiten (Wunsch Bernd 30.11., Details offen)",
+  false,
+  138,
   "2026-11-30",
   null
  ]
