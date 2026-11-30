@@ -978,10 +978,10 @@
  "eskalation_ohne_admin": [
   "Eskalation nicht an Admins",
   "Tägliche Eskalation geht nicht mehr an alle Admins, sondern nur an die Leitung des Projekts und die Verantwortlichen der betroffenen Aufgabe. Projekte ohne Leitung und ohne Verantwortliche melden niemandem (Bernds Wahl 29.11.2026). Braucht neue SQL-Datei (daily_jobs_notify).",
-  false,
+  true,
   124,
   "2026-11-29",
-  null
+  "2.67.0"
  ],
  "notizje": [
   "Notiz je Teilnahme und Schicht",
@@ -1089,11 +1089,11 @@
  ],
  "info_link": [
   "Konto: Link „Info“",
-  "Unter Konto Link „Info“ zur Hilfe-Seite je Rolle",
-  false,
+  "Unter Konto im Feld „Angemeldet“ Link „Info“: Mitglied/Gast öffnen hilfe/mitglied.html, Projektleitung/Vorstand/Admin hilfe/leitung.html",
+  true,
   133,
   "2026-11-30",
-  null
+  "2.67.0"
  ],
  "hilfe_leitung": [
   "Hilfe für Projektleiter",
@@ -1105,18 +1105,18 @@
  ],
  "pw_vergessen": [
   "Passwort vergessen prüfen",
-  "Taste „Passwort vergessen“ funktioniert nicht: reparieren oder entfernen",
-  false,
+  "Supabase verschickt ohne eigenen Mailserver keine Rücksetz-Mails an Mitglieder. Taste „Passwort vergessen“ entfernt, stattdessen Hinweis „Melde dich beim Admin“ (Bernds Wahl 30.11.2026)",
+  true,
   135,
   "2026-11-30",
-  null
+  "2.67.0"
  ],
  "mitteilung_taste": [
   "„Neue Mitteilung“ immer sichtbar",
-  "Taste Neue Mitteilung auch ohne eigene Mitteilungen erreichbar",
-  false,
+  "Bereich Mitteilungen in Aktuell steht für Admin, Vorstand und Projektleitung immer da, auch ohne eigene Mitteilungen, mit Taste „Neue Mitteilung“",
+  true,
   136,
   "2026-11-30",
-  null
+  "2.67.0"
  ]
 }
