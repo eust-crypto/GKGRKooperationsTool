@@ -127,4 +127,6 @@
 | M122 | Dienst: Datum/Zeit als Symboltasten | 2026-11-29 | 2.62.0 | Neuer Dienst: Datum, Beginn und Ende als Symboltasten (Kalender; Uhr mit Pfeil rechts = Beginn; Uhr mit Pfeil links = Ende), die den Datums-/Zeitwähler öffnen; alle in einer Zeile über dem Dienstnamen |
 | M123 | Anwesenheit: Zahl als Kreis | 2026-11-29 | 2.62.0 | Ja/Vielleicht/Nein ohne Emojis; Anzahl als kleiner Kreis rechts an der Taste statt darunter |
 | M125 | Notiz je Teilnahme und Schicht | 2026-11-29 | 2.63.0 | Ersteller hinterlegt je Anwesenheits-Abfrage und je Dienst einen Hinweis, alle sehen ihn unter dem Titel; SQL 45 |
-| M127 | Sprungleiste: Gewähltes direkt darunter | 2026-11-29 | offen | Der über die Sprungleiste gewählte Abschnitt steht immer direkt unter der Leiste (Details nach Rückfrage) |
+| M126 | Vereinskalender | 2026-11-29 | 2.64.0 | Vereinstermine mit Zielgruppe, optionalen Umfragen, Erinnerung am Vortag, Entfolgen, CSV-Export/-Import (SQL 46) |
+| M127 | Sprungleiste: Gewähltes direkt darunter | 2026-11-29 | 2.64.0 | Gewählter Abschnitt wird nach oben unter die Sprungleiste geholt und geöffnet; vorher geöffnete bleiben offen und rutschen nach unten |
+| M128 | Meins: Liste/Kalender | 2026-11-30 | 2.64.0 | Oben Liste oder Kalender (zuletzt gewählte bleibt); alle Einträge chronologisch nach Tagen, „Ohne Termin“ oben, Überfälliges rot, Erledigtes mit Häkchen; Einträge klappen Projektinhalt auf (nur eigener Dienst/eigene Checkliste), Pfeil ins Projekt erst im geöffneten Eintrag |
