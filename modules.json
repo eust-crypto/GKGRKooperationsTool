@@ -1122,9 +1122,9 @@
  "spanne": [
   "Datumsspalte: Spanne bis Enddatum",
   "Projektbaum und Meins: bei Enddatum Start bis Ende symbolisch in der Datumsspalte, Anzahl Tage klein dazwischen",
-  false,
+  true,
   142,
   "2026-11-30",
-  null
+  "2.68.0"
  ]
 }

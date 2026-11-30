@@ -652,3 +652,6 @@ M132 und M134 (Hilfe-Seiten für Mitglieder und Projektleiter unter hilfe/), M13
 M124 (Eskalation nur an Leitung der Projektkette und Verantwortliche der Aufgabe, nicht mehr an alle Admins), M133 (Konto: Link „Info“ zur Hilfe je Rolle), M135 (Taste „Passwort vergessen“ entfernt: Supabase verschickt ohne eigenen SMTP-Server keine Mails an Mitglieder; Hinweis „Melde dich beim Admin“), M136 („Neue Mitteilung“ in Aktuell immer sichtbar). Service-Worker-Cache `kt-v149`.
 
 **SQL:** `supabase/47_eskalation_ohne_admin.sql` (ersetzt `daily_jobs_notify()`, idempotent) im SQL Editor ausführen.
+
+## 2.68.0
+M142 (Datumsspalte mit Spanne in Projektbaum, Projektkopf und Meins; Meins zeigt den Eintrag an jedem Tag der Spanne). Service-Worker-Cache `kt-v150`. Kein SQL nötig.
