@@ -31,8 +31,6 @@ const ANNA='00000000-0000-4000-8000-000000000004';
  await go(p,'projects','p2');await shot(p,'zusagen',sec(p,'Anwesenheit'));await shot(p,'checklisten',sec(p,'Checklisten'));
  await go(p,'projects','p2',async p=>{await sec(p,'Notizen').locator('button').first().click()});await shot(p,'notizen',sec(p,'Notizen'));
  await go(p,'projects','p12');await shot(p,'rueckmeldung',sec(p,'Rückmeldung'));
- await go(p,'projects','p5',async p=>{await p.locator('section.dhead button[data-act="edit"], section.dhead [aria-label*="earbeiten"]').first().click()});await shot(p,'projekt_details');
- await go(p,'projects','p5',async p=>{await p.evaluate(()=>{S.modp='p5';render()})});await shot(p,'folgen',p.locator('.field').filter({has:p.locator('button[data-act="follow"]')}).first());
  // Meins
  await go(p,'meins');await shot(p,'meins_liste');
  await go(p,'meins',null,async p=>{await click(p,'Kalender')});await shot(p,'meins_kalender');
