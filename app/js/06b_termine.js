@@ -66,7 +66,7 @@ function tmForm(){
   const gsel=new Set(S.draft['tm-g']||[]),pn=S.draft['tm-pn']||0,old=t?tmPolls(t):[];
   const gs=GROUPS.filter(g=>!g.is_all);
   return `<div class="scrim" data-act="closemodal"><div class="modal tmform" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
-  <h2 id="mt">${t?'Termin bearbeiten':'Neuer Termin'}</h2>
+  <h2 id="mt">${t?'Termin bearbeiten':'Neuer Termin'}</h2>${!t&&MOD_ON('termintaste')&&!(m.back)?`<button class="btn sm ghost tmalle mneu" data-act="tmlist">${ic('list',16)}Alle Termine, Export und Import</button>`:''}
   <div class="field"><label for="tm-t">Titel</label><input type="text" id="tm-t" data-in="gen" maxlength="120" value="${esc(v('t'))}" placeholder="z. B. Jahreshauptversammlung" autocomplete="off"></div>
   <div class="pkrow">${pkBtn('tm-d','date',ic('cal',24),'Datum',v('d'))}${pkBtn('tm-z1','time',ic('clock',24)+'<svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+PKAR.r+'</svg>','Beginn',v('z1'))}${pkBtn('tm-z2','time','<svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+PKAR.l+'</svg>'+ic('clock',24),'Ende',v('z2'))}</div>
   <div class="field"><label for="tm-o">Ort (optional)</label><input type="text" id="tm-o" data-in="gen" maxlength="120" value="${esc(v('o'))}" placeholder="z. B. Vereinsheim"></div>

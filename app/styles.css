@@ -1067,3 +1067,12 @@ html,body{max-width:100%;overflow-x:hidden}
 .mldesc{margin:0;white-space:pre-wrap;overflow-wrap:break-word}
 .mlx .addrow:has(> input[type=text]){display:none!important}
 /*M130*/.tmcard.tmsub{padding-top:6px}
+/*M131 Symboltasten einheitlich: 40x40, r14, weiß mit feinem Rand, dunkles Symbol 18px*/
+:is(.rbtn,.rbtn.sm,.tmbell,.gearbtn,.ckback,.mlgo,.mkhead .btn.sm[data-act=mcnav],.mkhead .btn.sm[data-act=tmlist],.btn.sm.ghost[data-id^="rl:"]){width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important;border-radius:14px!important;border:1px solid var(--linie)!important;background:var(--karte)!important;color:var(--text)!important;display:inline-grid!important;place-items:center!important;box-sizing:border-box!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none}
+:is(.rbtn,.rbtn.sm,.tmbell,.gearbtn,.ckback,.mlgo,.mkhead .btn.sm[data-act=mcnav],.mkhead .btn.sm[data-act=tmlist],.btn.sm.ghost[data-id^="rl:"])>svg{width:18px!important;height:18px!important;stroke-width:2!important}
+:is(.rbtn.on,.gearbtn[aria-expanded=true],.rbtn[aria-expanded=true]){background:var(--blau-hell,#e5ecff)!important;color:var(--blau,#254aa5)!important;border-color:var(--blau,#254aa5)!important}
+.rbtn.pri{background:var(--blau,#254aa5)!important;color:#fff!important;border-color:var(--blau,#254aa5)!important}
+.ckback{margin:0 6px 0 -4px!important}
+.mkhead .btn.sm[data-act=mcnav][data-v="1"]{transform:scaleX(-1)}
+.mkhead>b{min-width:0!important;flex:1 1 auto;font-size:18px!important;white-space:nowrap}.mkhead{gap:6px!important}
+/*M129*/.mltop{display:flex;align-items:center;gap:8px}.tmalle{align-self:flex-start;margin:-4px 0 8px}

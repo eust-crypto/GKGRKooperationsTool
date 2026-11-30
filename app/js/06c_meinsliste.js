@@ -61,14 +61,15 @@ function mlCal(){
   }
   const day=S.mday&&S.mday.startsWith(mp)?S.mday:null,dl=day?L.filter(e=>e.d===day):L.filter(e=>e.d.startsWith(mp));
   const add=day&&typeof tmNew==='function'&&tmNew()?`<div class="addrow tmadd"><button class="btn sm pri" data-act="tmnew" data-v="${day}">${ic('plus',16)}Termin anlegen</button></div>`:'';
-  return `<div class="tint gelb mkal"><div class="stack"><div class="crow mkhead" style="gap:8px;flex-wrap:nowrap"><button class="btn sm" data-act="mcnav" data-v="-1" aria-label="Vorheriger Monat">${ic('back',16)}</button><b style="font:700 20px var(--display);min-width:140px;text-align:center">${MON[m]} ${y}</b><button class="btn sm" data-act="mcnav" data-v="1" aria-label="Nächster Monat" style="transform:scaleX(-1)">${ic('back',16)}</button><button class="btn sm" data-act="mctoday">Heute</button>${typeof tmHeadBtn==='function'?tmHeadBtn():''}</div>
+  return `<div class="tint gelb mkal"><div class="stack"><div class="crow mkhead" style="gap:8px;flex-wrap:nowrap"><button class="btn sm" data-act="mcnav" data-v="-1" aria-label="Vorheriger Monat">${ic('back',16)}</button><b style="font:700 20px var(--display);min-width:140px;text-align:center">${MON[m]} ${y}</b><button class="btn sm" data-act="mcnav" data-v="1" aria-label="Nächster Monat" style="transform:scaleX(-1)">${ic('back',16)}</button><button class="btn sm" data-act="mctoday">Heute</button>${MOD_ON('termintaste')?'':(typeof tmHeadBtn==='function'?tmHeadBtn():'')}</div>
   <div class="calgrid">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(d=>`<div class="wd">${d}</div>`).join('')}${cells}</div></div></div>
   <section class="card mllist"><h2 class="mlh">${day?esc(tmWdL(day)):esc(MON[m]+' '+y)}<span class="hint">${dl.length}</span></h2>${dl.length?(day?`<div class="mklist">${dl.map(mlRow).join('')}</div>`:mlDays(dl,0)):`<p class="empty" style="margin:0">${day?'An diesem Tag bist du nirgends beteiligt.':'In diesem Monat steht nichts an.'}</p>`}${add}</section>`;
 }
 function mlMode(){if(!S.mmode){let v=null;try{v=localStorage.getItem('kt-mmode')}catch(e){}S.mmode=v==='kal'?'kal':'liste'}return S.mmode}
 function meinsML(){
   const md=mlMode(),seg=`<div class="seg mlseg" role="group" aria-label="Ansicht"><button data-act="mlmode" data-v="liste" aria-pressed="${md==='liste'}">${ic('list',18)}Liste</button><button data-act="mlmode" data-v="kal" aria-pressed="${md==='kal'}">${ic('cal',18)}Kalender</button></div>`;
-  return `<div class="page meinsml"><div class="page-head"><div><h1>Meins</h1><p class="sub">${esc(me().name)}</p></div>${seg}</div>${md==='kal'?mlCal():mlList()}</div>`;
+  const tb=MOD_ON('termintaste')&&typeof tmNew==='function'&&tmNew()?`<button class="rbtn mltmnew mneu" data-act="tmnew" data-v="${md==='kal'&&S.mday?S.mday:TODAY}" title="Neuer Termin" aria-label="Neuer Termin">${ic('tm',18)}</button>`:'';
+  return `<div class="page meinsml"><div class="page-head"><div><h1>Meins</h1><p class="sub">${esc(me().name)}</p></div><div class="mltop">${seg}${tb}</div></div>${md==='kal'?mlCal():mlList()}</div>`;
 }
 // Liste beim Öffnen auf „heute“ stellen
 function mlScrollTo(root){
