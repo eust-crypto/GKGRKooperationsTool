@@ -44,6 +44,13 @@ create table if not exists public.termin_votes (
   created_at timestamptz not null default now(),
   primary key (option_id, user_id)
 );
+-- Entfolgen (privat): nur die Person selbst sieht ihre Zeile. Keine Aktuell-Hinweise, keine Erinnerung.
+create table if not exists public.termin_unfollow (
+  termin_id  uuid not null references public.termine(id) on delete cascade,
+  user_id    uuid not null default auth.uid() references public.profiles(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (termin_id, user_id)
+);
 create table if not exists public.termin_reminders (
   termin_id uuid not null references public.termine(id) on delete cascade,
   user_id   uuid not null references public.profiles(id) on delete cascade,
@@ -79,7 +86,8 @@ alter table public.termin_polls  enable row level security;
 alter table public.termin_options enable row level security;
 alter table public.termin_votes   enable row level security;
 alter table public.termin_reminders enable row level security;
-revoke all on public.termine, public.termin_groups, public.termin_polls, public.termin_options, public.termin_votes, public.termin_reminders from anon;
+alter table public.termin_unfollow enable row level security;
+revoke all on public.termine, public.termin_groups, public.termin_polls, public.termin_options, public.termin_votes, public.termin_reminders, public.termin_unfollow from anon;
 
 drop policy if exists termine_select on public.termine;
 drop policy if exists termine_insert on public.termine;
@@ -116,6 +124,10 @@ create policy tvotes_insert on public.termin_votes for insert to authenticated
     and exists (select 1 from public.termin_options o where o.id = option_id and o.poll_id = termin_votes.poll_id));
 create policy tvotes_delete on public.termin_votes for delete to authenticated using (user_id = auth.uid());
 
+drop policy if exists tunfollow_own on public.termin_unfollow;
+create policy tunfollow_own on public.termin_unfollow for all to authenticated
+  using (user_id = auth.uid()) with check (user_id = auth.uid() and public.termin_sees(termin_id));
+
 -- Bei Einzelauswahl ersetzt eine neue Stimme die alte.
 create or replace function public.termin_vote_guard() returns trigger
 language plpgsql security definer set search_path = public as $$
@@ -137,6 +149,7 @@ begin
     select t.id as tid, t.title, t.beginn, t.ort, p.id as uid
     from public.termine t join public.profiles p on p.status = 'active'
     where t.datum = tomorrow and public.termin_for(t.id, p.id)
+      and not exists (select 1 from public.termin_unfollow f where f.termin_id = t.id and f.user_id = p.id)
   ), ins as (
     insert into public.termin_reminders (termin_id, user_id) select tid, uid from due
     on conflict do nothing returning termin_id, user_id

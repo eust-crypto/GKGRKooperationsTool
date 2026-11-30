@@ -1031,3 +1031,6 @@ html,body{max-width:100%;overflow-x:hidden}
 .tmpold{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--linie)}
 .tmpnew{padding:10px;border:1.5px dashed var(--linie);border-radius:12px}.tmpnew .crow>input{flex:1;min-width:0}
 .tmpoll>.crow{flex-wrap:nowrap;gap:8px}.tmpoll>.crow>b{min-width:0;overflow-wrap:break-word}
+.tmmute{opacity:.55}.tmmute .tmbell{opacity:1}
+.tmbell{color:#254aa5}.tmbell.off{color:var(--text2)}
+.tmt{hyphens:auto}

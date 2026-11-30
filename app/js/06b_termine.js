@@ -1,13 +1,14 @@
 /* ---------- M126 Vereinskalender: Termine ohne Tiefe, optional mit Umfragen, CSV für Excel ---------- */
 ICON.tm='<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13.2l1.1 2.2 2.4.3-1.8 1.6.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.6 2.4-.3z"/>';
 ICON.pin='<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>';
-let TMS=[],TMG=[],TMP=[],TMO=[],TMV=[];
+ICON.belloff='<path d="M6 8a6 6 0 0 1 9.3-5M18 8c0 7 3 9 3 9H9M13.7 21a2 2 0 0 1-3.4 0M3 3l18 18M6 8c0 3-.5 5-1.2 6.5"/>';
+let TMS=[],TMG=[],TMP=[],TMO=[],TMV=[],TMU=[];
 const TM_ON=()=>MOD_ON('vereinskalender');
 const TMC=['#FCE4E5','#7a1015','#ed1c24'];
 {const L0=DB.load;DB.load=async function(){const d=await L0.call(DB);
-  if(TM_ON()){const r=await Promise.all(['termine','termin_groups','termin_polls','termin_options','termin_votes'].map(n=>sb.from(n).select('*').then(x=>x,()=>({error:1}))));d.tm=r.map(x=>x.error||!x.data?[]:x.data)}
+  if(TM_ON()){const r=await Promise.all(['termine','termin_groups','termin_polls','termin_options','termin_votes','termin_unfollow'].map(n=>sb.from(n).select('*').then(x=>x,()=>({error:1}))));d.tm=r.map(x=>x.error||!x.data?[]:x.data)}
   return d}}
-{const A0=apply;apply=function(d){A0(d);const t=d.tm||[[],[],[],[],[]];TMS=t[0];TMG=t[1];TMP=t[2];TMO=t[3];TMV=t[4]}}
+{const A0=apply;apply=function(d){A0(d);const t=d.tm||[[],[],[],[],[],[]];TMS=t[0];TMG=t[1];TMP=t[2];TMO=t[3];TMV=t[4];TMU=(t[5]||[]).filter(x=>x.user_id===S.user)}}
 
 const tmGrp=t=>TMG.filter(g=>g.termin_id===t.id).map(g=>g.group_id).filter(g=>GROUPS.some(x=>x.id===g));
 // Für wen: ohne Gruppe alle aktiven Mitglieder außer Gästen, sonst nur die Mitglieder der Gruppen.
@@ -24,7 +25,9 @@ const tmGn=t=>{const g=tmGrp(t).map(id=>(GROUPS.find(x=>x.id===id)||{}).name).fi
 // Umfragen je Termin (mehrere möglich). Offen für mich: Termin ab heute, Umfrage offen, noch nicht abgestimmt.
 const tmPolls=t=>TMP.filter(p=>p.termin_id===t.id).sort((a,b)=>(a.sort||0)-(b.sort||0)||String(a.created_at).localeCompare(String(b.created_at)));
 const tmPOpen=p=>!p.closed&&!TMV.some(v=>v.poll_id===p.id&&v.user_id===S.user);
-const tmOpen=()=>!TM_ON()||NOEXT?[]:TMS.filter(t=>t.datum>=TODAY&&tmFor(t)).sort((a,b)=>a.datum.localeCompare(b.datum)).flatMap(t=>tmPolls(t).filter(tmPOpen).map(p=>({t,p})));
+// Entfolgt: Termin bleibt ausgegraut sichtbar, aber ohne Aktuell, Push und Erinnerung.
+const tmMuted=t=>TMU.some(x=>x.termin_id===t.id);
+const tmOpen=()=>!TM_ON()||NOEXT?[]:TMS.filter(t=>t.datum>=TODAY&&tmFor(t)&&!tmMuted(t)).sort((a,b)=>a.datum.localeCompare(b.datum)).flatMap(t=>tmPolls(t).filter(tmPOpen).map(p=>({t,p})));
 
 function tmPoll(t,q){
   const os=TMO.filter(o=>o.poll_id===q.id).sort((a,b)=>a.sort-b.sort),vs=TMV.filter(v=>v.poll_id===q.id),voters=new Set(vs.map(v=>v.user_id)).size,can=tmFor(t)&&!q.closed&&!NOEXT;
@@ -35,7 +38,8 @@ function tmPoll(t,q){
 }
 function tmCard(t,o={}){
   const meta=[o.d?tmWd(t.datum):'',tmZeit(t)].filter(Boolean).join(' · ');
-  return `<div class="tmcard mneu"><div class="crow" style="gap:10px;align-items:flex-start"><span class="tpill tmic">${ic('tm',18)}</span><div class="grow" style="min-width:0"><b class="tmt">${esc(t.title)}</b>${meta?`<span class="tmd">${esc(meta)}</span>`:''}${t.ort?`<span class="tmd">${ic('pin',14)} ${esc(t.ort)}</span>`:''}<span class="tmp">Für: ${esc(tmGn(t))}</span></div>${tmEdit(t)?ib('tmedit','Termin bearbeiten','pencil',{id:t.id,sm:1}):''}</div>${t.beschreibung?`<p class="tmb">${esc(t.beschreibung)}</p>`:''}${tmPolls(t).map(q=>tmPoll(t,q)).join('')}</div>`;
+  const mu=tmMuted(t),bell=tmFor(t)&&!NOEXT?`<button class="rbtn sm tmbell mneu${mu?' off':''}" data-act="tmfollow" data-id="${t.id}" title="${mu?'Wieder folgen':'Nicht mehr folgen'}" aria-label="${mu?'Wieder folgen':'Nicht mehr folgen'}" aria-pressed="${!mu}">${ic(mu?'belloff':'bell',18)}</button>`:'';
+  return `<div class="tmcard mneu${mu?' tmmute':''}"><div class="crow" style="gap:10px;align-items:flex-start"><span class="tpill tmic">${ic('tm',18)}</span><div class="grow" style="min-width:0"><b class="tmt">${esc(t.title)}</b>${meta?`<span class="tmd">${esc(meta)}</span>`:''}${t.ort?`<span class="tmd">${ic('pin',14)} ${esc(t.ort)}</span>`:''}<span class="tmp">Für: ${esc(tmGn(t))}${mu?' · entfolgt':''}</span></div>${bell}${tmEdit(t)?ib('tmedit','Termin bearbeiten','pencil',{id:t.id,sm:1}):''}</div>${t.beschreibung?`<p class="tmb">${esc(t.beschreibung)}</p>`:''}${tmPolls(t).map(q=>tmPoll(t,q)).join('')}</div>`;
 }
 // Tageskarte im Meins-Kalender
 function tmDay(d){
@@ -45,7 +49,7 @@ function tmDay(d){
 // Nächste Termine unter dem Kalender, wenn kein Tag gewählt ist
 function tmNext(){
   if(!TM_ON())return '';const L=tmAll().filter(t=>t.datum>=TODAY&&tmFor(t)).slice(0,3);if(!L.length)return '';
-  return `<section class="card tmnext mneu"><h2 style="margin:0 0 6px">Nächste Termine</h2>${L.map(t=>`<button class="mkit" data-act="tmgo" data-v="${t.datum}"><span class="mkic tmic">${ic('tm',20)}</span><span class="grow"><span class="mkt">${esc(t.title)}</span><span class="mkd">${esc(tmWd(t.datum)+(t.beginn?' · '+tmZeit(t):''))}${t.ort?' · '+esc(t.ort):''}</span>${(n=>n?`<span class="mkp">${n===1?'Umfrage':n+' Umfragen'} offen</span>`:'')(tmPolls(t).filter(tmPOpen).length)}</span></button>`).join('')}</section>`;
+  return `<section class="card tmnext mneu"><h2 style="margin:0 0 6px">Nächste Termine</h2>${L.map(t=>`<button class="mkit${tmMuted(t)?' tmmute':''}" data-act="tmgo" data-v="${t.datum}"><span class="mkic tmic">${ic('tm',20)}</span><span class="grow"><span class="mkt">${esc(t.title)}</span><span class="mkd">${esc(tmWd(t.datum)+(t.beginn?' · '+tmZeit(t):''))}${t.ort?' · '+esc(t.ort):''}</span>${(n=>tmMuted(t)?'<span class="mkp">entfolgt</span>':n?`<span class="mkp">${n===1?'Umfrage':n+' Umfragen'} offen</span>`:'')(tmPolls(t).filter(tmPOpen).length)}</span></button>`).join('')}</section>`;
 }
 // Abschnitt unter Aktuell: offene Umfragen zu Terminen, direkt abstimmen
 function tmAkt(){
@@ -126,6 +130,9 @@ async function tmAct(a,e,id,v){
     case 'tmnew':tmFill(null,v);S.modal={tm:'new',back:S.modal&&S.modal.tmlist?1:0};return true;
     case 'tmedit':tmFill(TMS.find(x=>x.id===id));S.modal={tm:id,back:S.modal&&S.modal.tmlist?1:0};return true;
     case 'tmlist':S.modal={tmlist:1};return true;
+    case 'tmfollow':{const t=TMS.find(x=>x.id===id);if(!t)return true;
+      if(tmMuted(t)){await DB.run(sb.from('termin_unfollow').delete().eq('termin_id',id).eq('user_id',S.user));await sync();toast('Du folgst dem Termin wieder')}
+      else{await DB.run(sb.from('termin_unfollow').insert({termin_id:id,user_id:S.user}));await sync();toast('Entfolgt: keine Umfragen, Hinweise und Erinnerung mehr zu diesem Termin')}return true}
     case 'tmpadd':S.draft['tm-pn']=(S.draft['tm-pn']||0)+1;return true;
     case 'tmprm':S.draft['tm-px-'+id]=1;return true;
     case 'tmpdel':{const q=TMP.find(z=>z.id===id);if(!q||!confirm(`Umfrage „${q.question}“ mit allen Stimmen löschen?`))return true;await DB.run(sb.from('termin_polls').delete().eq('id',id));await sync();toast('Umfrage gelöscht');return true}

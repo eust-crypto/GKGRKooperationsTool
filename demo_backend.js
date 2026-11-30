@@ -54,7 +54,7 @@ const DATA={
   {id:'t2',title:'Stammtisch',datum:iso(1),beginn:'20:00',ende:null,ort:'Gaststätte Zur Post',beschreibung:null,created_by:U.petra,created_at:ts(-4)},
   {id:'t3',title:'Ordensfest der Garde',datum:iso(13),beginn:'18:00',ende:'23:00',ort:'Bürgerhaus',beschreibung:'Weiße Handschuhe mitbringen.',created_by:U.petra,created_at:ts(-3)},
   {id:'t4',title:'Helau-Frühschoppen',datum:iso(22),beginn:'11:00',ende:'14:00',ort:'Marktplatz',beschreibung:null,created_by:U.bernd,created_at:ts(-2)}],
- termin_groups:[{termin_id:'t3',group_id:'g1'}],
+ termin_groups:[{termin_id:'t3',group_id:'g1'}],termin_unfollow:[],
  termin_polls:[{id:'tp1',termin_id:'t1',question:'Isst du danach mit?',multi:false,closed:false,sort:0,created_by:U.vera,created_at:ts(-5)},{id:'tp2',termin_id:'t1',question:'Brauchst du eine Mitfahrgelegenheit?',multi:false,closed:false,sort:1,created_by:U.vera,created_at:ts(-5)},{id:'tp3',termin_id:'t3',question:'Wer hilft beim Aufbau?',multi:true,closed:false,sort:0,created_by:U.petra,created_at:ts(-3)}],
  termin_options:[{id:'to1',poll_id:'tp1',termin_id:'t1',text:'Ja',sort:0},{id:'to2',poll_id:'tp1',termin_id:'t1',text:'Nein',sort:1},{id:'to5',poll_id:'tp2',termin_id:'t1',text:'Ja, bitte',sort:0},{id:'to6',poll_id:'tp2',termin_id:'t1',text:'Nein',sort:1},{id:'to7',poll_id:'tp2',termin_id:'t1',text:'Ich kann jemanden mitnehmen',sort:2},{id:'to3',poll_id:'tp3',termin_id:'t3',text:'Freitag',sort:0},{id:'to4',poll_id:'tp3',termin_id:'t3',text:'Samstag früh',sort:1}],
  termin_votes:[{option_id:'to1',poll_id:'tp1',termin_id:'t1',user_id:U.petra},{option_id:'to1',poll_id:'tp1',termin_id:'t1',user_id:U.vera},{option_id:'to2',poll_id:'tp1',termin_id:'t1',user_id:U.max},{option_id:'to7',poll_id:'tp2',termin_id:'t1',user_id:U.vera}],
@@ -88,7 +88,7 @@ function visible(table,r){
  if(table==='poll_options'||table==='poll_votes'){const q=DATA.polls.find(x=>x.id===(r.poll_id));return q&&vis(q.project_id)}
  if(table==='termine')return tmVis(r);
  if(table==='termin_groups'||table==='termin_polls'||table==='termin_options'||table==='termin_votes'){const t=DATA.termine.find(x=>x.id===r.termin_id);return t&&tmVis(t)}
- if(table==='notifications'||table==='free_hidden'||table==='push_prefs')return r.user_id===cur();
+ if(table==='notifications'||table==='free_hidden'||table==='push_prefs'||table==='termin_unfollow')return r.user_id===cur();
  if(table==='group_requests')return r.user_id===cur()||me().role==='admin';
  return true}
 function B(table){DATA[table]=DATA[table]||[];const f=[];const b={_op:'select',_o:[],_l:null,_s:false,_ret:false,
@@ -116,7 +116,7 @@ function B(table){DATA[table]=DATA[table]||[];const f=[];const b={_op:'select',_
    return {data:b._s?rows[0]:rows,error:null}}
   if(b._op==='upsert'){[].concat(b._r).forEach(r=>{const key=table==='rsvps'?z=>z.query_id===r.query_id&&z.user_id===r.user_id:table==='project_members'?z=>z.project_id===r.project_id&&z.user_id===r.user_id:table==='push_prefs'?z=>z.user_id===r.user_id:null;const k=key?T.findIndex(key):-1;if(k>=0){if(!(b._u&&b._u.ignoreDuplicates))T[k]={...T[k],...r}}else T.push(defaults(r))});return {error:null}}
   if(b._op==='update'){T.forEach(r=>{if(m(r)){const clr=table==='projects'&&'due_offset' in b._r&&b._r.due_offset==null&&r.due_offset!=null&&!('due_date' in b._r);Object.assign(r,b._r);if(clr){r.due_date=null;r.start_date=null}if(table==='projects')fbInvite(r);if(table==='checklist_items'&&'done' in b._r){r.done_by=b._r.done?cur():null;r.done_at=b._r.done?new Date().toISOString():null}if(table==='projects'&&'modules' in b._r){const have=x=>({rsvp:DATA.rsvps.some(q=>q.project_id===r.id),shifts:DATA.shifts.some(q=>q.project_id===r.id),checks:DATA.checklist_items.some(q=>q.project_id===r.id),polls:DATA.polls.some(q=>q.project_id===r.id),chat:DATA.messages.some(q=>q.project_id===r.id)})[x]}}});if(table==='projects')derive();return {error:null}}
-  if(b._op==='delete'){const del=T.filter(m);DATA[table]=T.filter(r=>!m(r));if(table==='termine')del.forEach(d=>['termin_groups','termin_polls','termin_options','termin_votes'].forEach(k=>{DATA[k]=DATA[k].filter(x=>x.termin_id!==d.id)}));if(table==='termin_polls')del.forEach(d=>['termin_options','termin_votes'].forEach(k=>{DATA[k]=DATA[k].filter(x=>x.poll_id!==d.id)}));if(table==='projects'){del.forEach(d=>{DATA.project_members=DATA.project_members.filter(x=>x.project_id!==d.id)})}return {error:null}}
+  if(b._op==='delete'){const del=T.filter(m);DATA[table]=T.filter(r=>!m(r));if(table==='termine')del.forEach(d=>['termin_groups','termin_polls','termin_options','termin_votes','termin_unfollow'].forEach(k=>{DATA[k]=DATA[k].filter(x=>x.termin_id!==d.id)}));if(table==='termin_polls')del.forEach(d=>['termin_options','termin_votes'].forEach(k=>{DATA[k]=DATA[k].filter(x=>x.poll_id!==d.id)}));if(table==='projects'){del.forEach(d=>{DATA.project_members=DATA.project_members.filter(x=>x.project_id!==d.id)})}return {error:null}}
   return {error:null}}
  return b}
 window.__fake={auth:{getSession:async()=>({data:{session:{user:{id:cur()}}}}),onAuthStateChange(){},signOut:async()=>({}),signInWithPassword:async()=>({data:{session:{}}}),signUp:async()=>({}),resetPasswordForEmail:async()=>({}),updateUser:async()=>({})},
