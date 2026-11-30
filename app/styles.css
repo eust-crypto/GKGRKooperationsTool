@@ -1175,3 +1175,13 @@ html,body{max-width:100%;overflow-x:hidden}
 .mweit .p{font-size:13px}.mweit code{font-size:12px}
 .mweit .trow2{border-radius:0}
 .qrcard .qrbox{width:148px!important;max-width:148px!important;padding:8px!important}.qrcard .qrbox svg{width:100%!important;height:auto!important}
+
+/*M142 Spanne in der Datumsspalte*/
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.zws{gap:0}
+.zwl{display:flex;flex-direction:column;align-items:center;margin:4px 0;line-height:1}
+.zwl i{display:block;width:0;height:10px;border-left:2px dotted color-mix(in srgb,var(--text2) 60%,transparent)}
+.zwl small{font:700 10px/1.2 var(--body);color:var(--text2);padding:2px 0;white-space:nowrap}
+.zws .zwe{font-size:22px!important;color:var(--text2)}
+.zws .zwe+.zww{margin-top:2px}
+.tzd.zws{padding-top:6px}

@@ -15,7 +15,7 @@ const DATA={
   {id:'00000000-0000-4000-8000-000000000007',name:'Nina Neu',status:'pending',role:'mitglied',is_admin:false,group_wish:['g1','g2'],created_at:ts(-1)}],
  profile_emails:[],
  projects:[
-  P('p1',null,'p1','11.11. Session',{start_date:iso(3),due_date:iso(3),status:'arbeit',modules:['chat'],created_at:ts(-40)}),
+  P('p1',null,'p1','11.11. Session',{start_date:iso(3),due_date:iso(5),status:'arbeit',modules:['chat'],created_at:ts(-40)}),
   P('p2','p1','p1','Frühstück',{due_date:iso(2),status:'arbeit',modules:['rsvp','checks','chat'],created_at:ts(-39)}),
   P('p3','p1','p1','Saal dekorieren',{start_date:iso(2),due_date:iso(3),modules:['chat'],created_at:ts(-38)}),
   P('p4','p3','p1','Tischdeko basteln',{due_date:iso(1),created_at:ts(-37)}),
@@ -23,7 +23,8 @@ const DATA={
   P('p13','p1','p1','Plakate aufhängen',{due_date:iso(-2),status:'offen',created_at:ts(-30)}),
   P('p14','p1','p1','Kostüme sammeln',{status:'offen',created_at:ts(-30)}),
   P('p15','p1','p1','Saalmiete überweisen',{due_date:iso(-1),status:'erledigt',created_at:ts(-30)}),
-  P('p6',null,'p6','Rosenmontagszug',{start_date:iso(95),due_date:iso(95),created_at:ts(-20)}),
+  P('p16',null,'p16','Adventsmarkt-Stand',{start_date:iso(4),due_date:iso(6),status:'offen',created_at:ts(-10)}),
+  P('p6',null,'p6','Rosenmontagszug',{start_date:iso(95),due_date:iso(97),created_at:ts(-20)}),
   P('p7','p6','p6','Wagen bauen',{due_date:iso(80),created_at:ts(-19)}),
   P('p8',null,'p8','Garde-Training',{start_date:iso(20),due_date:iso(20),visibility:'geschlossen',created_at:ts(-15)}),
   P('p9',null,'p9','Vorstandsklausur',{start_date:iso(30),due_date:iso(30),visibility:'geheim',created_by:U.vera,created_at:ts(-14)}),
@@ -33,7 +34,7 @@ const DATA={
  project_members:[
   {project_id:'p1',user_id:U.petra,role:'leitung',added_at:ts(-40)},{project_id:'p1',user_id:U.gerd,role:'mitglied',added_at:ts(-9)},{project_id:'p1',user_id:U.anna,role:'mitglied',added_at:ts(-39)},
   {project_id:'p2',user_id:U.anna,role:'verantwortlich',added_at:ts(-38)},
-  {project_id:'p13',user_id:U.anna,role:'verantwortlich',added_at:ts(-30)},{project_id:'p14',user_id:U.anna,role:'verantwortlich',added_at:ts(-30)},{project_id:'p15',user_id:U.anna,role:'verantwortlich',added_at:ts(-30)},
+  {project_id:'p13',user_id:U.anna,role:'verantwortlich',added_at:ts(-30)},{project_id:'p14',user_id:U.anna,role:'verantwortlich',added_at:ts(-30)},{project_id:'p16',user_id:U.anna,role:'verantwortlich',added_at:ts(-10)},{project_id:'p15',user_id:U.anna,role:'verantwortlich',added_at:ts(-30)},
   {project_id:'p5',user_id:U.max,role:'verantwortlich',added_at:ts(-35)},
   {project_id:'p4',user_id:U.max,role:'verantwortlich',added_at:ts(-35)},
   {project_id:'p6',user_id:U.petra,role:'leitung',added_at:ts(-20)},
