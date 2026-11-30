@@ -180,6 +180,7 @@ async function act(a,e){
    case 'mineflt':S.mineAll=v==='1';break;
    case 'mcnav':{let {y,m}=S.mcal;m+=+v;if(m<0){m=11;y--}if(m>11){m=0;y++}S.mcal={y,m};break}
    case 'mctoday':{const d=new Date();S.mcal={y:d.getFullYear(),m:d.getMonth()};S.mday=TODAY;break}
+   case 'mlmode':S.mmode=v==='kal'?'kal':'liste';S._mlIn=0;try{localStorage.setItem('kt-mmode',S.mmode)}catch(e){}if(S.mmode==='kal'){const d=new Date();S.mcal={y:d.getFullYear(),m:d.getMonth()};S.mday=null}break;
    case 'mday':S.mday=S.mday===v?null:v;break
    case 'calnav':{let {y,m}=S.cal;m+=+v;if(m<0){m=11;y--}if(m>11){m=0;y++}S.cal={y,m};break}
    case 'caltoday':{const d=new Date();S.cal={y:d.getFullYear(),m:d.getMonth()};S.day=TODAY;break}

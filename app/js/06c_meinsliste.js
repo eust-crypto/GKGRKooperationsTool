@@ -1,0 +1,68 @@
+/*M128 Meins: Liste/Kalender*/
+// Alle meine Einträge mit Datum: Aufgaben, Dienste, Zusagen, Umfragen, Checklisten, Vereinstermine (M126)
+function mlItems(){
+  const L=[],u=S.user,ok=id=>{const x=node(id),r=x&&rootOf(id);return x&&r&&!r.arch&&!x.arch};
+  const pD=id=>{const x=node(id),r=rootOf(id);return (x&&(x.due||x.start))||(r&&(r.due||r.start))||''};
+  const pth=(id,self)=>{const a=anc(id).map(z=>z.title);return (self?a:a.slice(0,-1)).join(' › ')};
+  NODES.filter(x=>x.owners.includes(u)&&ok(x.id)).forEach(x=>{const done=x.status==='erledigt',d=x.due||x.start||'';
+    L.push({d,tm:'',ty:'Aufgabe',t:x.title,p:pth(x.id),id:x.id,done,over:!done&&!!x.due&&x.due<TODAY})});
+  if(!NOEXT){
+    SIGNUPS.filter(z=>z.user_id===u).forEach(z=>{const s=SHIFTS.find(q=>q.id===z.shift_id);if(!s||!ok(s.project_id))return;
+      L.push({d:s.datum||pD(s.project_id),tm:s.zeit?String(s.zeit).replace(/ Uhr$/,''):'',ty:'Schicht',t:s.title,p:pth(s.project_id,1),id:s.project_id,jump:'shift'})});
+    RSVPS.filter(r=>r.user_id===u&&r.answer!=='nein'&&ok(r.project_id)).forEach(r=>{const q=RQS.find(z=>z.id===r.query_id),tt=q?q.title.replace(/ · [A-Z][a-z]\., .*$/,''):'Anwesenheit';
+      L.push({d:(q&&rqDate(q.title))||pD(r.project_id),tm:'',ty:'Zu-/Absage',lb:r.answer==='ja'?'Ja':'Vielleicht',t:tt,p:pth(r.project_id,1),id:r.project_id,jump:'rsvp'})});
+    const pv=new Set();VOTES.filter(v=>v.user_id===u).forEach(v=>{if(pv.has(v.poll_id))return;pv.add(v.poll_id);const q=POLLS.find(z=>z.id===v.poll_id);if(!q||!ok(q.project_id))return;
+      L.push({d:pD(q.project_id),tm:'',ty:'Umfrage',t:q.question,p:pth(q.project_id,1),id:q.project_id,jump:'poll',done:!!q.closed})});
+    CHECKS.filter(c=>c.done&&c.done_by===u&&ok(c.project_id)).forEach(c=>L.push({d:pD(c.project_id),tm:'',ty:'Checkliste',t:c.text,p:pth(c.project_id,1),id:c.project_id,jump:'check',done:1}));
+  }
+  if(typeof tmAll==='function'&&MOD_ON('vereinskalender')&&!NOEXT)tmAll().filter(t=>tmFor(t)).forEach(t=>L.push({d:t.datum,tm:t.beginn?tmZeit(t).replace(/ Uhr$/,''):'',ty:'Termin',t:t.title,p:t.ort||'',tmid:t.id,mute:tmMuted(t)}));
+  return L.sort((a,b)=>(a.d+(a.tm||'99')).localeCompare(b.d+(b.tm||'99')));
+}
+const ML_TY={Aufgabe:'Aufgabe',Schicht:'Dienst','Zu-/Absage':'Anwesenheit',Umfrage:'Umfrage',Checkliste:'Checkliste',Termin:'Vereinstermin'};
+function mlRow(i){
+  const icn=i.ty==='Aufgabe'?ic('check',20):i.ty==='Termin'?ic('tm',20):tIc(i.ty,20),k='tog:mltm:'+i.tmid,op=i.tmid&&S.gx.has(k);
+  const sub=[i.tm,i.over?'überfällig':''].filter(Boolean).join(' · '),ty=(ML_TY[i.ty]||i.ty)+(i.lb?': '+i.lb:'')+(i.mute?' · entfolgt':'');
+  const at=i.tmid?`data-act="xtog" data-id="mltm:${i.tmid}" aria-expanded="${!!op}"`:`data-act="open" data-id="${i.id}"${i.jump?` data-jump="${i.jump}"`:''}`;
+  const t=i.tmid&&op?(TMS.find(z=>z.id===i.tmid)):null;
+  return `<button class="mkit mlit${i.over?' mlover':''}${i.done?' mldone':''}${i.mute?' tmmute':''}${i.ty==='Termin'?' mltmr':''}" ${at}><span class="mkic">${icn}</span><span class="grow"><span class="mkt">${esc(i.t)}</span>${sub?`<span class="mkd">${esc(sub)}</span>`:''}<span class="mkp">${esc(ty)}${i.p?' · '+esc(i.p):''}</span></span>${i.done?`<span class="mlok" title="Erledigt" aria-label="Erledigt">${ic('check',16)}</span>`:''}</button>${t?`<div class="mltmc">${tmCard(t)}</div>`:''}`;
+}
+function mlDays(L,anchor){
+  const by=new Map();L.forEach(i=>(by.get(i.d)||by.set(i.d,[]).get(i.d)).push(i));
+  let first=true;
+  return [...by.entries()].map(([d,l])=>{const isA=anchor&&first&&d>=TODAY;if(isA)first=false;
+    const hx=isA&&d>TODAY?`<div class="mlday heute" id="mlanchor"><div class="mldh"><b>${esc(tmWdL(TODAY))}</b><span class="pill gelb">Heute</span></div><p class="hint" style="margin:6px 0">Heute steht nichts an.</p></div>`:'';
+    return hx+`<div class="mlday${d===TODAY?' heute':''}${d<TODAY?' vorbei':''}"${isA&&!hx?' id="mlanchor"':''}><div class="mldh"><b>${esc(tmWdL(d))}</b>${d===TODAY?'<span class="pill gelb">Heute</span>':''}</div><div class="mklist">${l.map(mlRow).join('')}</div></div>`}).join('');
+}
+const tmWdL=d=>new Date(d+'T12:00').toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',year:d.slice(0,4)!==TODAY.slice(0,4)?'numeric':undefined});
+function mlList(){
+  const L=mlItems(),nd=L.filter(i=>!i.d),dd=L.filter(i=>i.d),op=S.gx.has('tog:mlnod');
+  const nodH=nd.length?`<section class="card mlnod mneu"><button class="grp-h" data-act="xtog" data-id="mlnod" aria-expanded="${op}"><span class="car ${op?'open':''}">${ic('caret',16)}</span><span class="gt">Ohne Termin</span><span class="pill">${nd.length}</span></button>${op?`<div class="mklist">${nd.map(mlRow).join('')}</div>`:''}</section>`:'';
+  const hasA=dd.some(i=>i.d>=TODAY);
+  return `${nodH}<section class="card mllist mneu">${dd.length?mlDays(dd,1)+(hasA?'':'<p class="hint" id="mlanchor" style="margin:8px 0 0">Ab heute steht nichts mehr an.</p>'):'<p class="empty" style="margin:0">Du hast noch keine Termine.</p>'}</section>`;
+}
+function mlCal(){
+  const {y,m}=S.mcal,first=new Date(y,m,1),off=(first.getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),L=mlItems().filter(i=>i.d),mp=`${y}-${String(m+1).padStart(2,'0')}`;
+  let cells='';
+  for(let i=0;i<42;i++){
+    const dn=i-off+1,dt=new Date(y,m,dn),s=iso(dt),out=dt.getMonth()!==m,n=L.filter(e=>e.d===s).length,ov=L.some(e=>e.d===s&&e.over);
+    cells+=`<button class="day ${out?'out':''} ${s===TODAY?'today':''} ${S.mday===s?'pick mark':''}" data-act="mday" data-v="${s}" aria-label="${dt.getDate()}. ${MON[dt.getMonth()]}, ${n} Einträge"><span class="dn">${dt.getDate()}</span>${n?`<span class="dot${ov?' mlov':''}">${n}</span>`:''}</button>`;
+    if(i>=off+dim-1&&(i+1)%7===0)break;
+  }
+  const day=S.mday&&S.mday.startsWith(mp)?S.mday:null,dl=day?L.filter(e=>e.d===day):L.filter(e=>e.d.startsWith(mp));
+  const add=day&&typeof tmNew==='function'&&tmNew()?`<div class="addrow tmadd"><button class="btn sm pri" data-act="tmnew" data-v="${day}">${ic('plus',16)}Termin anlegen</button></div>`:'';
+  return `<div class="tint gelb mkal"><div class="stack"><div class="crow mkhead" style="gap:8px;flex-wrap:nowrap"><button class="btn sm" data-act="mcnav" data-v="-1" aria-label="Vorheriger Monat">${ic('back',16)}</button><b style="font:700 20px var(--display);min-width:140px;text-align:center">${MON[m]} ${y}</b><button class="btn sm" data-act="mcnav" data-v="1" aria-label="Nächster Monat" style="transform:scaleX(-1)">${ic('back',16)}</button><button class="btn sm" data-act="mctoday">Heute</button>${typeof tmHeadBtn==='function'?tmHeadBtn():''}</div>
+  <div class="calgrid">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(d=>`<div class="wd">${d}</div>`).join('')}${cells}</div></div></div>
+  <section class="card mllist mneu"><h2 class="mlh">${day?esc(tmWdL(day)):esc(MON[m]+' '+y)}<span class="hint">${dl.length}</span></h2>${dl.length?(day?`<div class="mklist">${dl.map(mlRow).join('')}</div>`:mlDays(dl,0)):`<p class="empty" style="margin:0">${day?'An diesem Tag bist du nirgends beteiligt.':'In diesem Monat steht nichts an.'}</p>`}${add}</section>`;
+}
+function mlMode(){if(!S.mmode){let v=null;try{v=localStorage.getItem('kt-mmode')}catch(e){}S.mmode=v==='kal'?'kal':'liste'}return S.mmode}
+function meinsML(){
+  const md=mlMode(),seg=`<div class="seg mlseg mneu" role="group" aria-label="Ansicht"><button data-act="mlmode" data-v="liste" aria-pressed="${md==='liste'}">${ic('list',18)}Liste</button><button data-act="mlmode" data-v="kal" aria-pressed="${md==='kal'}">${ic('cal',18)}Kalender</button></div>`;
+  return `<div class="page meinsml"><div class="page-head"><div><h1>Meins</h1><p class="sub">${esc(me().name)}</p></div>${seg}</div>${md==='kal'?mlCal():mlList()}</div>`;
+}
+// Liste beim Öffnen auf „heute“ stellen
+function mlScrollTo(root){
+  if(S.view!=='meins'||mlMode()!=='liste'){S._mlIn=0;return}
+  if(S._mlIn)return;S._mlIn=1;const a=root.querySelector('#mlanchor');if(!a)return;
+  const go=()=>{const y=a.getBoundingClientRect().top+scrollY-70;scrollTo(0,Math.max(0,y));const mm=$('#main');if(mm&&mm.scrollHeight>mm.clientHeight+4)mm.scrollTop=Math.max(0,a.offsetTop-70)};
+  go();[80,300].forEach(t=>setTimeout(go,t));
+}

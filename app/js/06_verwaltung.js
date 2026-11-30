@@ -92,6 +92,7 @@ function mcal(){
   ${S.mday?`<section class="card"><h2 style="margin:0 0 8px">${fmt(S.mday)}</h2>${typeof tmDay==='function'?tmDay(S.mday):''}${dl.length&&MOD_ON('kal_design')?mkList(dl):dl.length?`<div class="list">${dl.map(e=>e.dd&&MOD_ON('meins_eigene')?`<button class="trow2 actrow" data-act="open" data-id="${e.x.id}" data-jump="${[...e.k][0].startsWith('Dienst')?'shift':'rsvp'}"><span class="tpill">${tIc([...e.k][0].startsWith('Dienst')?'Schicht':'Zu-/Absage',18)}</span><span class="grow"><span class="t" style="display:block">${esc([...e.k].join(' · '))}</span><span class="p" style="display:block">${esc(anc(e.x.id).map(a=>a.title).join(' › '))}</span></span></button>`:`<div class="stack" style="gap:2px">${row(e.x)}<span class="hint">${[...e.k].join(', ')}</span></div>`).join('')}</div>`:(typeof tmOn==='function'&&tmOn(S.mday).length?'':'<p class="empty" style="margin:0">An diesem Tag bist du nirgends beteiligt.</p>')}</section>`:`<p class="hint" style="margin:0">${L.length||(typeof tmAll==='function'&&TM_ON()&&tmAll().length)?'Tippe einen Tag an, um deine Einträge zu sehen.':'Du bist an keinem Eintrag mit Datum beteiligt.'}</p>`}</div>`;
 }
 function meins(){
+  if(MOD_ON('meinsliste')&&!NOEXT&&typeof meinsML==='function')return meinsML();
   const f=S.mf==='erl'?'erl':'offen',done=x=>x.status==='erledigt',byDue=(a,b)=>(a.due||'9').localeCompare(b.due||'9');
   const my=NODES.filter(x=>x.owners.includes(S.user)),open=my.filter(x=>!done(x)).sort(byDue);
   const eS=new Set(escList().map(x=>x.id)),eL=open.filter(x=>eS.has(x.id)),bald=open.filter(x=>x.due&&diff(x.due)>=1&&diff(x.due)<=7),fin=my.filter(done).sort(byDue);
@@ -281,7 +282,7 @@ function render(){
    if(S.hk!==hk){try{if(S.hk===undefined)history.replaceState({hk},'',location.pathname);else history.pushState({hk},'',location.pathname)}catch(e){}S.hk=hk}}
   $('#side').innerHTML=side();$('#top').innerHTML=topbar();$('#corner').innerHTML=S.auth?'':syncHTML()+themeBtn();$('#tabs').innerHTML=tabs();
   main.innerHTML=VIEWS[S.view]();
-  $('#modal').innerHTML=modal();enhanceExplain(main);jumpTo(main);rightsHide(main);enhanceDelete(main);enhanceTbMenu(main);if(MOD_ON('pickertasten')){enhancePickers(main);enhancePickers($('#modal'))}enhanceInitials(main);enhanceVoice(main);document.body.classList.toggle('sortmode',!!S.sortmode);enhanceButtons(main);fitAvatars(main);enhanceCombos(main);enhanceCombos($('#modal'));
+  $('#modal').innerHTML=modal();enhanceExplain(main);jumpTo(main);if(typeof mlScrollTo==='function')mlScrollTo(main);rightsHide(main);enhanceDelete(main);enhanceTbMenu(main);if(MOD_ON('pickertasten')){enhancePickers(main);enhancePickers($('#modal'))}enhanceInitials(main);enhanceVoice(main);document.body.classList.toggle('sortmode',!!S.sortmode);enhanceButtons(main);fitAvatars(main);enhanceCombos(main);enhanceCombos($('#modal'));
   main.scrollTop=st;
   const lg=$('#chatlog');if(lg){lg.scrollTop=(lgNear||S.lastSel!==S.sel)?lg.scrollHeight:lgTop}
   S.lastSel=S.sel;syncChip();
