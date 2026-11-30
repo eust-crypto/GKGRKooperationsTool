@@ -1095,3 +1095,5 @@ html,body{max-width:100%;overflow-x:hidden}
 .zwnix{margin:12px 0 4px;color:var(--text2)}
 .zw .zwr .mkit{gap:8px;padding-left:0;padding-right:0}.zw .mllist{padding-left:10px;padding-right:10px}.zw .zwr .mlgo{margin-left:-2px}
 .zwday.heute .zwn{font-size:30px;padding:4px 4px 2px}.zwnix{margin-left:10px}
+/*M137 Häkchen bündig: Textspalte füllt die Zeile*/.mkit>.grow{flex:1 1 auto;min-width:0}
+/*M137 Überfällig ohne Versatz: roter Rand als Schatten, Inhalt bleibt in der Flucht*/.mlit.mlover{border-left:0!important;padding-left:4px!important;box-shadow:inset 4px 0 0 #ed1c24}.zw .zwr .mlit.mlover{padding-left:0!important}
