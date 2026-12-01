@@ -1142,5 +1142,13 @@
   144,
   "2026-12-01",
   "2.68.0"
+ ],
+ "zugang": [
+  "Konto: E-Mail und Passwort ändern",
+  "Unter Konto Karte Zugangsdaten: E-Mail und Passwort ändern, jeweils zweimal eingeben, ohne Mailbestätigung; SQL 49 zieht Adresse für Admin nach",
+  true,
+  145,
+  "2026-12-01",
+  "2.69.0"
  ]
 }

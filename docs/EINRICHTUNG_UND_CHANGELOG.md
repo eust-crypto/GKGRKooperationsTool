@@ -655,3 +655,7 @@ M124 (Eskalation nur an Leitung der Projektkette und Verantwortliche der Aufgabe
 
 ## 2.68.0
 M142 (Datumsspalte mit Spanne in Projektbaum, Projektkopf und Meins; Meins zeigt den Eintrag an jedem Tag der Spanne). M143 (Meins zeigt eigene Projektleitung). M144 (Vereinstermine live, Realtime). Service-Worker-Cache `kt-v151`. Datenbank: `supabase/48_realtime_termine.sql` ausführen (idempotent).
+
+
+## 2.69.0
+M145 (Konto: Karte „Zugangsdaten“, E-Mail und Passwort selbst ändern, jeweils zweimal eingeben, ohne Bestätigungsmail, da die Mail-Bestätigung in Supabase aus ist). Service-Worker-Cache `kt-v152`. Datenbank: `supabase/49_email_aendern.sql` ausführen (idempotent, Trigger gleicht die Adresse in der Admin-Liste an).
