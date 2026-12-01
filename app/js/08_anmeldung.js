@@ -6,7 +6,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pwtog]');i
 document.addEventListener('submit',async e=>{
   e.preventDefault();
   const f=e.target.dataset.form;if(!f)return;
-  const fd=new FormData(e.target),say=m=>{const el=$('#auth-msg');if(el)el.textContent=m};
+  const fd=new FormData(e.target),say=m=>{const el=e.target.querySelector('.fmsg')||$('#auth-msg');if(el)el.textContent=m};
   const btn=e.target.querySelector('[type=submit]');btn.disabled=true;say('');
   try{
     if(f==='login'){
@@ -27,10 +27,19 @@ document.addEventListener('submit',async e=>{
       const r=await sb.auth.updateUser({password:fd.get('password')});
       if(r.error)throw r.error;
       history.replaceState(null,'',location.pathname);S.auth='loading';render();await enter();
+    }else if(f==='kpw'||f==='kmail'){
+      const pwm=f==='kpw',t=v=>pwm?String(v||''):String(v||'').trim(),a=t(fd.get(pwm?'password':'email')),b=t(fd.get(pwm?'password2':'email2'));
+      if(a!==b){say(pwm?'Die beiden Passwörter stimmen nicht überein.':'Die beiden Adressen stimmen nicht überein.');btn.disabled=false;return}
+      if(!pwm&&a.toLowerCase()===String(S.email||'').toLowerCase()){say('Das ist schon deine Adresse.');btn.disabled=false;return}
+      const r=await sb.auth.updateUser(pwm?{password:a}:{email:a});
+      if(r.error)throw r.error;
+      if(!pwm){const u=r.data&&r.data.user;if(u&&u.email&&u.email.toLowerCase()!==a.toLowerCase()){say('Die Änderung braucht eine Bestätigung per Mail. Bitte melde dich beim Admin.');btn.disabled=false;return}S.email=a}
+      ['zd-password','zd-password2','zd-email','zd-email2'].forEach(k=>delete S.draft[k]);S.gx.delete('tog:zd:'+(pwm?'pw':'mail'));
+      S.zdOk=pwm?'Passwort geändert.':'E-Mail geändert. Melde dich künftig mit der neuen Adresse an.';render();setTimeout(()=>{S.zdOk='';if(S.view==='konto')render()},6000);
     }
   }catch(err){
     const m=String(err.message||err);
-    say(/Invalid login/i.test(m)?'E-Mail oder Passwort stimmt nicht.':/already registered/i.test(m)?'Diese E-Mail ist schon registriert. Bitte melde dich an.':/Email not confirmed/i.test(m)?'Bitte bestätige zuerst deine E-Mail-Adresse.':m);
+    say(/Invalid login/i.test(m)?'E-Mail oder Passwort stimmt nicht.':/already registered/i.test(m)?'Diese E-Mail ist schon registriert. Bitte melde dich an.':/Email not confirmed/i.test(m)?'Bitte bestätige zuerst deine E-Mail-Adresse.':/same.*password|different from the old/i.test(m)?'Das neue Passwort muss sich vom alten unterscheiden.':/already been registered|already registered|email_exists/i.test(m)?'Diese E-Mail wird schon von einem anderen Konto benutzt.':/weak|at least/i.test(m)?'Das Passwort ist zu kurz (mindestens 8 Zeichen).':/invalid.*email|validate email/i.test(m)?'Diese E-Mail-Adresse ist ungültig.':m);
     btn.disabled=false;
   }
 });

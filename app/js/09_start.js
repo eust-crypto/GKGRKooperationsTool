@@ -51,7 +51,7 @@ async function enter(){
     const session=r.data&&r.data.session;
     if(S.auth==='recover')return;
     if(!session){S.auth='login';render();return}
-    S.user=session.user.id;
+    S.user=session.user.id;S.email=session.user.email||'';
     setTimeout(()=>pushSubscribe(),2500);
     await sync();
     if(S.auth==='recover')return;
