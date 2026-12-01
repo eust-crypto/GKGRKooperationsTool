@@ -1170,9 +1170,9 @@
  "umfrage_loeschen": [
   "Umfragen löschen",
   "Projekt-Umfragen löschen/schließen: Ersteller, Projektleitung, Vorstand, Admin; Rückfrage mit Stimmenzahl (SQL 51)",
-  false,
+  true,
   148,
   "2026-12-01",
-  null
+  "2.71.0"
  ]
 }

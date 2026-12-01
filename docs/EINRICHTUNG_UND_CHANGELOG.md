@@ -666,3 +666,9 @@ M146 (Projekt-Entwurf: neue Veranstaltungen bleiben Entwurf bis „Veröffentlic
 
 **SQL:** `supabase/50_projekt_entwurf.sql` ausführen (idempotent; bestehende Projekte gelten als veröffentlicht; legt `push_queue` und den stündlichen Job `push-nachtruhe` an, braucht pg_cron und pg_net).
 **Edge Function:** `supabase/functions/send-push/index.ts` neu bereitstellen (Nachtruhe). Ohne neue Version wird nachts weiter sofort gepusht.
+
+
+## 2.71.0
+M148 (Projekt-Umfragen löschen, schließen und sortieren dürfen Ersteller, Projektleitung, Vorstand und Admin; Rückfrage nennt die Stimmenzahl). Service-Worker-Cache `kt-v154`.
+
+**SQL:** `supabase/51_umfrage_loeschen.sql` ausführen (idempotent, erweitert die Policies `polls_update` und `polls_delete`).
