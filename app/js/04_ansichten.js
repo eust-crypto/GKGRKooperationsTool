@@ -55,7 +55,8 @@ function escList(){
   });
 }
 function escMap(){const m=new Map();escList().forEach(x=>{m.set(x.id,'self');let p=x.parent?node(x.parent):null;while(p){if(!m.has(p.id))m.set(p.id,'sub');p=p.parent?node(p.parent):null}});return m}
-const escMark=(id,sz=16,m)=>{const t=(m||escMap()).get(id);if(!t)return '';const l=t==='self'?'Eskaliert: überfällig, heute fällig oder unbesetzt und bald fällig':'Enthält eskalierte Aufgaben';return `<span class="wt" title="${l}" role="img" aria-label="${l}">${ic('warn',sz)}</span>`};
+/*M146 Entwurf-Marke*/const draftTag=id=>{const x=node(id);return x&&!x.parent&&x.draft?'<span class="drft mneu" title="Entwurf: noch nicht veröffentlicht">Entwurf</span>':''};
+const escMark=(id,sz=16,m)=>{const t=(m||escMap()).get(id);if(!t)return draftTag(id);const l=t==='self'?'Eskaliert: überfällig, heute fällig oder unbesetzt und bald fällig':'Enthält eskalierte Aufgaben';return `<span class="wt" title="${l}" role="img" aria-label="${l}">${ic('warn',sz)}</span>`+draftTag(id)};
 function escHTML(){
   const l=escList(),evs=NODES.filter(x=>!x.parent).sort((a,b)=>(a.start||a.due||'9').localeCompare(b.start||b.due||'9'));
   const by={};l.forEach(x=>{(by[rootOf(x.id).id]=by[rootOf(x.id).id]||[]).push(x)});

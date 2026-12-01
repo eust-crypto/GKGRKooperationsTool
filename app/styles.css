@@ -1185,3 +1185,8 @@ html,body{max-width:100%;overflow-x:hidden}
 .zws .zwe{font-size:22px!important;color:var(--text2)}
 .zws .zwe+.zww{margin-top:2px}
 .tzd.zws{padding-top:6px}
+
+/*M146 Entwurf*/
+.drft{display:inline-block;vertical-align:middle;margin-left:6px;padding:1px 7px;border-radius:999px;background:#fee41b;color:#231f20;font-size:11px;font-weight:700;line-height:1.5;letter-spacing:.02em}
+h1 .drft{font-size:12px}
+.banner.drb{border-color:#e0c200}

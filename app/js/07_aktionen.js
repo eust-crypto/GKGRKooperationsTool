@@ -267,7 +267,7 @@ async function act(a,e){
        sort0+=10;if(!p)p=q;
        await DB.addMembers(sel.map(u=>({project_id:q.id,user_id:u,role:par?'verantwortlich':'mitglied'})))}
      await sync();if(!par&&await ensureLead(p.id))await sync();
-     S.modal=null;openNode(multi.length?par:p.id);toast(multi.length?`${multi.length+1} Einträge angelegt`:`„${t}“ angelegt`);break}
+     S.modal=null;openNode(multi.length?par:p.id);toast(multi.length?`${multi.length+1} Einträge angelegt`:`„${t}“ angelegt`+(!par&&MOD_ON('entwurf')?' – noch als Entwurf. Veröffentliche es, wenn es fertig ist.':''));break}
    case 'auth':S.auth=v;if(v==='register'&&!REGG.length){try{const r=await sb.rpc('registration_groups');if(!r.error&&Array.isArray(r.data))REGG=r.data}catch(e){}}break;
    case 'logout':await sb.auth.signOut();await sb.removeAllChannels();NODES=[];NOTES=[];PROFILES=[];USERS=[];Object.keys(MSGS).forEach(k=>delete MSGS[k]);S.user=null;S.sel=null;S.view='home';S.auth='login';break;
    case 'recheck':S.auth='loading';render();await enter();return;
@@ -296,6 +296,7 @@ async function act(a,e){
      if(x.vis==='geheim'&&!confirm('Das Projekt wird für alle sichtbar bzw. als geschlossenes Projekt angezeigt. Fortfahren?'))return;
      await DB.updateProject(id,{visibility:v});await sync();const nl=await ensureLead(id);if(nl)await sync();toast('Sichtbarkeit: '+VISL[v]+(nl?'. Du bist jetzt verantwortlich, denn geschlossene und geheime Veranstaltungen brauchen eine verantwortliche Person.':''));break}
    case 'pgdel':await DB.run(sb.from('project_groups').delete().eq('project_id',id).eq('group_id',a.dataset.g));await sync();break;
+   /*M146*/case 'publish':{const x=node(id);if(!x||!confirm(`„${x.title}“ veröffentlichen? Danach sehen es alle, die es sehen dürfen, und bekommen eine Mitteilung.`))return;await DB.run(sb.rpc('publish_project',{p_id:id}));await sync();const h=new Date().getHours();toast('Veröffentlicht. '+(h>=21||h<8?'Die Mitteilungen gehen um 8 Uhr raus.':'Die Mitglieder bekommen jetzt eine Mitteilung.'));break}
    case 'unlead':{const x=node(id);if(x.vis!=='offen'&&x.leads.length<=1){toast('Geschlossene und geheime Veranstaltungen brauchen mindestens eine verantwortliche Person.');break}
      await DB.removeMember(id,a.dataset.u);await sync();break}
    case 'mklead':{const x=node(id),p=uid(a.dataset.u);if(!confirm(`${p.name} zur Leitung machen? Die Leitung verwaltet Mitglieder, Sichtbarkeit, Beitrittsanfragen und Archiv.`))return;
