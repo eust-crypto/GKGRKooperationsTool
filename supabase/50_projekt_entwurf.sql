@@ -53,7 +53,7 @@ $$;
 
 -- ---------- Sichtbarkeit (can_view_u aus 09 + Entwurf-Regel) ----------
 create or replace function public.can_view_u(uid uuid, pid uuid) returns boolean
-language plpgsql stable security definer set search_path = public as $$
+language plpgsql security definer set search_path = public as $$
 declare pr record; r uuid; rp record;
 begin
   select p.role, p.status, p.gast_bis into pr from public.profiles p where p.id = uid;
@@ -146,30 +146,40 @@ create table if not exists public.push_queue (
 );
 alter table public.push_queue enable row level security;  -- nur service_role (Edge Function) und Cron
 
--- Schickt die nachts gesammelten Pushs: ruft send-push mit denselben URL/Headern auf wie der Database Webhook.
+-- Schickt die nachts gesammelten Pushs mit derselben URL und demselben Secret wie der Push-Trigger.
+-- Quelle: Trigger-Funktion public.push_bei_mitteilung (net.http_post) oder ein Database Webhook
+-- (supabase_functions.http_request). So steht das Secret nie im Repo.
 create or replace function public.push_flush() returns integer
 language plpgsql security definer set search_path = public as $$
-declare a text[]; url text; hdr jsonb; n record; c int := 0;
+declare a text[]; src text; url text; sec text; hdr jsonb; n record; c int := 0; h int;
 begin
-  if extract(hour from now() at time zone 'Europe/Berlin') between 0 and 7
-     or extract(hour from now() at time zone 'Europe/Berlin') >= 21 then return 0; end if;
-  -- Argumente des Webhook-Triggers auf notifications: (url, method, headers, params, timeout)
-  select string_to_array(encode(t.tgargs, 'escape'), '\000') into a
-  from pg_trigger t join pg_proc f on f.oid = t.tgfoid
-  where t.tgrelid = 'public.notifications'::regclass and f.proname = 'http_request' and not t.tgisinternal
-  limit 1;
-  if a is null then raise notice 'Kein Webhook auf notifications gefunden'; return 0; end if;
-  url := a[1]; hdr := coalesce(nullif(a[3], '')::jsonb, '{}'::jsonb);
+  h := extract(hour from now() at time zone 'Europe/Berlin');
+  if h < 8 or h >= 21 then return 0; end if;
+  if not exists (select 1 from public.push_queue) then return 0; end if;
+  select prosrc into src from pg_proc where proname = 'push_bei_mitteilung' limit 1;
+  if src is not null then
+    url := substring(src from 'url\s*:=\s*''([^'']+)''');
+    sec := substring(src from '''x-webhook-secret''\s*,\s*''([^'']*)''');
+    hdr := jsonb_build_object('Content-Type','application/json','x-webhook-secret', sec);
+  else
+    select string_to_array(encode(t.tgargs, 'escape'), '\000') into a
+    from pg_trigger t join pg_proc f on f.oid = t.tgfoid
+    where t.tgrelid = 'public.notifications'::regclass and f.proname = 'http_request' and not t.tgisinternal
+    limit 1;
+    if a is not null then url := a[1]; hdr := coalesce(nullif(a[3], '')::jsonb, '{}'::jsonb); end if;
+  end if;
+  if url is null then raise notice 'Kein Push-Trigger auf notifications gefunden'; return 0; end if;
   for n in select x.* from public.push_queue q join public.notifications x on x.id = q.notification_id
            order by q.queued_at loop
     perform net.http_post(url := url,
-      body := jsonb_build_object('type','INSERT','table','notifications','record', to_jsonb(n), 'flush', true),
+      body := jsonb_build_object('record', to_jsonb(n), 'flush', true),
       headers := hdr);
     delete from public.push_queue where notification_id = n.id;
     c := c + 1;
   end loop;
   return c;
 end $$;
+revoke all on function public.push_flush() from public, anon, authenticated;
 
 do $$ begin
   perform cron.unschedule('push-nachtruhe') where exists (select 1 from cron.job where jobname = 'push-nachtruhe');
