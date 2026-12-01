@@ -654,4 +654,4 @@ M124 (Eskalation nur an Leitung der Projektkette und Verantwortliche der Aufgabe
 **SQL:** `supabase/47_eskalation_ohne_admin.sql` (ersetzt `daily_jobs_notify()`, idempotent) im SQL Editor ausführen.
 
 ## 2.68.0
-M142 (Datumsspalte mit Spanne in Projektbaum, Projektkopf und Meins; Meins zeigt den Eintrag an jedem Tag der Spanne). Service-Worker-Cache `kt-v150`. Kein SQL nötig.
+M142 (Datumsspalte mit Spanne in Projektbaum, Projektkopf und Meins; Meins zeigt den Eintrag an jedem Tag der Spanne). M143 (Meins zeigt eigene Projektleitung). M144 (Vereinstermine live, Realtime). Service-Worker-Cache `kt-v151`. Datenbank: `supabase/48_realtime_termine.sql` ausführen (idempotent).
