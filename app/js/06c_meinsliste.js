@@ -4,8 +4,8 @@ function mlItems(){
   const L=[],u=S.user,ok=id=>{const x=node(id),r=x&&rootOf(id);return x&&r&&!r.arch&&!x.arch};
   const pD=id=>{const x=node(id),r=rootOf(id);return (x&&(x.due||x.start))||(r&&(r.due||r.start))||''};
   const pth=(id,self)=>{const a=anc(id).map(z=>z.title);return (self?a:a.slice(0,-1)).join(' › ')};
-  NODES.filter(x=>x.owners.includes(u)&&ok(x.id)).forEach(x=>{const done=x.status==='erledigt',d=x.due||x.start||'';
-    const sp=MOD_ON('spanne')&&x.start&&x.due&&x.due>x.start;L.push({k:'a'+x.id,d:sp?x.start:d,e:sp?x.due:'',tm:'',ty:'Aufgabe',t:x.title,p:pth(x.id),id:x.id,done,over:!done&&!!x.due&&x.due<TODAY})});
+  NODES.filter(x=>(x.owners.includes(u)||(MOD_ON('meinsleitung')&&!x.parent&&(x.leads||[]).includes(u)))&&ok(x.id)).forEach(x=>{const pl=!x.owners.includes(u);const done=x.status==='erledigt',d=x.due||x.start||'';
+    const sp=MOD_ON('spanne')&&x.start&&x.due&&x.due>x.start;L.push({k:'a'+x.id,d:sp?x.start:d,e:sp?x.due:'',tm:'',ty:pl?'Projekt':'Aufgabe',t:x.title,p:pth(x.id),id:x.id,done,over:!done&&!!x.due&&x.due<TODAY})});
   if(!NOEXT){
     SIGNUPS.filter(z=>z.user_id===u).forEach(z=>{const s=SHIFTS.find(q=>q.id===z.shift_id);if(!s||!ok(s.project_id))return;
       L.push({k:'s'+s.id,sid:s.id,d:s.datum||pD(s.project_id),tm:s.zeit?String(s.zeit).replace(/ Uhr$/,''):'',ty:'Schicht',t:s.title,p:pth(s.project_id,1),id:s.project_id,jump:'shift'})});
@@ -19,7 +19,7 @@ function mlItems(){
   if(MOD_ON('spanne'))L.filter(i=>i.e).forEach(i=>{const a=new Date(i.d+'T12:00'),n=Math.round((new Date(i.e+'T12:00')-a)/864e5)+1;for(let j=1;j<n;j++){const t=new Date(a);t.setDate(a.getDate()+j);L.push({...i,k:i.k+'@'+j,d:iso(t),e:'',part:'Tag '+(j+1)+' von '+n})}});
   return L.sort((a,b)=>(a.d+(a.tm||'99')).localeCompare(b.d+(b.tm||'99')));
 }
-const ML_TY={Aufgabe:'Aufgabe',Schicht:'Dienst','Zu-/Absage':'Anwesenheit',Umfrage:'Umfrage',Checkliste:'Checkliste',Termin:'Vereinstermin'};
+const ML_TY={Aufgabe:'Aufgabe',Projekt:'Projektleitung',Schicht:'Dienst','Zu-/Absage':'Anwesenheit',Umfrage:'Umfrage',Checkliste:'Checkliste',Termin:'Vereinstermin'};
 // Inhalt aus dem Projekt zum Aufklappen
 function mlBody(i){
   if(i.tmid){const t=TMS.find(z=>z.id===i.tmid);return t?tmCard(t,{nohead:1}):''}
@@ -33,7 +33,7 @@ function mlBody(i){
   return `<div class="mltask"><div class="crow"><span class="pill${x.status==='erledigt'?' gut':''}">${esc(SL[x.status]||x.status)}</span>${x.start||x.due?`<span class="pill plain">${esc(rangeText(x))}</span>`:''}</div>${x.owners.length?`<div class="ownrow"><span class="lbl">Verantwortlich</span><span class="avs">${x.owners.map(o=>`<span class="oa">${av(o)}<span>${esc(uid(o).name)}</span></span>`).join('')}</span></div>`:''}${x.desc?`<p class="mldesc">${esc(x.desc)}</p>`:''}${k.length?`<div class="list">${k.map(c=>row(c,false)).join('')}</div>`:''}${!x.desc&&!k.length?'<p class="hint" style="margin:4px 0 0">Keine weiteren Inhalte.</p>':''}</div>`;
 }
 function mlRow(i){
-  const icn=i.ty==='Aufgabe'?ic('check',20):i.ty==='Termin'?ic('tm',20):tIc(i.ty,20),key='mlx:'+i.k,op=S.gx.has('tog:'+key);
+  const icn=i.ty==='Aufgabe'?ic('check',20):i.ty==='Projekt'?ic('folder',20):i.ty==='Termin'?ic('tm',20):tIc(i.ty,20),key='mlx:'+i.k,op=S.gx.has('tog:'+key);
   const sub=[i.tm,i.over?'überfällig':''].filter(Boolean).join(' · '),ty=(i.part?i.part+' · ':'')+(ML_TY[i.ty]||i.ty)+(i.lb?': '+i.lb:'')+(i.mute?' · entfolgt':'');
   const go=i.tmid||!op?'':`<button class="rbtn mlgo" data-act="open" data-id="${i.id}"${i.jump?` data-jump="${i.jump}"`:''} title="Ins Projekt" aria-label="${esc(i.t)}: ins Projekt">${ic('back',18)}</button>`;
   return `<div class="mlrow${op?' op':''}"><div class="mlr"><button class="mkit mlit${i.over?' mlover':''}${i.done?' mldone':''}${i.mute?' tmmute':''}${i.ty==='Termin'?' mltmr':''}" data-act="xtog" data-id="${key}" aria-expanded="${op}"><span class="car ${op?'open':''}">${ic('caret',14)}</span><span class="mkic">${icn}</span><span class="grow"><span class="mkt">${esc(i.t)}</span>${sub?`<span class="mkd">${esc(sub)}</span>`:''}<span class="mkp">${esc(ty)}${i.p?' · '+esc(i.p):''}</span></span>${i.done?`<span class="mlok" title="Erledigt" aria-label="Erledigt">${ic('check',16)}</span>`:''}</button>${go}</div>${op?`<div class="mlx">${mlBody(i)}</div>`:''}</div>`;
