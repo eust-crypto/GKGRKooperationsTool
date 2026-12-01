@@ -1158,5 +1158,21 @@
   146,
   "2026-12-01",
   "2.70.0"
+ ],
+ "passwort_vergessen": [
+  "Passwort vergessen",
+  "Passwort per E-Mail zurücksetzen (SMTP Office 365 oder Brevo); zurückgestellt",
+  false,
+  147,
+  "2026-12-01",
+  null
+ ],
+ "umfrage_loeschen": [
+  "Umfragen löschen",
+  "Projekt-Umfragen löschen/schließen: Ersteller, Projektleitung, Vorstand, Admin; Rückfrage mit Stimmenzahl (SQL 51)",
+  false,
+  148,
+  "2026-12-01",
+  null
  ]
 }

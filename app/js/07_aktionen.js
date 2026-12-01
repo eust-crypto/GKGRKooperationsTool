@@ -130,7 +130,7 @@ async function act(a,e){
      try{if(mine)await DB.run(sb.from('poll_votes').delete().eq('option_id',id).eq('user_id',S.user));else await DB.run(sb.from('poll_votes').insert({option_id:id,poll_id:o.poll_id,user_id:S.user}))}catch(err){toast(String(err.message))}
      await sync();break}
    case 'pollclose':{const q=POLLS.find(z=>z.id===id);await DB.run(sb.from('polls').update({closed:!q.closed}).eq('id',id));await sync();break}
-   case 'polldel':if(!confirm('Diese Umfrage löschen?'))return;await DB.run(sb.from('polls').delete().eq('id',id));await sync();break;
+   case 'polldel':{const q=POLLS.find(z=>z.id===id),n=new Set(VOTES.filter(v=>v.poll_id===id).map(v=>v.user_id)).size;if(!confirm(q?`Umfrage „${q.question}“ mit ${n} ${n===1?'Stimme':'Stimmen'} löschen?`:'Diese Umfrage löschen?'))return;}await DB.run(sb.from('polls').delete().eq('id',id));await sync();break;
    case 'pushperm':if('Notification' in window){await Notification.requestPermission();if(await pushSubscribe())toast('Hinweise sind aktiv, auch wenn die App geschlossen ist.')}break;
    case 'back':S.sel=null;break;
    case 'esc':S.view='projects';S.sel=ESC;break;
