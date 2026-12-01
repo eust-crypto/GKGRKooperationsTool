@@ -1154,9 +1154,9 @@
  "entwurf": [
   "Projekt-Entwurf",
   "Neue Projekte bleiben Entwurf bis zur Veröffentlichung; bis dahin bearbeitbar, keine Mitteilungen an Mitglieder",
-  false,
+  true,
   146,
   "2026-12-01",
-  null
+  "2.70.0"
  ]
 }
