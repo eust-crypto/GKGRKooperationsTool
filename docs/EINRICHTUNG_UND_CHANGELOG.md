@@ -659,3 +659,16 @@ M142 (Datumsspalte mit Spanne in Projektbaum, Projektkopf und Meins; Meins zeigt
 
 ## 2.69.0
 M145 (Konto: Karte „Zugangsdaten“, E-Mail und Passwort selbst ändern, jeweils zweimal eingeben, ohne Bestätigungsmail, da die Mail-Bestätigung in Supabase aus ist). Service-Worker-Cache `kt-v152`. Datenbank: `supabase/49_email_aendern.sql` ausführen (idempotent, Trigger gleicht die Adresse in der Admin-Liste an).
+
+
+## 2.70.0
+M146 (Projekt-Entwurf: neue Veranstaltungen bleiben Entwurf bis „Veröffentlichen“ durch den Ersteller; Entwurf sehen nur Ersteller, Projektleitung, Vorstand, Admin; keine Mitteilungen aus Entwürfen; beim Veröffentlichen „Neues Projekt“ an alle Berechtigten plus Zuweisungen. Push-Nachtruhe 21–8 Uhr für alle Pushs, Nachholen um 8 Uhr). Service-Worker-Cache `kt-v153`.
+
+**SQL:** `supabase/50_projekt_entwurf.sql` ausführen (idempotent; bestehende Projekte gelten als veröffentlicht; legt `push_queue` und den stündlichen Job `push-nachtruhe` an, braucht pg_cron und pg_net).
+**Edge Function:** `supabase/functions/send-push/index.ts` neu bereitstellen (Nachtruhe). Ohne neue Version wird nachts weiter sofort gepusht.
+
+
+## 2.71.0
+M148 (Projekt-Umfragen löschen, schließen und sortieren dürfen Ersteller, Projektleitung, Vorstand und Admin; Rückfrage nennt die Stimmenzahl). Service-Worker-Cache `kt-v154`.
+
+**SQL:** `supabase/51_umfrage_loeschen.sql` ausführen (idempotent, erweitert die Policies `polls_update` und `polls_delete`).

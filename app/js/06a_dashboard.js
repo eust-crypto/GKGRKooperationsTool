@@ -112,7 +112,7 @@ async function dkCreate(){
     if(d.grp.length)await DB.run(sb.from('project_groups').insert(d.grp.map(g=>({project_id:ids[0],group_id:g}))));
     await sync();if(await ensureLead(ids[0]))await sync();
   }finally{S.busy=false}
-  const mine=d.mine;S.dash=null;DK().mine=mine;dkWizStart(ids[0]);toast(`„${L[0].t}“ angelegt: ${rows.length} ${rows.length===1?'Eintrag':'Einträge'}. Jetzt die Module einrichten.`);
+  const mine=d.mine;S.dash=null;DK().mine=mine;dkWizStart(ids[0]);toast(`„${L[0].t}“ angelegt: ${rows.length} ${rows.length===1?'Eintrag':'Einträge'}${MOD_ON('entwurf')?', noch als Entwurf':''}. Jetzt die Module einrichten.`);
 }
 
 /* ----- Modus Projektbeobachtung ----- */

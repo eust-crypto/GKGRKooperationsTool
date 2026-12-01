@@ -17,6 +17,12 @@ Deno.serve(async (req) => {
   const body = await req.json();
   const n = body.record;
   if (!n?.user_id) return new Response("ignored");
+  // M146 Nachtruhe 21–8 Uhr (Berlin): nachts nur vormerken, push_flush() schickt um 8 Uhr nach
+  const h = Number(new Intl.DateTimeFormat("de-DE", { hour: "numeric", hourCycle: "h23", timeZone: "Europe/Berlin" }).format(new Date()));
+  if (!body.flush && (h >= 21 || h < 8)) {
+    await sb.from("push_queue").upsert({ notification_id: n.id });
+    return new Response("queued");
+  }
   // Einstellungen der Person: abgewählte Gruppen von Hinweisen werden nicht gepusht
   const GROUP: Record<string, string> = {
     nachricht: "chat", zuordnung: "zuord", status: "zuord", beitritt: "zuord",
