@@ -16,7 +16,7 @@ function mlItems(){
       L.push({k:'p'+q.id,d:pD(q.project_id),tm:'',ty:'Umfrage',an,ok:1,t:q.question,p:pth(q.project_id,1),id:q.project_id,jump:'poll',done:!!q.closed})});
     CHECKS.filter(c=>c.done&&c.done_by===u&&ok(c.project_id)).forEach(c=>L.push({k:'c'+c.id,lid:c.list_id,d:pD(c.project_id),tm:'',ty:'Checkliste',t:c.text,p:pth(c.project_id,1),id:c.project_id,jump:'check',done:1}));
   }
-  /*M156*/if(TT_ON()&&!NOEXT)TTASKS.filter(t=>t.owners.includes(u)&&ok(t.project_id)&&node(t.project_id).mods.has('ttasks')).forEach(t=>L.push({k:'ta'+t.id,ttid:t.id,d:t.datum||'',tm:'',ty:'Termin-Aufgabe',t:t.title,p:pth(t.project_id,1),id:t.project_id,jump:'tt',done:t.status==='erledigt',over:ttOver(t),lb:t.status==='arbeit'?'in Arbeit':''}));
+  /*M156*/if(TT_ON()&&!NOEXT)TTASKS.filter(t=>ok(t.project_id)&&node(t.project_id).mods.has('ttasks')&&node(t.project_id).owners.includes(u)).forEach(t=>L.push({k:'ta'+t.id,ttid:t.id,d:t.datum||'',tm:'',ty:'Termin-Aufgabe',t:t.title,p:pth(t.project_id,1),id:t.project_id,jump:'tt',done:!!t.done,over:ttOver(t)}));
   if(typeof tmAll==='function'&&MOD_ON('vereinskalender')&&!NOEXT)tmAll().filter(t=>tmFor(t)).forEach(t=>L.push({k:'t'+t.id,d:t.datum,tm:t.beginn?tmZeit(t).replace(/ Uhr$/,''):'',ty:'Termin',t:t.title,p:t.ort||'',tmid:t.id,mute:tmMuted(t)}));
   if(MOD_ON('spanne'))L.filter(i=>i.e).forEach(i=>{const a=new Date(i.d+'T12:00'),n=Math.round((new Date(i.e+'T12:00')-a)/864e5)+1;for(let j=1;j<n;j++){const t=new Date(a);t.setDate(a.getDate()+j);L.push({...i,k:i.k+'@'+j,d:iso(t),e:'',part:'Tag '+(j+1)+' von '+n})}});
   return L.sort((a,b)=>(a.d+(a.tm||'99')).localeCompare(b.d+(b.tm||'99')));
