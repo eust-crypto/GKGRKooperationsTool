@@ -678,3 +678,22 @@ M148 (Projekt-Umfragen löschen, schließen und sortieren dürfen Ersteller, Pro
 M149 (Weniger Mitteilungen: keine Mitteilung und kein Push mehr für Status, Fällig-Erinnerung, neue Umfrage und Eskalation. Warndreieck nur dort, wo ich etwas tun muss (fällig und verantwortlich, Leitung bei unbesetzt/überfällig, offene Umfrage, offene Zu-/Absage, „wieder übernehmen?“), wandert hoch bis zur Kachel, Antippen springt zum Element. Tagesübersicht einmal täglich nur an die Projektleitung. Zu-/Absagen schließen durch Verantwortliche und Leitung. Löschen: Admin, Vorstand, Projektleiter, Leitung und Ersteller. Mitteilungen-Karte ausgeblendet, wenn leer; „Neue Mitteilung“ als Plus in Aktuell. Termin-Pille „in X Tagen“ erst ab 3 Tagen). Service-Worker-Cache `kt-v155`.
 
 **SQL:** `supabase/52_weniger_mitteilungen.sql` ausführen (idempotent; legt `rsvp_queries.closed` an, löscht alte Status-/Fällig-/Umfrage-Mitteilungen, ersetzt `daily_jobs_notify()`, `notify_status()`, `notify_poll()`, `guard_project()` und mehrere Lösch-Policies). Vorher `51_umfrage_loeschen.sql`, falls noch nicht geschehen.
+
+
+## 2.73.0
+M150 (Anwesenheit mit eigenem Datum und Beginn, auch vor dem Projekttermin, z. B. Vorgespräche; erscheint in Aktuell und Meins am eigenen Tag; aufgeklappte Einträge in Meins mit Innenabstand). M151 (Test-Rolle: Admins schalten unten im Reiter zwischen Admin- und Mitglied-Ansicht um; nur Oberfläche, Datenbank-Rolle und Gruppen bleiben; nach Neuladen wieder Admin). Service-Worker-Cache `kt-v156`.
+
+**SQL:** `supabase/53_anwesenheit_termin.sql` vorher ausführen (idempotent).
+
+
+## 2.74.0
+M152 (Aktuell ruhiger: Mitteilungen-Karte in Aktuell für alle Rollen weg, die Zahl am Reiter zählt nur offene Anfragen; Mitteilungen werden weiter gespeichert und gepusht, Vorstands-Mitteilungen kommen nur noch per Push. Offene Anfragen nur als Text ohne Tasten und ohne „Für alle offenen Termine“, Antippen springt ins Projekt. Push-Bremse: pro Person und Veranstaltung höchstens 1 Push pro Stunde, auch beim Nachsenden um 8 Uhr). Service-Worker-Cache `kt-v157`.
+
+**SQL:** `supabase/54_push_bremse.sql` ausführen (idempotent, legt `push_sent` und `push_gate()` an).
+**Edge Function:** `supabase/functions/send-push/index.ts` neu bereitstellen (Push-Bremse). Ohne SQL 54 schickt die neue Version weiter alles.
+
+
+## 2.75.0
+M147 (Passwort vergessen: Taste bei der Anmeldung wieder da, Link per E-Mail über eigenes SMTP Office 365, Admin-Hinweis entfernt, Hilfe Mitglied angepasst). M153 (Meins-Kalender: aufgeklappter Eintrag ragt nicht mehr links über den Rand). M154 (Meins: eigene Antwort als eigene fette Zeile bei Umfrage, Dienst und Anwesenheit, grüner Haken). M155 (Aktuell: offene Anfrage öffnet nur diesen Eintrag in einem Fenster, Schließen nur über X oder Taste; Umfragen im Meins-Aufklappkasten mit mehr Luft links). Service-Worker-Cache `kt-v158`.
+
+**SQL:** keins. **Supabase:** Für M147 müssen eigenes SMTP, Site-URL/Redirect-URL (Netlify-App) und die Vorlage „Reset Password“ eingerichtet sein (am 02.12.2026 erledigt).

@@ -1161,11 +1161,11 @@
  ],
  "passwort_vergessen": [
   "Passwort vergessen",
-  "Passwort per E-Mail zurücksetzen (SMTP Office 365 oder Brevo); zurückgestellt",
-  false,
+  "Passwort per E-Mail zurücksetzen (SMTP Office 365): Taste „Passwort vergessen“ bei der Anmeldung wieder da, Admin-Hinweis weg, Hilfe angepasst",
+  true,
   147,
   "2026-12-01",
-  null
+  "2.75.0"
  ],
  "umfrage_loeschen": [
   "Umfragen löschen",
@@ -1182,5 +1182,53 @@
   149,
   "2026-12-02",
   "2.72.0"
+ ],
+ "anwesenheit_termin": [
+  "Anwesenheit mit Datum/Uhrzeit",
+  "Anwesenheits-Abfragen bekommen eigenes Datum und Uhrzeit, auch vor dem Projekttermin (Vorgespräche)",
+  true,
+  150,
+  "2026-12-02",
+  "2.73.0"
+ ],
+ "testrolle": [
+  "Test-Rolle Admin/Mitglied",
+  "Admin kann zum Testen unten im Reiter zwischen Admin- und Mitglied-Ansicht wechseln; nur Oberfläche, DB-Rolle und Gruppen bleiben; Projekte, die ein Mitglied nicht sähe, werden ausgeblendet; nach Neuladen wieder Admin",
+  true,
+  151,
+  "2026-12-02",
+  "2.73.0"
+ ],
+ "aktuell_ruhig": [
+  "Aktuell ruhiger",
+  "Mitteilungen-Karte weg, Offene Anfragen nur Text ohne Tasten, Push max. 1 pro Veranstaltung und Stunde",
+  true,
+  152,
+  "2026-12-02",
+  "2.74.0"
+ ],
+ "meins_kal_breite": [
+  "Meins-Kalender Breite",
+  "Aufgeklappter Eintrag im Meins-Kalender (Tagesliste) ragt links über den Rand; .mlx hat margin-left:-42px, das nur in der Liste (Datumsspalte) passt. Fix: in .mllist kein negativer Rand.",
+  true,
+  153,
+  "2026-12-02",
+  "2.75.0"
+ ],
+ "meins_antwort": [
+  "Meins: eigene Antwort zeigen",
+  "In Meins (Liste/Kalender) die eigene Antwort immer als eigene fette Zeile: Umfrage (gewählte Option, mehrfach mit Komma), Dienst (eingetragen), Zu-/Absage/Anwesenheit (Ja/Vielleicht); grüner Haken wie bei Checklisten.",
+  true,
+  154,
+  "2026-12-02",
+  "2.75.0"
+ ],
+ "anfrage_fenster": [
+  "Offene Anfragen im Fenster",
+  "Aktuell: Tipp auf eine offene Anfrage öffnet nur diesen Eintrag in einem eigenen Fenster (Umfrage, Zu-/Absage, Dienst, freie Aufgabe, Vorschlag); Schließen nur über X oder Taste, Aktuell bleibt. Umfragen im Meins-Aufklappkasten mit mehr Luft links.",
+  true,
+  155,
+  "2026-12-02",
+  "2.75.0"
  ]
 }

@@ -1190,3 +1190,24 @@ html,body{max-width:100%;overflow-x:hidden}
 .drft{display:inline-block;vertical-align:middle;margin-left:6px;padding:1px 7px;border-radius:999px;background:#fee41b;color:#231f20;font-size:11px;font-weight:700;line-height:1.5;letter-spacing:.02em}
 h1 .drft{font-size:12px}
 .banner.drb{border-color:#e0c200}
+/*M150 Anwesenheit mit Datum/Uhrzeit*/
+.rqwhen{display:flex;gap:6px;align-items:center;margin:2px 0 6px;font-size:14px;font-weight:600;color:var(--text2)}
+.rqwhen svg{flex:none}
+.poll .field .pkrow{margin-top:4px}
+/*M150 Aufgeklappte Einträge in Meins mit Innenabstand*/
+.mlx{padding:10px 10px 12px;margin:2px 0 12px -42px;border-radius:14px;background:var(--grund);box-sizing:border-box;overflow-wrap:break-word}
+.mlx .tmcard.tmsub{padding:0;border-top:0}
+.mlx .poll:first-child{margin-top:0}
+.tmpoll .crow>.pill{flex:none;min-width:26px;justify-content:center;text-align:center}
+
+/*M153 Meins-Kalender: aufgeklappter Eintrag ohne Datumsspalte nicht nach links schieben*/
+.mllist>.mklist .mlx,.mlnod>.mklist .mlx{margin-left:0}
+/*M154 Meins: eigene Antwort als eigene fette Zeile*/
+.mkans{display:block;font:700 16px/1.3 var(--body);color:var(--text);margin-top:3px;overflow-wrap:break-word}
+/*M155 Offene Anfragen im Fenster; Umfragen in Meins mit mehr Luft links*/
+.anfm .newpoll,.anfm .mvs,.anfm [data-act=rqclose],.anfm [data-act=pollclose]{display:none!important}
+.anfm .addrow:has(> input[type=text]){display:none!important}
+.anfm .anfp{margin:-4px 0 10px}
+.anfm .anfb .poll:first-child,.anfm .anfb .shift:first-child{margin-top:0;border-top:0}
+.mlx{padding-left:16px;padding-right:14px}
+.mlx .poll{padding-left:4px;padding-right:2px}

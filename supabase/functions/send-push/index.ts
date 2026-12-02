@@ -30,6 +30,9 @@ Deno.serve(async (req) => {
   };
   const { data: pref } = await sb.from("push_prefs").select("off").eq("user_id", n.user_id).maybeSingle();
   if (pref?.off?.includes(GROUP[n.kind] ?? "info")) return new Response("muted");
+  // M152 Push-Bremse: pro Veranstaltung höchstens 1 Push pro Stunde (SQL 54). Fehlt push_gate noch, geht der Push raus.
+  const { data: gate, error: gerr } = await sb.rpc("push_gate", { p_user: n.user_id, p_project: n.project_id ?? null });
+  if (!gerr && gate === false) return new Response("throttled");
   const { data: subs } = await sb.from("push_subscriptions").select("*").eq("user_id", n.user_id);
   const payload = JSON.stringify({
     title: n.title || "KooperationsTool",

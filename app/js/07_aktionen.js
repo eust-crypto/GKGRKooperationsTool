@@ -28,6 +28,7 @@ async function act(a,e){
    case 'shrep':S.draft[a.id]=a.checked;break;
    case 'tbmenu':S.tbm=S.tbm===id?null:id;break;
    case 'tsort':{const t=S.tsort||(S.tsort={k:'d',d:1});if(t.k===id)t.d=-t.d;else{t.k=id;t.d=1}break}
+   case 'trole':{S.trole=S.trole==='mitglied'?null:'mitglied';await sync();if(S.sel&&!node(S.sel))S.sel=null;if(S.view==='admin'&&!(isAdm()||isVor()||isPLG()))S.view='today';toast(S.trole?'Testansicht: Mitglied':'Ansicht: Admin');break}/*M151*/
    case 'nav':S.view=id;if(a.dataset.sel)S.sel=a.dataset.sel;break;
    case 'grpreq':{const r=await sb.rpc('request_group',{p_group:id});if(r.error){toast(r.error.message);return}await sync();toast('Anfrage an den Admin gesendet.');break}
    case 'grpreqdel':await DB.run(sb.from('group_requests').delete().eq('group_id',id).eq('user_id',S.user));await sync();break;
@@ -41,6 +42,7 @@ async function act(a,e){
    case 'msort':S.msort=v;break;
    case 'todogo':{e.stopPropagation();const m=todoMap(),dn=(x,d)=>d>50?null:m.has(x.id)?x.id:(NODES.filter(c=>c.parent===x.id).sort((a,b)=>(a.sort||0)-(b.sort||0)).map(c=>dn(c,d+1)).find(Boolean)||null);
      const t=node(id)&&dn(node(id),0);if(!t)break;openNode(t);const j=m.get(t);if(j){S.xm.set(j+':'+t,true);S.jump=j+':'+t}break}
+   case 'anf':S.modal={anf:{n:id,k:a.dataset.k,v:a.dataset.v||''}};S.xm.set((a.dataset.k==='poll'?'poll':a.dataset.k)+':'+id,true);break;/*M155*/
    case 'open':openNode(id);if(a.dataset.jump){S.xm.set(a.dataset.jump+':'+id,true);S.jump=a.dataset.jump+':'+id}break;
    case 'gtog':S.gx.has(id)?S.gx.delete(id):S.gx.add(id);break;
    case 'shnote':{const v=($('#shn-'+id).value||'').trim()||null;await DB.run(sb.from('shifts').update({note:v}).eq('id',id));delete S.draft['shn-'+id];S.gx.delete('tog:shn:'+id);await sync();toast(v?'Hinweis gespeichert':'Hinweis entfernt');break}
@@ -64,15 +66,17 @@ async function act(a,e){
      let ts=[t];if(MOD_ON('rsvp_serie')&&$('#rq-r-'+id)&&$('#rq-r-'+id).checked){const da=$('#rq-d-'+id).value,un=$('#rq-u-'+id).value;
        if(!da||!un){toast('Bitte „ab“ und „bis“ wählen.');return}if(un<da){toast('„bis“ liegt vor „ab“.');return}if(t.length>100){toast('Die Überschrift ist für eine Serie zu lang (höchstens 100 Zeichen).');return}
        let wd=[0,1,2,3,4,5,6].filter(i=>$('#rq-w'+i+'-'+id)&&$('#rq-w'+i+'-'+id).checked);if(!wd.length)wd=[new Date(da+'T12:00').getDay()];
-       const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];ts=[];for(let z=new Date(da+'T12:00');iso(z)<=un&&ts.length<100;z.setDate(z.getDate()+1))if(wd.includes(z.getDay()))ts.push(`${t} · ${WD[z.getDay()]}., ${String(z.getDate()).padStart(2,'0')}.${String(z.getMonth()+1).padStart(2,'0')}.${z.getFullYear()!==new Date().getFullYear()?z.getFullYear():''}`);
+       const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];ts=[];for(let z=new Date(da+'T12:00');iso(z)<=un&&ts.length<100;z.setDate(z.getDate()+1))if(wd.includes(z.getDay()))ts.push(RQT()?{t,d:iso(z)}:`${t} · ${WD[z.getDay()]}., ${String(z.getDate()).padStart(2,'0')}.${String(z.getMonth()+1).padStart(2,'0')}.${z.getFullYear()!==new Date().getFullYear()?z.getFullYear():''}`);
        if(!ts.length){toast('Im Zeitraum liegt kein passender Wochentag.');return}}
      const pn=s=>{const n=parseInt(s);return n>0?n:null},mj=pn($('#rq-j-'+id)&&$('#rq-j-'+id).value),mn=pn($('#rq-n-'+id)&&$('#rq-n-'+id).value);const mi=MOD_ON('rsvp_minmax')?pn($('#rq-m-'+id)&&$('#rq-m-'+id).value):undefined;if(mi&&mj&&mi>mj){toast('Die Mindestzahl ist größer als die Höchstzahl.');return}
-     await DB.run(sb.from('rsvp_queries').insert(ts.map((tt,i)=>({project_id:id,title:tt,sort:mx+1+i,created_by:S.user,max_ja:mj,max_nein:mn,...(mi!==undefined?{min_ja:mi}:{}),...(MOD_ON('notizje')?{note:($('#rq-h-'+id)&&$('#rq-h-'+id).value.trim())||null}:{})}))));['rq-t-','rq-h-','rq-j-','rq-n-','rq-m-','rq-r-','rq-d-','rq-u-','rq-w0-','rq-w1-','rq-w2-','rq-w3-','rq-w4-','rq-w5-','rq-w6-'].forEach(k=>delete S.draft[k+id]);S.gx.delete('tog:nq:'+id);await sync();toast(ts.length>1?ts.length+' Abfragen angelegt':'Abfrage angelegt');break}
+     const rz=RQT()&&$('#rq-z-'+id)?$('#rq-z-'+id).value||null:null,rd=RQT()&&$('#rq-dt-'+id)?$('#rq-dt-'+id).value||null:null;
+     await DB.run(sb.from('rsvp_queries').insert(ts.map((tt,i)=>({project_id:id,title:typeof tt==='object'?tt.t:tt,...(RQT()?{datum:typeof tt==='object'?tt.d:rd,zeit:rz}:{}),sort:mx+1+i,created_by:S.user,max_ja:mj,max_nein:mn,...(mi!==undefined?{min_ja:mi}:{}),...(MOD_ON('notizje')?{note:($('#rq-h-'+id)&&$('#rq-h-'+id).value.trim())||null}:{})}))));['rq-t-','rq-dt-','rq-z-','rq-h-','rq-j-','rq-n-','rq-m-','rq-r-','rq-d-','rq-u-','rq-w0-','rq-w1-','rq-w2-','rq-w3-','rq-w4-','rq-w5-','rq-w6-'].forEach(k=>delete S.draft[k+id]);S.gx.delete('tog:nq:'+id);await sync();toast(ts.length>1?ts.length+' Abfragen angelegt':'Abfrage angelegt');break}
    case 'rqlimit':{const pn=s=>{const n=parseInt(s);return n>0?n:null};
+     const tdt=RQT()&&$('#rl-dt-'+id)?{datum:$('#rl-dt-'+id).value||null,zeit:$('#rl-z-'+id).value||null}:{};
      if(MOD_ON('rsvp_minmax')){const mi=pn($('#rl-m-'+id).value),ma=pn($('#rl-j-'+id).value);if(mi&&ma&&mi>ma){toast('Die Mindestzahl ist größer als die Höchstzahl.');return}
-       await DB.run(sb.from('rsvp_queries').update({min_ja:mi,max_ja:ma,max_nein:null,...(MOD_ON('notizje')&&$('#rl-h-'+id)?{note:$('#rl-h-'+id).value.trim()||null}:{})}).eq('id',id))}
-     else await DB.run(sb.from('rsvp_queries').update({max_ja:pn($('#rl-j-'+id).value),max_nein:pn($('#rl-n-'+id).value)}).eq('id',id));
-     delete S.draft['rl-j-'+id];delete S.draft['rl-h-'+id];delete S.draft['rl-n-'+id];delete S.draft['rl-m-'+id];S.gx.delete('tog:rl:'+id);await sync();toast('Anzahl gespeichert');break}
+       await DB.run(sb.from('rsvp_queries').update({...tdt,min_ja:mi,max_ja:ma,max_nein:null,...(MOD_ON('notizje')&&$('#rl-h-'+id)?{note:$('#rl-h-'+id).value.trim()||null}:{})}).eq('id',id))}
+     else await DB.run(sb.from('rsvp_queries').update({...tdt,max_ja:pn($('#rl-j-'+id).value),max_nein:pn($('#rl-n-'+id).value)}).eq('id',id));
+     delete S.draft['rl-j-'+id];delete S.draft['rl-h-'+id];delete S.draft['rl-n-'+id];delete S.draft['rl-m-'+id];delete S.draft['rl-dt-'+id];delete S.draft['rl-z-'+id];S.gx.delete('tog:rl:'+id);await sync();toast(RQT()?'Gespeichert':'Anzahl gespeichert');break}
    case 'rqmv':{const q=RQS.find(z=>z.id===id);if(!q)break;
      const sib=RQS.filter(z=>z.project_id===q.project_id).sort((a,b)=>a.sort-b.sort||String(a.created_at).localeCompare(String(b.created_at))),i=sib.findIndex(z=>z.id===id),j=i+(+v);
      if(j<0||j>=sib.length)break;[sib[i],sib[j]]=[sib[j],sib[i]];
@@ -108,7 +112,7 @@ async function act(a,e){
      if(v==='shift'){const L=SHIFTS.filter(s=>s.project_id===id&&s.title.trim()===t&&(canEdit({created_by:s.created_by})||lead)),n=SIGNUPS.filter(z=>L.some(s=>s.id===z.shift_id)).length;
        if(!L.length)return;if(!confirm(`Serie „${t}“ mit ${L.length} Terminen${n?' und '+n+' Eintragungen':''} löschen?`))return;
        await DB.run(sb.from('shifts').delete().in('id',L.map(s=>s.id)));await sync();toast(L.length+' Termine gelöscht');break}
-     const L=RQS.filter(q=>q.project_id===id&&(q.title.match(RQSER)||[])[1]===t&&(q.created_by===S.user||isAdm()||lead)),n=RSVPS.filter(r=>L.some(q=>q.id===r.query_id)).length;
+     const L=RQS.filter(q=>q.project_id===id&&rqSer(q)===t&&(q.created_by===S.user||isAdm()||lead)),n=RSVPS.filter(r=>L.some(q=>q.id===r.query_id)).length;
      if(!L.length)return;if(!confirm(`Serie „${t}“ mit ${L.length} Abfragen${n?' und '+n+' Antworten':''} löschen?`))return;
      await DB.run(sb.from('rsvp_queries').delete().in('id',L.map(q=>q.id)));await sync();toast(L.length+' Abfragen gelöscht');break}
    case 'shiftdel':if(!confirm('Diesen Dienst mit allen Eintragungen löschen?'))return;await DB.run(sb.from('shifts').delete().eq('id',id));await sync();break;
