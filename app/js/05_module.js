@@ -7,8 +7,9 @@ const dotBtn=x=>{const ok=canStatus(x)&&S.view!=='cal',inner=x.status==='erledig
 const SRT={shift:(a,b)=>(a.sort||0)-(b.sort||0)||String(a.created_at).localeCompare(String(b.created_at)),poll:(a,b)=>(a.sort||0)-(b.sort||0)||String(b.created_at).localeCompare(String(a.created_at)),ckl:(a,b)=>(a.sort||0)-(b.sort||0)||String(a.created_at).localeCompare(String(b.created_at)),cki:(a,b)=>(a.sort||0)-(b.sort||0)||String(a.created_at).localeCompare(String(b.created_at))};
 const ckSib=c=>CHECKS.filter(z=>z.list_id===c.list_id).sort(SRT.cki);
 const mvB=(k,id,i,n,t)=>n>1?`<span class="mvs"><button class="mv" data-act="lmv" data-k="${k}" data-id="${id}" data-v="-1" ${i<=0?'disabled':''} aria-label="${esc(t)} nach oben">${ic('up',14)}</button><button class="mv" data-act="lmv" data-k="${k}" data-id="${id}" data-v="1" ${i>=n-1?'disabled':''} aria-label="${esc(t)} nach unten">${ic('down',14)}</button></span>`:'';
-const canEdit=x=>x&&!isGuest()&&(x.created_by===S.user||isLead(rootOf(x.id)));
-/*M149 Löschen: alle außer Mitglied/Gast, dazu Ersteller*/const delOk=(cb,pid)=>!isGuest()&&(MOD_ON('weniger')?(canRoot()||cb===S.user||isLead(rootOf(pid))):(cb===S.user||isAdm()));
+const canEdit=x=>x&&!isGuest()&&(MOD_ON('feste_rechte')&&x.id&&node(x.id)?canMng(x.id):(x.created_by===S.user||isLead(rootOf(x.id))));
+/*M157 Feste Rechte: Admin überall; Vorstand/Projektleiter, wo sie (darüber) Leitung oder verantwortlich sind; Ersteller eines Eintrags darüber*/const canMng=id=>{if(isAdm())return true;if(isGuest())return false;const ld=isVor()||role()==='projektleiter',nd=i=>node(i)||(TRASH||[]).find(t=>t.id===i);let x=nd(id),n=0;while(x&&n++<50){if(x.created_by===S.user||(ld&&(x.owners.includes(S.user)||x.leads.includes(S.user))))return true;x=x.parent?nd(x.parent):null}return false};
+/*M149 Löschen: alle außer Mitglied/Gast, dazu Ersteller*/const delOk=(cb,pid)=>!isGuest()&&(MOD_ON('feste_rechte')?(canMng(pid)||cb===S.user):MOD_ON('weniger')?(canRoot()||cb===S.user||isLead(rootOf(pid))):(cb===S.user||isAdm()));
 const names=l=>l.map(u=>uid(u)).filter(Boolean).map(u=>`<span class="chip">${av(u.id)}${esc(u.name)}</span>`).join('');
 const XOP={};
 let DBG=null,DBGL=false;
@@ -90,7 +91,7 @@ function checkBody(id){
   (can?`<div class="newpoll"><button class="btn sm" data-act="xtog" data-id="nc:${id}" aria-expanded="${S.gx.has('tog:nc:'+id)}">${ic('plus',16)}Neue Checkliste</button>${S.gx.has('tog:nc:'+id)?`<div class="stack" style="margin-top:8px"><input type="text" id="cl-t-${id}" data-in="gen" value="${dv('cl-t-'+id)}" maxlength="120" placeholder="Bezeichnung, z. B. Einkauf oder Aufbau" aria-label="Bezeichnung"><textarea id="cl-o-${id}" data-in="gen" rows="3" placeholder="Punkte, einer pro Zeile (optional)" aria-label="Punkte">${dv('cl-o-'+id)}</textarea><div class="addrow"><button class="btn sm pri" data-act="cladd" data-id="${id}">Checkliste anlegen</button></div></div>`:''}</div>`:'');
 }
 /*M148: Umfrage verwalten (schließen, löschen, sortieren): Ersteller, Projektleitung, Vorstand, Admin*/
-const pollMay=q=>!!q&&!isGuest()&&(q.created_by===S.user||isAdm()||isVor()||isLead(rootOf(q.project_id)));
+const pollMay=q=>!!q&&!isGuest()&&(MOD_ON('feste_rechte')?canMng(q.project_id):(q.created_by===S.user||isAdm()||isVor()||isLead(rootOf(q.project_id))));
 function pollBody(id){
   const l=POLLS.filter(q=>q.project_id===id).sort(SRT.poll);
   const one=q=>{const os=OPTS.filter(o=>o.poll_id===q.id).sort((a,b)=>a.sort-b.sort),vs=VOTES.filter(v=>v.poll_id===q.id),voters=new Set(vs.map(v=>v.user_id)).size;
@@ -111,7 +112,7 @@ function offHTML(id,x){
   <div class="addrow"><div style="flex:1"><label for="offn" class="hint">Abstand in Tagen</label><input type="number" min="0" max="3650" inputmode="numeric" id="offn" data-chg="off" data-id="${id}" value="${n}" placeholder="z. B. 14"></div><div style="flex:1"><label for="offd" class="hint">Vor oder nach dem Start</label><select id="offd" data-chg="off" data-id="${id}"><option value="vor" ${dir==='vor'?'selected':''}>Tage vor dem Start</option><option value="nach" ${dir==='nach'?'selected':''}>Tage nach dem Start</option></select></div></div>
   <span class="hint" style="display:block;margin-top:4px">${o==null?'Kein Termin gesetzt.':!rd?'Die Veranstaltung hat noch kein Datum, daher steht der Termin noch nicht fest.':'Fällig: <b>'+esc(wd(x.due))+'</b>'+(o===0?' (am Starttag)':'')}</span>`}
 function moveHTML(id,x){
-  const rt=rootOf(id);if(!rt||!(isAdm()||isVor()||isLead(rt)))return '';
+  const rt=rootOf(id);if(!rt||!(MOD_ON('feste_rechte')?canMng(id):(isAdm()||isVor()||isLead(rt))))return '';
   const ex=new Set(descIds(id)),h=Math.max(...[...ex].map(i=>depth(i)))-depth(id);
   const T=NODES.filter(y=>rootOf(y.id)&&rootOf(y.id).id===rt.id&&!ex.has(y.id)&&y.id!==x.parent&&depth(y.id)+1+h<=2);
   if(!T.length)return `<div class="field"><span class="lbl">Verschieben</span><span class="hint">Kein anderes Ziel möglich (höchstens drei Ebenen, nur innerhalb dieser Veranstaltung).</span></div>`;
@@ -124,7 +125,7 @@ function modBar(id,x,det,ro){
     return `<button class="modtg${MOD_ON('symbole')?'':''}" data-act="modbtn" data-id="${id}" data-m="${m[0]}" aria-pressed="${on}" data-tip="${esc(m[1])}: ${on?'aus':'ein'}" title="${esc(m[1])}" ${on?`style="background:${c[0]};color:${c[1]};border-color:${c[2]}"`:MOD_ON('tasten12')?`style="background:transparent;color:${c[1]};border:1.5px dashed ${c[2]}"`:''} ${n?'title="Enthält Einträge, nicht abschaltbar"':''}>${n?ic('lock',14):''}${MOD_ON('symbole')&&SECIC[m[0]]?`${ic(SECIC[m[0]],20)}<span class="sr">${m[1]}</span>`:m[1]}</button>`}).join('')}</div><span class="hint">Module mit Einträgen bleiben eingeschaltet. Abgeschaltete Module sind für alle ausgeblendet.</span></div>`;
   const mvF=MOD_ON('move')&&!isRoot&&!x.arch&&!NOEXT?moveHTML(id,x):'';
   const nq=isRoot&&isLead(x)?JREQ.filter(r=>r.project_id===id&&r.status==='offen'&&uid(r.user_id)).length:0;
-  return `<section class="card"><h2 style="margin:0 0 8px;font-size:18px">${isRoot?'Details, Module, Zugriff und Sichtbarkeit':'Details und Module'}${nq?` <span class="pill rot">${nq} ${nq===1?'Anfrage':'Anfragen'}</span>`:''}</h2><div class="stack" style="gap:14px"><fieldset class="ro" ${ro?'disabled':''}><div class="stack" style="gap:14px">${det||''}</div></fieldset>${mods}${MOD_ON('mitglied_rechte')&&!x.arch?rightsHTML(id,x):''}${mvF}${fbEditor(id,x)}${acc}</div></section>`;
+  return `<section class="card"><h2 style="margin:0 0 8px;font-size:18px">${isRoot?'Details, Module, Zugriff und Sichtbarkeit':'Details und Module'}${nq?` <span class="pill rot">${nq} ${nq===1?'Anfrage':'Anfragen'}</span>`:''}</h2><div class="stack" style="gap:14px"><fieldset class="ro" ${ro?'disabled':''}><div class="stack" style="gap:14px">${det||''}</div></fieldset>${mods}${MOD_ON('mitglied_rechte')&&!MOD_ON('feste_rechte')&&!x.arch?rightsHTML(id,x):''}${mvF}${fbEditor(id,x)}${acc}</div></section>`;
 }
 function extrasHTML(id){
   const x=node(id);
@@ -539,7 +540,8 @@ const RACT={add:new Set(['newproj','create','rqadd','shiftadd','cladd','ckadd','
 const RCHG={due:'edit',start:'edit',off:'edit',modtog:'edit'};
 function rightsPriv(id){if(isAdm()||isVor())return true;const r=rootOf(id);if(isLead(r))return true;let x=node(id),n=0;while(x&&n++<50){if(x.created_by===S.user)return true;x=x.parent?node(x.parent):null}return false}
 function rightsEff(id,k){let x=node(id),n=0;while(x&&n++<50){if(x.mr&&typeof x.mr[k]==='boolean')return {v:x.mr[k],from:x};x=x.parent?node(x.parent):null}return {v:true,from:null}}
-const mayR=(id,k)=>!MOD_ON('mitglied_rechte')||!id||!node(id)||isGuest()||rightsPriv(id)||rightsEff(id,k).v;
+const RON=()=>MOD_ON('mitglied_rechte')||MOD_ON('feste_rechte');
+const mayR=(id,k)=>MOD_ON('feste_rechte')?(!id||!node(id)||canMng(id)):!MOD_ON('mitglied_rechte')||!id||!node(id)||isGuest()||rightsPriv(id)||rightsEff(id,k).v;
 const canSetR=x=>!!x&&!isGuest()&&(isAdm()||(x.parent?x.created_by===S.user:(isLead(x)||isVor())));
 function rPid(a){const c=a.dataset.act;let id=c==='create'?($('#np-parent')?$('#np-parent').value:''):(a.dataset.id||'');
   if(c==='xtog'){const m=/^n[sqcp]:(.+)$/.exec(id);return m?m[1]:null}
@@ -548,9 +550,12 @@ function rPid(a){const c=a.dataset.act;let id=c==='create'?($('#np-parent')?$('#
   for(const L of [SHIFTS,RQS,CKL,CHECKS,POLLS,PNOTES]){const z=(L||[]).find(q=>String(q.id)===id);if(z)return z.project_id}
   return null}
 function rCat(a){const c=a.dataset.act;if(c==='xtog')return /^n[sqcp]:/.test(a.dataset.id||'')?'add':null;for(const k in RACT)if(RACT[k].has(c))return k;return null}
-const rMsg=k=>({add:'Hinzufügen',del:'Löschen',edit:'Ändern'}[k])+' ist hier nur für Ersteller, Leitung, Vorstand und Admin freigegeben.';
-function rightsGate(a){if(!MOD_ON('mitglied_rechte'))return '';const k=rCat(a);if(!k)return '';const pid=rPid(a);return pid&&!mayR(pid,k)?rMsg(k):''}
-function rightsHide(root){if(!MOD_ON('mitglied_rechte')||!root)return;root.querySelectorAll('[data-act]').forEach(el=>{const k=rCat(el);if(!k)return;const pid=rPid(el);if(!pid||mayR(pid,k))return;
+const rMsg=k=>MOD_ON('feste_rechte')?(k==='add'?'Anlegen':k==='del'?'Löschen':'Ändern')+' dürfen hier nur die Verantwortlichen.':({add:'Hinzufügen',del:'Löschen',edit:'Ändern'}[k])+' ist hier nur für Ersteller, Leitung, Vorstand und Admin freigegeben.';
+/*M157 Mitglieder: Checklisten, Punkte, Notizen anlegen; Eigenes ändern/löschen*/const FR_ADD=new Set(['cladd','ckadd','nadd']);
+function frOwn(a){const id=String(a.dataset.id||'');for(const L of [CKL,CHECKS,PNOTES]){const z=(L||[]).find(q=>String(q.id)===id);if(z)return (z.created_by||z.user_id)===S.user}return false}
+const frOk=(a,k,pid)=>canMng(pid)||(!isGuest()&&(k==='add'?(FR_ADD.has(a.dataset.act)||(a.dataset.act==='xtog'&&/^nc:/.test(a.dataset.id||''))):frOwn(a)));
+function rightsGate(a){if(!RON())return '';const k=rCat(a);if(!k)return '';const pid=rPid(a);return pid&&!(MOD_ON('feste_rechte')?frOk(a,k,pid):mayR(pid,k))?rMsg(k):''}
+function rightsHide(root){if(!RON()||!root)return;root.querySelectorAll('[data-act]').forEach(el=>{const k=rCat(el);if(!k)return;const pid=rPid(el);if(!pid||(MOD_ON('feste_rechte')?frOk(el,k,pid):mayR(pid,k)))return;
   const c=el.dataset.act;if(c==='nadd'){const i=$('#nn-'+el.dataset.id);if(i)i.remove()}if(c==='ckadd'){const i=$('#ck-'+el.dataset.id);if(i)i.remove()}el.remove()});
   root.querySelectorAll('[data-chg]').forEach(el=>{const k=RCHG[el.dataset.chg];if(k&&el.dataset.id&&!mayR(el.dataset.id,k))el.disabled=true})}
 function rightsHTML(id,x){

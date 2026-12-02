@@ -103,7 +103,7 @@ function B(table){DATA[table]=DATA[table]||[];const f=[];const b={_op:'select',_
  single(){b._s=true;return b},insert(r){b._op='insert';b._r=r;return b},update(r){b._op='update';b._r=r;return b},delete(){b._op='delete';return b},upsert(r,o){b._op='upsert';b._r=r;b._u=o;return b},
  then(res,rej){return Promise.resolve(run()).then(res,rej)}};
  const m=r=>f.every(g=>g(r));
- const defaults=(r)=>{const id=r.id||('x'+(++N)+'-'+Math.random().toString(36).slice(2,6));const base={id,created_at:new Date().toISOString(),...(['shifts','polls','rsvp_queries','checklists','project_notes'].includes(table)?{created_by:cur()}:{})};
+ const defaults=(r)=>{const id=r.id||('x'+(++N)+'-'+Math.random().toString(36).slice(2,6));const base={id,created_at:new Date().toISOString(),...(['shifts','polls','rsvp_queries','checklists','project_notes','checklist_items'].includes(table)?{created_by:cur()}:{})};
   if(table==='projects'){Object.assign(base,{description:'',notes:'',status:'offen',wish:'',created_by:cur(),sort:0,visibility:'offen',archived_at:null,deleted_at:null,modules:[],start_date:null,due_date:null});if(!r.parent_id)base.published_at=null}
   if(table==='messages')base.user_id=cur();if(table==='termine')base.created_by=cur();if(table==='termin_polls'){base.created_by=cur();base.closed=false;base.multi=false}if(table==='polls'){base.created_by=cur();base.closed=false;base.multi=false}
   if(table==='checklist_items'){base.done=false}if(table==='join_requests'){base.user_id=cur();base.status='offen'}

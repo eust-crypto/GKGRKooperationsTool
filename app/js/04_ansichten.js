@@ -30,7 +30,7 @@ function home(){
   const next=mine.slice().sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')).slice(0,6);
   
   const evs=NODES.filter(x=>!x.parent).sort((a,b)=>(a.start||a.due||'9').localeCompare(b.start||b.due||'9'));
-  return `<div class="page"><div class="page-head ovhead"><div><h1>Projekte</h1></div><div class="ovtools">${ovSeg('home')}${isGuest()?'':`<button class="btn pri" data-act="newproj">${ic('plus')}Neues Projekt</button>`}</div></div>
+  return `<div class="page"><div class="page-head ovhead"><div><h1>Projekte</h1></div><div class="ovtools">${ovSeg('home')}${(isGuest()||(MOD_ON('feste_rechte')&&!canRoot()&&!NODES.some(x=>canMng(x.id))))?'':`<button class="btn pri" data-act="newproj">${ic('plus')}Neues Projekt</button>`}</div></div>
   <section><div class="crow" style="margin-bottom:10px"><h2 style="margin:0">Veranstaltungen</h2></div>${evs.length?'':'<div class="card empty">Noch keine Veranstaltung sichtbar. Lege die erste an oder lass dich von jemandem eintragen.</div>'}<div class="evgrid">${evs.map(e=>{const p=progress(e.id),pc=p.all?Math.round(p.done/p.all*100):0,d=e.due?diff(e.due):null;return `<button class="card evcard" data-act="open" data-id="${e.id}"><h3>${esc(e.title)}${escMark(e.id,18)}</h3><span class="hint">${rangeText(e)}${d===null?'':' · '+(d<0?'vorbei':d===0?'heute':'in '+d+' Tagen')}</span><div class="bar"><i style="width:${pc}%"></i></div><span class="hint">${p.done} von ${p.all} Aufgaben erledigt</span></button>`}).join('')}</div></section><div class="arcrow"><button class="btn sm ghost" data-act="nav" data-id="projects" data-sel="__arch">${ic('box',16)}Archiv <b>${ARCHR.length}</b></button><button class="btn sm ghost" data-act="nav" data-id="projects" data-sel="__trash">${ic('trash',16)}Papierkorb <b>${TRASH.length}</b></button></div></div>`;
 }
 
@@ -109,7 +109,7 @@ function treeZW(){
   return `<div class="tzweg">${fut.map(root).join('')}${STUBS.map(lock).join('')}${past.length?`<div class="tzvh">Vergangen</div>${past.map(root).join('')}`:''}</div>${foot}`;
 }
 function projects(){
-  return `<div class="page"><div class="page-head ovhead"><div><h1>Projekte</h1></div><div class="ovtools">${ovSeg('projects')}${isGuest()?'':`<button class="btn pri" data-act="newproj">${ic('plus')}Neues Projekt</button>`}</div></div>
+  return `<div class="page"><div class="page-head ovhead"><div><h1>Projekte</h1></div><div class="ovtools">${ovSeg('projects')}${(isGuest()||(MOD_ON('feste_rechte')&&!canRoot()&&!NODES.some(x=>canMng(x.id))))?'':`<button class="btn pri" data-act="newproj">${ic('plus')}Neues Projekt</button>`}</div></div>
   <div class="split ${S.sel?'has-sel':''}"><div class="card tree" id="tree">${NODES.length?treeHTML():'<p class="empty">Noch keine Projekte.</p>'}</div><div class="detail ${S.sel&&node(S.sel)&&roFor(S.sel)?'ro-mode':''}">${S.sel===ESC?escHTML():S.sel===ARCH?archHTML():S.sel===TRSH?trashHTML():String(S.sel||'').startsWith('stub:')?stubHTML(S.sel.slice(5)):S.sel?detail(S.sel):'<div class="card empty">Wähle links eine Veranstaltung oder Aufgabe.</div>'}</div></div></div>`;
 }
 
@@ -175,6 +175,6 @@ function tableView(){
   rows.sort((a,b)=>String(key(a)).localeCompare(String(key(b)),'de')*ts.d||a.title.localeCompare(b.title,'de'));
   const th=TCOLS.map(([k,l])=>`<th><button data-act="tsort" data-id="${k}" aria-sort="${ts.k===k?(ts.d>0?'ascending':'descending'):'none'}">${l}<span class="ar">${ts.k===k?(ts.d>0?'▲':'▼'):''}</span></button></th>`).join('');
   const tr=rows.map(x=>`<tr data-act="open" data-id="${x.id}"><td class="tt">${esc(x.title)}</td><td class="tp">${esc(pathText(x.id))}</td><td>${x.owners.length?`<span class="avs">${x.owners.map(u=>av(u)).join('')}</span> <span class="tn">${x.owners.map(u=>esc(((uid(u)||{}).name||'').split(' ')[0])).join(', ')}</span>`:'<span class="open-tag">unbesetzt</span>'}</td><td>${duePill(x)}</td><td>${({offen:'Offen',arbeit:'In Arbeit',erledigt:'Erledigt'})[x.status]||esc(x.status||'')}</td></tr>`).join('');
-  return `<div class="page"><div class="page-head ovhead"><div><h1>Projekte</h1></div><div class="ovtools">${ovSeg('table')}${isGuest()?'':`<button class="btn pri" data-act="newproj">${ic('plus')}Neues Projekt</button>`}</div></div>
+  return `<div class="page"><div class="page-head ovhead"><div><h1>Projekte</h1></div><div class="ovtools">${ovSeg('table')}${(isGuest()||(MOD_ON('feste_rechte')&&!canRoot()&&!NODES.some(x=>canMng(x.id))))?'':`<button class="btn pri" data-act="newproj">${ic('plus')}Neues Projekt</button>`}</div></div>
   <div class="card tblwrap">${rows.length?`<table class="dtable"><thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table>`:'<p class="empty">Keine Mikroaufgaben.</p>'}</div></div>`;
 }
