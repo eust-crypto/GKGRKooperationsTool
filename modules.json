@@ -1198,5 +1198,13 @@
   151,
   "2026-12-02",
   "2.73.0"
+ ],
+ "aktuell_ruhig": [
+  "Aktuell ruhiger",
+  "Mitteilungen-Karte weg, Offene Anfragen nur Text ohne Tasten, Push max. 1 pro Veranstaltung und Stunde",
+  true,
+  152,
+  "2026-12-02",
+  "2.74.0"
  ]
 }

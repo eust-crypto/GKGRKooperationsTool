@@ -684,3 +684,10 @@ M149 (Weniger Mitteilungen: keine Mitteilung und kein Push mehr für Status, Fä
 M150 (Anwesenheit mit eigenem Datum und Beginn, auch vor dem Projekttermin, z. B. Vorgespräche; erscheint in Aktuell und Meins am eigenen Tag; aufgeklappte Einträge in Meins mit Innenabstand). M151 (Test-Rolle: Admins schalten unten im Reiter zwischen Admin- und Mitglied-Ansicht um; nur Oberfläche, Datenbank-Rolle und Gruppen bleiben; nach Neuladen wieder Admin). Service-Worker-Cache `kt-v156`.
 
 **SQL:** `supabase/53_anwesenheit_termin.sql` vorher ausführen (idempotent).
+
+
+## 2.74.0
+M152 (Aktuell ruhiger: Mitteilungen-Karte in Aktuell für alle Rollen weg, die Zahl am Reiter zählt nur offene Anfragen; Mitteilungen werden weiter gespeichert und gepusht, Vorstands-Mitteilungen kommen nur noch per Push. Offene Anfragen nur als Text ohne Tasten und ohne „Für alle offenen Termine“, Antippen springt ins Projekt. Push-Bremse: pro Person und Veranstaltung höchstens 1 Push pro Stunde, auch beim Nachsenden um 8 Uhr). Service-Worker-Cache `kt-v157`.
+
+**SQL:** `supabase/54_push_bremse.sql` ausführen (idempotent, legt `push_sent` und `push_gate()` an).
+**Edge Function:** `supabase/functions/send-push/index.ts` neu bereitstellen (Push-Bremse). Ohne SQL 54 schickt die neue Version weiter alles.
