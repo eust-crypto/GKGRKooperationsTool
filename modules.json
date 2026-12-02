@@ -1214,5 +1214,13 @@
   153,
   "2026-12-02",
   null
+ ],
+ "meins_antwort": [
+  "Meins: eigene Antwort zeigen",
+  "In Meins (Liste/Kalender) bei Umfragen die eigene Wahl direkt in der Zeile zeigen (z. B. Umfrage: Würstchen, Mehrfach mit Komma), bei Diensten Status eingetragen; jeweils grüner Haken wie bei Checklisten.",
+  false,
+  154,
+  "2026-12-02",
+  null
  ]
 }
