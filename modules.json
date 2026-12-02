@@ -1254,5 +1254,13 @@
   158,
   "2026-12-02",
   null
+ ],
+ "feste_rechte": [
+  "Feste Rechte",
+  "Mitglieder legen nur Checklisten/Notizen an; alles andere nur Admin und Verantwortliche der Ebene (von oben vererbt), Ersteller. Schalter aus M111 entfallen.",
+  false,
+  157,
+  "2026-12-02",
+  null
  ]
 }
