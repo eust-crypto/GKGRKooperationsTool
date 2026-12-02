@@ -208,7 +208,7 @@ function apply(d){
   const mk=p=>{
     const ms=d.members.filter(m=>m.project_id===p.id),rt=byId.get(p.root_id||p.id)||p;
     const leads=ms.filter(m=>m.role==='leitung').map(m=>m.user_id);
-    return {id:p.id,parent:p.parent_id,title:p.title,desc:p.description||'',notes:p.notes||'',status:p.status,sort:p.sort||0,start:p.start_date,due:p.due_date,off:p.due_offset,mr:p.member_rights||null,st:'',et:'',wish:p.wish||'',rsvp:!!p.rsvp,created_by:p.created_by,cr:p.created_at||'',
+    return {id:p.id,parent:p.parent_id,title:p.title,desc:p.description||'',notes:p.notes||'',status:p.status,sort:p.sort||0,start:p.start_date,due:p.due_date,off:p.due_offset,own:MOD_ON('zeitraum_eigen')&&!!p.parent_id&&!!p.own_range,mr:p.member_rights||null,st:'',et:'',wish:p.wish||'',rsvp:!!p.rsvp,created_by:p.created_by,cr:p.created_at||'',
       rt:rt.id,vis:rt.visibility||'offen',draft:MOD_ON('entwurf')&&rt.published_at===null,arch:rt.archived_at||null,own_arch:p.archived_at||null,del:p.deleted_at||null,
       owners:ms.filter(m=>m.role==='verantwortlich').sort((a,b)=>String(a.added_at).localeCompare(String(b.added_at))).map(m=>m.user_id),
       members:ms.filter(m=>m.role!=='verantwortlich').map(m=>m.user_id),

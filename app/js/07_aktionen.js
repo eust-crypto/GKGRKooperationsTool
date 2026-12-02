@@ -226,7 +226,7 @@ async function act(a,e){
      const sh=d=>{if(!d||mode==='none')return null;if(mode==='keep')return d;const z=new Date(d+'T00:00:00');z.setFullYear(z.getFullYear()+1);return iso(z)};
      const rows=[],map={},x0=node(id);
      const walk=(src,pid,top,i)=>{const x=node(src),nid=crypto.randomUUID();
-       map[src]=nid;rows.push({id:nid,parent_id:pid,title:top?title:x.title,description:x.desc,wish:x.wish,...(top||x.off==null?{start_date:sh(x.start),due_date:sh(x.due)}:{}),...(!top&&x.off!=null&&mode!=='none'?{due_offset:x.off}:{}),status:'offen',modules:[...x.mods],sort:top?Math.floor(Date.now()/1000):i*10,});
+       map[src]=nid;rows.push({id:nid,parent_id:pid,title:top?title:x.title,description:x.desc,wish:x.wish,...(top||x.off==null?{start_date:sh(x.start),due_date:sh(x.due)}:{}),...(!top&&x.own?{own_range:true}:{}),...(!top&&!x.own&&x.off!=null&&mode!=='none'?{due_offset:x.off}:{}),status:'offen',modules:[...x.mods],sort:top?Math.floor(Date.now()/1000):i*10,});
        kids(src).forEach((c,k)=>walk(c.id,nid,false,k+1));return nid};
      const top=walk(id,par,true,0);
      if(!par)rows.forEach(r=>{r.visibility=x0.vis});
@@ -266,11 +266,13 @@ async function act(a,e){
      if(st===due)st=null;
      const offN=$('#np-offn')?$('#np-offn').value:'',off=par&&offN!==''?($('#np-offd').value==='nach'?1:-1)*Math.min(3650,Math.abs(Number(offN)||0)):null;
      if(par){st=null;due=null}
+     const own=!!(par&&MOD_ON('zeitraum_eigen')&&$('input[name="np-omode"]:checked')&&$('input[name="np-omode"]:checked').value==='eigen');/*M158*/
+     if(own){st=$('#np-ostart').value||null;due=$('#np-odue').value||null;if(st&&due&&st>due){due=st;toast('Ende lag vor Beginn und wurde auf Beginn gesetzt.')}}
      const sel=USERS.filter(u=>{const e=$('#np-u-'+u.id);return e&&e.checked}).map(u=>u.id);
      const vis=!par&&$('#np-vis')?$('#np-vis').value:null;
      let sort0=par?kids(par).reduce((m,z)=>Math.max(m,z.sort),0)+10:0,p=null;
      for(const tt of [t,...multi]){
-       const q=await DB.addProject({title:tt,parent_id:par,...(vis?{visibility:vis}:{}),start_date:st,due_date:due,...(par&&off!==null?{due_offset:off}:{}),sort:sort0});
+       const q=await DB.addProject({title:tt,parent_id:par,...(vis?{visibility:vis}:{}),start_date:st,due_date:due,...(own?{own_range:true}:par&&off!==null?{due_offset:off}:{}),sort:sort0});
        sort0+=10;if(!p)p=q;
        await DB.addMembers(sel.map(u=>({project_id:q.id,user_id:u,role:par?'verantwortlich':'mitglied'})))}
      await sync();if(!par&&await ensureLead(p.id))await sync();
@@ -344,14 +346,20 @@ document.addEventListener('change',async e=>{
   const t=e.target,k=t.dataset.chg;if(!k)return;
   try{
     if(MOD_ON('mitglied_rechte')&&RCHG[k]&&t.dataset.id&&node(t.dataset.id)&&!mayR(t.dataset.id,RCHG[k])){toast(rMsg(RCHG[k]));await sync();render();return}
-    if(['due','start','off','notes','addowner','addlead','addmem','modtog'].includes(k)&&t.dataset.id&&node(t.dataset.id)&&roFor(t.dataset.id)){toast(roMsg());await sync();render();return}
+    if(['due','start','off','omode','notes','addowner','addlead','addmem','modtog'].includes(k)&&t.dataset.id&&node(t.dataset.id)&&roFor(t.dataset.id)){toast(roMsg());await sync();render();return}
     if(k==='due'||k==='start'){
       const x=node(t.dataset.id);let s=x.start,d=x.due;
       if(k==='start')s=t.value||null;else d=t.value||null;
-      if(s&&!d)d=s;
-      if(s&&d&&s>d){if(k==='start')d=s;else s=d;toast('Zeitraum angepasst: „Von“ liegt nicht nach „Bis“')}
+      if(s&&!d&&!x.own)d=s;
+      if(s&&d&&s>d){if(k==='start')d=s;else s=d;toast(x.own?'Zeitraum angepasst: Beginn liegt nicht nach Ende':'Zeitraum angepasst: „Von“ liegt nicht nach „Bis“')}
       await DB.updateProject(x.id,{start_date:s,due_date:d});await sync();render();
     }
+    else if(k==='omode'){/*M158*/
+      const x=node(t.dataset.id),own=t.value==='eigen';if(!x||own===!!x.own)return;
+      await DB.updateProject(x.id,own?{own_range:true,due_offset:null}:{own_range:false,start_date:null});await sync();render();
+      toast(own?'Eigener Zeitraum: das Datum bleibt jetzt fest':'Abstand: der Termin wandert mit der Veranstaltung');
+    }
+    else if(k==='npomode'){const own=t.value==='eigen';['np-own-f','np-own-h'].forEach(i=>{const e=$('#'+i);if(e)e.hidden=!own});['np-abst-f','np-abst-h'].forEach(i=>{const e=$('#'+i);if(e)e.hidden=own})}
     else if(k==='off'){
       const x=node(t.dataset.id),n=$('#offn').value,d=$('#offd').value;
       const v=n===''?null:(d==='nach'?1:-1)*Math.min(3650,Math.abs(Math.round(Number(n))||0));

@@ -21,6 +21,7 @@ function dkParse(txt){
 }
 const dkWd=d=>{const z=new Date(d+'T12:00:00');return ['So','Mo','Di','Mi','Do','Fr','Sa'][z.getDay()]+', '+fmt(d)};
 function dkDue(rd,m){
+  if(m.dir==='fix')return '';/*M158*/
   if(m.off===''||m.off==null)return '<span class="hint">ohne Termin</span>';
   if(!rd)return '<span class="hint">Datum folgt</span>';
   const z=new Date(rd+'T12:00:00');z.setDate(z.getDate()+(m.dir==='nach'?1:-1)*Math.abs(Number(m.off)||0));const s=iso(z);
@@ -56,7 +57,8 @@ function dkPrev(){
   if(!L.length)return '<p class="empty">Schreib links die Struktur, hier erscheint sie als Tabelle.</p>';
   const rd=d.start||d.due||'';
   const tr=L.map((l,i)=>{const m=dkMeta(l.key),k=esc(l.key);
-    const date=i?`<div class="dkoff"><input type="number" min="0" max="3650" inputmode="numeric" data-dk="off" data-k="${k}" value="${esc(m.off)}" placeholder="–" aria-label="Abstand in Tagen"><select data-dk="dir" data-k="${k}" aria-label="Vor oder nach dem Start"><option value="vor" ${m.dir!=='nach'?'selected':''}>Tage vor</option><option value="nach" ${m.dir==='nach'?'selected':''}>Tage nach</option></select>${dkDue(rd,m)}</div>`
+    const fx=MOD_ON('zeitraum_eigen')&&m.dir==='fix';
+    const date=i?`<div class="dkoff${fx?' fix':''}">${fx?`<input type="date" data-dk="fs" data-k="${k}" value="${esc(m.fs||'')}" aria-label="Beginn"><span class="hint">bis</span><input type="date" data-dk="fe" data-k="${k}" value="${esc(m.fe||'')}" aria-label="Ende">`:`<input type="number" min="0" max="3650" inputmode="numeric" data-dk="off" data-k="${k}" value="${esc(m.off)}" placeholder="–" aria-label="Abstand in Tagen">`}<select data-dk="dir" data-k="${k}" aria-label="Vor oder nach dem Start"><option value="vor" ${m.dir!=='nach'&&!fx?'selected':''}>Tage vor</option><option value="nach" ${m.dir==='nach'?'selected':''}>Tage nach</option>${MOD_ON('zeitraum_eigen')?`<option value="fix" ${fx?'selected':''}>Zeitraum</option>`:''}</select>${dkDue(rd,m)}</div>`
       :`<div class="dkoff"><input type="date" data-dk="start" value="${esc(d.start)}" aria-label="Von"><span class="hint">bis</span><input type="date" data-dk="due" value="${esc(d.due)}" aria-label="Bis"></div>`;
     const own=m.own.map(u=>`<button class="dkchip" data-act="dkunown" data-id="${k}" data-v="${u}" title="Entfernen" aria-label="${esc((uid(u)||{}).name||'')} entfernen">${esc(((uid(u)||{}).name||'?').split(' ')[0])} ${ic('x',12)}</button>`).join('')
       +`<select class="dkadd" data-dk="own" data-k="${k}" aria-label="Person hinzufügen"><option value="">+ Person</option>${USERS.filter(u=>!m.own.includes(u.id)).map(u=>`<option value="${u.id}">${esc(u.name)}</option>`).join('')}</select>`;
@@ -68,7 +70,7 @@ function dkPrev(){
   const grp=GROUPS.length?`<div class="field"><span class="lbl">Gruppen mit Zugriff</span><div class="checks">${GROUPS.map(g=>`<label><input type="checkbox" data-dk="grp" data-k="${g.id}" ${d.grp.includes(g.id)?'checked':''}>${esc(g.name)}</label>`).join('')}</div></div>`:'';
   return `<div class="dkroot"><div class="field"><label for="dk-vis">Sichtbarkeit</label><select id="dk-vis" data-dk="vis"><option value="offen" ${d.vis==='offen'?'selected':''}>Offen: alle sehen und bearbeiten</option><option value="geschlossen" ${d.vis==='geschlossen'?'selected':''}>Geschlossen: alle sehen Titel, Inhalt nur Mitglieder</option><option value="geheim" ${d.vis==='geheim'?'selected':''}>Geheim: nur Mitglieder sehen es</option></select></div>${grp}</div>
    <div class="tblwrap"><table class="dtable dkt-table"><thead><tr><th><span class="dkth">Titel und Module</span></th><th><span class="dkth">Termin</span></th><th><span class="dkth">Personen</span></th></tr></thead><tbody>${tr}</tbody></table></div>
-   <p class="hint">Personen bei der Veranstaltung werden Mitglieder, sonst Verantwortliche, und bekommen eine Mitteilung. Termine darunter sind Abstände zum Start der Veranstaltung.</p>
+   <p class="hint">Personen bei der Veranstaltung werden Mitglieder, sonst Verantwortliche, und bekommen eine Mitteilung. Termine darunter sind Abstände zum Start der Veranstaltung${MOD_ON('zeitraum_eigen')?' oder ein eigener Zeitraum (festes Datum)':''}.</p>
    <div class="err" id="dk-err">${esc(d.err)}</div>
    <div class="crow dkfoot"><span class="hint">${esc(sum)}</span><span class="grow"></span><button class="btn" data-act="dkclear">Leeren</button><button class="btn pri" data-act="dkcreate">${ic('plus')}Alles anlegen</button></div>`;
 }
@@ -83,7 +85,7 @@ function dkFromTpl(id){
   const walk=(c,lv,pk,cnt)=>{const t=lv?c.title:yr(c.title);lines.push('  '.repeat(lv)+t);
     let key='';if(lv){key=(pk?pk+'›':'')+t;cnt[key]=(cnt[key]||0)+1;if(cnt[key]>1)key+='#'+cnt[key];
       let off=c.off;if(off==null&&rs&&(c.due||c.start))off=Math.round((new Date((c.due||c.start)+'T00:00:00')-new Date(rs+'T00:00:00'))/864e5);
-      meta[key]={off:off==null?'':String(Math.abs(off)),dir:off!=null&&off>0?'nach':'vor',own:[],mods:[...c.mods]}}
+      meta[key]=c.own?{off:'',dir:'fix',fs:sh(c.start),fe:sh(c.due),own:[],mods:[...c.mods]}:{off:off==null?'':String(Math.abs(off)),dir:off!=null&&off>0?'nach':'vor',own:[],mods:[...c.mods]}}
     else meta['']={off:'',dir:'vor',own:[],mods:[...c.mods]};
     ord(c.id).forEach(k=>walk(k,lv+1,key,cnt))};
   walk(x,0,'',{});
@@ -102,6 +104,8 @@ async function dkCreate(){
   const rows=L.map((l,i)=>{const m=dkMeta(l.key);
     const off=i&&m.off!==''&&m.off!=null?(m.dir==='nach'?1:-1)*Math.min(3650,Math.abs(Math.round(Number(m.off))||0)):null;
     srt[l.p]=(srt[l.p]||0)+10;
+    if(i&&MOD_ON('zeitraum_eigen')&&m.dir==='fix'){let fs=m.fs||null,fe=m.fe||null;if(fs&&fe&&fs>fe)fe=fs;/*M158*/
+      return {id:ids[i],parent_id:ids[l.p],title:l.t,visibility:d.vis,start_date:fs,due_date:fe,own_range:true,status:'offen',modules:m.mods.filter(z=>okMods.has(z)),sort:srt[l.p]}}
     return {id:ids[i],parent_id:i?ids[l.p]:null,title:l.t,visibility:d.vis,start_date:i?null:st,due_date:i?null:due,due_offset:off,status:'offen',modules:m.mods.filter(z=>okMods.has(z)),sort:i?srt[l.p]:0}});
   S.busy=true;
   try{
@@ -162,7 +166,7 @@ document.addEventListener('change',e=>{
   if(k==='grp'){d.grp=t.checked?[...new Set([...d.grp,t.dataset.k])]:d.grp.filter(g=>g!==t.dataset.k);return}
   if(k==='start'){d.start=t.value;if(d.start&&d.due&&d.due<d.start)d.due=d.start}
   else if(k==='due')d.due=t.value;
-  else{const m=dkMeta(t.dataset.k);if(k==='off')m.off=t.value;else if(k==='dir')m.dir=t.value;else if(k==='own'&&t.value&&!m.own.includes(t.value))m.own.push(t.value);else if(k==='mod'&&t.value&&!m.mods.includes(t.value))m.mods.push(t.value)}
+  else{const m=dkMeta(t.dataset.k);if(k==='off')m.off=t.value;else if(k==='dir')m.dir=t.value;else if(k==='fs'){m.fs=t.value;if(m.fs&&m.fe&&m.fe<m.fs)m.fe=m.fs}else if(k==='fe')m.fe=t.value;else if(k==='own'&&t.value&&!m.own.includes(t.value))m.own.push(t.value);else if(k==='mod'&&t.value&&!m.mods.includes(t.value))m.mods.push(t.value)}
   d.err='';dkRefresh();
 });
 document.addEventListener('input',e=>{if(e.target.id!=='dk-text')return;DK().text=e.target.value;clearTimeout(dkRefresh.h);dkRefresh.h=setTimeout(dkRefresh,150)});

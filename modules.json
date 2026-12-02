@@ -1230,5 +1230,13 @@
   155,
   "2026-12-02",
   "2.75.0"
+ ],
+ "zeitraum_eigen": [
+  "Eigener Zeitraum für Unterprojekte",
+  "Unterprojekte wahlweise mit Abstand zur Veranstaltung oder eigenem Zeitraum (Beginn/Ende, festes Datum); wandert nicht mit (SQL 57)",
+  true,
+  158,
+  "2026-12-02",
+  null
  ]
 }
