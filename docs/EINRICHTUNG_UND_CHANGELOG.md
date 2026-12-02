@@ -706,6 +706,6 @@ M156 (Projektmodul „Aufgaben mit Termin“, Key `ttasks`: Titel, Datum, Notiz,
 
 
 ## 2.77.0
-M156b (Aufgaben mit Termin ohne Personen: nur Haken „erledigt“ mit Name und Zeit; Abhaken/Anlegen/Ändern/Löschen durch Ersteller, Verantwortliche der Ebene, Leitung, Vorstand, Admin; Aktuell mit Datumsspalte links, nur für Verantwortliche der Ebene und Leitung der Veranstaltung; Erinnerung am Vortag an die Verantwortlichen, am Fälligkeitstag Eskalation an die Ebene darüber und die Leitung). Service-Worker-Cache `kt-v160`.
+M156b (Aufgaben mit Termin ohne Personen: nur Haken „erledigt“ mit Name und Zeit; Abhaken/Anlegen/Ändern/Löschen durch Ersteller, Verantwortliche der Ebene, Leitung, Vorstand, Admin; nicht mehr in Aktuell, nur in Meins bei den Verantwortlichen der Ebene, Warndreieck nur bei ihnen; Erinnerung am Vortag an die Verantwortlichen, am Fälligkeitstag Eskalation an die Ebene darüber und die Leitung). Service-Worker-Cache `kt-v160`.
 
 **SQL:** `supabase/58_termin_aufgaben_haken.sql` zusammen mit dem Netlify-Upload ausführen (idempotent; überführt „erledigt“ in den Haken und entfernt die Spalten `status` und `owners`, die App 2.76.0 schreibt danach nicht mehr).
