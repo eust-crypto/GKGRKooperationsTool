@@ -1161,11 +1161,11 @@
  ],
  "passwort_vergessen": [
   "Passwort vergessen",
-  "Passwort per E-Mail zurücksetzen (SMTP Office 365 oder Brevo); zurückgestellt",
-  false,
+  "Passwort per E-Mail zurücksetzen (SMTP Office 365): Taste „Passwort vergessen“ bei der Anmeldung wieder da, Admin-Hinweis weg, Hilfe angepasst",
+  true,
   147,
   "2026-12-01",
-  null
+  "2.75.0"
  ],
  "umfrage_loeschen": [
   "Umfragen löschen",
@@ -1210,25 +1210,25 @@
  "meins_kal_breite": [
   "Meins-Kalender Breite",
   "Aufgeklappter Eintrag im Meins-Kalender (Tagesliste) ragt links über den Rand; .mlx hat margin-left:-42px, das nur in der Liste (Datumsspalte) passt. Fix: in .mllist kein negativer Rand.",
-  false,
+  true,
   153,
   "2026-12-02",
-  null
+  "2.75.0"
  ],
  "meins_antwort": [
   "Meins: eigene Antwort zeigen",
   "In Meins (Liste/Kalender) die eigene Antwort immer als eigene fette Zeile: Umfrage (gewählte Option, mehrfach mit Komma), Dienst (eingetragen), Zu-/Absage/Anwesenheit (Ja/Vielleicht); grüner Haken wie bei Checklisten.",
-  false,
+  true,
   154,
   "2026-12-02",
-  null
+  "2.75.0"
  ],
  "anfrage_fenster": [
   "Offene Anfragen im Fenster",
-  "Aktuell: Tipp auf eine offene Anfrage öffnet den Eintrag in einem eigenen Fenster (Abstimmen oder X schließt), Aktuell wird nicht verlassen. Dazu: Text im Meins-Aufklappkasten mehr Luft links. Rückfragen offen.",
-  false,
+  "Aktuell: Tipp auf eine offene Anfrage öffnet nur diesen Eintrag in einem eigenen Fenster (Umfrage, Zu-/Absage, Dienst, freie Aufgabe, Vorschlag); Schließen nur über X oder Taste, Aktuell bleibt. Umfragen im Meins-Aufklappkasten mit mehr Luft links.",
+  true,
   155,
   "2026-12-02",
-  null
+  "2.75.0"
  ]
 }

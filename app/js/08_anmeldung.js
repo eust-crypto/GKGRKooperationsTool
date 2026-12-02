@@ -21,7 +21,7 @@ document.addEventListener('submit',async e=>{
     }else if(f==='forgot'){
       const r=await sb.auth.resetPasswordForEmail(fd.get('email').trim(),{redirectTo:location.origin+location.pathname});
       if(r.error)throw r.error;
-      say('Wenn die Adresse bekannt ist, kommt gleich eine E-Mail mit einem Link.');
+      say('Wenn die Adresse bekannt ist, kommt gleich eine E-Mail mit einem Link. Sieh auch im Spam-Ordner nach.');
     }else if(f==='recover'){
       if(fd.get('password')!==fd.get('password2')){say('Die beiden Passwörter stimmen nicht überein.');btn.disabled=false;return}
       const r=await sb.auth.updateUser({password:fd.get('password')});
