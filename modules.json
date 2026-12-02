@@ -1206,5 +1206,13 @@
   152,
   "2026-12-02",
   "2.74.0"
+ ],
+ "meins_kal_breite": [
+  "Meins-Kalender Breite",
+  "Aufgeklappter Eintrag im Meins-Kalender (Tagesliste) ragt links über den Rand; .mlx hat margin-left:-42px, das nur in der Liste (Datumsspalte) passt. Fix: in .mllist kein negativer Rand.",
+  false,
+  153,
+  "2026-12-02",
+  null
  ]
 }
