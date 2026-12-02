@@ -60,7 +60,7 @@ const PKAR={r:'<path d="M14 8l4 4-4 4M18 12H9"/>',l:'<path d="M10 8l-4 4 4 4M6 1
 const PKARR=d=>`<svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${PKAR[d]}</svg>`;
 const pkFmt=(t,v)=>!v?'':t==='date'?fmt(v):v;
 function pkBtn(fid,t,icon,lab,v){
-  return `<label class="pkb${v?' has':''}" title="${lab}" aria-label="${lab}">${icon}<span class="pkv">${esc(pkFmt(t,v))}</span><input type="${t}" id="${fid}" data-in="gen" value="${esc(v||'')}" aria-label="${lab}" onclick="try{this.showPicker()}catch(e){}" oninput="const b=this.closest('.pkb');b.querySelector('.pkv').textContent=this.value?(this.type==='date'?fmt(this.value):this.value):'';b.classList.toggle('has',!!this.value)"></label>`;
+  return `<label class="pkb${v?' has':''}${t==='date'&&/\d{4}$/.test(pkFmt(t,v))?' yr':''}" title="${lab}" aria-label="${lab}">${icon}<span class="pkv">${esc(pkFmt(t,v))}</span><input type="${t}" id="${fid}" data-in="gen" value="${esc(v||'')}" aria-label="${lab}" onclick="try{this.showPicker()}catch(e){}" oninput="const b=this.closest('.pkb');b.querySelector('.pkv').textContent=this.value?(this.type==='date'?fmt(this.value):this.value):'';b.classList.toggle('has',!!this.value);b.classList.toggle('yr',this.type==='date'&&/[0-9]{4}$/.test(b.querySelector('.pkv').textContent))"></label>`;
 }
 function pkRow(id){
   const ser=MOD_ON('schicht_serie')&&S.draft['sh-r-'+id],arr=d=>`<svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${PKAR[d]}</svg>`;
