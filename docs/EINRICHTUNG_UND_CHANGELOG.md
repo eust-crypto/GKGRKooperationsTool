@@ -678,3 +678,9 @@ M148 (Projekt-Umfragen löschen, schließen und sortieren dürfen Ersteller, Pro
 M149 (Weniger Mitteilungen: keine Mitteilung und kein Push mehr für Status, Fällig-Erinnerung, neue Umfrage und Eskalation. Warndreieck nur dort, wo ich etwas tun muss (fällig und verantwortlich, Leitung bei unbesetzt/überfällig, offene Umfrage, offene Zu-/Absage, „wieder übernehmen?“), wandert hoch bis zur Kachel, Antippen springt zum Element. Tagesübersicht einmal täglich nur an die Projektleitung. Zu-/Absagen schließen durch Verantwortliche und Leitung. Löschen: Admin, Vorstand, Projektleiter, Leitung und Ersteller. Mitteilungen-Karte ausgeblendet, wenn leer; „Neue Mitteilung“ als Plus in Aktuell. Termin-Pille „in X Tagen“ erst ab 3 Tagen). Service-Worker-Cache `kt-v155`.
 
 **SQL:** `supabase/52_weniger_mitteilungen.sql` ausführen (idempotent; legt `rsvp_queries.closed` an, löscht alte Status-/Fällig-/Umfrage-Mitteilungen, ersetzt `daily_jobs_notify()`, `notify_status()`, `notify_poll()`, `guard_project()` und mehrere Lösch-Policies). Vorher `51_umfrage_loeschen.sql`, falls noch nicht geschehen.
+
+
+## 2.73.0
+M150 (Anwesenheit mit eigenem Datum und Beginn, auch vor dem Projekttermin, z. B. Vorgespräche; erscheint in Aktuell und Meins am eigenen Tag; aufgeklappte Einträge in Meins mit Innenabstand). M151 (Test-Rolle: Admins schalten unten im Reiter zwischen Admin- und Mitglied-Ansicht um; nur Oberfläche, Datenbank-Rolle und Gruppen bleiben; nach Neuladen wieder Admin). Service-Worker-Cache `kt-v156`.
+
+**SQL:** `supabase/53_anwesenheit_termin.sql` vorher ausführen (idempotent).
