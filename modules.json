@@ -1190,5 +1190,13 @@
   150,
   "2026-12-02",
   null
+ ],
+ "testrolle": [
+  "Test-Rolle Admin/Mitglied",
+  "Admin kann zum Testen unten im Reiter zwischen Admin- und Mitglied-Ansicht wechseln; nur Oberfläche, DB-Rolle und Gruppen bleiben; Projekte, die ein Mitglied nicht sähe, werden ausgeblendet; nach Neuladen wieder Admin",
+  false,
+  151,
+  "2026-12-02",
+  null
  ]
 }

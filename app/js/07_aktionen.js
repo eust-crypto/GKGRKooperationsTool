@@ -28,6 +28,7 @@ async function act(a,e){
    case 'shrep':S.draft[a.id]=a.checked;break;
    case 'tbmenu':S.tbm=S.tbm===id?null:id;break;
    case 'tsort':{const t=S.tsort||(S.tsort={k:'d',d:1});if(t.k===id)t.d=-t.d;else{t.k=id;t.d=1}break}
+   case 'trole':{S.trole=S.trole==='mitglied'?null:'mitglied';await sync();if(S.sel&&!node(S.sel))S.sel=null;if(S.view==='admin'&&!(isAdm()||isVor()||isPLG()))S.view='today';toast(S.trole?'Testansicht: Mitglied':'Ansicht: Admin');break}/*M151*/
    case 'nav':S.view=id;if(a.dataset.sel)S.sel=a.dataset.sel;break;
    case 'grpreq':{const r=await sb.rpc('request_group',{p_group:id});if(r.error){toast(r.error.message);return}await sync();toast('Anfrage an den Admin gesendet.');break}
    case 'grpreqdel':await DB.run(sb.from('group_requests').delete().eq('group_id',id).eq('user_id',S.user));await sync();break;

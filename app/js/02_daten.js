@@ -198,6 +198,8 @@ const DB={
 function apply(d){
   RAW=d;SCHEMA=d.schema||null;
   PROFILES=d.profiles.map(p=>({...p,c:hue(p.id),email:(d.emails||{})[p.id]||'',admin:p.role==='admin'&&p.status==='active'}));
+  /*M151 Test-Rolle: Admin sieht die App wie ein Mitglied (nur Oberfläche, DB-Rolle bleibt)*/
+  {const mp=PROFILES.find(p=>p.id===S.user);S.realAdm=!!(MOD_ON('testrolle')&&mp&&mp.admin);if(!S.realAdm)S.trole=null;else if(S.trole==='mitglied'){mp.role='mitglied';mp.admin=false}}
   USERS=PROFILES.filter(p=>p.status==='active').sort(byName);
   PENDING=PROFILES.filter(p=>p.status==='pending').sort(byName);
   BLOCKED=PROFILES.filter(p=>p.status==='blocked').sort(byName);
@@ -207,7 +209,7 @@ function apply(d){
     const ms=d.members.filter(m=>m.project_id===p.id),rt=byId.get(p.root_id||p.id)||p;
     const leads=ms.filter(m=>m.role==='leitung').map(m=>m.user_id);
     return {id:p.id,parent:p.parent_id,title:p.title,desc:p.description||'',notes:p.notes||'',status:p.status,sort:p.sort||0,start:p.start_date,due:p.due_date,off:p.due_offset,mr:p.member_rights||null,st:'',et:'',wish:p.wish||'',rsvp:!!p.rsvp,created_by:p.created_by,cr:p.created_at||'',
-      vis:rt.visibility||'offen',draft:MOD_ON('entwurf')&&rt.published_at===null,arch:rt.archived_at||null,own_arch:p.archived_at||null,del:p.deleted_at||null,
+      rt:rt.id,vis:rt.visibility||'offen',draft:MOD_ON('entwurf')&&rt.published_at===null,arch:rt.archived_at||null,own_arch:p.archived_at||null,del:p.deleted_at||null,
       owners:ms.filter(m=>m.role==='verantwortlich').sort((a,b)=>String(a.added_at).localeCompare(String(b.added_at))).map(m=>m.user_id),
       members:ms.filter(m=>m.role!=='verantwortlich').map(m=>m.user_id),
       fbq:p.feedback_questions||[],mods:new Set(p.modules||[]),rsvp:(p.modules||[]).includes('rsvp'),
@@ -222,6 +224,19 @@ function apply(d){
   GROUPS=(d.groups||[]).slice().sort((a,b)=>a.name.localeCompare(b.name,'de'));GMEM=d.gmem||[];PGRP=d.pgrp||[];JREQ=d.jreq||[];
   NOTES=d.notes.map(n=>({id:n.id,to:n.user_id,node:n.project_id,kind:n.kind,text:n.text,title:n.title||'',from:n.sender_id||null,t:new Date(n.created_at),read:n.read}));
   const e=d.extra||{};NOEXT=!!e.no;RSVPS=e.rsvps||[];SHIFTS=e.shifts||[];SIGNUPS=e.signups||[];CHECKS=e.checks||[];CKL=e.lists||[];RQS=e.rqs||[];NOS=e.nos||[];HID=e.hid||[];PP=e.pp||null;SUGG=e.sg||[];GREQ=e.gr||[];FB=e.fb||{mine:[],sums:[]};POLLS=e.polls||[];OPTS=e.opts||[];VOTES=e.votes||[];PNOTES=(e.pnotes||[]).slice().sort((a,b)=>String(a.created_at)<String(b.created_at)?-1:1);
+  if(S.trole==='mitglied')testHide();
+}
+/*M151 Im Mitglied-Test alles ausblenden, was ein Mitglied laut can_view_u nicht sähe; geschlossene werden zu Vorschau-Einträgen*/
+function testHide(){
+  const sees=r=>r.draft?r.created_by===S.user:seesRoot(S.user,r);
+  const gone=new Set(ALL.filter(x=>!x.parent&&!sees(x)).map(x=>x.id));if(!gone.size)return;
+  const ok=x=>!gone.has((rootOf(x.id)||x).id);
+  ALL.filter(x=>!x.parent&&gone.has(x.id)&&x.vis==='geschlossen'&&!x.draft&&!x.arch).forEach(r=>STUBS.push({id:r.id,title:r.title,start_date:r.start,due_date:r.due,visibility:r.vis,leitung:r.leads.map(u=>(uid(u)||{}).name).filter(Boolean),my_request:(JREQ.find(j=>j.project_id===r.id&&j.user_id===S.user)||{}).status||null}));
+  const keep=new Set(ALL.filter(ok).map(x=>x.id));
+  ALL=ALL.filter(x=>keep.has(x.id));NMAP=new Map(ALL.map(x=>[x.id,x]));NODES=ALL.filter(x=>!x.arch);ARCHR=ARCHR.filter(x=>keep.has(x.id));TRASH=TRASH.filter(x=>!gone.has(x.rt));
+  NOTES=NOTES.filter(n=>!n.node||keep.has(n.node));
+  const pf=a=>(a||[]).filter(z=>!z||!z.project_id||keep.has(z.project_id));
+  RSVPS=pf(RSVPS);SHIFTS=pf(SHIFTS);CHECKS=pf(CHECKS);CKL=pf(CKL);RQS=pf(RQS);POLLS=pf(POLLS);PNOTES=pf(PNOTES);SUGG=pf(SUGG);
 }
 async function sync(){apply(await DB.load())}
 const loadingMsgs={};
