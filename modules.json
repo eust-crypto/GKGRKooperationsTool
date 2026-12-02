@@ -1217,7 +1217,7 @@
  ],
  "meins_antwort": [
   "Meins: eigene Antwort zeigen",
-  "In Meins (Liste/Kalender) bei Umfragen die eigene Wahl direkt in der Zeile zeigen (z. B. Umfrage: Würstchen, Mehrfach mit Komma), bei Diensten Status eingetragen; jeweils grüner Haken wie bei Checklisten.",
+  "In Meins (Liste/Kalender) die eigene Antwort immer als eigene fette Zeile: Umfrage (gewählte Option, mehrfach mit Komma), Dienst (eingetragen), Zu-/Absage/Anwesenheit (Ja/Vielleicht); grüner Haken wie bei Checklisten.",
   false,
   154,
   "2026-12-02",
