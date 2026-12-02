@@ -1194,3 +1194,8 @@ h1 .drft{font-size:12px}
 .rqwhen{display:flex;gap:6px;align-items:center;margin:2px 0 6px;font-size:14px;font-weight:600;color:var(--text2)}
 .rqwhen svg{flex:none}
 .poll .field .pkrow{margin-top:4px}
+/*M150 Aufgeklappte Einträge in Meins mit Innenabstand*/
+.mlx{padding:10px 10px 12px;margin:2px 0 12px -42px;border-radius:14px;background:var(--grund);box-sizing:border-box;overflow-wrap:break-word}
+.mlx .tmcard.tmsub{padding:0;border-top:0}
+.mlx .poll:first-child{margin-top:0}
+.tmpoll .crow>.pill{flex:none;min-width:26px;justify-content:center;text-align:center}
