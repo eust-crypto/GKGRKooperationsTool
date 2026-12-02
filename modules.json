@@ -1174,5 +1174,13 @@
   148,
   "2026-12-01",
   "2.71.0"
+ ],
+ "weniger": [
+  "Weniger Mitteilungen, Warndreieck",
+  "Fällig/Status/Eskalation/Umfrage ohne Mitteilung+Push; Warndreieck durchgängig; Erledigt-Taste; Löschrechte; Mitteilungen ausblenden wenn leer; Sammelmeldung Leitung; Termin-Pille ab 3 Tagen",
+  true,
+  149,
+  "2026-12-02",
+  "2.72.0"
  ]
 }

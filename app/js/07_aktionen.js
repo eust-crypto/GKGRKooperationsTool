@@ -39,13 +39,15 @@ async function act(a,e){
    case 'dbreload':DBG=null;break;
    case 'edtog':{if(!S.ed)S.ed=new Set();S.ed.has(id)?S.ed.delete(id):S.ed.add(id);break}
    case 'msort':S.msort=v;break;
+   case 'todogo':{e.stopPropagation();const m=todoMap(),dn=(x,d)=>d>50?null:m.has(x.id)?x.id:(NODES.filter(c=>c.parent===x.id).sort((a,b)=>(a.sort||0)-(b.sort||0)).map(c=>dn(c,d+1)).find(Boolean)||null);
+     const t=node(id)&&dn(node(id),0);if(!t)break;openNode(t);const j=m.get(t);if(j){S.xm.set(j+':'+t,true);S.jump=j+':'+t}break}
    case 'open':openNode(id);if(a.dataset.jump){S.xm.set(a.dataset.jump+':'+id,true);S.jump=a.dataset.jump+':'+id}break;
    case 'gtog':S.gx.has(id)?S.gx.delete(id):S.gx.add(id);break;
    case 'shnote':{const v=($('#shn-'+id).value||'').trim()||null;await DB.run(sb.from('shifts').update({note:v}).eq('id',id));delete S.draft['shn-'+id];S.gx.delete('tog:shn:'+id);await sync();toast(v?'Hinweis gespeichert':'Hinweis entfernt');break}
    case 'secjump':{const pid=id.slice(id.indexOf(':')+1);if(MOD_ON('sprungoben')){const o=(S.secOrd[pid]||[]).filter(k=>k!==id);o.unshift(id);S.secOrd[pid]=o}else Object.keys(XOP).forEach(k=>{if(k!==id&&k.endsWith(':'+pid))S.xm.set(k,false)})}S.xm.set(id,true);S.jump=id;break;
    case 'secshow':S.xshow.add(id);if(MOD_ON('sprungoben')){const pid=id.slice(id.indexOf(':')+1),o=(S.secOrd[pid]||[]).filter(k=>k!==id);o.unshift(id);S.secOrd[pid]=o}if(MOD_ON('leerweg')&&id.startsWith('rsvp:'))S.gx.add('tog:nq:'+id.slice(5));S.xm.set(id,true);S.jump=id;break;
    case 'xtog':{if(id in XOP)S.xm.set(id,!XOP[id]);else{const kk='tog:'+id;S.gx.has(kk)?S.gx.delete(kk):S.gx.add(kk)}break}
-   case 'rsvp':{const q=RQS.find(z=>z.id===id);if(!q)return;const mine=RSVPS.find(r=>r.query_id===id&&r.user_id===S.user);
+   case 'rsvp':{const q=RQS.find(z=>z.id===id);if(!q)return;if(q.closed){toast('Diese Abfrage ist geschlossen.');return}const mine=RSVPS.find(r=>r.query_id===id&&r.user_id===S.user);
      if(mine&&mine.answer===v)await DB.run(sb.from('rsvps').delete().eq('query_id',id).eq('user_id',S.user));
      else await DB.run(sb.from('rsvps').upsert({query_id:id,project_id:q.project_id,user_id:S.user,answer:v,updated_at:new Date().toISOString()},{onConflict:'query_id,user_id'}));
      await sync();break}
@@ -129,6 +131,7 @@ async function act(a,e){
    case 'vote':{const o=OPTS.find(z=>z.id===id),mine=VOTES.some(z=>z.option_id===id&&z.user_id===S.user);
      try{if(mine)await DB.run(sb.from('poll_votes').delete().eq('option_id',id).eq('user_id',S.user));else await DB.run(sb.from('poll_votes').insert({option_id:id,poll_id:o.poll_id,user_id:S.user}))}catch(err){toast(String(err.message))}
      await sync();break}
+   case 'rqclose':{const q=RQS.find(z=>z.id===id);if(!q)break;await DB.run(sb.from('rsvp_queries').update({closed:!q.closed}).eq('id',id));await sync();toast(q.closed?'Wieder geöffnet':'Geschlossen');break}
    case 'pollclose':{const q=POLLS.find(z=>z.id===id);await DB.run(sb.from('polls').update({closed:!q.closed}).eq('id',id));await sync();break}
    case 'polldel':{const q=POLLS.find(z=>z.id===id),n=new Set(VOTES.filter(v=>v.poll_id===id).map(v=>v.user_id)).size;if(!confirm(q?`Umfrage „${q.question}“ mit ${n} ${n===1?'Stimme':'Stimmen'} löschen?`:'Diese Umfrage löschen?'))return;}await DB.run(sb.from('polls').delete().eq('id',id));await sync();break;
    case 'pushperm':if('Notification' in window){await Notification.requestPermission();if(await pushSubscribe())toast('Hinweise sind aktiv, auch wenn die App geschlossen ist.')}break;
