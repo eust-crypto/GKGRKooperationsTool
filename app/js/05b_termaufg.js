@@ -6,7 +6,7 @@ const ttLive=pid=>{const x=node(pid),r=x&&rootOf(pid);return !!x&&!!r&&!r.arch&&
 // Anlegen, ändern, abhaken, löschen: Ersteller oder Verantwortliche der Ebene, Leitung, Vorstand, Admin (wie ta_mgr in SQL 55)
 const ttMgr=pid=>{const x=node(pid);return !isGuest()&&!NOEXT&&ttLive(pid)&&(isAdm()||isVor()||x.owners.includes(S.user)||x.created_by===S.user||isLead(rootOf(pid)))};
 // Für mich zuständig: Verantwortliche der Ebene bzw. Leitung der Veranstaltung
-const ttMine=t=>{const x=node(t.project_id);return !!x&&(x.owners.includes(S.user)||isLead(rootOf(t.project_id)))};
+const ttMine=t=>{const x=node(t.project_id),r=rootOf(t.project_id);return !!x&&(x.owners.includes(S.user)||(!!r&&(r.leads.includes(S.user)||r.created_by===S.user)))};
 const ttOver=t=>!t.done&&!!t.datum&&t.datum<TODAY;
 const ttPill=t=>t.datum?`<span class="pill${ttOver(t)?' rot':!t.done&&diff(t.datum)<=3?' gelb':' plain'}">${diff(t.datum)===0?'Heute':diff(t.datum)===1?'Morgen':esc(fmt(t.datum))}</span>`:'';
 const ttBox=t=>`<label class="chk ttck"><input type="checkbox" data-chg="ttdone" data-id="${t.id}" ${t.done?'checked':''} ${ttMgr(t.project_id)?'':'disabled title="Abhaken dürfen die Verantwortlichen dieser Ebene"'} aria-label="${esc(t.title)} erledigt"></label>`;
@@ -44,7 +44,8 @@ function ttAktList(){
 }
 function ttAkt(){
   const l=ttAktList();if(!l.length)return '';
-  return `<section class="card mneu"><h2>Aufgaben mit Termin <span class="hint">${l.length}</span></h2><div class="list">${l.map(t=>`<div class="trow2">${ttBox(t)}<button class="grow" data-act="open" data-id="${t.project_id}" data-jump="tt" style="background:none;border:0;padding:0;text-align:left"><div class="t">${esc(t.title)}</div><div class="p">${esc(anc(t.project_id).map(a=>a.title).join(' › '))}</div></button>${ttPill(t)}</div>`).join('')}</div></section>`;
+  const row=t=>`<div class="trow2">${ttBox(t)}<button class="grow" data-act="open" data-id="${t.project_id}" data-jump="tt" style="background:none;border:0;padding:0;text-align:left"><div class="t">${esc(t.title)}</div><div class="p">${ttOver(t)?'<b style="color:var(--rot)">überfällig</b> · ':''}${esc(anc(t.project_id).map(a=>a.title).join(' › '))}</div></button></div>`;
+  return `<section class="card"><h2>Aufgaben mit Termin <span class="hint">${l.length}</span></h2>${typeof aktDays==='function'?aktDays(l.map(t=>({d:t.datum,h:row(t)}))):`<div class="list">${l.map(row).join('')}</div>`}</section>`;
 }
 // Warndreieck: überfällig und nicht erledigt, bei Verantwortlichen der Ebene und Leitung
 function ttTodo(m){

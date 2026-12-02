@@ -1,10 +1,11 @@
 -- 55_termin_aufgaben.sql  (M156, Version 2.76.0)
--- Aufgaben mit Termin: Titel, Datum, Notiz und Haken „erledigt“, ohne Personen und ohne Unteraufgaben,
--- als Projektmodul je Ebene (Modul-Key 'ttasks').
--- Rechte: Anlegen, Ändern, Abhaken, Löschen = Ersteller oder Verantwortliche der Ebene, Leitung, Vorstand, Admin.
--- Mitteilungen (täglich 16 Uhr): Vortag nicht erledigt -> Erinnerung an die Verantwortlichen der Ebene
---         (ohne Verantwortliche an die Leitung); Fälligkeitstag nicht erledigt -> Eskalation nach oben an die
---         Verantwortlichen der Ebene darüber und die Leitung. Nachtruhe und 1-Stunden-Bremse gelten über send-push.
+-- Terminierte Aufgaben: einfache Aufgabe mit Datum, Notiz, Personen und Status
+-- (offen/arbeit/erledigt), ohne Unteraufgaben, als Projektmodul je Ebene (Modul-Key 'ttasks').
+-- Rechte: Anlegen/Ändern/Löschen = Ersteller oder Verantwortliche der Ebene, Leitung, Vorstand, Admin.
+--         Status und Notiz zusätzlich die zugeordneten Personen; „Ich übernehme“ für alle, die mitarbeiten dürfen.
+-- Mitteilungen (täglich 16 Uhr): Vortag nicht erledigt -> Erinnerung an die Personen;
+--         eine Woche vorher noch frei -> Eskalation an Verantwortliche der Ebene und Leitung.
+--         Nachtruhe und 1-Stunden-Bremse gelten über send-push.
 -- Idempotent.
 
 -- Modul-Key 'ttasks' für projects.modules erlauben
@@ -18,12 +19,12 @@ create table if not exists public.termin_aufgaben (
   title text not null check (length(btrim(title)) between 1 and 200),
   note text not null default '' check (length(note) <= 2000),
   datum date,
-  done boolean not null default false,
-  done_by uuid references public.profiles(id) on delete set null,
-  done_at timestamptz,
+  status text not null default 'offen' check (status in ('offen','arbeit','erledigt')),
+  owners uuid[] not null default '{}',
   sort int not null default 0,
   created_by uuid default auth.uid() references public.profiles(id) on delete set null,
   created_at timestamptz not null default now(),
+  done_at timestamptz,
   erinnert_am date,
   eskaliert_am date
 );
@@ -50,23 +51,38 @@ create policy ta_select on public.termin_aufgaben for select to authenticated us
 create policy ta_insert on public.termin_aufgaben for insert to authenticated
   with check (created_by = auth.uid() and public.ta_mgr(project_id));
 create policy ta_update on public.termin_aufgaben for update to authenticated
-  using (public.ta_mgr(project_id)) with check (public.ta_mgr(project_id));
+  using (public.can_edit(project_id)) with check (public.can_edit(project_id));
 create policy ta_delete on public.termin_aufgaben for delete to authenticated
   using (public.ta_mgr(project_id));
 
--- Projekt und Ersteller bleiben; wer abhakt und wann, setzt die Datenbank
+-- Ohne Verwaltungsrecht: nur Status/Notiz (als zugeordnete Person) und sich selbst ein- oder austragen
 create or replace function public.ta_guard() returns trigger
 language plpgsql security definer set search_path = public as $$
+declare me uuid := auth.uid(); mgr boolean;
 begin
-  if auth.uid() is null then return new; end if;  -- Cron/Service
+  if me is null then return new; end if;  -- Cron/Service
   if new.project_id <> old.project_id or new.created_by is distinct from old.created_by
      or new.created_at <> old.created_at then
     raise exception 'Projekt und Ersteller bleiben unverändert';
   end if;
-  if new.done and not old.done then new.done_by := auth.uid(); new.done_at := now();
-  elsif not new.done then new.done_by := null; new.done_at := null;
-  else new.done_by := old.done_by; new.done_at := old.done_at; end if;
+  if new.status = 'erledigt' and old.status <> 'erledigt' then new.done_at := now();
+  elsif new.status <> 'erledigt' then new.done_at := null; end if;
   if new.datum is distinct from old.datum then new.erinnert_am := null; new.eskaliert_am := null; end if;
+  mgr := public.ta_mgr(new.project_id);
+  if mgr then return new; end if;
+  if new.title <> old.title or new.datum is distinct from old.datum or new.sort <> old.sort then
+    raise exception 'Titel und Datum ändern nur Ersteller, Verantwortliche oder Leitung';
+  end if;
+  if new.owners is distinct from old.owners then
+    -- nur die eigene Person darf dazukommen oder gehen
+    if exists (select unnest(new.owners) except select unnest(old.owners) except select me)
+       or exists (select unnest(old.owners) except select unnest(new.owners) except select me) then
+      raise exception 'Du kannst nur dich selbst eintragen oder austragen';
+    end if;
+  end if;
+  if (new.status <> old.status or new.note <> old.note) and not (me = any(old.owners) or me = any(new.owners)) then
+    raise exception 'Status und Notiz ändern nur die zugeordneten Personen';
+  end if;
   return new;
 end $$;
 drop trigger if exists ta_guard on public.termin_aufgaben;
@@ -84,45 +100,41 @@ create or replace function public.termin_aufgaben_notify() returns integer
 language plpgsql security definer set search_path = public as $$
 declare today date := (now() at time zone 'Europe/Berlin')::date; n1 int; n2 int;
 begin
-  -- Vortag, nicht erledigt: Erinnerung an die Verantwortlichen der Ebene (ohne Verantwortliche: Leitung)
+  -- Vortag, nicht erledigt, zugeordnet: Erinnerung an die Personen
   with due as (
     update public.termin_aufgaben t set erinnert_am = today
     from public.projects p join public.projects r on r.id = p.root_id
-    where p.id = t.project_id and not t.done and t.datum = today + 1 and t.erinnert_am is null
+    where p.id = t.project_id and t.status <> 'erledigt' and t.datum = today + 1
+      and cardinality(t.owners) > 0 and t.erinnert_am is null
       and p.deleted_at is null and r.deleted_at is null and r.archived_at is null
-    returning t.id, t.project_id, t.title
-  ), rc as (
-    select d.id, m.user_id as uid from due d
-      join public.project_members m on m.project_id = d.project_id and m.role = 'verantwortlich'
-    union
-    select d.id, m.user_id from due d cross join lateral public.project_chain(d.project_id) c
-      join public.project_members m on m.project_id = c.id and m.role = 'leitung'
-     where not exists (select 1 from public.project_members v where v.project_id = d.project_id and v.role = 'verantwortlich')
+    returning t.id, t.project_id, t.title, t.owners
   )
   insert into public.notifications (user_id, project_id, kind, text)
-  select rc.uid, d.project_id, 'erinnerung', 'Erinnerung: „' || d.title || '“ ist morgen fällig und noch nicht erledigt.'
-  from rc join due d on d.id = rc.id
-  join public.profiles pr on pr.id = rc.uid and pr.status = 'active'
-  where public.can_view_u(rc.uid, d.project_id);
+  select distinct u, d.project_id, 'erinnerung', 'Erinnerung: „' || d.title || '“ ist morgen fällig und noch nicht erledigt.'
+  from due d cross join lateral unnest(d.owners) u
+  join public.profiles pr on pr.id = u and pr.status = 'active'
+  where public.can_view_u(u, d.project_id);
   get diagnostics n1 = row_count;
 
-  -- Fälligkeitstag, nicht erledigt: Eskalation nach oben (Verantwortliche der Ebene darüber und Leitung)
+  -- Eine Woche vorher (oder später angelegt) noch frei: Eskalation an Verantwortliche der Ebene und Leitung
   with esc as (
     update public.termin_aufgaben t set eskaliert_am = today
     from public.projects p join public.projects r on r.id = p.root_id
-    where p.id = t.project_id and not t.done and t.datum = today and t.eskaliert_am is null
+    where p.id = t.project_id and t.status <> 'erledigt' and t.datum is not null
+      and t.datum - today between 0 and 7 and cardinality(t.owners) = 0 and t.eskaliert_am is null
       and p.deleted_at is null and r.deleted_at is null and r.archived_at is null
-    returning t.id, t.project_id, t.title, p.parent_id
+    returning t.id, t.project_id, t.title, t.datum, t.created_by
   ), rc as (
-    select e.id, m.user_id as uid from esc e
-      join public.project_members m on m.project_id = e.parent_id and m.role = 'verantwortlich'
+    select e.id, m.user_id as uid from esc e join public.project_members m on m.project_id = e.project_id and m.role = 'verantwortlich'
     union
     select e.id, m.user_id from esc e cross join lateral public.project_chain(e.project_id) c
       join public.project_members m on m.project_id = c.id and m.role = 'leitung'
+    union
+    select e.id, e.created_by from esc e where e.created_by is not null
   )
   insert into public.notifications (user_id, project_id, kind, text)
   select rc.uid, e.project_id, 'eskalation',
-         'Eskalation: „' || e.title || '“ ist heute fällig und noch nicht erledigt.'
+         'Eskalation: „' || e.title || '“ ist am ' || to_char(e.datum, 'DD.MM.') || ' fällig und noch niemandem zugeordnet.'
   from rc join esc e on e.id = rc.id
   join public.profiles pr on pr.id = rc.uid and pr.status = 'active'
   where public.can_view_u(rc.uid, e.project_id);

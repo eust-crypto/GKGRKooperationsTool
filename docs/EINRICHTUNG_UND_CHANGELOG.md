@@ -700,6 +700,12 @@ M147 (Passwort vergessen: Taste bei der Anmeldung wieder da, Link per E-Mail üb
 
 
 ## 2.76.0
-M156 (Projektmodul „Aufgaben mit Termin“, Key `ttasks`: Titel, Datum, Notiz, Haken „erledigt“ (Verantwortliche der Ebene), keine Personen, keine Unteraufgaben; Meins, Aktuell ab 3 Tagen, Warndreieck; Cron `termin-aufgaben` 15 Uhr UTC: Erinnerung am Vortag an die Verantwortlichen, am Fälligkeitstag Eskalation an die Ebene darüber und die Leitung). M157 (Feste Rechte statt Schalter „Mitglieder dürfen“). M158 (Unterprojekte mit eigenem Zeitraum, Spalte `projects.own_range`). M159 (Anfrage-Fenster ruhiger). Service-Worker-Cache `kt-v159`.
+M156 (Projektmodul „Aufgaben mit Termin“, Key `ttasks`: Titel, Datum, Notiz, Personen, Status, keine Unteraufgaben; Meins, Aktuell ab 3 Tagen, Warndreieck; Cron `termin-aufgaben` 15 Uhr UTC: Erinnerung am Vortag an die Personen, Eskalation 1 Woche vorher an Verantwortliche/Leitung, wenn frei). M157 (Feste Rechte statt Schalter „Mitglieder dürfen“). M158 (Unterprojekte mit eigenem Zeitraum, Spalte `projects.own_range`). M159 (Anfrage-Fenster ruhiger). Service-Worker-Cache `kt-v159`.
 
 **SQL:** `supabase/55_termin_aufgaben.sql`, `56_feste_rechte.sql`, `57_eigener_zeitraum.sql` ausführen (alle idempotent, unabhängig voneinander).
+
+
+## 2.77.0
+M156b (Aufgaben mit Termin ohne Personen: nur Haken „erledigt“ mit Name und Zeit; Abhaken/Anlegen/Ändern/Löschen durch Ersteller, Verantwortliche der Ebene, Leitung, Vorstand, Admin; Aktuell mit Datumsspalte links, nur für Verantwortliche der Ebene und Leitung der Veranstaltung; Erinnerung am Vortag an die Verantwortlichen, am Fälligkeitstag Eskalation an die Ebene darüber und die Leitung). Service-Worker-Cache `kt-v160`.
+
+**SQL:** `supabase/58_termin_aufgaben_haken.sql` zusammen mit dem Netlify-Upload ausführen (idempotent; überführt „erledigt“ in den Haken und entfernt die Spalten `status` und `owners`, die App 2.76.0 schreibt danach nicht mehr).
