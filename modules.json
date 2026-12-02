@@ -1238,5 +1238,13 @@
   156,
   "2026-12-02",
   null
+ ],
+ "fenster_ruhig": [
+  "Anfrage-Fenster ruhiger",
+  "M155-Fenster: oberes X weg (nur Taste Schließen), Zeile „Nein N“ (Absagen) nicht mehr anzeigen; Rückfragen offen (nur Fenster oder überall, rotes Löschen-x, Taste Nein).",
+  false,
+  159,
+  "2026-12-02",
+  null
  ]
 }

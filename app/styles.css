@@ -1221,3 +1221,6 @@ h1 .drft{font-size:12px}
 .mltask .ttdet{padding-left:0}
 .ttform .checks{max-height:200px;overflow:auto}
 .ttrow .t,.ttrow .p{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+
+/*M159 Anfrage-Fenster ruhiger: kein Löschen im Fenster*/
+.anfm [data-act=shiftdel],.anfm [data-act=serdel]{display:none!important}
