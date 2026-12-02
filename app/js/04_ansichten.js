@@ -38,7 +38,7 @@ function groupHTML(list,evs,key,label,rowFn,empty){
   if(!list.length)return `<p class="empty">${empty}</p>`;
   const by={};list.forEach(x=>{(by[rootOf(x.id).id]=by[rootOf(x.id).id]||[]).push(x)});
   return `<div class="freelist">${evs.filter(e=>by[e.id]).map(e=>{const l=by[e.id].sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')),k=key+':'+e.id,op=S.gx.has(k);
-    return `<div class="grp"><button class="grp-h" data-act="gtog" data-id="${k}" aria-expanded="${op}"><span class="car ${op?'open':''}">${ic('caret',16)}</span><span class="gt">${esc(e.title)}<small>${openCnt(e.id)} offen gesamt</small></span>${key==='mine'&&l.some(x=>escList().includes(x))?`<span class="wt" title="Enthält eskalierte Einträge" aria-label="Eskaliert">${ic('warn',20)}</span>`:''}<span class="pill rot">${l.length} ${label}</span></button>${op?l.map(rowFn).join(''):''}<button class="btn sm ghost" data-act="open" data-id="${e.id}" style="display:${op?'inline-flex':'none'};margin:4px 0 0 8px">Veranstaltung öffnen</button></div>`}).join('')}</div>`;
+    return `<div class="grp"><button class="grp-h" data-act="gtog" data-id="${k}" aria-expanded="${op}"><span class="car ${op?'open':''}">${ic('caret',16)}</span><span class="gt">${esc(e.title)}<small>${openCnt(e.id)} offen gesamt</small></span>${key==='mine'&&(MOD_ON('weniger')?(m=>l.some(x=>m.has(x.id)))(todoMap()):l.some(x=>escList().includes(x)))?`<span class="wt" title="Enthält eskalierte Einträge" aria-label="Eskaliert">${ic('warn',20)}</span>`:''}<span class="pill rot">${l.length} ${label}</span></button>${op?l.map(rowFn).join(''):''}<button class="btn sm ghost" data-act="open" data-id="${e.id}" style="display:${op?'inline-flex':'none'};margin:4px 0 0 8px">Veranstaltung öffnen</button></div>`}).join('')}</div>`;
 }
 const hidSet=()=>new Set(HID.filter(h=>h.user_id===S.user).map(h=>h.project_id));
 function freeHTML(open,evs){
@@ -54,9 +54,16 @@ function escList(){
     return d<=0||(x.parent&&!x.owners.length&&d<7);
   });
 }
-function escMap(){const m=new Map();escList().forEach(x=>{m.set(x.id,'self');let p=x.parent?node(x.parent):null;while(p){if(!m.has(p.id))m.set(p.id,'sub');p=p.parent?node(p.parent):null}});return m}
+/*M149 Warndreieck: nur wo ich etwas tun muss*/
+function todoMap(){
+  const m=new Map();if(NOEXT||isGuest())return m;const u=S.user;
+  escList().forEach(x=>{const r=rootOf(x.id),d=diff(x.due||x.start);if((x.owners.includes(u)&&d<=0)||(r&&(r.leads.includes(u)||r.created_by===u)))m.set(x.id,'')});
+  openItems(false).forEach(o=>{if(o.k==='Umfrage')m.set(o.n,'poll');else if(o.k==='Zu-/Absage')m.set(o.n,m.get(o.n)||'rsvp');else if(o.k==='Vorschlag'&&!m.has(o.n))m.set(o.n,'')});
+  return m}
+function escMap(){if(MOD_ON('weniger')){const m=new Map();todoMap().forEach((j,id)=>{m.set(id,'self');let p=node(id)&&node(id).parent?node(node(id).parent):null;while(p){if(!m.has(p.id))m.set(p.id,'sub');p=p.parent?node(p.parent):null}});return m}
+  const m=new Map();escList().forEach(x=>{m.set(x.id,'self');let p=x.parent?node(x.parent):null;while(p){if(!m.has(p.id))m.set(p.id,'sub');p=p.parent?node(p.parent):null}});return m}
 /*M146 Entwurf-Marke*/const draftTag=id=>{const x=node(id);return x&&!x.parent&&x.draft?'<span class="drft mneu" title="Entwurf: noch nicht veröffentlicht">Entwurf</span>':''};
-const escMark=(id,sz=16,m)=>{const t=(m||escMap()).get(id);if(!t)return draftTag(id);const l=t==='self'?'Eskaliert: überfällig, heute fällig oder unbesetzt und bald fällig':'Enthält eskalierte Aufgaben';return `<span class="wt" title="${l}" role="img" aria-label="${l}">${ic('warn',sz)}</span>`+draftTag(id)};
+const escMark=(id,sz=16,m)=>{const t=(m||escMap()).get(id);if(!t)return draftTag(id);if(MOD_ON('weniger')){const l=t==='self'?'Hier ist etwas für dich zu tun':'Darunter ist etwas für dich zu tun';return `<span class="wt" data-act="todogo" data-id="${id}" title="${l}" role="button" aria-label="${l}">${ic('warn',sz)}</span>`+draftTag(id)}const l=t==='self'?'Eskaliert: überfällig, heute fällig oder unbesetzt und bald fällig':'Enthält eskalierte Aufgaben';return `<span class="wt" title="${l}" role="img" aria-label="${l}">${ic('warn',sz)}</span>`+draftTag(id)};
 function escHTML(){
   const l=escList(),evs=NODES.filter(x=>!x.parent).sort((a,b)=>(a.start||a.due||'9').localeCompare(b.start||b.due||'9'));
   const by={};l.forEach(x=>{(by[rootOf(x.id).id]=by[rootOf(x.id).id]||[]).push(x)});
@@ -112,7 +119,7 @@ function rsvpOpenList(){
   if(NOEXT||isGuest())return [];const u=S.user,L=[];
   NODES.forEach(x=>{const r=rootOf(x.id);if(!r||r.arch||x.arch||staleNode(x.id)||!x.mods.has('rsvp'))return;
     if(!anc(x.id).some(a=>a.members.includes(u)||a.owners.includes(u))&&!(MOD_ON('aktuell_gruppe')&&PGRP.some(q=>q.project_id===r.id&&GMEM.some(m=>m.group_id===q.group_id&&m.user_id===u))))return;
-    rqOne(RQS.filter(q=>q.project_id===x.id&&!RSVPS.some(z=>z.query_id===q.id&&z.user_id===u))).forEach(q=>L.push({q,x}))});
+    rqOne(RQS.filter(q=>q.project_id===x.id&&!q.closed&&!RSVPS.some(z=>z.query_id===q.id&&z.user_id===u))).forEach(q=>L.push({q,x}))});
   return L.sort((a,b)=>(a.x.start||a.x.due||'9').localeCompare(b.x.start||b.x.due||'9'));
 }
 function shOpen(x,u){const fr=s=>SIGNUPS.filter(z=>z.shift_id===s.id).length<s.slots;
@@ -152,7 +159,7 @@ function today(){
   const nfmH=!nHid?'':NFMX?`<section class="card nfm nfmlow"><button class="grp-h" data-act="xtog" data-id="nfm" aria-expanded="${op}"><span class="car ${op?'open':''}">${ic('caret',16)}</span><span class="gt">Nichts für mich</span><span class="pill plain">${nHid}</span></button>${op?NFML:''}</section>`:`<section class="card nfm"><h2>Nichts für mich <span class="hint">${nHid}</span></h2>${NFML}</section>`;
   const leer=NFMX?`<div class="card empty narr"><div class="narr-ic">🎉</div><b>Helau!</b><span>Aktuell ist nichts Neues für dich offen.</span><span class="hint">Deine Projekte und Dienste findest du unter <button class="lnk" data-act="nav" data-id="meins">Meins</button>.</span></div>`:'<div class="card empty">Für dich ist gerade nichts offen. Deine eigenen Projekte und Schichten stehen unter <button class="lnk" data-act="nav" data-id="meins">Meins</button>.</div>';
 
-  return `<div class="page"><div class="page-head"><div><h1 class="hello">Hallo, ${esc(me().name.split(' ')[0])} <small>${new Date().toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'})}</small></h1></div></div>
+  return `<div class="page"><div class="page-head"><div><h1 class="hello">Hallo, ${esc(me().name.split(' ')[0])} <small>${new Date().toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'})}</small></h1></div>${MOD_ON('weniger')&&canRoot()&&!isGuest()?`<button class="btn sm pri mneu" data-act="newbc" title="Neue Mitteilung an Mitglieder" aria-label="Neue Mitteilung">${ic('plus',16)}Mitteilung</button>`:''}</div>
   ${greqSec()}${notesSec()}${NFMX?`<div class="aktop">${body||leer}</div>${nfmH}`:(body+nfmH)||leer}</div>`;
 }
 
