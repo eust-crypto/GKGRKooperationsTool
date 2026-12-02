@@ -1222,5 +1222,13 @@
   154,
   "2026-12-02",
   null
+ ],
+ "anfrage_fenster": [
+  "Offene Anfragen im Fenster",
+  "Aktuell: Tipp auf eine offene Anfrage öffnet den Eintrag in einem eigenen Fenster (Abstimmen oder X schließt), Aktuell wird nicht verlassen. Dazu: Text im Meins-Aufklappkasten mehr Luft links. Rückfragen offen.",
+  false,
+  155,
+  "2026-12-02",
+  null
  ]
 }
