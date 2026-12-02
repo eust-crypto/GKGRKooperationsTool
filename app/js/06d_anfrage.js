@@ -16,5 +16,31 @@ function anfModal(){
     b=`${x.desc?`<p class="mldesc">${esc(x.desc)}</p>`:''}${x.wish?`<p class="hint" style="margin:0 0 8px">${esc(x.wish)}</p>`:''}<div class="crow">${duePill(x)}</div>`+
       (own?'<p class="hint">Du bist jetzt verantwortlich.</p>':x.owners.length?'<p class="hint">Die Aufgabe ist schon besetzt.</p>':hidSet().has(x.id)?'<p class="hint">Ausgeblendet.</p>':`<div class="crow" style="margin-top:8px"><button class="btn sm pri" data-act="own" data-id="${x.id}">Ich übernehme</button><button class="btn sm" data-act="nohide" data-id="${x.id}">Nichts für mich</button></div>`)}
   const path=anc(x.id).slice(0,-1).map(a=>a.title).join(' › ');
-  return `<div class="scrim anfs"><div class="modal anfm" role="dialog" aria-modal="true" aria-labelledby="mt">${MOD_ON('fenster_ruhig')?'':ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}<h2 id="mt" class="mneu">${esc(t)}</h2>${path?`<p class="hint anfp">${esc(path)}</p>`:''}<div class="anfb">${b}</div><div class="crow" style="justify-content:flex-end;margin-top:12px"><button class="btn pri" data-act="closemodal">Schließen</button></div></div></div>`;
+  const dl=MOD_ON('anfrage_1h')?anfDate(m,x):'';
+  return `<div class="scrim anfs"><div class="modal anfm" role="dialog" aria-modal="true" aria-labelledby="mt">${MOD_ON('fenster_ruhig')?'':ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}<h2 id="mt" class="mneu">${esc(t)}</h2>${path?`<p class="hint anfp">${esc(path)}</p>`:''}${dl?`<p class="anfd mneu">${ic('cal',16)}<span>${esc(dl)}</span></p>`:''}<div class="anfb">${b}</div><div class="crow" style="justify-content:flex-end;margin-top:12px"><button class="btn pri" data-act="closemodal">Schließen</button></div></div></div>`;
 }
+
+/*M161 Datum im Fenster; beantwortete Anfragen bleiben 1 Stunde in Aktuell*/
+let ANF_KEEP=false;
+function anfRecent(t){return ANF_KEEP&&MOD_ON('anfrage_1h')&&!!t&&(Date.now()-new Date(t).getTime())<36e5}
+if(typeof VIEWS==='object'){const t0=VIEWS.today;VIEWS.today=function(){ANF_KEEP=true;try{return t0()}finally{ANF_KEEP=false}}}
+function anfDate(m,x){
+  const ids=String(m.v||'').split(',').filter(Boolean),z=t=>t?String(t).replace(/ Uhr$/,'')+' Uhr':'';
+  const one=(d,t)=>[d?rqDay(d):'',t?z(t):''].filter(Boolean).join(', ');
+  if(m.k==='shift'){const L=SHIFTS.filter(s=>ids.includes(s.id)).sort((a,b)=>String(a.datum||'').localeCompare(String(b.datum||'')));if(!L.length)return '';
+    const d0=L[0].datum||x.start||x.due||'';return L.length>1?L.map(s=>s.datum?rqDay(s.datum):'').filter(Boolean).join(' · ')+(L[0].zeit?', '+z(L[0].zeit):''):one(d0,L[0].zeit)}
+  if(m.k==='rsvp'){const L=RQS.filter(q=>ids.includes(q.id));if(!L.length)return '';const t=q=>RQT()&&q.zeit?q.zeit:'';
+    return L.length>1?L.map(q=>rqD(q)?rqDay(rqD(q)):'').filter(Boolean).join(' · ')+(t(L[0])?', '+z(t(L[0])):''):one(rqD(L[0])||x.start||x.due||'',t(L[0]))}
+  const r=rootOf(x.id),d=x.start||x.due||(r&&(r.start||r.due))||'';const y=x.start||x.due?x:r;return !d?'':(y.start&&y.due&&y.start!==y.due?rangeText(y):rqDay(d));
+}
+function anfAns(k,ids){const u=S.user,I=new Set(ids);
+  if(k==='shift'){if(SIGNUPS.some(z=>I.has(z.shift_id)&&z.user_id===u))return 'Eingetragen';if(NOS.some(z=>I.has(z.shift_id)&&z.user_id===u))return 'Nein';return ''}
+  if(k==='rsvp'){const r=RSVPS.find(z=>I.has(z.query_id)&&z.user_id===u);return r?({ja:'Ja',vielleicht:'Vielleicht',nein:'Nein'})[r.answer]||r.answer:''}
+  if(k==='poll'){const v=new Set(VOTES.filter(z=>I.has(z.poll_id)&&z.user_id===u).map(z=>z.option_id));return OPTS.filter(o=>v.has(o.id)).sort((a,b)=>(a.sort||0)-(b.sort||0)).map(o=>o.text).join(', ')}
+  return ''}
+function enhanceAnf(root){
+  if(!MOD_ON('anfrage_1h')||S.view!=='today')return;
+  root.querySelectorAll('[data-act=anf]').forEach(b=>{const a=anfAns(b.dataset.k,String(b.dataset.v||'').split(',').filter(Boolean));if(!a)return;
+    const row=b.classList.contains('trow2')?b:(b.closest('.trow2')||b);row.classList.add('anfdone');
+    const t=b.querySelector('.t');if(t&&!b.querySelector('.mkans'))t.insertAdjacentHTML('afterend',`<span class="mkans mneu" style="display:block">${esc(a)}</span>`);
+    if(!row.querySelector('.mlok'))row.insertAdjacentHTML('beforeend',`<span class="mlok" title="Beantwortet" aria-label="Beantwortet">${ic('check',16)}</span>`)})}

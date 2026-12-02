@@ -1235,3 +1235,9 @@ h1 .drft{font-size:12px}
 .pkb.yr{gap:1px;padding-left:8px;padding-right:8px}
 .pkrow{flex-wrap:wrap}.pkrow .pkb{flex:1 1 auto;min-width:min-content}
 .pkrow:has(>.pkb:nth-child(3)):has(.pkb.yr){grid-template-columns:1fr 1fr}.pkrow:has(>.pkb:nth-child(3)) .pkb.yr{grid-column:1/-1}
+
+/*M161 Datum im Anfrage-Fenster; beantwortete Anfragen in Aktuell*/
+.anfm .anfd{display:flex;align-items:center;gap:6px;margin:-4px 0 10px;font-weight:600;color:var(--text)}
+.anfm .anfd svg{flex:none;color:var(--blau,#254aa5)}
+.trow2.anfdone{align-items:center}
+.trow2.anfdone .mlok{margin-left:6px}
