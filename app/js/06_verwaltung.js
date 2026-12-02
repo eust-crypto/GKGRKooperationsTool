@@ -196,7 +196,7 @@ function enhancePickers(root){if(!root)return;
     const L=/(^|[-\s])(due|u|z2)([-\s]|$)|bis|Ende/i.test(k),R=!L&&/start|von|erster|beginn|z1/i.test(k);
     const b=document.createElement('label');b.className='pkb pkg';const lab=i.getAttribute('aria-label')||(dt?'Datum':'Uhrzeit');b.title=lab;
     const v=document.createElement('span');v.className='pkv';
-    const sh=()=>{v.textContent=i.value?(dt?fmt(i.value):i.value):'';b.classList.toggle('has',!!i.value)};
+    const sh=()=>{v.textContent=i.value?(dt?fmt(i.value):i.value):'';b.classList.toggle('has',!!i.value);b.classList.toggle('yr',dt&&/\d{4}$/.test(v.textContent))};
     const a=d=>`<svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${PKAR[d]}</svg>`,I=ic(dt?'cal':'clock',24);
     i.parentNode.insertBefore(b,i);b.innerHTML=L?a('l')+I:R?I+a('r'):I;b.appendChild(v);b.appendChild(i);i.style.width='';
     i.addEventListener('click',()=>{try{i.showPicker()}catch(e){}});i.addEventListener('input',sh);i.addEventListener('change',sh);sh();
