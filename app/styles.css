@@ -1211,3 +1211,13 @@ h1 .drft{font-size:12px}
 .anfm .anfb .poll:first-child,.anfm .anfb .shift:first-child{margin-top:0;border-top:0}
 .mlx{padding-left:16px;padding-right:14px}
 .mlx .poll{padding-left:4px;padding-right:2px}
+/*M156 Aufgaben mit Termin*/
+:root[data-theme=dark] [data-mk=ttasks],:root[data-theme=dark] [data-mk=ttasks] .gt{color:#7fd8cb!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) [data-mk=ttasks],:root:not([data-theme=light]) [data-mk=ttasks] .gt{color:#7fd8cb!important}}
+.ttwrap+.ttwrap,.ttwrap+.trow2,.ttrow+.ttwrap,.ttrow+.ttrow{border-top:1px solid var(--linie)}
+.ttdet{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:2px 4px 12px 40px}
+.ttdet textarea{width:100%}
+.ttdet .ownrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mltask .ttdet{padding-left:0}
+.ttform .checks{max-height:200px;overflow:auto}
+.ttrow .t,.ttrow .p{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}

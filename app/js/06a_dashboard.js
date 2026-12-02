@@ -3,7 +3,7 @@ ICON.grp='<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="
 ICON.dash='<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>';
 const DK=()=>S.dash||(S.dash={mode:'neu',text:'',meta:{},start:'',due:'',vis:'offen',grp:[],tpl:'',err:'',mine:true});
 const dkMeta=k=>{const d=DK();return d.meta[k]||(d.meta[k]={off:'',dir:'vor',own:[],mods:[]})};
-const DKMOD={chat:'Chat',rsvp:'Zu-/Absage',shifts:'Dienste',checks:'Checkliste',polls:'Umfrage',feedback:'Rückmeldung'};
+const DKMOD={chat:'Chat',rsvp:'Zu-/Absage',shifts:'Dienste',checks:'Checkliste',polls:'Umfrage',ttasks:'Aufgabe mit Termin',feedback:'Rückmeldung'};
 
 /* Eingerückte Liste lesen: erste Zeile = Veranstaltung, jede Einrückung = eine Ebene tiefer */
 function dkParse(txt){

@@ -47,7 +47,7 @@ async function act(a,e){
    case 'gtog':S.gx.has(id)?S.gx.delete(id):S.gx.add(id);break;
    case 'shnote':{const v=($('#shn-'+id).value||'').trim()||null;await DB.run(sb.from('shifts').update({note:v}).eq('id',id));delete S.draft['shn-'+id];S.gx.delete('tog:shn:'+id);await sync();toast(v?'Hinweis gespeichert':'Hinweis entfernt');break}
    case 'secjump':{const pid=id.slice(id.indexOf(':')+1);if(MOD_ON('sprungoben')){const o=(S.secOrd[pid]||[]).filter(k=>k!==id);o.unshift(id);S.secOrd[pid]=o}else Object.keys(XOP).forEach(k=>{if(k!==id&&k.endsWith(':'+pid))S.xm.set(k,false)})}S.xm.set(id,true);S.jump=id;break;
-   case 'secshow':S.xshow.add(id);if(MOD_ON('sprungoben')){const pid=id.slice(id.indexOf(':')+1),o=(S.secOrd[pid]||[]).filter(k=>k!==id);o.unshift(id);S.secOrd[pid]=o}if(MOD_ON('leerweg')&&id.startsWith('rsvp:'))S.gx.add('tog:nq:'+id.slice(5));S.xm.set(id,true);S.jump=id;break;
+   case 'secshow':S.xshow.add(id);if(MOD_ON('sprungoben')){const pid=id.slice(id.indexOf(':')+1),o=(S.secOrd[pid]||[]).filter(k=>k!==id);o.unshift(id);S.secOrd[pid]=o}if(MOD_ON('leerweg')&&id.startsWith('rsvp:'))S.gx.add('tog:nq:'+id.slice(5));if(id.startsWith('tt:'))S.gx.add('tog:nt:'+id.slice(3));S.xm.set(id,true);S.jump=id;break;
    case 'xtog':{if(id in XOP)S.xm.set(id,!XOP[id]);else{const kk='tog:'+id;S.gx.has(kk)?S.gx.delete(kk):S.gx.add(kk)}break}
    case 'rsvp':{const q=RQS.find(z=>z.id===id);if(!q)return;if(q.closed){toast('Diese Abfrage ist geschlossen.');return}const mine=RSVPS.find(r=>r.query_id===id&&r.user_id===S.user);
      if(mine&&mine.answer===v)await DB.run(sb.from('rsvps').delete().eq('query_id',id).eq('user_id',S.user));
@@ -118,6 +118,21 @@ async function act(a,e){
    case 'shiftdel':if(!confirm('Diesen Dienst mit allen Eintragungen löschen?'))return;await DB.run(sb.from('shifts').delete().eq('id',id));await sync();break;
    case 'ckadd':{const tx=$('#ck-'+id).value.trim();if(!tx)return;const l=CKL.find(z=>z.id===id);if(!l)return;const mx=CHECKS.filter(c=>c.list_id===id).reduce((m,c)=>Math.max(m,c.sort),0);
      await DB.run(sb.from('checklist_items').insert({project_id:l.project_id,list_id:id,text:tx,sort:mx+1}));delete S.draft['ck-'+id];await sync();setTimeout(()=>{const el=$('#ck-'+id);if(el)el.focus()},0);break}
+   /*M156 Aufgaben mit Termin*/
+   case 'ttsave':{const tid=a.dataset.v||'',f=tid||'n'+id,g=k=>{const el=$('#tt-'+k+'-'+f);return el?el.value:''};
+     const t=g('t').trim(),d=g('d')||null,n=g('n').trim(),ow=[...document.querySelectorAll('input.ttu[data-f="'+f+'"]:checked')].map(z=>z.value);
+     if(!t){toast('Bitte eine Aufgabe eingeben.');return}
+     if(tid)await DB.run(sb.from('termin_aufgaben').update({title:t,datum:d,note:n,owners:ow}).eq('id',tid));
+     else await DB.run(sb.from('termin_aufgaben').insert({project_id:id,title:t,datum:d,note:n,owners:ow,created_by:S.user}));
+     ['t','d','n'].forEach(k=>delete S.draft['tt-'+k+'-'+f]);if(tid)S.ttEd=null;else S.gx.delete('tog:nt:'+id);await sync();toast(tid?'Gespeichert':'Aufgabe angelegt');break}
+   case 'ttedit':S.ttEd=id;S.gx.add('tog:ttx:'+id);break;
+   case 'ttcancel':S.ttEd=null;['t','d','n'].forEach(k=>delete S.draft['tt-'+k+'-'+id]);break;
+   case 'ttdel':{const t=TTASKS.find(z=>z.id===id);if(!confirm(`Aufgabe „${t?t.title:''}“ löschen?`))return;await DB.run(sb.from('termin_aufgaben').delete().eq('id',id));await sync();toast('Aufgabe gelöscht');break}
+   case 'ttcyc':case 'ttst':{const t=TTASKS.find(z=>z.id===id);if(!t)break;const nx=a.dataset.act==='ttst'?a.dataset.v:{offen:'arbeit',arbeit:'erledigt',erledigt:'offen'}[t.status];
+     if(nx===t.status)break;await DB.run(sb.from('termin_aufgaben').update({status:nx}).eq('id',id));await sync();if(nx==='erledigt')toast('Erledigt. Helau!');break}
+   case 'ttown':case 'ttleave':{const t=TTASKS.find(z=>z.id===id);if(!t)break;const ow=a.dataset.act==='ttown'?[...new Set([...t.owners,S.user])]:t.owners.filter(u=>u!==S.user);
+     await DB.run(sb.from('termin_aufgaben').update({owners:ow}).eq('id',id));await sync();toast(a.dataset.act==='ttown'?`Du hast „${t.title}“ übernommen`:'Ausgetragen');break}
+   case 'ttnote':{const v=($('#tt-nn-'+id)||{}).value;if(v===undefined)break;await DB.run(sb.from('termin_aufgaben').update({note:v.trim()}).eq('id',id));delete S.draft['tt-nn-'+id];await sync();toast('Notiz gespeichert');break}
    case 'cladd':{const t=($('#cl-t-'+id).value||'').trim(),os=($('#cl-o-'+id).value||'').split('\n').map(z=>z.trim()).filter(Boolean);
      if(!t){toast('Bitte eine Bezeichnung eingeben.');return}
      const lid=crypto.randomUUID(),mx=CKL.filter(z=>z.project_id===id).reduce((m,z)=>Math.max(m,z.sort),0);

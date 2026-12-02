@@ -28,6 +28,7 @@ function subscribe(){
    .on('postgres_changes',{event:'*',schema:'public',table:'owner_suggestions'},softRefresh)
    .on('postgres_changes',{event:'*',schema:'public',table:'rsvp_queries'},softRefresh)
    .on('postgres_changes',{event:'*',schema:'public',table:'project_notes'},softRefresh)
+   .on('postgres_changes',{event:'*',schema:'public',table:'termin_aufgaben'},softRefresh)
    .on('postgres_changes',{event:'*',schema:'public',table:'polls'},softRefresh)
    .on('postgres_changes',{event:'*',schema:'public',table:'poll_options'},softRefresh)
    .on('postgres_changes',{event:'*',schema:'public',table:'poll_votes'},softRefresh)

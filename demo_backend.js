@@ -16,7 +16,7 @@ const DATA={
  profile_emails:[],
  projects:[
   P('p1',null,'p1','11.11. Session',{start_date:iso(3),due_date:iso(5),status:'arbeit',modules:['chat'],created_at:ts(-40)}),
-  P('p2','p1','p1','Frühstück',{due_date:iso(2),status:'arbeit',modules:['rsvp','checks','chat'],created_at:ts(-39)}),
+  P('p2','p1','p1','Frühstück',{due_date:iso(2),status:'arbeit',modules:['rsvp','checks','chat','ttasks'],created_at:ts(-39)}),
   P('p3','p1','p1','Saal dekorieren',{start_date:iso(2),due_date:iso(3),modules:['chat'],created_at:ts(-38)}),
   P('p4','p3','p1','Tischdeko basteln',{due_date:iso(1),created_at:ts(-37)}),
   P('p5','p1','p1','Getränke und Theke',{due_date:iso(3),status:'offen',modules:['shifts','polls','chat'],created_at:ts(-36)}),
@@ -52,6 +52,7 @@ const DATA={
  shift_signups:[{shift_id:'s1',user_id:U.max,created_at:ts(-4)},{shift_id:'s2',user_id:U.petra,created_at:ts(-4)},{shift_id:'s2',user_id:U.max,created_at:ts(-4)}],
  checklists:[{id:'l1',project_id:'p2',title:'Einkauf',sort:1,created_by:U.anna,created_at:ts(-3)},{id:'l2',project_id:'p2',title:'Aufbau',sort:2,created_by:U.max,created_at:ts(-3,10)}],
  checklist_items:[{id:'c1',project_id:'p2',list_id:'l1',text:'Brötchen bestellen',done:true,done_by:U.anna,done_at:ts(-1),sort:1,created_at:ts(-3)},{id:'c2',project_id:'p2',list_id:'l2',text:'Kaffeemaschine holen',done:false,sort:2,created_at:ts(-3)},{id:'c3',project_id:'p2',list_id:'l1',text:'Marmelade und Aufschnitt kaufen',done:false,sort:3,created_at:ts(-3)}],
+ termin_aufgaben:[{id:'ta1',project_id:'p2',title:'Saal reservieren',note:'Beim Wirt nach dem kleinen Saal fragen.',datum:iso(-1),status:'arbeit',owners:[U.anna],sort:0,created_by:U.petra,created_at:ts(-6)},{id:'ta2',project_id:'p2',title:'Kasse und Wechselgeld holen',note:'',datum:iso(1),status:'offen',owners:[U.anna,U.max],sort:0,created_by:U.petra,created_at:ts(-5)},{id:'ta3',project_id:'p2',title:'Getränkeliste an den Wirt',note:'Liste liegt im Ordner Frühstück.',datum:iso(2),status:'offen',owners:[],sort:0,created_by:U.petra,created_at:ts(-4)},{id:'ta4',project_id:'p2',title:'Rechnung Bäckerei bezahlen',note:'',datum:iso(-3),status:'erledigt',owners:[U.max],sort:0,created_by:U.petra,created_at:ts(-8),done_at:ts(-3)}],
  polls:[{id:'q1',project_id:'p5',question:'Welches Fass nehmen wir?',multi:false,closed:false,created_by:U.max,created_at:ts(-3)}],
  poll_options:[{id:'o1',poll_id:'q1',text:'Pils',sort:0},{id:'o2',poll_id:'q1',text:'Kölsch',sort:1},{id:'o3',poll_id:'q1',text:'Alkoholfrei',sort:2}],
  poll_votes:[{option_id:'o2',poll_id:'q1',user_id:U.petra},{option_id:'o2',poll_id:'q1',user_id:U.max}],
@@ -89,7 +90,7 @@ function derive(){DATA.projects.forEach(p=>{if(!p.parent_id){p.due_offset=null;r
 function tmVis(t){const p=me();if(!p||p.status!=='active')return false;if(['admin','vorstand'].includes(p.role)||t.created_by===p.id)return true;const gs=DATA.termin_groups.filter(g=>g.termin_id===t.id).map(g=>g.group_id);if(!gs.length)return p.role!=='gast';return gs.some(g=>DATA.group_members.some(m=>m.group_id===g&&m.user_id===p.id))}
 function visible(table,r){
  if(table==='projects')return vis(r.id)&&!(false);
- if(table==='project_members'||table==='project_groups'||table==='rsvps'||table==='shifts'||table==='checklist_items'||table==='polls'||table==='messages'||table==='project_notes'||table==='checklists'||table==='rsvp_queries')return vis(r.project_id);
+ if(table==='project_members'||table==='project_groups'||table==='rsvps'||table==='shifts'||table==='checklist_items'||table==='polls'||table==='messages'||table==='project_notes'||table==='checklists'||table==='rsvp_queries'||table==='termin_aufgaben')return vis(r.project_id);
  if(table==='shift_signups'||table==='shift_nos'){const s=DATA.shifts.find(x=>x.id===r.shift_id);return s&&vis(s.project_id)}
  if(table==='poll_options'||table==='poll_votes'){const q=DATA.polls.find(x=>x.id===(r.poll_id));return q&&vis(q.project_id)}
  if(table==='termine')return tmVis(r);
@@ -106,7 +107,7 @@ function B(table){DATA[table]=DATA[table]||[];const f=[];const b={_op:'select',_
  const defaults=(r)=>{const id=r.id||('x'+(++N)+'-'+Math.random().toString(36).slice(2,6));const base={id,created_at:new Date().toISOString(),...(['shifts','polls','rsvp_queries','checklists','project_notes'].includes(table)?{created_by:cur()}:{})};
   if(table==='projects'){Object.assign(base,{description:'',notes:'',status:'offen',wish:'',created_by:cur(),sort:0,visibility:'offen',archived_at:null,deleted_at:null,modules:[],start_date:null,due_date:null});if(!r.parent_id)base.published_at=null}
   if(table==='messages')base.user_id=cur();if(table==='termine')base.created_by=cur();if(table==='termin_polls'){base.created_by=cur();base.closed=false;base.multi=false}if(table==='polls'){base.created_by=cur();base.closed=false;base.multi=false}
-  if(table==='checklist_items'){base.done=false}if(table==='join_requests'){base.user_id=cur();base.status='offen'}
+  if(table==='checklist_items'){base.done=false}if(table==='termin_aufgaben'){Object.assign(base,{created_by:cur(),status:'offen',owners:[],note:'',sort:0})}if(table==='join_requests'){base.user_id=cur();base.status='offen'}
   if(table==='project_members')base.added_at=new Date().toISOString();
   return Object.assign(base,r)};
  function sel(){let T=DATA[table].filter(r=>visible(table,r)&&m(r));

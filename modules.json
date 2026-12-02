@@ -1230,5 +1230,13 @@
   155,
   "2026-12-02",
   "2.75.0"
+ ],
+ "ttasks": [
+  "Aufgaben mit Termin",
+  "Projektmodul: einfache Aufgabe mit Datum, Notiz, Personen und Status offen/in Arbeit/erledigt, ohne Unteraufgaben; Meins, Aktuell (ab 3 Tagen), Warndreieck; Push Vortag nicht erledigt, Eskalation 1 Woche vorher wenn frei (SQL 55)",
+  false,
+  156,
+  "2026-12-02",
+  null
  ]
 }
