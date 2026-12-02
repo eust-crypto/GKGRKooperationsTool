@@ -697,3 +697,9 @@ M152 (Aktuell ruhiger: Mitteilungen-Karte in Aktuell für alle Rollen weg, die Z
 M147 (Passwort vergessen: Taste bei der Anmeldung wieder da, Link per E-Mail über eigenes SMTP Office 365, Admin-Hinweis entfernt, Hilfe Mitglied angepasst). M153 (Meins-Kalender: aufgeklappter Eintrag ragt nicht mehr links über den Rand). M154 (Meins: eigene Antwort als eigene fette Zeile bei Umfrage, Dienst und Anwesenheit, grüner Haken). M155 (Aktuell: offene Anfrage öffnet nur diesen Eintrag in einem Fenster, Schließen nur über X oder Taste; Umfragen im Meins-Aufklappkasten mit mehr Luft links). Service-Worker-Cache `kt-v158`.
 
 **SQL:** keins. **Supabase:** Für M147 müssen eigenes SMTP, Site-URL/Redirect-URL (Netlify-App) und die Vorlage „Reset Password“ eingerichtet sein (am 02.12.2026 erledigt).
+
+
+## 2.76.0
+M156 (Projektmodul „Aufgaben mit Termin“, Key `ttasks`: Titel, Datum, Notiz, Personen, Status, keine Unteraufgaben; Meins, Aktuell ab 3 Tagen, Warndreieck; Cron `termin-aufgaben` 15 Uhr UTC: Erinnerung am Vortag an die Personen, Eskalation 1 Woche vorher an Verantwortliche/Leitung, wenn frei). M157 (Feste Rechte statt Schalter „Mitglieder dürfen“). M158 (Unterprojekte mit eigenem Zeitraum, Spalte `projects.own_range`). M159 (Anfrage-Fenster ruhiger). Service-Worker-Cache `kt-v159`.
+
+**SQL:** `supabase/55_termin_aufgaben.sql`, `56_feste_rechte.sql`, `57_eigener_zeitraum.sql` ausführen (alle idempotent, unabhängig voneinander).
