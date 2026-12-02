@@ -69,7 +69,7 @@ function myCalItems(){
   NODES.filter(x=>x.owners.includes(S.user)).forEach(x=>add(x.id,'Aufgabe'));
   if(!NOEXT){
     SIGNUPS.filter(z=>z.user_id===S.user).forEach(z=>{const s=SHIFTS.find(q=>q.id===z.shift_id);if(!s)return;if(MOD_ON('meins_kalender')&&s.datum)addD(s.project_id,'Dienst: '+s.title+(s.zeit?' '+s.zeit:''),s.datum,s.title,s.zeit||'','Dienst');else add(s.project_id,'Dienst')});
-    RSVPS.filter(r=>r.user_id===S.user&&r.answer!=='nein').forEach(r=>{const k=r.answer==='ja'?'Zusage':'Vielleicht',q=RQS.find(z=>z.id===r.query_id),d=MOD_ON('meins_kalender')&&q&&rqDate(q.title);if(d)addD(r.project_id,k+': '+q.title.replace(/ · [A-Z][a-z]\., .*$/,''),d,q.title.replace(/ · [A-Z][a-z]\., .*$/,''),'',k);else add(r.project_id,k)});
+    RSVPS.filter(r=>r.user_id===S.user&&r.answer!=='nein').forEach(r=>{const k=r.answer==='ja'?'Zusage':'Vielleicht',q=RQS.find(z=>z.id===r.query_id),d=MOD_ON('meins_kalender')&&q&&rqD(q);if(d)addD(r.project_id,k+': '+q.title.replace(/ · [A-Z][a-z]\., .*$/,''),d,q.title.replace(/ · [A-Z][a-z]\., .*$/,''),RQT()&&q.zeit||'',k);else add(r.project_id,k)});
     VOTES.filter(v=>v.user_id===S.user).forEach(v=>{const q=POLLS.find(z=>z.id===v.poll_id);if(q)add(q.project_id,'Umfrage')});
   }
   return [...m.values()];

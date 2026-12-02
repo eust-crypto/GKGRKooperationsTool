@@ -1182,5 +1182,13 @@
   149,
   "2026-12-02",
   "2.72.0"
+ ],
+ "anwesenheit_termin": [
+  "Anwesenheit mit Datum/Uhrzeit",
+  "Anwesenheits-Abfragen bekommen eigenes Datum und Uhrzeit, auch vor dem Projekttermin (Vorgespräche)",
+  false,
+  150,
+  "2026-12-02",
+  null
  ]
 }
