@@ -1237,7 +1237,7 @@
   true,
   156,
   "2026-12-02",
-  null
+  "2.76.0"
  ],
  "fenster_ruhig": [
   "Anfrage-Fenster ruhiger",
@@ -1245,7 +1245,7 @@
   true,
   159,
   "2026-12-02",
-  null
+  "2.76.0"
  ],
  "zeitraum_eigen": [
   "Eigener Zeitraum für Unterprojekte",
@@ -1253,7 +1253,7 @@
   true,
   158,
   "2026-12-02",
-  null
+  "2.76.0"
  ],
  "feste_rechte": [
   "Feste Rechte",
@@ -1261,6 +1261,6 @@
   true,
   157,
   "2026-12-02",
-  null
+  "2.76.0"
  ]
 }
