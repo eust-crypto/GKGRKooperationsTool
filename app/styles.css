@@ -1204,3 +1204,10 @@ h1 .drft{font-size:12px}
 .mllist>.mklist .mlx,.mlnod>.mklist .mlx{margin-left:0}
 /*M154 Meins: eigene Antwort als eigene fette Zeile*/
 .mkans{display:block;font:700 16px/1.3 var(--body);color:var(--text);margin-top:3px;overflow-wrap:break-word}
+/*M155 Offene Anfragen im Fenster; Umfragen in Meins mit mehr Luft links*/
+.anfm .newpoll,.anfm .mvs,.anfm [data-act=rqclose],.anfm [data-act=pollclose]{display:none!important}
+.anfm .addrow:has(> input[type=text]){display:none!important}
+.anfm .anfp{margin:-4px 0 10px}
+.anfm .anfb .poll:first-child,.anfm .anfb .shift:first-child{margin-top:0;border-top:0}
+.mlx{padding-left:16px;padding-right:14px}
+.mlx .poll{padding-left:4px;padding-right:2px}

@@ -42,6 +42,7 @@ async function act(a,e){
    case 'msort':S.msort=v;break;
    case 'todogo':{e.stopPropagation();const m=todoMap(),dn=(x,d)=>d>50?null:m.has(x.id)?x.id:(NODES.filter(c=>c.parent===x.id).sort((a,b)=>(a.sort||0)-(b.sort||0)).map(c=>dn(c,d+1)).find(Boolean)||null);
      const t=node(id)&&dn(node(id),0);if(!t)break;openNode(t);const j=m.get(t);if(j){S.xm.set(j+':'+t,true);S.jump=j+':'+t}break}
+   case 'anf':S.modal={anf:{n:id,k:a.dataset.k,v:a.dataset.v||''}};S.xm.set((a.dataset.k==='poll'?'poll':a.dataset.k)+':'+id,true);break;/*M155*/
    case 'open':openNode(id);if(a.dataset.jump){S.xm.set(a.dataset.jump+':'+id,true);S.jump=a.dataset.jump+':'+id}break;
    case 'gtog':S.gx.has(id)?S.gx.delete(id):S.gx.add(id);break;
    case 'shnote':{const v=($('#shn-'+id).value||'').trim()||null;await DB.run(sb.from('shifts').update({note:v}).eq('id',id));delete S.draft['shn-'+id];S.gx.delete('tog:shn:'+id);await sync();toast(v?'Hinweis gespeichert':'Hinweis entfernt');break}

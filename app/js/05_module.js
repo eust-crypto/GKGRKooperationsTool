@@ -394,6 +394,7 @@ function admin(){
 const descIds=id=>[id,...kids(id).flatMap(c=>descIds(c.id))];
 function modal(){
   if(!S.modal)return '';
+  if(S.modal.anf&&typeof anfModal==='function')return anfModal();
   if(S.modal.tm&&typeof tmForm==='function')return tmForm();if(S.modal.tmlist&&typeof tmListModal==='function')return tmListModal();
   if(S.modal.log)return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}<h2 id="mt">Was ist neu? · Version ${APP_VERSION}</h2>${CHANGELOG.map(c=>`<div class="field"><b>${c[0]}</b><p style="margin:2px 0 0">${esc(c[1])}</p></div>`).join('')}<p class="hint" style="margin:0">Datenbank-Version: ${esc(SCHEMA||'unbekannt')}. Die vorherige Version bleibt bei Netlify unter „Deploys“ erhalten und kann dort mit „Publish deploy“ wieder aktiv gesetzt werden.</p></div></div>`;
   if(S.modal.hist!==undefined||S.modal.persons){const L=S.AUD,canRev=n=>n&&!isGuest()&&!roFor(n.id);
@@ -466,9 +467,9 @@ function openItems(withFree){
     if(withFree&&!g&&x.parent&&isLeaf(x)&&!x.owners.length&&x.status!=='erledigt'&&pub(x)&&!hid.has(x.id)&&(part||memberOfRoot(r)))L.push({n:x.id,k:'Frei',tx:x.title});
     if(!g&&SUGG.some(z=>z.project_id===x.id&&z.user_id===u))L.push({n:x.id,k:'Vorschlag',tx:'Wieder verantwortlich übernehmen?'+(SUGG.find(z=>z.project_id===x.id&&z.user_id===u).from_title?' (Vorjahr: '+SUGG.find(z=>z.project_id===x.id&&z.user_id===u).from_title+')':'')});
     if(!part)return;
-    if(x.mods.has('rsvp'))rqOne(RQS.filter(q=>q.project_id===x.id&&!q.closed&&!RSVPS.some(r=>r.query_id===q.id&&r.user_id===u))).forEach(q=>L.push({n:x.id,k:'Zu-/Absage',tx:'Noch keine Antwort: '+q.title}));
-    if(MOD_ON('serie_aktuell')&&x.mods.has('shifts'))shOpen(x,u).forEach(q=>L.push({n:x.id,k:'Schicht',_sh:1,tx:'Noch offen: '+q.title+(q._ser?' ('+q._ser.length+' Termine)':'')}));
-    if(x.mods.has('polls'))POLLS.filter(q=>q.project_id===x.id&&!q.closed&&!VOTES.some(v=>v.poll_id===q.id&&v.user_id===u)).forEach(q=>L.push({n:x.id,k:'Umfrage',tx:q.question}));
+    if(x.mods.has('rsvp'))rqOne(RQS.filter(q=>q.project_id===x.id&&!q.closed&&!RSVPS.some(r=>r.query_id===q.id&&r.user_id===u))).forEach(q=>L.push({n:x.id,k:'Zu-/Absage',i:q._ser?q._ser.join(','):q.id,tx:'Noch keine Antwort: '+q.title}));
+    if(MOD_ON('serie_aktuell')&&x.mods.has('shifts'))shOpen(x,u).forEach(q=>L.push({n:x.id,k:'Schicht',_sh:1,i:q._ser?q._ser.join(','):q.id,tx:'Noch offen: '+q.title+(q._ser?' ('+q._ser.length+' Termine)':'')}));
+    if(x.mods.has('polls'))POLLS.filter(q=>q.project_id===x.id&&!q.closed&&!VOTES.some(v=>v.poll_id===q.id&&v.user_id===u)).forEach(q=>L.push({n:x.id,k:'Umfrage',i:q.id,tx:q.question}));
   });
   return L;
 }
@@ -488,7 +489,7 @@ function openHTML(){
    +evs.map(e=>{const key='open:'+e.id,op=S.xm.has(key)?S.xm.get(key):false;XOP[key]=op;
     return `<div class="grp"><button class="grp-h" style="border-left:6px solid ${evColor(e.id)}" data-act="xtog" data-id="${key}" aria-expanded="${op}"><span class="car ${op?'open':''}">${ic('caret',16)}</span><span class="gt">${esc(e.title)}</span><span class="pill rot">${by[e.id].length}</span></button>`
    +(op?by[e.id].sort((a,b)=>pathText(a.n).localeCompare(pathText(b.n))).map(x=>{const nd=node(x.n),mid=anc(x.n).slice(1).map(a=>a.title).join(' › ');
-     return `<button class="trow2 actrow" data-act="open" data-id="${x.n}"><span class="tpill" title="${x.k}">${tIc(x.k,18)}</span><span class="grow"><span class="t" style="display:block">${esc(x.tx)}</span><span class="p" style="display:block">${esc(mid||(x.k==='Frei'?'Ohne Verantwortliche':nd.title))}</span></span>${nd.start||nd.due?`<span class="pill">${rangeText(nd)}</span>`:''}</button>`}).join(''):'')+'</div>'}).join('')+'</section>';
+     return `<button class="trow2 actrow" ${anfR(x)}><span class="tpill" title="${x.k}">${tIc(x.k,18)}</span><span class="grow"><span class="t" style="display:block">${esc(x.tx)}</span><span class="p" style="display:block">${esc(mid||(x.k==='Frei'?'Ohne Verantwortliche':nd.title))}</span></span>${nd.start||nd.due?`<span class="pill">${rangeText(nd)}</span>`:''}</button>`}).join(''):'')+'</div>'}).join('')+'</section>';
 }
 const FACE={ja:['var(--gut)','M8 14.5c1 2 2.5 3 4 3s3-1 4-3','Zugesagt'],vielleicht:['#d9a400','M8.5 15.5h7','Unentschlossen'],nein:['var(--rot)','M8 17c1-2 2.5-3 4-3s3 1 4 3','Abgesagt']};
 const face=(a,z=26)=>{const f=FACE[a];return f?`<svg class="face" width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="${f[0]}" stroke-width="2" stroke-linecap="round" role="img" aria-label="${f[2]}"><circle cx="12" cy="12" r="10" fill="${f[0]}" fill-opacity=".15"/><circle cx="9" cy="9.5" r=".6" fill="${f[0]}"/><circle cx="15" cy="9.5" r=".6" fill="${f[0]}"/><path d="${f[1]}"/></svg>`:''};
