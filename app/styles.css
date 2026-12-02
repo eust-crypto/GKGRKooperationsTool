@@ -1235,3 +1235,10 @@ h1 .drft{font-size:12px}
 .pkb.yr{gap:1px;padding-left:8px;padding-right:8px}
 .pkrow{flex-wrap:wrap}.pkrow .pkb{flex:1 1 auto;min-width:min-content}
 .pkrow:has(>.pkb:nth-child(3)):has(.pkb.yr){grid-template-columns:1fr 1fr}.pkrow:has(>.pkb:nth-child(3)) .pkb.yr{grid-column:1/-1}
+/*M160 Details und Module unten*/
+.dmrow{display:flex;gap:8px;margin-top:4px}
+.dmrow .btn{flex:1;justify-content:center;position:relative;min-height:44px;gap:6px}
+.dmrow .btn.on{border-color:var(--blau);color:var(--blau)}
+.dmrow .dmc{display:inline-flex;transition:transform .15s}.dmrow .dmc.open{transform:rotate(90deg)}
+.dmrow .bd{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:var(--rot);color:#fff;font:700 11px/18px inherit;text-align:center;padding:0 4px}
+.tbmenu.dmmenu{margin:0;max-width:none}

@@ -1262,5 +1262,13 @@
   157,
   "2026-12-02",
   "2.76.0"
+ ],
+ "stiftteilen": [
+  "Stift-Menü als Details/Module",
+  "Einträge des Stift-Menüs in zwei Gruppen Details und Module, als Tasten unten auf der Projektseite",
+  false,
+  160,
+  "2026-12-02",
+  null
  ]
 }
