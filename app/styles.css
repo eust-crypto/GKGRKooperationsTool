@@ -1224,3 +1224,8 @@ h1 .drft{font-size:12px}
 
 /*M159 Anfrage-Fenster ruhiger: kein Löschen im Fenster*/
 .anfm [data-act=shiftdel],.anfm [data-act=serdel]{display:none!important}
+/*M158 Eigener Zeitraum*/
+.tzdt{flex:none;font-size:12px;color:var(--text2);white-space:nowrap}
+.omode{display:flex;flex-wrap:wrap;gap:4px 14px}
+.dkoff.fix{flex-wrap:wrap}.dkoff input[type=date]{width:auto;min-width:0}
+.omode label.chk{text-transform:none;letter-spacing:0;font-size:14px;font-weight:500;color:var(--text)}
