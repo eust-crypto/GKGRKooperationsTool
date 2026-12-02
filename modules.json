@@ -1262,5 +1262,13 @@
   157,
   "2026-12-02",
   "2.76.0"
+ ],
+ "anfrage_1h": [
+  "Anfrage-Fenster mit Datum, 1 Stunde stehen",
+  "Fenster aus Offene Anfragen zeigt das Datum des Eintrags; beantwortete offene Anfragen bleiben in Aktuell noch 1 Stunde mit Antwort und grünem Haken stehen.",
+  false,
+  161,
+  "2026-12-02",
+  null
  ]
 }

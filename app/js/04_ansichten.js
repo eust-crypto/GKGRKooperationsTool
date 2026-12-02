@@ -121,11 +121,11 @@ function rsvpOpenList(){
   if(NOEXT||isGuest())return [];const u=S.user,L=[];
   NODES.forEach(x=>{const r=rootOf(x.id);if(!r||r.arch||x.arch||staleNode(x.id)||!x.mods.has('rsvp'))return;
     if(!anc(x.id).some(a=>a.members.includes(u)||a.owners.includes(u))&&!(MOD_ON('aktuell_gruppe')&&PGRP.some(q=>q.project_id===r.id&&GMEM.some(m=>m.group_id===q.group_id&&m.user_id===u))))return;
-    rqOne(RQS.filter(q=>q.project_id===x.id&&!q.closed&&!(RQT()&&q.datum&&q.datum<TODAY)&&!RSVPS.some(z=>z.query_id===q.id&&z.user_id===u))).forEach(q=>L.push({q,x}))});
+    rqOne(RQS.filter(q=>q.project_id===x.id&&!q.closed&&!(RQT()&&q.datum&&q.datum<TODAY)&&!RSVPS.some(z=>z.query_id===q.id&&z.user_id===u&&!anfRecent(z.updated_at||z.created_at)))).forEach(q=>L.push({q,x}))});
   return L.sort((a,b)=>(a.x.start||a.x.due||'9').localeCompare(b.x.start||b.x.due||'9'));
 }
-function shOpen(x,u){const fr=s=>SIGNUPS.filter(z=>z.shift_id===s.id).length<s.slots;
-  const L=SHIFTS.filter(s=>s.project_id===x.id&&(!s.datum||s.datum>=TODAY)&&fr(s)&&!SIGNUPS.some(z=>z.shift_id===s.id&&z.user_id===u)&&!NOS.some(z=>z.shift_id===s.id&&z.user_id===u)).sort((a,b)=>String(a.datum||'9').localeCompare(String(b.datum||'9'))||(a.sort||0)-(b.sort||0));
+function shOpen(x,u){const fr=s=>SIGNUPS.filter(z=>z.shift_id===s.id).length<s.slots||SIGNUPS.some(z=>z.shift_id===s.id&&z.user_id===u&&anfRecent(z.created_at));
+  const L=SHIFTS.filter(s=>s.project_id===x.id&&(!s.datum||s.datum>=TODAY)&&fr(s)&&!SIGNUPS.some(z=>z.shift_id===s.id&&z.user_id===u&&!anfRecent(z.created_at))&&!NOS.some(z=>z.shift_id===s.id&&z.user_id===u&&!anfRecent(z.created_at))).sort((a,b)=>String(a.datum||'9').localeCompare(String(b.datum||'9'))||(a.sort||0)-(b.sort||0));
   const by=new Map();L.forEach(s=>{const k=s.title.trim();if(!by.has(k))by.set(k,[]);by.get(k).push(s)});
   return [...by.values()].map(G=>G.length<2?G[0]:{...G[0],_ser:G.map(s=>s.id)})}
 function shOpenList(){

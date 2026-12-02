@@ -475,7 +475,7 @@ function openItems(withFree){
     if(!part)return;
     if(x.mods.has('rsvp'))rqOne(RQS.filter(q=>q.project_id===x.id&&!q.closed&&!RSVPS.some(r=>r.query_id===q.id&&r.user_id===u))).forEach(q=>L.push({n:x.id,k:'Zu-/Absage',i:q._ser?q._ser.join(','):q.id,tx:'Noch keine Antwort: '+q.title}));
     if(MOD_ON('serie_aktuell')&&x.mods.has('shifts'))shOpen(x,u).forEach(q=>L.push({n:x.id,k:'Schicht',_sh:1,i:q._ser?q._ser.join(','):q.id,tx:'Noch offen: '+q.title+(q._ser?' ('+q._ser.length+' Termine)':'')}));
-    if(x.mods.has('polls'))POLLS.filter(q=>q.project_id===x.id&&!q.closed&&!VOTES.some(v=>v.poll_id===q.id&&v.user_id===u)).forEach(q=>L.push({n:x.id,k:'Umfrage',i:q.id,tx:q.question}));
+    if(x.mods.has('polls'))POLLS.filter(q=>q.project_id===x.id&&!q.closed&&!VOTES.some(v=>v.poll_id===q.id&&v.user_id===u&&!anfRecent(v.created_at))).forEach(q=>L.push({n:x.id,k:'Umfrage',i:q.id,tx:q.question}));
   });
   return L;
 }
