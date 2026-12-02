@@ -125,9 +125,9 @@ function modBar(id,x,det,ro){
   if(isGuest()||S.modp!==id)return '';
   const isRoot=!x.parent,acc=isRoot?accessHTML(id,x,true):'';
   if(x.arch&&!acc&&!det)return '';
-  const mods=x.arch?'':`<div class="field"><span class="lbl">Module dieses Eintrags</span><div class="chips">${MODS.filter(m=>m[0]!=='feedback'||isRoot).map(m=>{const on=x.mods.has(m[0]),n=on?modCount(id,m[0]):0,c=MC[m[0]];
+  const mods=x.arch||(MOD_ON('feste_rechte')&&!canMng(id))?'':`<div class="field"><span class="lbl">Module dieses Eintrags</span><div class="chips">${MODS.filter(m=>m[0]!=='feedback'||isRoot).map(m=>{const on=x.mods.has(m[0]),n=on?modCount(id,m[0]):0,c=MC[m[0]];
     return `<button class="modtg${MOD_ON('symbole')?'':''}" data-act="modbtn" data-id="${id}" data-m="${m[0]}" aria-pressed="${on}" data-tip="${esc(m[1])}: ${on?'aus':'ein'}" title="${esc(m[1])}" ${on?`style="background:${c[0]};color:${c[1]};border-color:${c[2]}"`:MOD_ON('tasten12')?`style="background:transparent;color:${c[1]};border:1.5px dashed ${c[2]}"`:''} ${n?'title="Enthält Einträge, nicht abschaltbar"':''}>${n?ic('lock',14):''}${MOD_ON('symbole')&&SECIC[m[0]]?`${ic(SECIC[m[0]],20)}<span class="sr">${m[1]}</span>`:m[1]}</button>`}).join('')}</div><span class="hint">Module mit Einträgen bleiben eingeschaltet. Abgeschaltete Module sind für alle ausgeblendet.</span></div>`;
-  const mvF=MOD_ON('move')&&!isRoot&&!x.arch&&!NOEXT?moveHTML(id,x):'';
+  const mvF=MOD_ON('move')&&!isRoot&&!x.arch&&!NOEXT&&!(MOD_ON('feste_rechte')&&!canMng(id))?moveHTML(id,x):'';
   const nq=isRoot&&isLead(x)?JREQ.filter(r=>r.project_id===id&&r.status==='offen'&&uid(r.user_id)).length:0;
   return `<section class="card"><h2 style="margin:0 0 8px;font-size:18px">${isRoot?'Details, Module, Zugriff und Sichtbarkeit':'Details und Module'}${nq?` <span class="pill rot">${nq} ${nq===1?'Anfrage':'Anfragen'}</span>`:''}</h2><div class="stack" style="gap:14px"><fieldset class="ro" ${ro?'disabled':''}><div class="stack" style="gap:14px">${det||''}</div></fieldset>${mods}${MOD_ON('mitglied_rechte')&&!MOD_ON('feste_rechte')&&!x.arch?rightsHTML(id,x):''}${mvF}${fbEditor(id,x)}${acc}</div></section>`;
 }

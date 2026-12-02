@@ -1233,7 +1233,7 @@
  ],
  "ttasks": [
   "Aufgaben mit Termin",
-  "Projektmodul: einfache Aufgabe mit Datum, Notiz, Personen und Status offen/in Arbeit/erledigt, ohne Unteraufgaben; Meins, Aktuell (ab 3 Tagen), Warndreieck; Push Vortag nicht erledigt, Eskalation 1 Woche vorher wenn frei (SQL 55)",
+  "Projektmodul: Aufgabe mit Datum, Notiz und Haken erledigt (Verantwortliche der Ebene), ohne Personen und Unteraufgaben; Meins, Aktuell (ab 3 Tagen), Warndreieck; Push Vortag nicht erledigt, Eskalation nach oben am Fälligkeitstag (SQL 55)",
   true,
   156,
   "2026-12-02",

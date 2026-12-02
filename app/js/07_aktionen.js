@@ -120,18 +120,14 @@ async function act(a,e){
      await DB.run(sb.from('checklist_items').insert({project_id:l.project_id,list_id:id,text:tx,sort:mx+1}));delete S.draft['ck-'+id];await sync();setTimeout(()=>{const el=$('#ck-'+id);if(el)el.focus()},0);break}
    /*M156 Aufgaben mit Termin*/
    case 'ttsave':{const tid=a.dataset.v||'',f=tid||'n'+id,g=k=>{const el=$('#tt-'+k+'-'+f);return el?el.value:''};
-     const t=g('t').trim(),d=g('d')||null,n=g('n').trim(),ow=[...document.querySelectorAll('input.ttu[data-f="'+f+'"]:checked')].map(z=>z.value);
+     const t=g('t').trim(),d=g('d')||null,n=g('n').trim();
      if(!t){toast('Bitte eine Aufgabe eingeben.');return}
-     if(tid)await DB.run(sb.from('termin_aufgaben').update({title:t,datum:d,note:n,owners:ow}).eq('id',tid));
-     else await DB.run(sb.from('termin_aufgaben').insert({project_id:id,title:t,datum:d,note:n,owners:ow,created_by:S.user}));
+     if(tid)await DB.run(sb.from('termin_aufgaben').update({title:t,datum:d,note:n}).eq('id',tid));
+     else await DB.run(sb.from('termin_aufgaben').insert({project_id:id,title:t,datum:d,note:n,created_by:S.user}));
      ['t','d','n'].forEach(k=>delete S.draft['tt-'+k+'-'+f]);if(tid)S.ttEd=null;else S.gx.delete('tog:nt:'+id);await sync();toast(tid?'Gespeichert':'Aufgabe angelegt');break}
    case 'ttedit':S.ttEd=id;S.gx.add('tog:ttx:'+id);break;
    case 'ttcancel':S.ttEd=null;['t','d','n'].forEach(k=>delete S.draft['tt-'+k+'-'+id]);break;
    case 'ttdel':{const t=TTASKS.find(z=>z.id===id);if(!confirm(`Aufgabe „${t?t.title:''}“ löschen?`))return;await DB.run(sb.from('termin_aufgaben').delete().eq('id',id));await sync();toast('Aufgabe gelöscht');break}
-   case 'ttcyc':case 'ttst':{const t=TTASKS.find(z=>z.id===id);if(!t)break;const nx=a.dataset.act==='ttst'?a.dataset.v:{offen:'arbeit',arbeit:'erledigt',erledigt:'offen'}[t.status];
-     if(nx===t.status)break;await DB.run(sb.from('termin_aufgaben').update({status:nx}).eq('id',id));await sync();if(nx==='erledigt')toast('Erledigt. Helau!');break}
-   case 'ttown':case 'ttleave':{const t=TTASKS.find(z=>z.id===id);if(!t)break;const ow=a.dataset.act==='ttown'?[...new Set([...t.owners,S.user])]:t.owners.filter(u=>u!==S.user);
-     await DB.run(sb.from('termin_aufgaben').update({owners:ow}).eq('id',id));await sync();toast(a.dataset.act==='ttown'?`Du hast „${t.title}“ übernommen`:'Ausgetragen');break}
    case 'ttnote':{const v=($('#tt-nn-'+id)||{}).value;if(v===undefined)break;await DB.run(sb.from('termin_aufgaben').update({note:v.trim()}).eq('id',id));delete S.draft['tt-nn-'+id];await sync();toast('Notiz gespeichert');break}
    case 'cladd':{const t=($('#cl-t-'+id).value||'').trim(),os=($('#cl-o-'+id).value||'').split('\n').map(z=>z.trim()).filter(Boolean);
      if(!t){toast('Bitte eine Bezeichnung eingeben.');return}
@@ -390,6 +386,7 @@ document.addEventListener('change',async e=>{
     else if(k==='modtog'){const x=node(t.dataset.id),m=t.dataset.m,set=new Set(x.mods);
       if(t.checked)set.add(m);else{if(modCount(x.id,m)>0){toast('Dieses Modul enthält schon Einträge und kann nicht abgeschaltet werden.');await sync();render();return}set.delete(m)}
       await DB.updateProject(x.id,{modules:[...set]});await sync();render()}
+    else if(k==='ttdone'){try{await DB.run(sb.from('termin_aufgaben').update({done:t.checked}).eq('id',t.dataset.id))}catch(err){toast('Abhaken dürfen die Verantwortlichen dieser Ebene.')}await sync();if(t.checked)toast('Erledigt. Helau!');render();return}
     else if(k==='cktog'){try{await DB.run(sb.from('checklist_items').update({done:t.checked}).eq('id',t.dataset.id))}catch(err){toast(/gesetzt/i.test(String(err.message))?'Den Haken darf nur entfernen, wer ihn gesetzt hat.':String(err.message))}await sync();render();const pid=(CHECKS.find(c=>c.id===t.dataset.id)||{}).project_id;if(pid&&MSGS[pid]!==undefined)ensureMsgs(pid,true)}
     else if(k==='role'){const p=uid(t.dataset.id),r=t.value;
       if(r==='admin'&&!confirm(`${p.name} zum Admin machen? Admins verwalten Rollen und Technik. Projektinhalte sehen sie nur, wenn sie Mitglied sind.`)){await sync();render();return}
