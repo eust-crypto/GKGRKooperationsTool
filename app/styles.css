@@ -1199,3 +1199,8 @@ h1 .drft{font-size:12px}
 .mlx .tmcard.tmsub{padding:0;border-top:0}
 .mlx .poll:first-child{margin-top:0}
 .tmpoll .crow>.pill{flex:none;min-width:26px;justify-content:center;text-align:center}
+
+/*M153 Meins-Kalender: aufgeklappter Eintrag ohne Datumsspalte nicht nach links schieben*/
+.mllist>.mklist .mlx,.mlnod>.mklist .mlx{margin-left:0}
+/*M154 Meins: eigene Antwort als eigene fette Zeile*/
+.mkans{display:block;font:700 16px/1.3 var(--body);color:var(--text);margin-top:3px;overflow-wrap:break-word}
