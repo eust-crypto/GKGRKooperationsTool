@@ -45,7 +45,7 @@ function archHTML(){
   <p class="hint" style="margin:0 0 10px">Abgeschlossene Veranstaltungen, nur lesbar. Als Vorlage kopieren dürfen Admins und Projektleiter, die dort Mitglied waren. Nach 2 Jahren wandern sie in den Papierkorb.</p>
   ${ARCHR.length?`<div class="list">${ARCHR.map(r=>`<div class="trow2" style="flex-wrap:wrap"><button class="grow" data-act="open" data-id="${r.id}" style="background:none;border:0;padding:0;text-align:left"><div class="t">${esc(r.title)}</div><div class="p">archiviert am ${fmt(iso(new Date(r.arch)))} · ${esc(rangeText(r))}</div></button><span class="pill">${VISL[r.vis]}</span>${canCopyArch(r)?`<button class="btn sm pri" data-act="copy" data-id="${r.id}">Als Vorlage kopieren</button>`:''}${isLead(r)?`<button class="btn sm" data-act="unarchive" data-id="${r.id}">Aus dem Archiv holen</button>`:''}${(isAdm()||isLead(r))?`<button class="btn sm ghost" data-act="archdel" data-id="${r.id}">Löschen</button>`:''}</div>`).join('')}</div>`:'<p class="empty">Noch nichts archiviert.</p>'}</div>`;
 }
-const trashOK=x=>!isGuest()&&(x.created_by===S.user||isAdm()||(MOD_ON('weniger')&&canRoot())||isLead(x.parent?rootOf(x.parent):x));
+const trashOK=x=>!isGuest()&&(MOD_ON('feste_rechte')?canMng(x.id):x.created_by===S.user||isAdm()||(MOD_ON('weniger')&&canRoot())||isLead(x.parent?rootOf(x.parent):x));
 function trashHTML(){
   return `<div class="card">${ib('back','Zurück','back',{sm:1})}<div class="crow"><h2 style="margin:8px 0 0">Papierkorb <span class="hint">${TRASH.length}</span></h2>${TRASH.some(trashOK)?'<button class="btn sm ghost" data-act="purgeall">Alles endgültig löschen</button>':''}</div>
   <p class="hint" style="margin:0 0 10px">Gelöschte Einträge bleiben 30 Tage erhalten und können wiederhergestellt werden. Danach werden sie endgültig gelöscht.</p>
@@ -196,7 +196,7 @@ function enhancePickers(root){if(!root)return;
     const L=/(^|[-\s])(due|u|z2)([-\s]|$)|bis|Ende/i.test(k),R=!L&&/start|von|erster|beginn|z1/i.test(k);
     const b=document.createElement('label');b.className='pkb pkg';const lab=i.getAttribute('aria-label')||(dt?'Datum':'Uhrzeit');b.title=lab;
     const v=document.createElement('span');v.className='pkv';
-    const sh=()=>{v.textContent=i.value?(dt?fmt(i.value):i.value):'';b.classList.toggle('has',!!i.value)};
+    const sh=()=>{v.textContent=i.value?(dt?fmt(i.value):i.value):'';b.classList.toggle('has',!!i.value);b.classList.toggle('yr',dt&&/\d{4}$/.test(v.textContent))};
     const a=d=>`<svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${PKAR[d]}</svg>`,I=ic(dt?'cal':'clock',24);
     i.parentNode.insertBefore(b,i);b.innerHTML=L?a('l')+I:R?I+a('r'):I;b.appendChild(v);b.appendChild(i);i.style.width='';
     i.addEventListener('click',()=>{try{i.showPicker()}catch(e){}});i.addEventListener('input',sh);i.addEventListener('change',sh);sh();

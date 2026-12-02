@@ -16,7 +16,7 @@ const DATA={
  profile_emails:[],
  projects:[
   P('p1',null,'p1','11.11. Session',{start_date:iso(3),due_date:iso(5),status:'arbeit',modules:['chat'],created_at:ts(-40)}),
-  P('p2','p1','p1','Frühstück',{due_date:iso(2),status:'arbeit',modules:['rsvp','checks','chat'],created_at:ts(-39)}),
+  P('p2','p1','p1','Frühstück',{due_date:iso(2),status:'arbeit',modules:['rsvp','checks','chat','ttasks'],created_at:ts(-39)}),
   P('p3','p1','p1','Saal dekorieren',{start_date:iso(2),due_date:iso(3),modules:['chat'],created_at:ts(-38)}),
   P('p4','p3','p1','Tischdeko basteln',{due_date:iso(1),created_at:ts(-37)}),
   P('p5','p1','p1','Getränke und Theke',{due_date:iso(3),status:'offen',modules:['shifts','polls','chat'],created_at:ts(-36)}),
@@ -52,6 +52,7 @@ const DATA={
  shift_signups:[{shift_id:'s1',user_id:U.max,created_at:ts(-4)},{shift_id:'s2',user_id:U.petra,created_at:ts(-4)},{shift_id:'s2',user_id:U.max,created_at:ts(-4)}],
  checklists:[{id:'l1',project_id:'p2',title:'Einkauf',sort:1,created_by:U.anna,created_at:ts(-3)},{id:'l2',project_id:'p2',title:'Aufbau',sort:2,created_by:U.max,created_at:ts(-3,10)}],
  checklist_items:[{id:'c1',project_id:'p2',list_id:'l1',text:'Brötchen bestellen',done:true,done_by:U.anna,done_at:ts(-1),sort:1,created_at:ts(-3)},{id:'c2',project_id:'p2',list_id:'l2',text:'Kaffeemaschine holen',done:false,sort:2,created_at:ts(-3)},{id:'c3',project_id:'p2',list_id:'l1',text:'Marmelade und Aufschnitt kaufen',done:false,sort:3,created_at:ts(-3)}],
+ termin_aufgaben:[{id:'ta1',project_id:'p2',title:'Saal reservieren',note:'Beim Wirt nach dem kleinen Saal fragen.',datum:iso(-1),status:'arbeit',owners:[U.anna],sort:0,created_by:U.petra,created_at:ts(-6)},{id:'ta2',project_id:'p2',title:'Kasse und Wechselgeld holen',note:'',datum:iso(1),status:'offen',owners:[U.anna,U.max],sort:0,created_by:U.petra,created_at:ts(-5)},{id:'ta3',project_id:'p2',title:'Getränkeliste an den Wirt',note:'Liste liegt im Ordner Frühstück.',datum:iso(2),status:'offen',owners:[],sort:0,created_by:U.petra,created_at:ts(-4)},{id:'ta4',project_id:'p2',title:'Rechnung Bäckerei bezahlen',note:'',datum:iso(-3),status:'erledigt',owners:[U.max],sort:0,created_by:U.petra,created_at:ts(-8),done_at:ts(-3)}],
  polls:[{id:'q1',project_id:'p5',question:'Welches Fass nehmen wir?',multi:false,closed:false,created_by:U.max,created_at:ts(-3)}],
  poll_options:[{id:'o1',poll_id:'q1',text:'Pils',sort:0},{id:'o2',poll_id:'q1',text:'Kölsch',sort:1},{id:'o3',poll_id:'q1',text:'Alkoholfrei',sort:2}],
  poll_votes:[{option_id:'o2',poll_id:'q1',user_id:U.petra},{option_id:'o2',poll_id:'q1',user_id:U.max}],
@@ -83,13 +84,13 @@ function canView(user,pid){const pr=DATA.profiles.find(p=>p.id===user);if(!pr||p
 const vis=pid=>canView(cur(),pid);
 const BYPROJ=new Set(['rsvp_queries','checklists','project_notes','rsvps','shifts','checklist_items','polls','messages','project_members','project_groups','join_requests']);
 const D1=86400000,dadd=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*D1).toISOString().slice(0,10),ddiff=(a,b)=>Math.round((Date.parse(a+'T00:00:00Z')-Date.parse(b+'T00:00:00Z'))/D1);
-function derive(){DATA.projects.forEach(p=>{if(!p.parent_id){p.due_offset=null;return}const r=DATA.projects.find(x=>x.id===p.root_id),ref=r&&(r.start_date||r.due_date),own=p.due_date||p.start_date;
+function derive(){DATA.projects.forEach(p=>{if(!p.parent_id){p.due_offset=null;p.own_range=false;return}if(p.own_range){p.due_offset=null;return}const r=DATA.projects.find(x=>x.id===p.root_id),ref=r&&(r.start_date||r.due_date),own=p.due_date||p.start_date;
  if(p.due_offset==null&&ref&&own)p.due_offset=ddiff(own,ref);
  if(p.due_offset!=null&&ref){p.due_date=dadd(ref,p.due_offset);p.start_date=null}})}
 function tmVis(t){const p=me();if(!p||p.status!=='active')return false;if(['admin','vorstand'].includes(p.role)||t.created_by===p.id)return true;const gs=DATA.termin_groups.filter(g=>g.termin_id===t.id).map(g=>g.group_id);if(!gs.length)return p.role!=='gast';return gs.some(g=>DATA.group_members.some(m=>m.group_id===g&&m.user_id===p.id))}
 function visible(table,r){
  if(table==='projects')return vis(r.id)&&!(false);
- if(table==='project_members'||table==='project_groups'||table==='rsvps'||table==='shifts'||table==='checklist_items'||table==='polls'||table==='messages'||table==='project_notes'||table==='checklists'||table==='rsvp_queries')return vis(r.project_id);
+ if(table==='project_members'||table==='project_groups'||table==='rsvps'||table==='shifts'||table==='checklist_items'||table==='polls'||table==='messages'||table==='project_notes'||table==='checklists'||table==='rsvp_queries'||table==='termin_aufgaben')return vis(r.project_id);
  if(table==='shift_signups'||table==='shift_nos'){const s=DATA.shifts.find(x=>x.id===r.shift_id);return s&&vis(s.project_id)}
  if(table==='poll_options'||table==='poll_votes'){const q=DATA.polls.find(x=>x.id===(r.poll_id));return q&&vis(q.project_id)}
  if(table==='termine')return tmVis(r);
@@ -103,10 +104,10 @@ function B(table){DATA[table]=DATA[table]||[];const f=[];const b={_op:'select',_
  single(){b._s=true;return b},insert(r){b._op='insert';b._r=r;return b},update(r){b._op='update';b._r=r;return b},delete(){b._op='delete';return b},upsert(r,o){b._op='upsert';b._r=r;b._u=o;return b},
  then(res,rej){return Promise.resolve(run()).then(res,rej)}};
  const m=r=>f.every(g=>g(r));
- const defaults=(r)=>{const id=r.id||('x'+(++N)+'-'+Math.random().toString(36).slice(2,6));const base={id,created_at:new Date().toISOString(),...(['shifts','polls','rsvp_queries','checklists','project_notes'].includes(table)?{created_by:cur()}:{})};
+ const defaults=(r)=>{const id=r.id||('x'+(++N)+'-'+Math.random().toString(36).slice(2,6));const base={id,created_at:new Date().toISOString(),...(['shifts','polls','rsvp_queries','checklists','project_notes','checklist_items'].includes(table)?{created_by:cur()}:{})};
   if(table==='projects'){Object.assign(base,{description:'',notes:'',status:'offen',wish:'',created_by:cur(),sort:0,visibility:'offen',archived_at:null,deleted_at:null,modules:[],start_date:null,due_date:null});if(!r.parent_id)base.published_at=null}
   if(table==='messages')base.user_id=cur();if(table==='termine')base.created_by=cur();if(table==='termin_polls'){base.created_by=cur();base.closed=false;base.multi=false}if(table==='polls'){base.created_by=cur();base.closed=false;base.multi=false}
-  if(table==='checklist_items'){base.done=false}if(table==='join_requests'){base.user_id=cur();base.status='offen'}
+  if(table==='checklist_items'){base.done=false}if(table==='termin_aufgaben'){Object.assign(base,{created_by:cur(),status:'offen',owners:[],note:'',sort:0})}if(table==='join_requests'){base.user_id=cur();base.status='offen'}
   if(table==='project_members')base.added_at=new Date().toISOString();
   return Object.assign(base,r)};
  function sel(){let T=DATA[table].filter(r=>visible(table,r)&&m(r));
@@ -121,7 +122,7 @@ function B(table){DATA[table]=DATA[table]||[];const f=[];const b={_op:'select',_
    rows.forEach(r=>{if(table==='projects'){const par=r.parent_id?T.find(x=>x.id===r.parent_id):null;r.root_id=par?par.root_id:r.id}T.push(r)});if(table==='projects')derive();
    return {data:b._s?rows[0]:rows,error:null}}
   if(b._op==='upsert'){[].concat(b._r).forEach(r=>{const key=table==='rsvps'?z=>z.query_id===r.query_id&&z.user_id===r.user_id:table==='project_members'?z=>z.project_id===r.project_id&&z.user_id===r.user_id:table==='push_prefs'?z=>z.user_id===r.user_id:null;const k=key?T.findIndex(key):-1;if(k>=0){if(!(b._u&&b._u.ignoreDuplicates))T[k]={...T[k],...r}}else T.push(defaults(r))});return {error:null}}
-  if(b._op==='update'){T.forEach(r=>{if(m(r)){const clr=table==='projects'&&'due_offset' in b._r&&b._r.due_offset==null&&r.due_offset!=null&&!('due_date' in b._r);Object.assign(r,b._r);if(clr){r.due_date=null;r.start_date=null}if(table==='projects')fbInvite(r);if(table==='checklist_items'&&'done' in b._r){r.done_by=b._r.done?cur():null;r.done_at=b._r.done?new Date().toISOString():null}if(table==='projects'&&'modules' in b._r){const have=x=>({rsvp:DATA.rsvps.some(q=>q.project_id===r.id),shifts:DATA.shifts.some(q=>q.project_id===r.id),checks:DATA.checklist_items.some(q=>q.project_id===r.id),polls:DATA.polls.some(q=>q.project_id===r.id),chat:DATA.messages.some(q=>q.project_id===r.id)})[x]}}});if(table==='projects')derive();return {error:null}}
+  if(b._op==='update'){T.forEach(r=>{if(m(r)){const clr=table==='projects'&&'due_offset' in b._r&&b._r.due_offset==null&&r.due_offset!=null&&!('due_date' in b._r)&&!b._r.own_range;Object.assign(r,b._r);if(clr){r.due_date=null;r.start_date=null}if(table==='projects')fbInvite(r);if(table==='checklist_items'&&'done' in b._r){r.done_by=b._r.done?cur():null;r.done_at=b._r.done?new Date().toISOString():null}if(table==='projects'&&'modules' in b._r){const have=x=>({rsvp:DATA.rsvps.some(q=>q.project_id===r.id),shifts:DATA.shifts.some(q=>q.project_id===r.id),checks:DATA.checklist_items.some(q=>q.project_id===r.id),polls:DATA.polls.some(q=>q.project_id===r.id),chat:DATA.messages.some(q=>q.project_id===r.id)})[x]}}});if(table==='projects')derive();return {error:null}}
   if(b._op==='delete'){const del=T.filter(m);DATA[table]=T.filter(r=>!m(r));if(table==='termine')del.forEach(d=>['termin_groups','termin_polls','termin_options','termin_votes','termin_unfollow'].forEach(k=>{DATA[k]=DATA[k].filter(x=>x.termin_id!==d.id)}));if(table==='termin_polls')del.forEach(d=>['termin_options','termin_votes'].forEach(k=>{DATA[k]=DATA[k].filter(x=>x.poll_id!==d.id)}));if(table==='projects'){del.forEach(d=>{DATA.project_members=DATA.project_members.filter(x=>x.project_id!==d.id)})}return {error:null}}
   return {error:null}}
  return b}

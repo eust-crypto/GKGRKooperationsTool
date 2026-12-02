@@ -1230,5 +1230,37 @@
   155,
   "2026-12-02",
   "2.75.0"
+ ],
+ "ttasks": [
+  "Aufgaben mit Termin",
+  "Projektmodul: einfache Aufgabe mit Datum, Notiz, Personen und Status offen/in Arbeit/erledigt, ohne Unteraufgaben; Meins, Aktuell (ab 3 Tagen), Warndreieck; Push Vortag nicht erledigt, Eskalation 1 Woche vorher wenn frei (SQL 55)",
+  true,
+  156,
+  "2026-12-02",
+  "2.76.0"
+ ],
+ "fenster_ruhig": [
+  "Anfrage-Fenster ruhiger",
+  "M155-Fenster: oberes X weg (nur Taste Schließen), Zeile „Nein N“ (Absagen) nicht mehr anzeigen; Rückfragen offen (nur Fenster oder überall, rotes Löschen-x, Taste Nein).",
+  true,
+  159,
+  "2026-12-02",
+  "2.76.0"
+ ],
+ "zeitraum_eigen": [
+  "Eigener Zeitraum für Unterprojekte",
+  "Unterprojekte wahlweise mit Abstand zur Veranstaltung oder eigenem Zeitraum (Beginn/Ende, festes Datum); wandert nicht mit (SQL 57)",
+  true,
+  158,
+  "2026-12-02",
+  "2.76.0"
+ ],
+ "feste_rechte": [
+  "Feste Rechte",
+  "Mitglieder legen nur Checklisten/Notizen an; alles andere nur Admin und Verantwortliche der Ebene (von oben vererbt), Ersteller. Schalter aus M111 entfallen.",
+  true,
+  157,
+  "2026-12-02",
+  "2.76.0"
  ]
 }
