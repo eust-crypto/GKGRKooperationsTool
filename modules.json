@@ -1294,5 +1294,13 @@
   164,
   "2026-12-03",
   null
+ ],
+ "fb_einklappen": [
+  "Rückmeldung-Fragen eingeklappt",
+  "Stift-Fenster: Fragen der Rückmeldung standardmäßig eingeklappt, ein Expander für alle",
+  false,
+  165,
+  "2026-12-03",
+  null
  ]
 }
