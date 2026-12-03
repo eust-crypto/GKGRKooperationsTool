@@ -715,3 +715,9 @@ M156b (Aufgaben mit Termin ohne Personen: nur Haken „erledigt“ mit Name und 
 M161 (Anfrage-Fenster aus „Offene Anfragen“ zeigt das Datum des Eintrags; beantwortete offene Anfragen bleiben noch 1 Stunde in Aktuell mit Antwort und grünem Haken, die Reiter-Zahl zählt sie sofort nicht mehr). Service-Worker-Cache `kt-v161`.
 
 **SQL:** keins.
+
+
+## 2.79.0
+M162 (Entwurf sieht nur der Ersteller, auch nicht Admin, Vorstand oder eingetragene Projektleitung; veröffentlichen nur der Ersteller). M163 (Aufgaben mit Termin rein nach Datum, erledigte bleiben in der Reihe). M164 (Stift öffnet direkt das Fenster Details/Module/Zugriff/Sichtbarkeit mit Titelfeld; Von und Bis in einer Zeile; Drucken, Teilen, Kopieren, Verlauf, Papierkorb rechtsbündig am Fuß; „Reihenfolge ändern“ rechts in der Reihe der Plus-Tasten; „Nichts für mich“ auf der Projektseite entfernt; ohne Bearbeitungsrecht kein Stift). M165 (Fragen der Rückmeldung im Fenster eingeklappt).
+
+**SQL:** `supabase/59_entwurf_nur_ersteller.sql` ausführen (idempotent; `can_view_u` und `publish_project`).

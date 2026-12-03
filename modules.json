@@ -1274,33 +1274,33 @@
  "entwurf_privat": [
   "Entwurf nur für Ersteller",
   "Entwurf sieht nur der Ersteller (auch nicht Admin, Vorstand, Projektleitung); Banner-Text angepasst; SQL 59 can_view_u + publish_project",
-  false,
+  true,
   162,
   "2026-12-03",
-  null
+  "2.79.0"
  ],
  "tt_datum": [
   "Aufgaben mit Termin rein nach Datum",
   "Modul Aufgaben mit Termin: erledigte bleiben in der Datumsreihe (nicht mehr ans Ende)",
-  false,
+  true,
   163,
   "2026-12-03",
-  null
+  "2.79.0"
  ],
  "stift_direkt": [
   "Stift öffnet direkt das Fenster",
   "Stift öffnet sofort Module/Zugriff/Sichtbarkeit; Drucken, Teilen, Kopieren, Umbenennen, Verlauf, Papierkorb rechtsbündig am Fuß des Projekts; Reihenfolge ändern rechtsbündig in der Reihe der Modul-Tasten; Nichts für mich auf der Projektseite entfernt; ohne Recht kein Stift",
-  false,
+  true,
   164,
   "2026-12-03",
-  null
+  "2.79.0"
  ],
  "fb_einklappen": [
   "Rückmeldung-Fragen eingeklappt",
   "Stift-Fenster: Fragen der Rückmeldung standardmäßig eingeklappt, ein Expander für alle",
-  false,
+  true,
   165,
   "2026-12-03",
-  null
+  "2.79.0"
  ]
 }
