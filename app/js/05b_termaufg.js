@@ -1,6 +1,6 @@
 /*M156 Aufgaben mit Termin (Projektmodul 'ttasks'): Titel, Datum, Notiz, Haken „erledigt“; keine Personen, keine Unteraufgaben*/
 const TT_ON=()=>MOD_ON('ttasks');
-const ttSort=(a,b)=>(!!a.done-!!b.done)||String(a.datum||'9').localeCompare(String(b.datum||'9'))||String(a.created_at).localeCompare(String(b.created_at));
+const ttSort=(a,b)=>(MOD_ON('tt_datum')?0:(!!a.done-!!b.done))||/*M163 erledigte bleiben in der Datumsreihe*/String(a.datum||'9').localeCompare(String(b.datum||'9'))||String(a.created_at).localeCompare(String(b.created_at));
 const ttOf=id=>TTASKS.filter(t=>t.project_id===id).sort(ttSort);
 const ttLive=pid=>{const x=node(pid),r=x&&rootOf(pid);return !!x&&!!r&&!r.arch&&!x.arch};
 // Anlegen, ändern, abhaken, löschen: Ersteller oder Verantwortliche der Ebene, Leitung, Vorstand, Admin (wie ta_mgr in SQL 55)

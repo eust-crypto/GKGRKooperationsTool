@@ -1262,5 +1262,45 @@
   157,
   "2026-12-02",
   "2.76.0"
+ ],
+ "anfrage_1h": [
+  "Anfrage-Fenster mit Datum, 1 Stunde stehen",
+  "Fenster aus Offene Anfragen zeigt das Datum des Eintrags; beantwortete offene Anfragen bleiben in Aktuell noch 1 Stunde mit Antwort und grünem Haken stehen.",
+  true,
+  161,
+  "2026-12-02",
+  "2.78.0"
+ ],
+ "entwurf_privat": [
+  "Entwurf nur für Ersteller",
+  "Entwurf sieht nur der Ersteller (auch nicht Admin, Vorstand, Projektleitung); Banner-Text angepasst; SQL 59 can_view_u + publish_project",
+  true,
+  162,
+  "2026-12-03",
+  "2.79.0"
+ ],
+ "tt_datum": [
+  "Aufgaben mit Termin rein nach Datum",
+  "Modul Aufgaben mit Termin: erledigte bleiben in der Datumsreihe (nicht mehr ans Ende)",
+  true,
+  163,
+  "2026-12-03",
+  "2.79.0"
+ ],
+ "stift_direkt": [
+  "Stift öffnet direkt das Fenster",
+  "Stift öffnet sofort Module/Zugriff/Sichtbarkeit; Drucken, Teilen, Kopieren, Umbenennen, Verlauf, Papierkorb rechtsbündig am Fuß des Projekts; Reihenfolge ändern rechtsbündig in der Reihe der Modul-Tasten; Nichts für mich auf der Projektseite entfernt; ohne Recht kein Stift",
+  true,
+  164,
+  "2026-12-03",
+  "2.79.0"
+ ],
+ "fb_einklappen": [
+  "Rückmeldung-Fragen eingeklappt",
+  "Stift-Fenster: Fragen der Rückmeldung standardmäßig eingeklappt, ein Expander für alle",
+  true,
+  165,
+  "2026-12-03",
+  "2.79.0"
  ]
 }

@@ -261,6 +261,7 @@ async function act(a,e){
      if(!m.sel.length)return er('Bitte mindestens eine Gruppe wählen.');if(!t)return er('Bitte einen Betreff eingeben.');if(!b)return er('Bitte einen Text eingeben.');
      const r=await sb.rpc('send_broadcast',{p_groups:m.sel,p_title:t,p_body:b});if(r.error)return er(r.error.message);S.modal=null;toast(r.data===1?'An 1 Person gesendet':'An '+r.data+' Personen gesendet');break}
    case 'rename':S.modal={rename:id};break;
+   /*M164 Titel im Stift-Fenster*/case 'ttlsave':{const el=$('#ttl-'+id),t=el?el.value.trim():'';if(!t){toast('Der Titel darf nicht leer sein.');return}await DB.updateProject(id,{title:t});delete S.draft['ttl-'+id];await sync();toast('Titel gespeichert');break}
    case 'dorename':{const t=$('#rn-title').value.trim();if(!t){$('#rn-err').textContent='Der Titel darf nicht leer sein.';return}await DB.updateProject(id,{title:t});await sync();S.modal=null;toast('Umbenannt');break}
    case 'newproj':S.modal={parent:id||''};S.err='';break;
    case 'closemodal':if(e.target!==a&&a.classList.contains('scrim'))return;S.modal=null;break;
@@ -295,7 +296,7 @@ async function act(a,e){
      if(Object.keys(d).every(q=>(d[q]===null?!(q in cur):cur[q]===d[q])))delete S.rdraft[id];break}
    case 'rsave':await rightsSave(id);break;
    case 'rdrop':delete S.rdraft[id];break;
-   case 'modpanel':S.modp=S.modp===id?null:id;break;
+   case 'modpanel':S.modp=S.modp===id?null:id;S.gx.delete('tog:fbq:'+id);/*M165*/break;
    case 'modbtn':{const x=node(id),m=a.dataset.m,set=new Set(x.mods);
      let on=false;
      if(set.has(m)){if(modCount(id,m)>0){toast(m==='rsvp'?'Es haben sich schon Personen eingetragen. Das Modul kann nicht abgeschaltet werden.':'Dieses Modul enthält schon Einträge und kann nicht abgeschaltet werden.');break}set.delete(m)}else{set.add(m);on=true}

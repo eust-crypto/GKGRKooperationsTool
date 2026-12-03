@@ -282,7 +282,7 @@ function render(){
    if(S.hk!==hk){try{if(S.hk===undefined)history.replaceState({hk},'',location.pathname);else history.pushState({hk},'',location.pathname)}catch(e){}S.hk=hk}}
   $('#side').innerHTML=side();$('#top').innerHTML=topbar();$('#corner').innerHTML=S.auth?'':syncHTML()+themeBtn();$('#tabs').innerHTML=tabs();
   main.innerHTML=VIEWS[S.view]();
-  $('#modal').innerHTML=modal();enhanceExplain(main);jumpTo(main);if(typeof mlScrollTo==='function')mlScrollTo(main);rightsHide(main);enhanceDelete(main);enhanceTbMenu(main);if(MOD_ON('pickertasten')){enhancePickers(main);enhancePickers($('#modal'))}enhanceInitials(main);enhanceVoice(main);document.body.classList.toggle('sortmode',!!S.sortmode);enhanceButtons(main);fitAvatars(main);enhanceCombos(main);enhanceCombos($('#modal'));
+  $('#modal').innerHTML=modal();enhanceExplain(main);jumpTo(main);if(typeof mlScrollTo==='function')mlScrollTo(main);rightsHide(main);enhanceDelete(main);if(typeof enhanceAnf==='function')enhanceAnf(main);enhanceTbMenu(main);if(MOD_ON('pickertasten')){enhancePickers(main);enhancePickers($('#modal'))}enhanceInitials(main);enhanceVoice(main);document.body.classList.toggle('sortmode',!!S.sortmode);enhanceButtons(main);fitAvatars(main);enhanceCombos(main);enhanceCombos($('#modal'));
   main.scrollTop=st;
   const lg=$('#chatlog');if(lg){lg.scrollTop=(lgNear||S.lastSel!==S.sel)?lg.scrollHeight:lgTop}
   S.lastSel=S.sel;syncChip();

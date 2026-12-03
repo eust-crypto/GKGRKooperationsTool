@@ -1235,3 +1235,17 @@ h1 .drft{font-size:12px}
 .pkb.yr{gap:1px;padding-left:8px;padding-right:8px}
 .pkrow{flex-wrap:wrap}.pkrow .pkb{flex:1 1 auto;min-width:min-content}
 .pkrow:has(>.pkb:nth-child(3)):has(.pkb.yr){grid-template-columns:1fr 1fr}.pkrow:has(>.pkb:nth-child(3)) .pkb.yr{grid-column:1/-1}
+
+/*M161 Datum im Anfrage-Fenster; beantwortete Anfragen in Aktuell*/
+.anfm .anfd{display:flex;align-items:center;gap:6px;margin:-4px 0 10px;font-weight:600;color:var(--text)}
+.anfm .anfd svg{flex:none;color:var(--blau,#254aa5)}
+.trow2.anfdone{align-items:center}
+.trow2.anfdone .mlok{margin-left:6px}
+/*M164 Stift direkt: Fuß und Reihenfolge*/
+.secadd.sadd2{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.secadd.sadd2 .grow{flex:1 1 0;min-width:0}
+.addrow.pfuss{justify-content:flex-end;flex-wrap:wrap;gap:6px;margin-top:4px}
+/*M164 Von und Bis in einer Zeile*/
+.addrow.zrow{flex-wrap:nowrap!important;gap:10px}
+.addrow.zrow>div{flex:1 1 0!important;min-width:0!important;width:auto!important}
+.addrow.zrow .pkb{width:100%;max-width:100%;min-width:0;justify-content:center}

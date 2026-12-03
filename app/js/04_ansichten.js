@@ -64,7 +64,7 @@ function todoMap(){
   return m}
 function escMap(){if(MOD_ON('weniger')){const m=new Map();todoMap().forEach((j,id)=>{m.set(id,'self');let p=node(id)&&node(id).parent?node(node(id).parent):null;while(p){if(!m.has(p.id))m.set(p.id,'sub');p=p.parent?node(p.parent):null}});return m}
   const m=new Map();escList().forEach(x=>{m.set(x.id,'self');let p=x.parent?node(x.parent):null;while(p){if(!m.has(p.id))m.set(p.id,'sub');p=p.parent?node(p.parent):null}});return m}
-/*M146 Entwurf-Marke*/const draftTag=id=>{const x=node(id);return x&&!x.parent&&x.draft?'<span class="drft mneu" title="Entwurf: noch nicht veröffentlicht">Entwurf</span>':''};
+/*M146 Entwurf-Marke*/const draftTag=id=>{const x=node(id);return x&&!x.parent&&x.draft?'<span class="drft" title="Entwurf: noch nicht veröffentlicht">Entwurf</span>':''};
 const escMark=(id,sz=16,m)=>{const t=(m||escMap()).get(id);if(!t)return draftTag(id);if(MOD_ON('weniger')){const l=t==='self'?'Hier ist etwas für dich zu tun':'Darunter ist etwas für dich zu tun';return `<span class="wt" data-act="todogo" data-id="${id}" title="${l}" role="button" aria-label="${l}">${ic('warn',sz)}</span>`+draftTag(id)}const l=t==='self'?'Eskaliert: überfällig, heute fällig oder unbesetzt und bald fällig':'Enthält eskalierte Aufgaben';return `<span class="wt" title="${l}" role="img" aria-label="${l}">${ic('warn',sz)}</span>`+draftTag(id)};
 function escHTML(){
   const l=escList(),evs=NODES.filter(x=>!x.parent).sort((a,b)=>(a.start||a.due||'9').localeCompare(b.start||b.due||'9'));
@@ -121,11 +121,11 @@ function rsvpOpenList(){
   if(NOEXT||isGuest())return [];const u=S.user,L=[];
   NODES.forEach(x=>{const r=rootOf(x.id);if(!r||r.arch||x.arch||staleNode(x.id)||!x.mods.has('rsvp'))return;
     if(!anc(x.id).some(a=>a.members.includes(u)||a.owners.includes(u))&&!(MOD_ON('aktuell_gruppe')&&PGRP.some(q=>q.project_id===r.id&&GMEM.some(m=>m.group_id===q.group_id&&m.user_id===u))))return;
-    rqOne(RQS.filter(q=>q.project_id===x.id&&!q.closed&&!(RQT()&&q.datum&&q.datum<TODAY)&&!RSVPS.some(z=>z.query_id===q.id&&z.user_id===u))).forEach(q=>L.push({q,x}))});
+    rqOne(RQS.filter(q=>q.project_id===x.id&&!q.closed&&!(RQT()&&q.datum&&q.datum<TODAY)&&!RSVPS.some(z=>z.query_id===q.id&&z.user_id===u&&!anfRecent(z.updated_at||z.created_at)))).forEach(q=>L.push({q,x}))});
   return L.sort((a,b)=>(a.x.start||a.x.due||'9').localeCompare(b.x.start||b.x.due||'9'));
 }
-function shOpen(x,u){const fr=s=>SIGNUPS.filter(z=>z.shift_id===s.id).length<s.slots;
-  const L=SHIFTS.filter(s=>s.project_id===x.id&&(!s.datum||s.datum>=TODAY)&&fr(s)&&!SIGNUPS.some(z=>z.shift_id===s.id&&z.user_id===u)&&!NOS.some(z=>z.shift_id===s.id&&z.user_id===u)).sort((a,b)=>String(a.datum||'9').localeCompare(String(b.datum||'9'))||(a.sort||0)-(b.sort||0));
+function shOpen(x,u){const fr=s=>SIGNUPS.filter(z=>z.shift_id===s.id).length<s.slots||SIGNUPS.some(z=>z.shift_id===s.id&&z.user_id===u&&anfRecent(z.created_at));
+  const L=SHIFTS.filter(s=>s.project_id===x.id&&(!s.datum||s.datum>=TODAY)&&fr(s)&&!SIGNUPS.some(z=>z.shift_id===s.id&&z.user_id===u&&!anfRecent(z.created_at))&&!NOS.some(z=>z.shift_id===s.id&&z.user_id===u&&!anfRecent(z.created_at))).sort((a,b)=>String(a.datum||'9').localeCompare(String(b.datum||'9'))||(a.sort||0)-(b.sort||0));
   const by=new Map();L.forEach(s=>{const k=s.title.trim();if(!by.has(k))by.set(k,[]);by.get(k).push(s)});
   return [...by.values()].map(G=>G.length<2?G[0]:{...G[0],_ser:G.map(s=>s.id)})}
 function shOpenList(){
