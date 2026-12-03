@@ -296,7 +296,7 @@ async function act(a,e){
      if(Object.keys(d).every(q=>(d[q]===null?!(q in cur):cur[q]===d[q])))delete S.rdraft[id];break}
    case 'rsave':await rightsSave(id);break;
    case 'rdrop':delete S.rdraft[id];break;
-   case 'modpanel':S.modp=S.modp===id?null:id;break;
+   case 'modpanel':S.modp=S.modp===id?null:id;S.gx.delete('tog:fbq:'+id);/*M165*/break;
    case 'modbtn':{const x=node(id),m=a.dataset.m,set=new Set(x.mods);
      let on=false;
      if(set.has(m)){if(modCount(id,m)>0){toast(m==='rsvp'?'Es haben sich schon Personen eingetragen. Das Modul kann nicht abgeschaltet werden.':'Dieses Modul enthält schon Einträge und kann nicht abgeschaltet werden.');break}set.delete(m)}else{set.add(m);on=true}

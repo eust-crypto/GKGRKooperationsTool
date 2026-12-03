@@ -146,11 +146,12 @@ function extrasHTML(id){
 function fbEditor(id,x){
   if(x.parent||!x.mods.has('feedback')||x.arch)return '';
   const sum=FB.sums.find(s=>s.project_id===id),lead=isLead(x),qs=x.fbq||[],free=FBQ_STD.filter(q=>!qs.includes(q)),can=lead&&!sum;
-  return `<div class="field fbed"><span class="lbl">Fragen der Rückmeldung (${qs.length})</span>
+  /*M165 eingeklappt*/const FBX=MOD_ON('fb_einklappen'),fop=!FBX||S.gx.has('tog:fbq:'+id);
+  return `<div class="field fbed">${FBX?`<button class="grp-h mneu" data-act="xtog" data-id="fbq:${id}" aria-expanded="${fop}" style="padding:6px 4px;justify-content:flex-start;gap:6px;width:100%;margin-bottom:4px"><span class="car ${fop?'open':''}">${ic('caret',16)}</span><span class="lbl" style="margin:0;flex:1;text-align:left">Fragen der Rückmeldung (${qs.length})</span></button>`:`<span class="lbl">Fragen der Rückmeldung (${qs.length})</span>`}${fop?`
     <span class="hint">Sobald diese Veranstaltung auf „Erledigt“ gesetzt wird, bekommen alle Beteiligten (Verantwortliche, Eingetragene in Diensten, Zusagen mit Ja) eine Mitteilung mit diesen Fragen. Die Auswertung erscheint dann unter „Rückmeldung“, ohne Namen.${can?' Die Fragen lassen sich nur bis dahin ändern.':sum?' Die Einladung ist schon verschickt, die Fragen sind festgelegt.':''}</span>
     ${qs.map((q,i)=>`<div class="fbqi"><span>${esc(q)}</span>${can&&qs.length>1?`<button class="rbtn sm" data-act="fbqdel" data-id="${id}" data-i="${i}" title="Frage entfernen" aria-label="Frage entfernen: ${esc(q)}">${ic('x',14)}</button>`:''}</div>`).join('')}
     ${can&&qs.length<8?`${free.length?`<div class="chips" style="margin-top:8px">${free.map(q=>`<button class="btn sm" data-act="fbqadd" data-id="${id}" data-q="${esc(q)}">${ic('plus',14)}${esc(q)}</button>`).join('')}</div>`:''}
-    <div class="addrow" style="margin-top:8px"><input id="fbn-${id}" data-in="gen" maxlength="100" placeholder="Eigene Frage …" aria-label="Eigene Frage" value="${dv('fbn-'+id)}"><button class="btn sm" data-act="fbqadd" data-id="${id}">${ic('plus',16)}Hinzufügen</button></div>`:''}</div>`;
+    <div class="addrow" style="margin-top:8px"><input id="fbn-${id}" data-in="gen" maxlength="100" placeholder="Eigene Frage …" aria-label="Eigene Frage" value="${dv('fbn-'+id)}"><button class="btn sm" data-act="fbqadd" data-id="${id}">${ic('plus',16)}Hinzufügen</button></div>`:''}`:''}</div>`;
 }
 function feedbackSec(id,x){
   const mine=FB.mine.find(m=>m.project_id===id),sum=FB.sums.find(s=>s.project_id===id),lead=isLead(x),qs=x.fbq||[];

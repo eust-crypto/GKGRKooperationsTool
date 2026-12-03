@@ -15,7 +15,7 @@ const DATA={
   {id:'00000000-0000-4000-8000-000000000007',name:'Nina Neu',status:'pending',role:'mitglied',is_admin:false,group_wish:['g1','g2'],created_at:ts(-1)}],
  profile_emails:[],
  projects:[
-  P('p1',null,'p1','11.11. Session',{start_date:iso(3),due_date:iso(5),status:'arbeit',modules:['chat'],created_at:ts(-40)}),
+  P('p1',null,'p1','11.11. Session',{start_date:iso(3),due_date:iso(5),status:'arbeit',modules:['chat','feedback'],created_at:ts(-40)}),
   P('p2','p1','p1','Frühstück',{due_date:iso(2),status:'arbeit',modules:['rsvp','checks','chat','ttasks'],created_at:ts(-39)}),
   P('p3','p1','p1','Saal dekorieren',{start_date:iso(2),due_date:iso(3),modules:['chat'],created_at:ts(-38)}),
   P('p4','p3','p1','Tischdeko basteln',{due_date:iso(1),created_at:ts(-37)}),
