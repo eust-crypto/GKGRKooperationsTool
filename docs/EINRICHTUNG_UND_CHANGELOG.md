@@ -721,3 +721,9 @@ M161 (Anfrage-Fenster aus „Offene Anfragen“ zeigt das Datum des Eintrags; be
 M162 (Entwurf sieht nur der Ersteller, auch nicht Admin, Vorstand oder eingetragene Projektleitung; veröffentlichen nur der Ersteller). M163 (Aufgaben mit Termin rein nach Datum, erledigte bleiben in der Reihe). M164 (Stift öffnet direkt das Fenster Details/Module/Zugriff/Sichtbarkeit mit Titelfeld; Von und Bis in einer Zeile; Drucken, Teilen, Kopieren, Verlauf, Papierkorb rechtsbündig am Fuß; „Reihenfolge ändern“ rechts in der Reihe der Plus-Tasten; „Nichts für mich“ auf der Projektseite entfernt; ohne Bearbeitungsrecht kein Stift). M165 (Fragen der Rückmeldung im Fenster eingeklappt).
 
 **SQL:** `supabase/59_entwurf_nur_ersteller.sql` ausführen (idempotent; `can_view_u` und `publish_project`).
+
+
+## 2.80.0
+M167 (Rolle Vorstand entfällt: nicht mehr wählbar; Vorstände mit Leitung werden Projektleiter, alle anderen Mitglieder; Sonderrechte nur noch Admin; Admin sieht alle geschlossenen Veranstaltungen). M168 (Rechte nach Matrix: andere als verantwortlich eintragen, fremde Notizen ändern, andere aus Diensten austragen, fremde Chat-Nachrichten löschen, Antwortmöglichkeiten ergänzen und fremde Checklisten-Haken entfernen dürfen Admin, Projektleiter wo verantwortlich und Ersteller darüber; verantwortliche Mitglieder haken Aufgaben mit Termin nur ab; Projektleiter verwalten nur selbst angelegte Gruppen). M169 (Rechte-Übersicht im Admin-Bereich unter Mitglieder → Rechte). M170 (Rechte per Antippen ändern: Tabelle `rechte`, Funktion `recht()`, Übernehmen, Verwerfen, Standard, Verlauf; Admin und Ersteller fest). Service-Worker-Cache `kt-v163`.
+
+**SQL:** `supabase/60_rechte_soll.sql`, `61_vorstand_weg.sql`, `62_rechte_steuern.sql` in dieser Reihenfolge ausführen (idempotent). 61 stellt die Rollen der Vorstände um.
