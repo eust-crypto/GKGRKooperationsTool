@@ -1271,3 +1271,10 @@ h1 .drft{font-size:12px}
 :root[data-theme=dark] .rmc.w{background:#3d3510;color:#fee41b}
 :root[data-theme=dark] .rmc.e{background:#1c2a4d;color:#9db5f2}
 :root[data-theme=dark] .rmt tr.rmg td{color:#9db5f2}
+/*M170 Rechte antippen*/
+button.rmc{border:0;cursor:pointer;min-width:30px;min-height:30px;font-family:inherit}
+button.rmc.n{background:var(--grund);opacity:1}
+button.rmc.chg{outline:2px solid var(--rot);outline-offset:1px}
+.rmc.fix{filter:grayscale(.7);opacity:.7}
+.rmc.fix.n{opacity:.45}
+.rmbar{margin:4px 0 6px;flex-wrap:wrap;gap:6px}

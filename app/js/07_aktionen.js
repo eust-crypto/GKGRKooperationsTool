@@ -20,6 +20,8 @@ async function act(a,e){
   if(a.closest('.tbmenu'))S.tbm=null;
   if(a.dataset.edk){if(!S.ed)S.ed=new Set();S.ed.has(a.dataset.edk)?S.ed.delete(a.dataset.edk):S.ed.add(a.dataset.edk)}
   if(RO_ACTS.has(a.dataset.act)&&id&&node(id)&&roFor(id)){toast(roMsg());return}
+  if(typeof rmAct==='function'&&/^rm(tap|drop|std|save|log)$/.test(a.dataset.act||'')&&await rmAct(a))return;
+  if(S.rmd&&['sel','nav','back','open','mcnav','day','mday'].includes(a.dataset.act)&&typeof rmLeave==='function')await rmLeave();
   if(RON()){const g=rightsGate(a);if(g){toast(g);return}
     if(S.rdraft&&Object.keys(S.rdraft).length&&['sel','nav','back','open','modpanel','note','mcnav','day','mday'].includes(a.dataset.act)&&!(a.dataset.act==='modpanel'&&S.modp!==id))await rightsLeave()}
   if((a.dataset.act==='cycle'||a.dataset.act==='status')&&id&&node(id)&&!canStatus(node(id))){toast('Den Status ändern nur die Verantwortlichen dieses Eintrags und die Leitung.');return}

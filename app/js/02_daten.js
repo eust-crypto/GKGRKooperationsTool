@@ -114,7 +114,7 @@ const CHANGELOG=[['2.79.0','Entwürfe sieht nur noch der Ersteller (M162, SQL 59
  ['1.x','Veranstaltungen, Aufgaben und Mikroaufgaben, Chat mit Dateien, Zu- und Absagen, Schichtplan, Checklisten, Umfragen, Eskalation, Meine Einträge, Erinnerungen, Mitteilungen im Browser.']];
 let PROFILES=[],USERS=[],PENDING=[],BLOCKED=[],NODES=[],ALL=[],TRASH=[],ARCHR=[],NMAP=new Map(),NOTES=[];
 let GREQ=[],PP=null,REGG=[],GROUPS=[],GMEM=[],PGRP=[],JREQ=[],STUBS=[],SCHEMA=null,RAW=null;
-let TTASKS=[],RSVPS=[],SHIFTS=[],SIGNUPS=[],CHECKS=[],CKL=[],RQS=[],NOS=[],POLLS=[],OPTS=[],VOTES=[],PNOTES=[],HID=[],SUGG=[],NOEXT=false,FB={mine:[],sums:[]};
+let RECHTE=null,TTASKS=[],RSVPS=[],SHIFTS=[],SIGNUPS=[],CHECKS=[],CKL=[],RQS=[],NOS=[],POLLS=[],OPTS=[],VOTES=[],PNOTES=[],HID=[],SUGG=[],NOEXT=false,FB={mine:[],sums:[]};
 const MSGS={};
 const hue=id=>{let h=0;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))>>>0;return h%6};
 const uid=id=>PROFILES.find(u=>u.id===id);
@@ -146,9 +146,10 @@ const DB={
     const sgr=await sb.from('owner_suggestions').select('*');
     const grr=await sb.from('group_requests').select('*');
     const ttr=MOD_ON('ttasks')?await sb.from('termin_aufgaben').select('*'):null;/*M156*/
+    const rcr=MOD_ON('rechte_steuern')?await sb.from('rechte').select('*'):null;/*M170*/
     return {profiles:q[0].data,projects:q[1].data,members:q[2].data,notes:q[3].data,
       schema:meta?meta.value:null,emails,groups:gd(1),gmem:gd(2),pgrp:gd(3),jreq:gd(4),stubs:gd(5),
-      extra:{no:ex.some(r=>r.error),rsvps:g(0),shifts:g(1),signups:g(2),checks:g(3),polls:g(4),opts:g(5),votes:g(6),pnotes:g(7),lists:g(8),rqs:g(9),nos:g(10),hid:g(11),pp:ppr.error?null:ppr.data,sg:sgr.error?[]:sgr.data,gr:grr&&!grr.error&&grr.data?grr.data:[],tt:ttr&&!ttr.error&&ttr.data?ttr.data:[],fb:fbr&&!fbr.error?fbr.data:null}};
+      extra:{no:ex.some(r=>r.error),rsvps:g(0),shifts:g(1),signups:g(2),checks:g(3),polls:g(4),opts:g(5),votes:g(6),pnotes:g(7),lists:g(8),rqs:g(9),nos:g(10),hid:g(11),pp:ppr.error?null:ppr.data,sg:sgr.error?[]:sgr.data,gr:grr&&!grr.error&&grr.data?grr.data:[],tt:ttr&&!ttr.error&&ttr.data?ttr.data:[],rechte:rcr&&!rcr.error&&rcr.data?rcr.data:null,fb:fbr&&!fbr.error?fbr.data:null}};
   },
   async run(p){const r=await p;if(r.error)throw r.error;return r.data},
   async addProject(row){const r=await sb.from('projects').insert(row).select().single();if(r.error)throw r.error;return r.data},
@@ -224,7 +225,7 @@ function apply(d){
   STUBS=(d.stubs||[]).filter(z=>!NMAP.has(z.id));
   GROUPS=(d.groups||[]).slice().sort((a,b)=>a.name.localeCompare(b.name,'de'));GMEM=d.gmem||[];PGRP=d.pgrp||[];JREQ=d.jreq||[];
   NOTES=d.notes.map(n=>({id:n.id,to:n.user_id,node:n.project_id,kind:n.kind,text:n.text,title:n.title||'',from:n.sender_id||null,t:new Date(n.created_at),read:n.read}));
-  const e=d.extra||{};NOEXT=!!e.no;RSVPS=e.rsvps||[];SHIFTS=e.shifts||[];SIGNUPS=e.signups||[];CHECKS=e.checks||[];CKL=e.lists||[];RQS=e.rqs||[];NOS=e.nos||[];HID=e.hid||[];PP=e.pp||null;SUGG=e.sg||[];GREQ=e.gr||[];TTASKS=e.tt||[];FB=e.fb||{mine:[],sums:[]};POLLS=e.polls||[];OPTS=e.opts||[];VOTES=e.votes||[];PNOTES=(e.pnotes||[]).slice().sort((a,b)=>String(a.created_at)<String(b.created_at)?-1:1);
+  const e=d.extra||{};NOEXT=!!e.no;RSVPS=e.rsvps||[];SHIFTS=e.shifts||[];SIGNUPS=e.signups||[];CHECKS=e.checks||[];CKL=e.lists||[];RQS=e.rqs||[];NOS=e.nos||[];HID=e.hid||[];PP=e.pp||null;SUGG=e.sg||[];GREQ=e.gr||[];TTASKS=e.tt||[];RECHTE=e.rechte;FB=e.fb||{mine:[],sums:[]};POLLS=e.polls||[];OPTS=e.opts||[];VOTES=e.votes||[];PNOTES=(e.pnotes||[]).slice().sort((a,b)=>String(a.created_at)<String(b.created_at)?-1:1);
   if(S.trole==='mitglied')testHide();
 }
 /*M151 Im Mitglied-Test alles ausblenden, was ein Mitglied laut can_view_u nicht sähe; geschlossene werden zu Vorschau-Einträgen*/

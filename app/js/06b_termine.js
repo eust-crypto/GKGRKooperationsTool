@@ -15,7 +15,7 @@ const tmGrp=t=>TMG.filter(g=>g.termin_id===t.id).map(g=>g.group_id).filter(g=>GR
 const tmFor=(t,u=S.user)=>{const p=uid(u);if(!p||p.status!=='active')return false;const gs=tmGrp(t);if(!gs.length)return p.role!=='gast';return gs.some(g=>GMEM.some(m=>m.group_id===g&&m.user_id===u))};
 const tmSee=t=>tmFor(t)||t.created_by===S.user||isAdm()||isVor();
 const tmNew=()=>TM_ON()&&canRoot()&&!NOEXT;
-const tmEdit=t=>tmNew()&&(isAdm()||isVor()||t.created_by===S.user);
+const tmEdit=t=>RS2()?TM_ON()&&!NOEXT&&rOk('termin_aendern',null,t.created_by):tmNew()&&(isAdm()||isVor()||t.created_by===S.user);
 const tmAll=()=>TMS.filter(tmSee).sort((a,b)=>(a.datum+(a.beginn||'')).localeCompare(b.datum+(b.beginn||'')));
 const tmOn=d=>TM_ON()?tmAll().filter(t=>t.datum===d):[];
 const hm=v=>v?String(v).slice(0,5):'';
