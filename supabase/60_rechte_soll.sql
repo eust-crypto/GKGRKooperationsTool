@@ -86,17 +86,10 @@ end $$;
 -- 8 Gruppen
 alter table public.groups add column if not exists created_by uuid default auth.uid()
   references public.profiles(id) on delete set null;
-drop policy if exists groups_write on public.groups;
-drop policy if exists groups_insert on public.groups;
-drop policy if exists groups_update on public.groups;
-drop policy if exists groups_delete on public.groups;
-create policy groups_insert on public.groups for insert
-  with check (public.my_role() in ('admin','vorstand','projektleiter') and created_by = auth.uid());
-create policy groups_update on public.groups for update
+-- groups_write bleibt eine Policy für alles; nur die Bedingung ändert sich
+alter policy groups_write on public.groups
   using (public.my_role() in ('admin','vorstand') or (public.my_role() = 'projektleiter' and created_by = auth.uid()))
   with check (public.my_role() in ('admin','vorstand') or (public.my_role() = 'projektleiter' and created_by = auth.uid()));
-create policy groups_delete on public.groups for delete
-  using (public.my_role() in ('admin','vorstand') or (public.my_role() = 'projektleiter' and created_by = auth.uid()));
 drop policy if exists gmembers_write on public.group_members;
 create policy gmembers_write on public.group_members for all
   using (public.my_role() in ('admin','vorstand') or (public.my_role() = 'projektleiter' and exists (
