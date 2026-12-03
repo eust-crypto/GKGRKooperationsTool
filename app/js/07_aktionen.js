@@ -261,6 +261,7 @@ async function act(a,e){
      if(!m.sel.length)return er('Bitte mindestens eine Gruppe wählen.');if(!t)return er('Bitte einen Betreff eingeben.');if(!b)return er('Bitte einen Text eingeben.');
      const r=await sb.rpc('send_broadcast',{p_groups:m.sel,p_title:t,p_body:b});if(r.error)return er(r.error.message);S.modal=null;toast(r.data===1?'An 1 Person gesendet':'An '+r.data+' Personen gesendet');break}
    case 'rename':S.modal={rename:id};break;
+   /*M164 Titel im Stift-Fenster*/case 'ttlsave':{const el=$('#ttl-'+id),t=el?el.value.trim():'';if(!t){toast('Der Titel darf nicht leer sein.');return}await DB.updateProject(id,{title:t});delete S.draft['ttl-'+id];await sync();toast('Titel gespeichert');break}
    case 'dorename':{const t=$('#rn-title').value.trim();if(!t){$('#rn-err').textContent='Der Titel darf nicht leer sein.';return}await DB.updateProject(id,{title:t});await sync();S.modal=null;toast('Umbenannt');break}
    case 'newproj':S.modal={parent:id||''};S.err='';break;
    case 'closemodal':if(e.target!==a&&a.classList.contains('scrim'))return;S.modal=null;break;
