@@ -196,7 +196,7 @@ function detail(id){
   const detBody=`<div class="hd-b">
     ${x.desc?`<p style="margin:0">${esc(x.desc)}</p>`:''}
     <div class="meta">
-      <div class="field"><span class="lbl">Zeitraum</span>${x.parent?offHTML(id,x):`<div class="addrow"><div style="flex:1"><label for="start" class="hint">Von</label><input type="date" id="start" data-chg="start" data-id="${id}" value="${x.start||''}"></div><div style="flex:1"><label for="due" class="hint">Bis</label><input type="date" id="due" data-chg="due" data-id="${id}" value="${x.due||''}"></div></div>`}
+      <div class="field"><span class="lbl">Zeitraum</span>${x.parent?offHTML(id,x):`<div class="addrow${MOD_ON('stift_direkt')?' zrow mneu':''}"><div style="flex:1"><label for="start" class="hint">Von</label><input type="date" id="start" data-chg="start" data-id="${id}" value="${x.start||''}"></div><div style="flex:1"><label for="due" class="hint">Bis</label><input type="date" id="due" data-chg="due" data-id="${id}" value="${x.due||''}"></div></div>`}
         </div>
     </div>
     <div class="meta">

@@ -1245,3 +1245,7 @@ h1 .drft{font-size:12px}
 .secadd.sadd2{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .secadd.sadd2 .grow{flex:1 1 0;min-width:0}
 .addrow.pfuss{justify-content:flex-end;flex-wrap:wrap;gap:6px;margin-top:4px}
+/*M164 Von und Bis in einer Zeile*/
+.addrow.zrow{flex-wrap:nowrap!important;gap:10px}
+.addrow.zrow>div{flex:1 1 0!important;min-width:0!important;width:auto!important}
+.addrow.zrow .pkb{width:100%;max-width:100%;min-width:0;justify-content:center}
