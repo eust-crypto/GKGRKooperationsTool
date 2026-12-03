@@ -4,7 +4,7 @@ const seesRoot=(u,r)=>{const p=uid(u);if(!p||p.status!=='active')return false;
   if(ALL.some(x=>rootOf(x.id)===r&&(x.owners.includes(u)||x.members.includes(u))))return true;
   if(p.role==='gast')return false;
   if(PGRP.some(g=>g.project_id===r.id&&GMEM.some(m=>m.group_id===g.group_id&&m.user_id===u)))return true;
-  return r.vis==='offen'||(r.vis==='geschlossen'&&p.role==='vorstand')};
+  return r.vis==='offen'||(r.vis==='geschlossen'&&(p.role==='vorstand'||(MOD_ON('vorstand_weg')&&p.role==='admin')))};
 const canCopyArch=r=>!!r&&!isGuest()&&(isAdm()||isVor()||role()==='projektleiter')&&memberOfRoot(r);
 const stubRange=z=>rangeText({start:z.start_date,due:z.due_date,st:'',et:''});
 function stubsHTML(){

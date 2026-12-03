@@ -7,7 +7,7 @@ const DATA={
  app_meta:[{key:'schema_version',value:'2.19.0'}],
  profiles:[
   {last_active:ts(0,21),id:U.bernd,name:'Bernd Beispiel',status:'active',role:'admin',is_admin:true,created_at:ts(-60)},
-  {last_active:ts(0,9),id:U.vera,name:'Vera Vorstand',status:'active',role:'vorstand',is_admin:false,created_at:ts(-60)},
+  {last_active:ts(0,9),id:U.vera,name:'Vera Vogt',status:'active',role:'projektleiter',is_admin:false,created_at:ts(-60)},
   {last_active:ts(-1,18),id:U.petra,name:'Petra Projektleiterin',status:'active',role:'projektleiter',is_admin:false,created_at:ts(-50)},
   {last_active:ts(-3),id:U.anna,name:'Anna Mitglied',status:'active',role:'mitglied',is_admin:false,created_at:ts(-40)},
   {last_active:ts(-12),id:U.max,name:'Max Mitglied',status:'active',role:'mitglied',is_admin:false,created_at:ts(-40)},
@@ -45,7 +45,7 @@ const DATA={
   {project_id:'p10',user_id:U.petra,role:'leitung',added_at:ts(-200)},
   {project_id:'p12',user_id:U.petra,role:'leitung',added_at:ts(-60)},{project_id:'p12',user_id:U.anna,role:'verantwortlich',added_at:ts(-59)},{project_id:'p12',user_id:U.max,role:'verantwortlich',added_at:ts(-59)}],
  feedback_done:[{project_id:'p12',user_id:U.petra},{project_id:'p12',user_id:U.max}],feedback_answers:[{id:1,project_id:'p12',comment:'Tolle Stimmung, das Essen war super!'},{id:2,project_id:'p12',comment:'Der Saal war etwas laut.'}],feedback_ratings:[[1,[3,3,3,2]],[2,[2,3,3,1]]].flatMap(([aid,rs])=>['Das Projekt selbst','Die Zusammenarbeit','Hat es Spaß gemacht?','Organisation und Absprachen'].map((q,i)=>({answer_id:aid,question:q,rating:rs[i]}))),
- groups:[{id:'g0',name:'Alle',is_all:true},{id:'g1',name:'Garde',registrable:true},{id:'g2',name:'Technik',registrable:true}],
+ groups:[{id:'g0',name:'Alle',is_all:true},{id:'g1',name:'Garde',registrable:true},{id:'g2',name:'Technik',registrable:true,created_by:U.petra}],
  group_members:[{group_id:'g1',user_id:U.anna}],group_requests:[{group_id:'g2',user_id:U.anna,created_at:ts(-1)}],project_groups:[{project_id:'p6',group_id:'g0'},{project_id:'p1',group_id:'g1'}],join_requests:[],
  rsvp_queries:[{id:'q1',project_id:'p2',title:'Frühstück: Teilnahme',note:'Bitte bis Freitag antworten, damit wir Brötchen bestellen können.',max_ja:1,sort:1,created_by:U.petra,created_at:ts(-3)},{id:'q2',project_id:'p2',title:'Aufbau am Vortag',datum:iso(1),zeit:'18:00',sort:2,created_by:U.max,created_at:ts(-3,10)},{id:'q3',project_id:'p2',title:'Vorgespräch mit der Bäckerei',note:'Im Vereinsheim, Dauer ca. 30 Minuten.',datum:iso(0),zeit:'19:30',sort:3,created_by:U.petra,created_at:ts(-2)},{id:'q4',project_id:'p7',title:'Wagenbau-Treffen',datum:iso(7),zeit:'19:00',sort:1,created_by:U.petra,created_at:ts(-2)},{id:'q5',project_id:'p7',title:'Wagenbau-Treffen',datum:iso(14),zeit:'19:00',sort:2,created_by:U.petra,created_at:ts(-2)},{id:'q6',project_id:'p7',title:'Wagenbau-Treffen',datum:iso(21),zeit:'19:00',sort:3,created_by:U.petra,created_at:ts(-2)}],
  rsvps:[{query_id:'q1',project_id:'p2',user_id:U.petra,answer:'ja',updated_at:ts(-1)},{query_id:'q1',project_id:'p2',user_id:U.max,answer:'vielleicht',updated_at:ts(-1)},{query_id:'q2',project_id:'p2',user_id:U.anna,answer:'ja',updated_at:ts(-1)}],
@@ -82,7 +82,7 @@ function canView(user,pid){const pr=DATA.profiles.find(p=>p.id===user);if(!pr||p
  if(r.created_by===user&&pr.role!=='gast')return true;
  if(DATA.project_members.some(m=>m.user_id===user&&(DATA.projects.find(x=>x.id===m.project_id)||{}).root_id===r.id))return true;
  if(pr.role!=='gast'&&DATA.project_groups.some(g=>g.project_id===r.id&&DATA.group_members.some(m=>m.group_id===g.group_id&&m.user_id===user)))return true;
- if(pr.role==='gast')return false;if(r.visibility==='offen')return true;if(r.visibility==='geschlossen'&&pr.role==='vorstand')return true;return false}
+ if(pr.role==='gast')return false;if(r.visibility==='offen')return true;if(r.visibility==='geschlossen'&&(pr.role==='vorstand'||pr.role==='admin'))return true;/*M167 Admin sieht alle geschlossenen*/return false}
 const vis=pid=>canView(cur(),pid);
 const BYPROJ=new Set(['rsvp_queries','checklists','project_notes','rsvps','shifts','checklist_items','polls','messages','project_members','project_groups','join_requests']);
 const D1=86400000,dadd=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*D1).toISOString().slice(0,10),ddiff=(a,b)=>Math.round((Date.parse(a+'T00:00:00Z')-Date.parse(b+'T00:00:00Z'))/D1);
@@ -106,7 +106,7 @@ function B(table){DATA[table]=DATA[table]||[];const f=[];const b={_op:'select',_
  single(){b._s=true;return b},insert(r){b._op='insert';b._r=r;return b},update(r){b._op='update';b._r=r;return b},delete(){b._op='delete';return b},upsert(r,o){b._op='upsert';b._r=r;b._u=o;return b},
  then(res,rej){return Promise.resolve(run()).then(res,rej)}};
  const m=r=>f.every(g=>g(r));
- const defaults=(r)=>{const id=r.id||('x'+(++N)+'-'+Math.random().toString(36).slice(2,6));const base={id,created_at:new Date().toISOString(),...(['shifts','polls','rsvp_queries','checklists','project_notes','checklist_items'].includes(table)?{created_by:cur()}:{})};
+ const defaults=(r)=>{const id=r.id||('x'+(++N)+'-'+Math.random().toString(36).slice(2,6));const base={id,created_at:new Date().toISOString(),...(['shifts','polls','rsvp_queries','checklists','project_notes','checklist_items','groups'].includes(table)?{created_by:cur()}:{})};
   if(table==='projects'){Object.assign(base,{description:'',notes:'',status:'offen',wish:'',created_by:cur(),sort:0,visibility:'offen',archived_at:null,deleted_at:null,modules:[],start_date:null,due_date:null});if(!r.parent_id)base.published_at=null}
   if(table==='messages')base.user_id=cur();if(table==='termine')base.created_by=cur();if(table==='termin_polls'){base.created_by=cur();base.closed=false;base.multi=false}if(table==='polls'){base.created_by=cur();base.closed=false;base.multi=false}
   if(table==='checklist_items'){base.done=false}if(table==='termin_aufgaben'){Object.assign(base,{created_by:cur(),done:false,note:'',sort:0})}if(table==='join_requests'){base.user_id=cur();base.status='offen'}
@@ -137,6 +137,6 @@ window.__fake={auth:{getSession:async()=>({data:{session:{user:{id:cur(),email:'
    if(p.visibility==='geheim'&&!vis(p.id)){out.push({root_id:p.id,title:'(geheim)',visibility:p.visibility,level:lvl,sees_content:ok})}else out.push({root_id:p.id,title:p.title,visibility:p.visibility,level:lvl,sees_content:ok})});return {data:out,error:null}}return {data:null,error:null}},
  storage:{from:()=>({createSignedUrl:async()=>({data:{signedUrl:''}}),upload:async()=>({})})}};
 window.supabase={createClient:()=>window.__fake};
-window.__DEMO={users:[['Admin',U.bernd,'Bernd Beispiel'],['Vorstand',U.vera,'Vera Vorstand'],['Projektleiterin',U.petra,'Petra Projektleiterin'],['Mitglied',U.anna,'Anna Mitglied'],['Gast',U.gerd,'Gerd Gast']],start:U.anna};
+window.__DEMO={users:[['Admin',U.bernd,'Bernd Beispiel'],['Projektleiterin (früher Vorstand)',U.vera,'Vera Vogt'],['Projektleiterin',U.petra,'Petra Projektleiterin'],['Mitglied',U.anna,'Anna Mitglied'],['Gast',U.gerd,'Gerd Gast']],start:U.anna};
 window.__U=U.anna;
 })();

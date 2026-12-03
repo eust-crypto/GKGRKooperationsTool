@@ -1249,3 +1249,25 @@ h1 .drft{font-size:12px}
 .addrow.zrow{flex-wrap:nowrap!important;gap:10px}
 .addrow.zrow>div{flex:1 1 0!important;min-width:0!important;width:auto!important}
 .addrow.zrow .pkb{width:100%;max-width:100%;min-width:0;justify-content:center}
+/*M169 Rechte-Matrix im Admin-Bereich*/
+.rmleg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;margin:0 0 6px}
+.rmleg span{display:inline-flex;align-items:center;gap:5px}
+.rmc{display:inline-block;min-width:22px;padding:2px 2px;border-radius:6px;text-align:center;font-weight:700;font-style:normal;font-size:13px;line-height:1.3}
+.rmc.y,.rmc.b{background:var(--gut-hell);color:#17672f}
+.rmc.w{background:var(--gelb-hell);color:#5c4c00}
+.rmc.e{background:var(--blau-hell);color:var(--blau)}
+.rmc.n{color:var(--text2);opacity:.6}
+.rmscroll{overflow-x:auto;border:1px solid var(--linie);border-radius:10px;margin:0 0 6px}
+.rmt{border-collapse:collapse;width:100%}
+.rmt th,.rmt td{padding:6px 2px;border-bottom:1px solid var(--linie);vertical-align:middle}
+.rmt thead th{font-size:10.5px;text-align:center;color:var(--text2)}
+.rmt .rma{text-align:left;font-size:13px;min-width:96px;padding-left:8px}
+.rmt td.rmx{text-align:center}
+.rmt tr.rmg td{font-weight:700;font-size:12.5px;color:var(--blau);background:var(--grund)}
+.rmh{font-size:15px;margin:14px 0 4px}
+.rmtxt{font-size:13px;line-height:1.4;color:var(--text2);margin:0 0 8px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rmc.y,:root:not([data-theme=light]) .rmc.b{background:#183a22;color:#8fe0a6}:root:not([data-theme=light]) .rmc.w{background:#3d3510;color:#fee41b}:root:not([data-theme=light]) .rmc.e{background:#1c2a4d;color:#9db5f2}:root:not([data-theme=light]) .rmt tr.rmg td{color:#9db5f2}}
+:root[data-theme=dark] .rmc.y,:root[data-theme=dark] .rmc.b{background:#183a22;color:#8fe0a6}
+:root[data-theme=dark] .rmc.w{background:#3d3510;color:#fee41b}
+:root[data-theme=dark] .rmc.e{background:#1c2a4d;color:#9db5f2}
+:root[data-theme=dark] .rmt tr.rmg td{color:#9db5f2}

@@ -4,12 +4,13 @@ const ttSort=(a,b)=>(MOD_ON('tt_datum')?0:(!!a.done-!!b.done))||/*M163 erledigte
 const ttOf=id=>TTASKS.filter(t=>t.project_id===id).sort(ttSort);
 const ttLive=pid=>{const x=node(pid),r=x&&rootOf(pid);return !!x&&!!r&&!r.arch&&!x.arch};
 // Anlegen, ändern, abhaken, löschen: Ersteller oder Verantwortliche der Ebene, Leitung, Vorstand, Admin (wie ta_mgr in SQL 55)
-const ttMgr=pid=>{const x=node(pid);return !isGuest()&&!NOEXT&&ttLive(pid)&&(isAdm()||isVor()||x.owners.includes(S.user)||x.created_by===S.user||isLead(rootOf(pid)))};
+const ttMgr=pid=>{const x=node(pid);return !isGuest()&&!NOEXT&&ttLive(pid)&&(MOD_ON('rechte_soll')?canMng(pid):(isAdm()||isVor()||x.owners.includes(S.user)||x.created_by===S.user||isLead(rootOf(pid))))};
+/*M168 Abhaken: Verwalter und Verantwortliche der Ebene*/const ttChk=pid=>ttMgr(pid)||(MOD_ON('rechte_soll')&&!isGuest()&&!NOEXT&&ttLive(pid)&&node(pid).owners.includes(S.user));
 // Für mich zuständig: Verantwortliche der Ebene bzw. Leitung der Veranstaltung
 const ttMine=t=>{const x=node(t.project_id);return !!x&&x.owners.includes(S.user)};/*M156b: nur Verantwortliche der Ebene*/
 const ttOver=t=>!t.done&&!!t.datum&&t.datum<TODAY;
 const ttPill=t=>t.datum?`<span class="pill${ttOver(t)?' rot':!t.done&&diff(t.datum)<=3?' gelb':' plain'}">${diff(t.datum)===0?'Heute':diff(t.datum)===1?'Morgen':esc(fmt(t.datum))}</span>`:'';
-const ttBox=t=>`<label class="chk ttck"><input type="checkbox" data-chg="ttdone" data-id="${t.id}" ${t.done?'checked':''} ${ttMgr(t.project_id)?'':'disabled title="Abhaken dürfen die Verantwortlichen dieser Ebene"'} aria-label="${esc(t.title)} erledigt"></label>`;
+const ttBox=t=>`<label class="chk ttck"><input type="checkbox" data-chg="ttdone" data-id="${t.id}" ${t.done?'checked':''} ${ttChk(t.project_id)?'':'disabled title="Abhaken dürfen die Verantwortlichen dieser Ebene"'} aria-label="${esc(t.title)} erledigt"></label>`;
 const ttWho=t=>t.done?`<span class="hint" style="display:block;font-size:12.5px"><b>${t.done_by?(t.done_by===S.user?'Abgehakt von dir':'Abgehakt von '+(uid(t.done_by)?esc(uid(t.done_by).name):'unbekannt')):'Erledigt'}</b>${t.done_at?' · '+fmtTs(new Date(t.done_at)):''}</span>`:'';
 function ttForm(pid,t){
   const f=t?t.id:'n'+pid,v=(k,d)=>{const z=S.draft['tt-'+k+'-'+f];return esc(z!==undefined?z:d||'')};

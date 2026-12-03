@@ -107,6 +107,7 @@ async function act(a,e){
    case 'shiftjoin':try{await DB.run(sb.from('shift_signups').insert({shift_id:id,user_id:S.user}))}catch(err){toast(/voll/i.test(String(err.message))?'Diese Schicht ist schon voll.':String(err.message))}await sync();break;
    case 'shiftno':{const mine=NOS.some(z=>z.shift_id===id&&z.user_id===S.user);
      if(mine)await DB.run(sb.from('shift_nos').delete().eq('shift_id',id).eq('user_id',S.user));else await DB.run(sb.from('shift_nos').insert({shift_id:id,user_id:S.user}));await sync();break}
+   case 'shkick':{const p=uid(a.dataset.u);if(!confirm(`${p?p.name:'Diese Person'} aus dem Dienst austragen?`))return;await DB.run(sb.from('shift_signups').delete().eq('shift_id',id).eq('user_id',a.dataset.u));await sync();toast('Ausgetragen');break}/*M168*/
    case 'shiftleave':await DB.run(sb.from('shift_signups').delete().eq('shift_id',id).eq('user_id',S.user));await sync();break;
    case 'serdel':{const t=a.dataset.t,rt=rootOf(id),lead=isLead(rt);
      if(v==='shift'){const L=SHIFTS.filter(s=>s.project_id===id&&s.title.trim()===t&&(canEdit({created_by:s.created_by})||lead)),n=SIGNUPS.filter(z=>L.some(s=>s.id===z.shift_id)).length;

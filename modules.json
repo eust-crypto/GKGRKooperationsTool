@@ -1302,5 +1302,37 @@
   165,
   "2026-12-03",
   "2.79.0"
+ ],
+ "vorstand_weg": [
+  "Rolle Vorstand entfällt",
+  "Vorstand als Rolle entfernt; Vorstände mit Leitung werden Projektleiter, die anderen Mitglieder; Sonderrechte (alle geschlossenen sehen, alle Vereinstermine, alle Gruppen, Mitgliederverwaltung) nur noch Admin; Admin sieht alle geschlossenen Veranstaltungen",
+  false,
+  167,
+  "2026-12-03",
+  null
+ ],
+ "rechte_soll": [
+  "Rechte nach Matrix",
+  "Rechte-Matrix (Soll) umgesetzt: andere eintragen nur Verwalter; Aufgaben mit Termin verwalten nur may_manage (Verantwortliche nur abhaken); fremde Notizen ändern, andere aus Dienst austragen, fremde Chat-Nachrichten löschen, Umfrage-Antworten ergänzen, fremde Haken entfernen für Verwalter; Projektleiter verwalten nur eigene Gruppen",
+  false,
+  168,
+  "2026-12-03",
+  null
+ ],
+ "rechte_matrix": [
+  "Rechte-Matrix im Admin-Bereich",
+  "Admin-Bereich: Seite Rechte mit Matrix (Rollen x Aktionen) und Sichtbarkeit, zeigt die geltenden Rechte",
+  false,
+  169,
+  "2026-12-03",
+  null
+ ],
+ "rechte_steuern": [
+  "Rechte per Matrix steuern",
+  "Matrix editierbar: Admin tippt Zellen um, Rechte gelten in App und Datenbank (Rechte-Tabelle, alle Prüfungen lesen daraus)",
+  false,
+  170,
+  "2026-12-03",
+  null
  ]
 }
