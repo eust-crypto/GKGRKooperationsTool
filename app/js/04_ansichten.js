@@ -64,7 +64,7 @@ function todoMap(){
   return m}
 function escMap(){if(MOD_ON('weniger')){const m=new Map();todoMap().forEach((j,id)=>{m.set(id,'self');let p=node(id)&&node(id).parent?node(node(id).parent):null;while(p){if(!m.has(p.id))m.set(p.id,'sub');p=p.parent?node(p.parent):null}});return m}
   const m=new Map();escList().forEach(x=>{m.set(x.id,'self');let p=x.parent?node(x.parent):null;while(p){if(!m.has(p.id))m.set(p.id,'sub');p=p.parent?node(p.parent):null}});return m}
-/*M146 Entwurf-Marke*/const draftTag=id=>{const x=node(id);return x&&!x.parent&&x.draft?'<span class="drft mneu" title="Entwurf: noch nicht veröffentlicht">Entwurf</span>':''};
+/*M146 Entwurf-Marke*/const draftTag=id=>{const x=node(id);return x&&!x.parent&&x.draft?'<span class="drft" title="Entwurf: noch nicht veröffentlicht">Entwurf</span>':''};
 const escMark=(id,sz=16,m)=>{const t=(m||escMap()).get(id);if(!t)return draftTag(id);if(MOD_ON('weniger')){const l=t==='self'?'Hier ist etwas für dich zu tun':'Darunter ist etwas für dich zu tun';return `<span class="wt" data-act="todogo" data-id="${id}" title="${l}" role="button" aria-label="${l}">${ic('warn',sz)}</span>`+draftTag(id)}const l=t==='self'?'Eskaliert: überfällig, heute fällig oder unbesetzt und bald fällig':'Enthält eskalierte Aufgaben';return `<span class="wt" title="${l}" role="img" aria-label="${l}">${ic('warn',sz)}</span>`+draftTag(id)};
 function escHTML(){
   const l=escList(),evs=NODES.filter(x=>!x.parent).sort((a,b)=>(a.start||a.due||'9').localeCompare(b.start||b.due||'9'));

@@ -189,8 +189,8 @@ function detail(id){
   const addMem=USERS.filter(u=>!x.members.includes(u.id));
   const ro=roFor(id);
   const banner=rt0.arch?`<div class="banner"><b>Archiviert.</b> Dieses Projekt ist nur lesbar.${isLead(rt0)?' Über das Zahnrad (Zugriff und Sichtbarkeit) kannst du es aus dem Archiv holen.':''}${canCopyArch(rt0)?' Du kannst es als Vorlage kopieren.':''}</div>`:'';
-  /*M146 Entwurf*/const canPub=rt0.draft&&(rt0.created_by===S.user||isAdm());
-  const draftB=rt0.draft?`<div class="banner drb mneu"><b>Entwurf.</b> Nur Ersteller, Projektleitung, Vorstand und Admin sehen dieses Projekt. Mitglieder bekommen noch keine Mitteilungen.${canPub?`<div class="addrow" style="margin-top:8px"><button class="btn sm pri" data-act="publish" data-id="${rt0.id}">Veröffentlichen</button></div>`:' Veröffentlichen kann der Ersteller.'}</div>`:'';
+  /*M146 Entwurf, M162 nur Ersteller*/const EP=MOD_ON('entwurf_privat'),canPub=rt0.draft&&(rt0.created_by===S.user||(!EP&&isAdm()));
+  const draftB=rt0.draft?`<div class="banner drb${EP?' mneu':''}"><b>Entwurf.</b> ${EP?'Nur du siehst dieses Projekt. Es gehen keine Mitteilungen raus.':'Nur Ersteller, Projektleitung, Vorstand und Admin sehen dieses Projekt. Mitglieder bekommen noch keine Mitteilungen.'}${canPub?`<div class="addrow" style="margin-top:8px"><button class="btn sm pri" data-act="publish" data-id="${rt0.id}">Veröffentlichen</button></div>`:' Veröffentlichen kann der Ersteller.'}</div>`:'';
   const p=k.length?progress(id):null;
   const detBody=`<div class="hd-b">
     ${x.desc?`<p style="margin:0">${esc(x.desc)}</p>`:''}
