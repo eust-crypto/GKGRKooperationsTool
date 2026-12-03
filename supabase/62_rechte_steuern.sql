@@ -327,14 +327,9 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- Gruppen
-drop policy if exists groups_insert on public.groups;
-create policy groups_insert on public.groups for insert
-  with check (created_by = auth.uid() and public.recht('gruppen', null, auth.uid()));
-drop policy if exists groups_update on public.groups;
-create policy groups_update on public.groups for update
-  using (public.recht('gruppen', null, created_by)) with check (public.recht('gruppen', null, created_by));
-drop policy if exists groups_delete on public.groups;
-create policy groups_delete on public.groups for delete using (public.recht('gruppen', null, created_by));
+alter policy groups_write on public.groups
+  using (public.recht('gruppen', null, created_by))
+  with check (public.recht('gruppen', null, coalesce(created_by, auth.uid())));
 drop policy if exists gmembers_write on public.group_members;
 create policy gmembers_write on public.group_members for all
   using (public.recht('gruppen', null, (select g.created_by from public.groups g where g.id = group_members.group_id)))

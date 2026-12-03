@@ -38,6 +38,7 @@ update public.profiles p set role = 'projektleiter'
 update public.profiles set role = 'mitglied' where role = 'vorstand';
 
 -- 3 Rolle nicht mehr erlaubt
-alter table public.profiles drop constraint if exists profiles_role_check;
-alter table public.profiles add constraint profiles_role_check
+-- (live am 03.12.2026 als zusätzliche Bedingung angelegt; die alte profiles_role_check bleibt stehen)
+alter table public.profiles drop constraint if exists profiles_role_ohne_vorstand;
+alter table public.profiles add constraint profiles_role_ohne_vorstand
   check (role = any (array['admin','projektleiter','mitglied','gast']));
