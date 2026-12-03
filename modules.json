@@ -1270,5 +1270,13 @@
   161,
   "2026-12-02",
   "2.78.0"
+ ],
+ "entwurf_privat": [
+  "Entwurf nur für Ersteller",
+  "Entwurf sieht nur der Ersteller (auch nicht Admin, Vorstand, Projektleitung); Banner-Text angepasst; SQL 59 can_view_u + publish_project",
+  false,
+  162,
+  "2026-12-03",
+  null
  ]
 }
