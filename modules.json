@@ -1286,5 +1286,13 @@
   163,
   "2026-12-03",
   null
+ ],
+ "stift_direkt": [
+  "Stift öffnet direkt das Fenster",
+  "Stift öffnet sofort Module/Zugriff/Sichtbarkeit; Drucken, Teilen, Kopieren, Umbenennen, Verlauf, Papierkorb rechtsbündig am Fuß des Projekts; Reihenfolge ändern rechtsbündig in der Reihe der Modul-Tasten; Nichts für mich auf der Projektseite entfernt; ohne Recht kein Stift",
+  false,
+  164,
+  "2026-12-03",
+  null
  ]
 }
