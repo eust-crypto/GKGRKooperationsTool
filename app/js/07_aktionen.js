@@ -20,6 +20,8 @@ async function act(a,e){
   if(a.closest('.tbmenu'))S.tbm=null;
   if(a.dataset.edk){if(!S.ed)S.ed=new Set();S.ed.has(a.dataset.edk)?S.ed.delete(a.dataset.edk):S.ed.add(a.dataset.edk)}
   if(RO_ACTS.has(a.dataset.act)&&id&&node(id)&&roFor(id)){toast(roMsg());return}
+  if(typeof rmAct==='function'&&/^rm(tap|drop|std|save|log)$/.test(a.dataset.act||'')&&await rmAct(a))return;
+  if(S.rmd&&['sel','nav','back','open','mcnav','day','mday'].includes(a.dataset.act)&&typeof rmLeave==='function')await rmLeave();
   if(RON()){const g=rightsGate(a);if(g){toast(g);return}
     if(S.rdraft&&Object.keys(S.rdraft).length&&['sel','nav','back','open','modpanel','note','mcnav','day','mday'].includes(a.dataset.act)&&!(a.dataset.act==='modpanel'&&S.modp!==id))await rightsLeave()}
   if((a.dataset.act==='cycle'||a.dataset.act==='status')&&id&&node(id)&&!canStatus(node(id))){toast('Den Status ändern nur die Verantwortlichen dieses Eintrags und die Leitung.');return}
@@ -107,6 +109,7 @@ async function act(a,e){
    case 'shiftjoin':try{await DB.run(sb.from('shift_signups').insert({shift_id:id,user_id:S.user}))}catch(err){toast(/voll/i.test(String(err.message))?'Diese Schicht ist schon voll.':String(err.message))}await sync();break;
    case 'shiftno':{const mine=NOS.some(z=>z.shift_id===id&&z.user_id===S.user);
      if(mine)await DB.run(sb.from('shift_nos').delete().eq('shift_id',id).eq('user_id',S.user));else await DB.run(sb.from('shift_nos').insert({shift_id:id,user_id:S.user}));await sync();break}
+   case 'shkick':{const p=uid(a.dataset.u);if(!confirm(`${p?p.name:'Diese Person'} aus dem Dienst austragen?`))return;await DB.run(sb.from('shift_signups').delete().eq('shift_id',id).eq('user_id',a.dataset.u));await sync();toast('Ausgetragen');break}/*M168*/
    case 'shiftleave':await DB.run(sb.from('shift_signups').delete().eq('shift_id',id).eq('user_id',S.user));await sync();break;
    case 'serdel':{const t=a.dataset.t,rt=rootOf(id),lead=isLead(rt);
      if(v==='shift'){const L=SHIFTS.filter(s=>s.project_id===id&&s.title.trim()===t&&(canEdit({created_by:s.created_by})||lead)),n=SIGNUPS.filter(z=>L.some(s=>s.id===z.shift_id)).length;
