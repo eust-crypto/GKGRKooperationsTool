@@ -1241,3 +1241,7 @@ h1 .drft{font-size:12px}
 .anfm .anfd svg{flex:none;color:var(--blau,#254aa5)}
 .trow2.anfdone{align-items:center}
 .trow2.anfdone .mlok{margin-left:6px}
+/*M164 Stift direkt: Fuß und Reihenfolge*/
+.secadd.sadd2{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.secadd.sadd2 .grow{flex:1 1 0;min-width:0}
+.addrow.pfuss{justify-content:flex-end;flex-wrap:wrap;gap:6px;margin-top:4px}
