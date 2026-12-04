@@ -1278,3 +1278,18 @@ button.rmc.chg{outline:2px solid var(--rot);outline-offset:1px}
 .rmc.fix{filter:grayscale(.7);opacity:.7}
 .rmc.fix.n{opacity:.45}
 .rmbar{margin:4px 0 6px;flex-wrap:wrap;gap:6px}
+
+/*M171 Anfrage-Fenster einheitlich: Kopf und Schließen fest, nur der Inhalt scrollt; Knöpfe im Fenster ohne Unschärfe (Android-Chrome malte sonst den Fensterhintergrund nicht)*/
+.anfm.anfe{overflow:hidden;padding:0;gap:0;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+.anfe .anfh{flex:none;position:relative;padding:18px 22px 10px;border-bottom:1px solid var(--linie)}
+.anfe .anfh .mclose{position:absolute;top:10px;right:10px}
+.anfe .anfk{display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--blau,#254aa5)}
+.anfe .anfk svg{flex:none}
+.anfe h2{margin:0 40px 2px 0;font-size:20px;line-height:1.25;overflow-wrap:break-word}
+.anfe .anfp{margin:0 0 4px}
+.anfe .anfd{margin:6px 0 0}
+.anfe .anfb{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 22px}
+.anfe .anff{flex:none;display:flex;justify-content:flex-end;padding:10px 22px 14px;border-top:1px solid var(--linie)}
+.anfe .anfb *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:root[data-theme=dark] .anfe .anfk{color:#8fb0ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .anfe .anfk{color:#8fb0ff}}
