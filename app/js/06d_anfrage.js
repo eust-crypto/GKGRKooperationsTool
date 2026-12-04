@@ -34,6 +34,7 @@ function anfDate(m,x){
     const L=m.k==='shift'?SHIFTS.filter(s=>ids.includes(s.id)).map(s=>({d:s.datum||'',t:s.zeit||''})):RQS.filter(q=>ids.includes(q.id)).map(q=>({d:rqD(q),t:RQT()&&q.zeit?q.zeit:''}));
     if(!L.length)return '';const D=[...new Set(L.map(e=>e.d).filter(Boolean))].sort(),T=[...new Set(L.map(e=>e.t).filter(Boolean))],tt=T.length===1?z(T[0]):'';
     if(D.length<2)return one(D[0]||x.start||x.due||'',T.length===1?T[0]:'');
+    return '';/*M171b Bernd 04.12.: bei Serien keine Datumszeile, die Daten stehen in der Liste*/
     const kd=d=>{const q=new Date(d+'T12:00');return String(q.getDate()).padStart(2,'0')+'.'+String(q.getMonth()+1).padStart(2,'0')+'.'+q.getFullYear()};
     return [D.length+' Termine',kd(D[0])+' – '+kd(D[D.length-1]),tt].filter(Boolean).join(' · ')}
   if(m.k==='shift'){const L=SHIFTS.filter(s=>ids.includes(s.id)).sort((a,b)=>String(a.datum||'').localeCompare(String(b.datum||'')));if(!L.length)return '';
