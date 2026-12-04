@@ -22,6 +22,8 @@ const ANNA='00000000-0000-4000-8000-000000000004',PETRA='00000000-0000-4000-8000
  await go(p,'today');await shot(p,'aktuell');
  await shot(p,'aktuell_anfragen',sec(p,'Offene Anfragen'));
  await shot(p,'aktuell_verantwortung',sec(p,'Projektverantwortung'));
+ await go(p,'today',null,async p=>{await p.locator('text=Frühstück: Teilnahme').first().click();await p.waitForTimeout(400)});await shot(p,'fenster');
+ await p.evaluate(()=>{S.modal=null;render()});
  await shot(p,'leiste',p.locator('#tabs'),1);await shot(p,'kopf',p.locator('#top'));
  // Projekte
  await go(p,'projects');await shot(p,'projekte');
@@ -29,6 +31,7 @@ const ANNA='00000000-0000-4000-8000-000000000004',PETRA='00000000-0000-4000-8000
  await go(p,'projects','p5');await shot(p,'dienste',sec(p,'Schichtplan'));await shot(p,'umfragen',sec(p,'Umfragen'));
  await go(p,'projects','p5',async p=>{await sec(p,'Chat').locator('button').first().click()});await shot(p,'chat',sec(p,'Chat'));
  await go(p,'projects','p2');await shot(p,'zusagen',sec(p,'Anwesenheit'));await shot(p,'checklisten',sec(p,'Checklisten'));
+ await shot(p,'termin_aufgaben',sec(p,'Aufgaben mit Termin'));
  await go(p,'projects','p2',async p=>{await sec(p,'Notizen').locator('button').first().click()});await shot(p,'notizen',sec(p,'Notizen'));
  await go(p,'projects','p12');await shot(p,'rueckmeldung',sec(p,'Rückmeldung'));
  // Meins

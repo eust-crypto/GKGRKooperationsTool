@@ -1303,6 +1303,14 @@
   "2026-12-03",
   "2.79.0"
  ],
+ "hilfe_mitglied_279": [
+  "Mitglieder-Hilfe aktuell",
+  "Hilfe für Mitglieder auf aktuellem Stand (2.80.0): Anfrage-Fenster, Rechte nach Matrix, Aufgaben mit Termin, Push-Regeln, neue Screenshots",
+  false,
+  166,
+  "2026-12-03",
+  null
+ ],
  "vorstand_weg": [
   "Rolle Vorstand entfällt",
   "Vorstand als Rolle entfernt; Vorstände mit Leitung werden Projektleiter, die anderen Mitglieder; Sonderrechte (alle geschlossenen sehen, alle Vereinstermine, alle Gruppen, Mitgliederverwaltung) nur noch Admin; Admin sieht alle geschlossenen Veranstaltungen",
