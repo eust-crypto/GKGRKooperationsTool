@@ -2,6 +2,7 @@
 const ANF_J={'Zu-/Absage':'rsvp','Umfrage':'poll','Schicht':'shift','Checkliste':'check','Frei':'frei','Vorschlag':'sug'};
 function anfA(id,k,ids){return MOD_ON('anfrage_fenster')&&k!=='check'?`data-act="anf" data-id="${id}" data-k="${k}" data-v="${esc(ids||'')}"`:`data-act="open" data-id="${id}"${k&&k!=='frei'&&k!=='sug'?` data-jump="${k}"`:''}`}
 function anfR(r){return anfA(r.n,ANF_J[r.k]||'',r.i||'')}
+const ANF_K={shift:['Dienst','clock'],rsvp:['Zu-/Absage','users'],poll:['Umfrage','list'],frei:['Freie Aufgabe','clip'],sug:['Vorschlag','note']};
 function anfModal(){
   const m=S.modal.anf,x=node(m.n);if(!x)return '';
   const ids=new Set(String(m.v||'').split(',').filter(Boolean));
@@ -17,6 +18,8 @@ function anfModal(){
       (own?'<p class="hint">Du bist jetzt verantwortlich.</p>':x.owners.length?'<p class="hint">Die Aufgabe ist schon besetzt.</p>':hidSet().has(x.id)?'<p class="hint">Ausgeblendet.</p>':`<div class="crow" style="margin-top:8px"><button class="btn sm pri" data-act="own" data-id="${x.id}">Ich übernehme</button><button class="btn sm" data-act="nohide" data-id="${x.id}">Nichts für mich</button></div>`)}
   const path=anc(x.id).slice(0,-1).map(a=>a.title).join(' › ');
   const dl=MOD_ON('anfrage_1h')?anfDate(m,x):'';
+  if(MOD_ON('fenster_einheit')){const K=ANF_K[m.k]||['Eintrag','users'];/*M171 einheitlich: Kopf und Fuß fest, Inhalt scrollt*/
+    return `<div class="scrim anfs"><div class="modal anfm anfe" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="anfh">${MOD_ON('fenster_ruhig')?'':ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}<p class="anfk mneu">${ic(K[1],15)}<span>${K[0]}</span></p><h2 id="mt">${esc(t)}</h2>${path?`<p class="hint anfp">${esc(path)}</p>`:''}${dl?`<p class="anfd mneu">${ic('cal',16)}<span>${esc(dl)}</span></p>`:''}</div><div class="anfb">${b}</div><div class="anff"><button class="btn pri" data-act="closemodal">Schließen</button></div></div></div>`}
   return `<div class="scrim anfs"><div class="modal anfm" role="dialog" aria-modal="true" aria-labelledby="mt">${MOD_ON('fenster_ruhig')?'':ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}<h2 id="mt" class="mneu">${esc(t)}</h2>${path?`<p class="hint anfp">${esc(path)}</p>`:''}${dl?`<p class="anfd mneu">${ic('cal',16)}<span>${esc(dl)}</span></p>`:''}<div class="anfb">${b}</div><div class="crow" style="justify-content:flex-end;margin-top:12px"><button class="btn pri" data-act="closemodal">Schließen</button></div></div></div>`;
 }
 
@@ -27,6 +30,12 @@ if(typeof VIEWS==='object'){const t0=VIEWS.today;VIEWS.today=function(){ANF_KEEP
 function anfDate(m,x){
   const ids=String(m.v||'').split(',').filter(Boolean),z=t=>t?String(t).replace(/ Uhr$/,'')+' Uhr':'';
   const one=(d,t)=>[d?rqDay(d):'',t?z(t):''].filter(Boolean).join(', ');
+  if(MOD_ON('fenster_einheit')&&(m.k==='shift'||m.k==='rsvp')){/*M171 gleiche Daten einmal, Serie kurz*/
+    const L=m.k==='shift'?SHIFTS.filter(s=>ids.includes(s.id)).map(s=>({d:s.datum||'',t:s.zeit||''})):RQS.filter(q=>ids.includes(q.id)).map(q=>({d:rqD(q),t:RQT()&&q.zeit?q.zeit:''}));
+    if(!L.length)return '';const D=[...new Set(L.map(e=>e.d).filter(Boolean))].sort(),T=[...new Set(L.map(e=>e.t).filter(Boolean))],tt=T.length===1?z(T[0]):'';
+    if(D.length<2)return one(D[0]||x.start||x.due||'',T.length===1?T[0]:'');
+    const kd=d=>{const q=new Date(d+'T12:00');return String(q.getDate()).padStart(2,'0')+'.'+String(q.getMonth()+1).padStart(2,'0')+'.'+q.getFullYear()};
+    return [D.length+' Termine',kd(D[0])+' – '+kd(D[D.length-1]),tt].filter(Boolean).join(' · ')}
   if(m.k==='shift'){const L=SHIFTS.filter(s=>ids.includes(s.id)).sort((a,b)=>String(a.datum||'').localeCompare(String(b.datum||'')));if(!L.length)return '';
     const d0=L[0].datum||x.start||x.due||'';return L.length>1?L.map(s=>s.datum?rqDay(s.datum):'').filter(Boolean).join(' · ')+(L[0].zeit?', '+z(L[0].zeit):''):one(d0,L[0].zeit)}
   if(m.k==='rsvp'){const L=RQS.filter(q=>ids.includes(q.id));if(!L.length)return '';const t=q=>RQT()&&q.zeit?q.zeit:'';

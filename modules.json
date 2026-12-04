@@ -1342,5 +1342,13 @@
   170,
   "2026-12-03",
   "2.80.0"
+ ],
+ "fenster_einheit": [
+  "Anfrage-Fenster einheitlich",
+  "Fenster aus Aktuell: Kopf (Art, Titel, Pfad, Datum) und Schließen fest, Inhalt scrollt; Knöpfe im Fenster ohne Unschärfe (Android-Schleier); Serien-Datum kurz (n Termine · von – bis · Zeit), gleiche Daten nur einmal",
+  false,
+  171,
+  "2026-12-04",
+  null
  ]
 }
