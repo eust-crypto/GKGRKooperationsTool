@@ -727,3 +727,9 @@ M162 (Entwurf sieht nur der Ersteller, auch nicht Admin, Vorstand oder eingetrag
 M167 (Rolle Vorstand entfällt: nicht mehr wählbar; Vorstände mit Leitung werden Projektleiter, alle anderen Mitglieder; Sonderrechte nur noch Admin; Admin sieht alle geschlossenen Veranstaltungen). M168 (Rechte nach Matrix: andere als verantwortlich eintragen, fremde Notizen ändern, andere aus Diensten austragen, fremde Chat-Nachrichten löschen, Antwortmöglichkeiten ergänzen und fremde Checklisten-Haken entfernen dürfen Admin, Projektleiter wo verantwortlich und Ersteller darüber; verantwortliche Mitglieder haken Aufgaben mit Termin nur ab; Projektleiter verwalten nur selbst angelegte Gruppen). M169 (Rechte-Übersicht im Admin-Bereich unter Mitglieder → Rechte). M170 (Rechte per Antippen ändern: Tabelle `rechte`, Funktion `recht()`, Übernehmen, Verwerfen, Standard, Verlauf; Admin und Ersteller fest). Service-Worker-Cache `kt-v163`.
 
 **SQL:** `supabase/60_rechte_soll.sql`, `61_vorstand_weg.sql`, `62_rechte_steuern.sql` in dieser Reihenfolge ausführen (idempotent). 61 stellt die Rollen der Vorstände um.
+
+
+## 2.81.0
+M171 (Anfrage-Fenster aus Aktuell einheitlich: Kopf mit Art, Titel, Pfad und Datum fest, „Schließen“ fest unten, nur der Inhalt scrollt; Knöpfe im Fenster ohne Unschärfe, behebt den grauen Schleier über Serien mit vielen Terminen auf Android-Chrome; bei Serien keine Datumszeile, gleiche Daten nur einmal). M166 (Mitglieder-Hilfe auf Stand 2.80.0). Service-Worker-Cache `kt-v164`.
+
+**SQL:** keins.

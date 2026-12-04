@@ -1306,10 +1306,10 @@
  "hilfe_mitglied_279": [
   "Mitglieder-Hilfe aktuell",
   "Hilfe für Mitglieder auf aktuellem Stand (2.80.0): Anfrage-Fenster, Rechte nach Matrix, Aufgaben mit Termin, Push-Regeln, neue Screenshots",
-  false,
+  true,
   166,
   "2026-12-03",
-  null
+  "2.81.0"
  ],
  "vorstand_weg": [
   "Rolle Vorstand entfällt",
@@ -1346,9 +1346,9 @@
  "fenster_einheit": [
   "Anfrage-Fenster einheitlich",
   "Fenster aus Aktuell: Kopf (Art, Titel, Pfad, Datum) und Schließen fest, Inhalt scrollt; Knöpfe im Fenster ohne Unschärfe (Android-Schleier); Serien-Datum kurz (n Termine · von – bis · Zeit), gleiche Daten nur einmal",
-  false,
+  true,
   171,
   "2026-12-04",
-  null
+  "2.81.0"
  ]
 }
