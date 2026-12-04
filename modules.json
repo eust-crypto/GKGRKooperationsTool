@@ -1304,11 +1304,43 @@
   "2.79.0"
  ],
  "hilfe_mitglied_279": [
-  "Mitglieder-Hilfe 2.79.0",
-  "Hilfe für Mitglieder auf Stand 2.79.0: Anfrage-Fenster, feste Rechte, Aufgaben mit Termin, Push-Regeln, neue Screenshots",
+  "Mitglieder-Hilfe aktuell",
+  "Hilfe für Mitglieder auf aktuellem Stand (2.80.0): Anfrage-Fenster, Rechte nach Matrix, Aufgaben mit Termin, Push-Regeln, neue Screenshots",
   false,
   166,
   "2026-12-03",
   null
+ ],
+ "vorstand_weg": [
+  "Rolle Vorstand entfällt",
+  "Vorstand als Rolle entfernt; Vorstände mit Leitung werden Projektleiter, die anderen Mitglieder; Sonderrechte (alle geschlossenen sehen, alle Vereinstermine, alle Gruppen, Mitgliederverwaltung) nur noch Admin; Admin sieht alle geschlossenen Veranstaltungen",
+  true,
+  167,
+  "2026-12-03",
+  "2.80.0"
+ ],
+ "rechte_soll": [
+  "Rechte nach Matrix",
+  "Rechte-Matrix (Soll) umgesetzt: andere eintragen nur Verwalter; Aufgaben mit Termin verwalten nur may_manage (Verantwortliche nur abhaken); fremde Notizen ändern, andere aus Dienst austragen, fremde Chat-Nachrichten löschen, Umfrage-Antworten ergänzen, fremde Haken entfernen für Verwalter; Projektleiter verwalten nur eigene Gruppen",
+  true,
+  168,
+  "2026-12-03",
+  "2.80.0"
+ ],
+ "rechte_matrix": [
+  "Rechte-Matrix im Admin-Bereich",
+  "Admin-Bereich: Seite Rechte mit Matrix (Rollen x Aktionen) und Sichtbarkeit, zeigt die geltenden Rechte",
+  true,
+  169,
+  "2026-12-03",
+  "2.80.0"
+ ],
+ "rechte_steuern": [
+  "Rechte per Matrix steuern",
+  "Matrix editierbar: Admin tippt Zellen um, Rechte gelten in App und Datenbank (Rechte-Tabelle, alle Prüfungen lesen daraus)",
+  true,
+  170,
+  "2026-12-03",
+  "2.80.0"
  ]
 }
