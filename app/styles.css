@@ -1307,3 +1307,5 @@ button.rmc.chg{outline:2px solid var(--rot);outline-offset:1px}
 .gxb [hidden]{display:none!important}
 /*M175 Termin-Taste in Aktuell*/
 .aktbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.page-head:has(.aktbtns){flex-wrap:nowrap;align-items:center}
+.aktbtns{flex-wrap:nowrap}

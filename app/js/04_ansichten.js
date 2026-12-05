@@ -164,7 +164,9 @@ function today(){
 
   return `<div class="page"><div class="page-head"><div><h1 class="hello">Hallo, ${esc(me().name.split(' ')[0])} <small>${new Date().toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'})}</small></h1></div>${(()=>{const bc=MOD_ON('weniger')&&canRoot()&&!isGuest()?`<button class="btn sm pri" data-act="newbc" title="Neue Mitteilung an Mitglieder" aria-label="Neue Mitteilung">${ic('plus',16)}Mitteilung</button>`:'';
     const tm=MOD_ON('termin_aktuell')&&typeof tmNew==='function'&&tmNew()?`<button class="btn sm pri mneu" data-act="tmnew" data-v="${TODAY}" title="Neuer Vereinstermin" aria-label="Neuer Termin">${ic('plus',16)}Termin</button>`:'';/*M175*/
-    return tm?`<div class="aktbtns">${bc}${tm}</div>`:bc})()}</div>
+    if(!tm)return bc;
+    const bi=MOD_ON('weniger')&&canRoot()&&!isGuest()?`<button class="rbtn" data-act="newbc" title="Neue Mitteilung" aria-label="Neue Mitteilung">${ic('send',20)}</button>`:'';
+    return `<div class="aktbtns">${bi}<button class="rbtn mneu" data-act="tmnew" data-v="${TODAY}" title="Neuer Termin" aria-label="Neuer Termin">${ic('tm',20)}</button></div>`})()}</div>
   ${greqSec()}${notesSec()}${NFMX?`<div class="aktop">${body||leer}</div>${nfmH}`:(body+nfmH)||leer}</div>`;
 }
 
