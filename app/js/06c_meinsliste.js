@@ -73,7 +73,7 @@ function mlCal(){
 function mlMode(){if(!S.mmode){let v=null;try{v=localStorage.getItem('kt-mmode')}catch(e){}S.mmode=v==='kal'?'kal':'liste'}return S.mmode}
 function meinsML(){
   const md=mlMode(),seg=`<div class="seg mlseg" role="group" aria-label="Ansicht"><button data-act="mlmode" data-v="liste" aria-pressed="${md==='liste'}">${ic('list',18)}Liste</button><button data-act="mlmode" data-v="kal" aria-pressed="${md==='kal'}">${ic('cal',18)}Kalender</button></div>`;
-  const tb=MOD_ON('termintaste')&&typeof tmNew==='function'&&tmNew()?`<button class="rbtn mltmnew mneu" data-act="tmnew" data-v="${md==='kal'&&S.mday?S.mday:TODAY}" title="Neuer Termin" aria-label="Neuer Termin">${ic('tm',18)}</button>`:'';
+  const tb=MOD_ON('termintaste')&&!MOD_ON('termin_aktuell')&&typeof tmNew==='function'&&tmNew()?`<button class="rbtn mltmnew mneu" data-act="tmnew" data-v="${md==='kal'&&S.mday?S.mday:TODAY}" title="Neuer Termin" aria-label="Neuer Termin">${ic('tm',18)}</button>`:'';
   return `<div class="page meinsml${MOD_ON('zugweg')?' zw':''}"><div class="page-head"><div><h1>Meins</h1><p class="sub">${esc(me().name)}</p></div><div class="mltop">${seg}${tb}</div></div>${md==='kal'?mlCal():mlList()}</div>`;
 }
 // Liste beim Öffnen auf „heute“ stellen

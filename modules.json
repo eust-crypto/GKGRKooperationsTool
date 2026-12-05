@@ -1366,5 +1366,13 @@
   174,
   "2026-12-05",
   "2.83.0"
+ ],
+ "termin_aktuell": [
+  "Termin-Taste in Aktuell",
+  "Taste „Neuer Termin“ aus Meins entfernt, in Aktuell oben rechts als „+ Termin“ neben „+ Mitteilung“.",
+  false,
+  175,
+  "2026-12-05",
+  null
  ]
 }
