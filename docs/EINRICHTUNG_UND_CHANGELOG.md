@@ -739,3 +739,9 @@ M171 (Anfrage-Fenster aus Aktuell einheitlich: Kopf mit Art, Titel, Pfad und Dat
 M172 (Nur mit Zugriff: Sichtbarkeit Offen/Geschlossen/Geheim entfällt, alle Veranstaltungen sind „geheim“, auch der Admin sieht nur, wo er beteiligt ist; keine Schloss-Einträge und Beitrittsanfragen; Gruppen sieht nur, wer drin ist, sie angelegt hat oder eine Veranstaltung damit leitet (nur Name), die Mitgliederliste nur Admin, Gruppenmitglieder und Ersteller; „Weitere Gruppen“ im Konto entfällt; Gruppe „Alle“ nicht mehr zuordenbar). Service-Worker-Cache `kt-v165`.
 
 **SQL:** `supabase/63_nur_mit_zugriff.sql` ausführen (idempotent). Stellt alle Veranstaltungen auf „geheim“ und ergänzt fehlende Leitung (Ersteller).
+
+
+## 2.83.0
+M174 (Gruppenauswahl eingeklappt: Termin-Fenster „Für wen?“ und neue Mitteilung „An Gruppen“ als Expander mit Auswahl in der Kopfzeile und Suchfeld). Service-Worker-Cache `kt-v166`.
+
+**SQL:** keins.

@@ -1362,9 +1362,9 @@
  "grp_expander": [
   "Gruppenauswahl eingeklappt",
   "Termin-Fenster „Für wen?“ und neue Mitteilung „An Gruppen“: Gruppenliste eingeklappt, Kopfzeile zeigt die Auswahl, Antippen klappt auf. Mit Suchfeld.",
-  false,
+  true,
   174,
   "2026-12-05",
-  null
+  "2.83.0"
  ]
 }
