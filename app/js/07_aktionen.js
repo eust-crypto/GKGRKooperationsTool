@@ -299,7 +299,7 @@ async function act(a,e){
      if(Object.keys(d).every(q=>(d[q]===null?!(q in cur):cur[q]===d[q])))delete S.rdraft[id];break}
    case 'rsave':await rightsSave(id);break;
    case 'rdrop':delete S.rdraft[id];break;
-   case 'bcgx':{const m=S.modal;if(m&&m.bc){m.title=$('#bc-title').value;m.text=$('#bc-text').value;m.gx=!m.gx}break}/*M174*/
+   case 'bcgx':{const m=S.modal;if(m&&m.bc){m.title=$('#bc-title').value;m.text=$('#bc-text').value;m.gx=!m.gx;S.draft['gx-q']=''}break}/*M174*/
    case 'modpanel':S.modp=S.modp===id?null:id;S.gx.delete('tog:fbq:'+id);/*M165*/break;
    case 'modbtn':{const x=node(id),m=a.dataset.m,set=new Set(x.mods);
      let on=false;

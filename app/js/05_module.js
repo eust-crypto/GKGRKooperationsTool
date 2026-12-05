@@ -435,7 +435,7 @@ function modal(){
   if(S.modal.bc){const sel=S.modal.sel||[];
     return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
    <h2 id="mt">Neue Mitteilung</h2>
-   ${(()=>{const L=GROUPS.length?GROUPS.map(g=>{const n=GMEM.filter(m=>m.group_id===g.id&&uid(m.user_id)).length;return `<label class="chk"><input type="checkbox" data-chg="bcgrp" data-id="${g.id}" ${sel.includes(g.id)?'checked':''}> ${esc(g.name)} <span class="hint">${n} ${n===1?'Person':'Personen'}</span></label>`}).join(''):'<p class="empty">Noch keine Gruppen.</p>';
+   ${(()=>{const L=GROUPS.length?GROUPS.map(g=>{const n=GMEM.filter(m=>m.group_id===g.id&&uid(m.user_id)).length;return `<label class="chk" data-gn="${esc(g.name)}" ${MOD_ON('grp_expander')&&!gxHit(g.name)?'hidden':''}><input type="checkbox" data-chg="bcgrp" data-id="${g.id}" ${sel.includes(g.id)?'checked':''}> ${esc(g.name)} <span class="hint">${n} ${n===1?'Person':'Personen'}</span></label>`}).join(''):'<p class="empty">Noch keine Gruppen.</p>';
     if(!MOD_ON('grp_expander'))return `<div class="field"><span class="lbl">An Gruppen</span>${L}</div>`;
     const nm=GROUPS.filter(g=>sel.includes(g.id)).map(g=>g.name);/*M174*/
     return grpExp('bcgx',!!S.modal.gx,'An Gruppen',nm.length?nm.join(', '):'noch keine gewählt',L)})()}

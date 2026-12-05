@@ -73,7 +73,7 @@ function tmForm(){
   <div class="field"><label for="tm-o">Ort (optional)</label><input type="text" id="tm-o" data-in="gen" maxlength="120" value="${esc(v('o'))}" placeholder="z. B. Vereinsheim"></div>
   <div class="field"><label for="tm-b">Beschreibung (optional)</label><textarea id="tm-b" data-in="gen" rows="3" maxlength="1000">${esc(v('b'))}</textarea></div>
   ${(()=>{const chips=`<div class="tmg" role="group" aria-label="Für wen">
-    <button class="tmchip${gsel.size?'':' on'}" data-act="tmgrp" data-id="" aria-pressed="${!gsel.size}">Alle</button>${gs.map(g=>`<button class="tmchip${gsel.has(g.id)?' on':''}" data-act="tmgrp" data-id="${g.id}" aria-pressed="${gsel.has(g.id)}">${esc(g.name)}</button>`).join('')}</div>
+    <button class="tmchip${gsel.size?'':' on'}" data-act="tmgrp" data-id="" aria-pressed="${!gsel.size}">Alle</button>${gs.map(g=>`<button class="tmchip${gsel.has(g.id)?' on':''}" data-gn="${esc(g.name)}" ${MOD_ON('grp_expander')&&!gxHit(g.name)?'hidden':''} data-act="tmgrp" data-id="${g.id}" aria-pressed="${gsel.has(g.id)}">${esc(g.name)}</button>`).join('')}</div>
     <span class="hint">${gsel.size?'Nur Mitglieder dieser Gruppen sehen den Termin.':'Alle Mitglieder sehen den Termin, Gäste nicht.'}</span>`;
     if(!MOD_ON('grp_expander'))return `<div class="field"><span class="lbl">Für wen?</span>${chips}</div>`;
     const nm=gs.filter(g=>gsel.has(g.id)).map(g=>g.name);
@@ -138,7 +138,7 @@ async function tmAct(a,e,id,v){
     case 'tmfollow':{const t=TMS.find(x=>x.id===id);if(!t)return true;
       if(tmMuted(t)){await DB.run(sb.from('termin_unfollow').delete().eq('termin_id',id).eq('user_id',S.user));await sync();toast('Du folgst dem Termin wieder')}
       else{await DB.run(sb.from('termin_unfollow').insert({termin_id:id,user_id:S.user}));await sync();toast('Entfolgt: keine Umfragen, Hinweise und Erinnerung mehr zu diesem Termin')}return true}
-    case 'tmgx':S.draft['tm-gx']=!S.draft['tm-gx'];return true;/*M174*/
+    case 'tmgx':S.draft['tm-gx']=!S.draft['tm-gx'];S.draft['gx-q']='';return true;/*M174*/
     case 'tmpadd':S.draft['tm-pn']=(S.draft['tm-pn']||0)+1;return true;
     case 'tmprm':S.draft['tm-px-'+id]=1;return true;
     case 'tmpdel':{const q=TMP.find(z=>z.id===id);if(!q||!confirm(`Umfrage „${q.question}“ mit allen Stimmen löschen?`))return true;await DB.run(sb.from('termin_polls').delete().eq('id',id));await sync();toast('Umfrage gelöscht');return true}
