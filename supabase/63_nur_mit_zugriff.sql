@@ -17,9 +17,12 @@ begin
   new.visibility := 'geheim';
   return new;
 end $$;
-drop trigger if exists projects_vis_geheim on public.projects;
-create trigger projects_vis_geheim before insert or update of visibility on public.projects
-  for each row execute function public.vis_geheim();
+do $$ begin
+  if not exists (select 1 from pg_trigger where tgname = 'projects_vis_geheim') then
+    create trigger projects_vis_geheim before insert or update of visibility on public.projects
+      for each row execute function public.vis_geheim();
+  end if;
+end $$;
 
 -- 2 Leitung ergänzen, wo keine ist
 insert into public.project_members (project_id, user_id, role)
