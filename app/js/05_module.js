@@ -435,7 +435,10 @@ function modal(){
   if(S.modal.bc){const sel=S.modal.sel||[];
     return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
    <h2 id="mt">Neue Mitteilung</h2>
-   <div class="field"><span class="lbl">An Gruppen</span>${GROUPS.length?GROUPS.map(g=>{const n=GMEM.filter(m=>m.group_id===g.id&&uid(m.user_id)).length;return `<label class="chk"><input type="checkbox" data-chg="bcgrp" data-id="${g.id}" ${sel.includes(g.id)?'checked':''}> ${esc(g.name)} <span class="hint">${n} ${n===1?'Person':'Personen'}</span></label>`}).join(''):'<p class="empty">Noch keine Gruppen.</p>'}</div>
+   ${(()=>{const L=GROUPS.length?GROUPS.map(g=>{const n=GMEM.filter(m=>m.group_id===g.id&&uid(m.user_id)).length;return `<label class="chk"><input type="checkbox" data-chg="bcgrp" data-id="${g.id}" ${sel.includes(g.id)?'checked':''}> ${esc(g.name)} <span class="hint">${n} ${n===1?'Person':'Personen'}</span></label>`}).join(''):'<p class="empty">Noch keine Gruppen.</p>';
+    if(!MOD_ON('grp_expander'))return `<div class="field"><span class="lbl">An Gruppen</span>${L}</div>`;
+    const nm=GROUPS.filter(g=>sel.includes(g.id)).map(g=>g.name);/*M174*/
+    return grpExp('bcgx',!!S.modal.gx,'An Gruppen',nm.length?nm.join(', '):'noch keine gewählt',L)})()}
    <div class="field"><label for="bc-title">Betreff</label><input type="text" id="bc-title" maxlength="120" autocomplete="off" value="${esc(S.modal.title||'')}"></div>
    <div class="field"><label for="bc-text">Text</label><textarea id="bc-text" rows="5" maxlength="2000">${esc(S.modal.text||'')}</textarea></div>
    <p class="hint" style="margin:0">Die Nachricht erscheint bei allen Mitgliedern der gewählten Gruppen unter Mitteilungen. Du selbst bekommst sie nicht.</p>
