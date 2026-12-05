@@ -222,7 +222,7 @@ function apply(d){
   NODES=ALL.filter(x=>!x.arch);
   ARCHR=ALL.filter(x=>!x.parent&&x.arch).sort((a,b)=>String(b.arch).localeCompare(String(a.arch)));
   TRASH=d.projects.filter(p=>p.deleted_at&&!(p.parent_id&&byId.get(p.parent_id)&&isDel(byId.get(p.parent_id)))).map(mk).sort((a,b)=>String(b.del).localeCompare(String(a.del)));
-  STUBS=(d.stubs||[]).filter(z=>!NMAP.has(z.id));
+  STUBS=MOD_ON('nur_zugriff')?[]:(d.stubs||[]).filter(z=>!NMAP.has(z.id));/*M172 keine Schloss-Einträge*/
   GROUPS=(d.groups||[]).slice().sort((a,b)=>a.name.localeCompare(b.name,'de'));GMEM=d.gmem||[];PGRP=d.pgrp||[];JREQ=d.jreq||[];
   NOTES=d.notes.map(n=>({id:n.id,to:n.user_id,node:n.project_id,kind:n.kind,text:n.text,title:n.title||'',from:n.sender_id||null,t:new Date(n.created_at),read:n.read}));
   const e=d.extra||{};NOEXT=!!e.no;RSVPS=e.rsvps||[];SHIFTS=e.shifts||[];SIGNUPS=e.signups||[];CHECKS=e.checks||[];CKL=e.lists||[];RQS=e.rqs||[];NOS=e.nos||[];HID=e.hid||[];PP=e.pp||null;SUGG=e.sg||[];GREQ=e.gr||[];TTASKS=e.tt||[];RECHTE=e.rechte;FB=e.fb||{mine:[],sums:[]};POLLS=e.polls||[];OPTS=e.opts||[];VOTES=e.votes||[];PNOTES=(e.pnotes||[]).slice().sort((a,b)=>String(a.created_at)<String(b.created_at)?-1:1);
@@ -233,7 +233,7 @@ function testHide(){
   const sees=r=>r.draft?r.created_by===S.user:seesRoot(S.user,r);
   const gone=new Set(ALL.filter(x=>!x.parent&&!sees(x)).map(x=>x.id));if(!gone.size)return;
   const ok=x=>!gone.has((rootOf(x.id)||x).id);
-  ALL.filter(x=>!x.parent&&gone.has(x.id)&&x.vis==='geschlossen'&&!x.draft&&!x.arch).forEach(r=>STUBS.push({id:r.id,title:r.title,start_date:r.start,due_date:r.due,visibility:r.vis,leitung:r.leads.map(u=>(uid(u)||{}).name).filter(Boolean),my_request:(JREQ.find(j=>j.project_id===r.id&&j.user_id===S.user)||{}).status||null}));
+  ALL.filter(x=>!x.parent&&gone.has(x.id)&&x.vis==='geschlossen'&&!MOD_ON('nur_zugriff')&&!x.draft&&!x.arch).forEach(r=>STUBS.push({id:r.id,title:r.title,start_date:r.start,due_date:r.due,visibility:r.vis,leitung:r.leads.map(u=>(uid(u)||{}).name).filter(Boolean),my_request:(JREQ.find(j=>j.project_id===r.id&&j.user_id===S.user)||{}).status||null}));
   const keep=new Set(ALL.filter(ok).map(x=>x.id));
   ALL=ALL.filter(x=>keep.has(x.id));NMAP=new Map(ALL.map(x=>[x.id,x]));NODES=ALL.filter(x=>!x.arch);ARCHR=ARCHR.filter(x=>keep.has(x.id));TRASH=TRASH.filter(x=>!gone.has(x.rt));
   NOTES=NOTES.filter(n=>!n.node||keep.has(n.node));

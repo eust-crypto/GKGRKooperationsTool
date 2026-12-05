@@ -1350,5 +1350,13 @@
   171,
   "2026-12-04",
   "2.81.0"
+ ],
+ "nur_zugriff": [
+  "Nur mit Zugriff",
+  "Sichtbarkeit Offen/Geschlossen/Geheim entfällt: Veranstaltungen sehen nur Personen und Gruppen mit Zugriff, auch der Admin nur wo beteiligt. Keine Schloss-Einträge/Beitrittsanfragen. Gruppen sieht nur, wer drin ist, sie angelegt hat oder eine Veranstaltung damit leitet (Admin alle). SQL 63.",
+  false,
+  172,
+  "2026-12-05",
+  null
  ]
 }
