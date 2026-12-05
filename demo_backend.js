@@ -70,6 +70,10 @@ const DATA={
  notifications:[],audit_log:[],project_notes:[{id:'n1',project_id:'p2',user_id:U.anna,body:'Bäckerei bestellt bis Donnerstag, Tel. 0123 456',created_at:ts(-2)},{id:'n2',project_id:'p2',user_id:U.max,body:'Kaffeemaschine steht im Keller.',created_at:ts(-1)}]};
 DATA.profiles.filter(p=>p.role!=='gast'&&p.status==='active').forEach(p=>DATA.group_members.push({group_id:'g0',user_id:p.id}));
 DATA.group_members.push({group_id:'g1',user_id:U.anna},{group_id:'g1',user_id:U.max});
+/*M172 wie SQL 63: alles nur mit Zugriff, Gruppen nur für Beteiligte*/
+DATA.groups.push({id:'g3',name:'Elferrat',created_by:U.bernd});DATA.group_members.push({group_id:'g3',user_id:U.bernd},{group_id:'g3',user_id:U.vera});
+DATA.project_groups=DATA.project_groups.filter(g=>g.group_id!=='g0');DATA.project_groups.push({project_id:'p6',group_id:'g3'},{project_id:'p6',group_id:'g1'},{project_id:'p8',group_id:'g1'});
+DATA.projects.forEach(p=>{p.visibility='geheim'});
 const fbPeople=root=>{const ids=new Set(DATA.project_members.filter(m=>DATA.projects.some(p=>p.id===m.project_id&&p.root_id===root)&&['leitung','verantwortlich'].includes(m.role)).map(m=>m.user_id));
  DATA.shift_signups.forEach(z=>{const sh=DATA.shifts.find(h=>h.id===z.shift_id);if(sh&&DATA.projects.some(p=>p.id===sh.project_id&&p.root_id===root))ids.add(z.user_id)});
  DATA.rsvps.forEach(z=>{if(z.answer==='ja'&&DATA.projects.some(p=>p.id===z.project_id&&p.root_id===root))ids.add(z.user_id)});return [...ids]};
@@ -84,6 +88,7 @@ function canView(user,pid){const pr=DATA.profiles.find(p=>p.id===user);if(!pr||p
  if(pr.role!=='gast'&&DATA.project_groups.some(g=>g.project_id===r.id&&DATA.group_members.some(m=>m.group_id===g.group_id&&m.user_id===user)))return true;
  if(pr.role==='gast')return false;if(r.visibility==='offen')return true;if(r.visibility==='geschlossen'&&(pr.role==='vorstand'||pr.role==='admin'))return true;/*M167 Admin sieht alle geschlossenen*/return false}
 const vis=pid=>canView(cur(),pid);
+const seesGroup=g=>{const p=me(),x=DATA.groups.find(z=>z.id===g);if(!p||!x)return false;return p.role==='admin'||x.is_all||x.created_by===p.id||DATA.group_members.some(m=>m.group_id===g&&m.user_id===p.id)||DATA.project_groups.some(pg=>pg.group_id===g&&DATA.project_members.some(m=>m.project_id===pg.project_id&&m.user_id===p.id&&m.role==='leitung'))};/*M172*/
 const BYPROJ=new Set(['rsvp_queries','checklists','project_notes','rsvps','shifts','checklist_items','polls','messages','project_members','project_groups','join_requests']);
 const D1=86400000,dadd=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*D1).toISOString().slice(0,10),ddiff=(a,b)=>Math.round((Date.parse(a+'T00:00:00Z')-Date.parse(b+'T00:00:00Z'))/D1);
 function derive(){DATA.projects.forEach(p=>{if(!p.parent_id){p.due_offset=null;p.own_range=false;return}if(p.own_range){p.due_offset=null;return}const r=DATA.projects.find(x=>x.id===p.root_id),ref=r&&(r.start_date||r.due_date),own=p.due_date||p.start_date;
@@ -99,6 +104,8 @@ function visible(table,r){
  if(table==='termin_groups'||table==='termin_polls'||table==='termin_options'||table==='termin_votes'){const t=DATA.termine.find(x=>x.id===r.termin_id);return t&&tmVis(t)}
  if(table==='notifications'||table==='free_hidden'||table==='push_prefs'||table==='termin_unfollow')return r.user_id===cur();
  if(table==='group_requests')return r.user_id===cur()||me().role==='admin';
+ if(table==='groups')return seesGroup(r.id);
+ if(table==='group_members'){const p=me(),x=DATA.groups.find(z=>z.id===r.group_id);return r.user_id===cur()||!!p&&!!x&&(p.role==='admin'||x.created_by===p.id||DATA.group_members.some(m=>m.group_id===x.id&&m.user_id===p.id))}
  return true}
 function B(table){DATA[table]=DATA[table]||[];const f=[];const b={_op:'select',_o:[],_l:null,_s:false,_ret:false,
  select(){if(b._op!=='select')b._ret=true;return b},order(k,o){b._o.push([k,!(o&&o.ascending===false)]);return b},limit(n){b._l=n;return b},
@@ -111,7 +118,7 @@ function B(table){DATA[table]=DATA[table]||[];const f=[];const b={_op:'select',_
   if(table==='messages')base.user_id=cur();if(table==='termine')base.created_by=cur();if(table==='termin_polls'){base.created_by=cur();base.closed=false;base.multi=false}if(table==='polls'){base.created_by=cur();base.closed=false;base.multi=false}
   if(table==='checklist_items'){base.done=false}if(table==='termin_aufgaben'){Object.assign(base,{created_by:cur(),done:false,note:'',sort:0})}if(table==='join_requests'){base.user_id=cur();base.status='offen'}
   if(table==='project_members')base.added_at=new Date().toISOString();
-  return Object.assign(base,r)};
+  return Object.assign(base,r,table==='projects'?{visibility:'geheim'}:{})};/*M172*/
  function sel(){let T=DATA[table].filter(r=>visible(table,r)&&m(r));
   b._o.slice().reverse().forEach(([k,asc])=>{T=T.slice().sort((a,c)=>(a[k]>c[k]?1:a[k]<c[k]?-1:0)*(asc?1:-1))});if(b._l)T=T.slice(0,b._l);return T}
  function run(){const T=DATA[table];
@@ -124,7 +131,7 @@ function B(table){DATA[table]=DATA[table]||[];const f=[];const b={_op:'select',_
    rows.forEach(r=>{if(table==='projects'){const par=r.parent_id?T.find(x=>x.id===r.parent_id):null;r.root_id=par?par.root_id:r.id}T.push(r)});if(table==='projects')derive();
    return {data:b._s?rows[0]:rows,error:null}}
   if(b._op==='upsert'){[].concat(b._r).forEach(r=>{const key=table==='rsvps'?z=>z.query_id===r.query_id&&z.user_id===r.user_id:table==='project_members'?z=>z.project_id===r.project_id&&z.user_id===r.user_id:table==='push_prefs'?z=>z.user_id===r.user_id:table==='rechte'?z=>z.aktion===r.aktion&&z.rolle===r.rolle:null;const k=key?T.findIndex(key):-1;if(k>=0){if(!(b._u&&b._u.ignoreDuplicates))T[k]={...T[k],...r}}else T.push(defaults(r))});return {error:null}}
-  if(b._op==='update'){T.forEach(r=>{if(m(r)){const clr=table==='projects'&&'due_offset' in b._r&&b._r.due_offset==null&&r.due_offset!=null&&!('due_date' in b._r)&&!b._r.own_range;Object.assign(r,b._r);if(clr){r.due_date=null;r.start_date=null}if(table==='projects')fbInvite(r);if((table==='checklist_items'||table==='termin_aufgaben')&&'done' in b._r){r.done_by=b._r.done?cur():null;r.done_at=b._r.done?new Date().toISOString():null}if(table==='projects'&&'modules' in b._r){const have=x=>({rsvp:DATA.rsvps.some(q=>q.project_id===r.id),shifts:DATA.shifts.some(q=>q.project_id===r.id),checks:DATA.checklist_items.some(q=>q.project_id===r.id),polls:DATA.polls.some(q=>q.project_id===r.id),chat:DATA.messages.some(q=>q.project_id===r.id)})[x]}}});if(table==='projects')derive();return {error:null}}
+  if(b._op==='update'){T.forEach(r=>{if(m(r)){const clr=table==='projects'&&'due_offset' in b._r&&b._r.due_offset==null&&r.due_offset!=null&&!('due_date' in b._r)&&!b._r.own_range;Object.assign(r,b._r);if(table==='projects')r.visibility='geheim';if(clr){r.due_date=null;r.start_date=null}if(table==='projects')fbInvite(r);if((table==='checklist_items'||table==='termin_aufgaben')&&'done' in b._r){r.done_by=b._r.done?cur():null;r.done_at=b._r.done?new Date().toISOString():null}if(table==='projects'&&'modules' in b._r){const have=x=>({rsvp:DATA.rsvps.some(q=>q.project_id===r.id),shifts:DATA.shifts.some(q=>q.project_id===r.id),checks:DATA.checklist_items.some(q=>q.project_id===r.id),polls:DATA.polls.some(q=>q.project_id===r.id),chat:DATA.messages.some(q=>q.project_id===r.id)})[x]}}});if(table==='projects')derive();return {error:null}}
   if(b._op==='delete'){const del=T.filter(m);DATA[table]=T.filter(r=>!m(r));if(table==='termine')del.forEach(d=>['termin_groups','termin_polls','termin_options','termin_votes','termin_unfollow'].forEach(k=>{DATA[k]=DATA[k].filter(x=>x.termin_id!==d.id)}));if(table==='termin_polls')del.forEach(d=>['termin_options','termin_votes'].forEach(k=>{DATA[k]=DATA[k].filter(x=>x.poll_id!==d.id)}));if(table==='projects'){del.forEach(d=>{DATA.project_members=DATA.project_members.filter(x=>x.project_id!==d.id)})}return {error:null}}
   return {error:null}}
  return b}

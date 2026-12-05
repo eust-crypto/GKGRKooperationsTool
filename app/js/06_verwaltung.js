@@ -4,6 +4,7 @@ const seesRoot=(u,r)=>{const p=uid(u);if(!p||p.status!=='active')return false;
   if(ALL.some(x=>rootOf(x.id)===r&&(x.owners.includes(u)||x.members.includes(u))))return true;
   if(p.role==='gast')return false;
   if(PGRP.some(g=>g.project_id===r.id&&GMEM.some(m=>m.group_id===g.group_id&&m.user_id===u)))return true;
+  if(MOD_ON('nur_zugriff'))return false;/*M172*/
   return r.vis==='offen'||(r.vis==='geschlossen'&&(p.role==='vorstand'||(MOD_ON('vorstand_weg')&&p.role==='admin')))};
 const canCopyArch=r=>!!r&&!isGuest()&&(isAdm()||isVor()||role()==='projektleiter')&&memberOfRoot(r);
 const stubRange=z=>rangeText({start:z.start_date,due:z.due_date,st:'',et:''});
@@ -26,10 +27,11 @@ function stubHTML(id){
 function accessHTML(id,x,raw){
   const lead=isLead(x),ro=!!x.arch;
   const pg=PGRP.filter(g=>g.project_id===id).map(g=>GROUPS.find(z=>z.id===g.group_id)).filter(Boolean);
-  const free=GROUPS.filter(g=>!pg.includes(g));
-  const rq=JREQ.filter(r=>r.project_id===id&&r.status==='offen'&&uid(r.user_id));
+  const NZ=MOD_ON('nur_zugriff');/*M172 keine Sichtbarkeit, keine Beitrittsanfragen, „Alle“ nicht zuordnen*/
+  const free=GROUPS.filter(g=>!pg.includes(g)&&!(NZ&&g.is_all));
+  const rq=NZ?[]:JREQ.filter(r=>r.project_id===id&&r.status==='offen'&&uid(r.user_id));
   const VT={offen:'Alle sehen und bearbeiten diese Veranstaltung.',geschlossen:'Alle sehen Titel, Zeitraum und Verantwortliche. Den Inhalt sehen Verantwortliche, freigegebene Gruppen und Einzelpersonen sowie der Vorstand. Andere können den Zugriff anfragen.',geheim:'Nur Personen mit Zugriff wissen, dass es dieses Projekt gibt. Es erscheint auch nicht in Kalender, Eskalation und Meine Einträge.'};
-  const body=`<div class="field"><span class="lbl">Sichtbarkeit</span>${lead&&!ro?`<div class="seg" role="group" aria-label="Sichtbarkeit">${['offen','geschlossen','geheim'].map(v=>`<button data-act="vis" data-id="${id}" data-v="${v}" aria-pressed="${x.vis===v}">${VISL[v]}</button>`).join('')}</div>`:`<span class="pill blau" style="align-self:flex-start">${VISL[x.vis]}</span>`}<span class="hint">${VT[x.vis]}</span></div>
+  const body=`${NZ?'':`<div class="field"><span class="lbl">Sichtbarkeit</span>${lead&&!ro?`<div class="seg" role="group" aria-label="Sichtbarkeit">${['offen','geschlossen','geheim'].map(v=>`<button data-act="vis" data-id="${id}" data-v="${v}" aria-pressed="${x.vis===v}">${VISL[v]}</button>`).join('')}</div>`:`<span class="pill blau" style="align-self:flex-start">${VISL[x.vis]}</span>`}<span class="hint">${VT[x.vis]}</span></div>`}
   <div class="field"><span class="lbl">Gruppen mit Zugriff</span><div class="chips">${pg.map(g=>`<span class="chip" style="padding-left:10px">${esc(g.name)}${lead&&!ro?`<button data-act="pgdel" data-id="${id}" data-g="${g.id}" aria-label="Gruppe ${esc(g.name)} entfernen">${ic('x',14)}</button>`:''}</span>`).join('')||'<span class="hint">keine</span>'}</div>
    ${lead&&!ro&&free.length?`<div class="addrow" style="margin-top:8px"><select data-chg="addgroup" data-id="${id}" aria-label="Gruppe hinzufügen"><option value="">Gruppe hinzufügen …</option>${free.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('')}</select></div>`:''}
    <span class="hint">Personen in einer Gruppe sehen und bearbeiten diese Veranstaltung.</span></div>
@@ -38,7 +40,7 @@ function accessHTML(id,x,raw){
    <span class="hint">Die Verantwortlichen der Veranstaltung haben immer Zugriff.</span></div>
   ${lead&&rq.length?`<div class="field"><span class="lbl">Beitrittsanfragen</span><div class="list">${rq.map(r=>`<div class="trow2">${av(r.user_id)}<div class="grow"><div class="t">${esc(uid(r.user_id).name)}</div>${r.note?`<div class="p">${esc(r.note)}</div>`:''}</div><button class="btn sm pri" data-act="jrok" data-id="${r.id}">Annehmen</button><button class="btn sm" data-act="jrno" data-id="${r.id}">Ablehnen</button></div>`).join('')}</div></div>`:''}
   ${lead?`<div class="addrow">${x.arch?`<button class="btn sm pri" data-act="unarchive" data-id="${id}">Aus dem Archiv holen</button>`:`<button class="btn sm" data-act="archive" data-id="${id}">${ic('box',16)}Ins Archiv verschieben</button>`}</div><span class="hint">Archivierte Projekte sind nur lesbar, dienen als Vorlage fürs nächste Jahr und wandern nach 2 Jahren in den Papierkorb.</span>`:''}`;
-  return raw?body:xsec(id,'acc','Zugriff und Sichtbarkeit',VISL[x.vis]+(lead&&rq.length?` · ${rq.length} ${rq.length===1?'Anfrage':'Anfragen'}`:''),true,body);
+  return raw?body:xsec(id,'acc',NZ?'Zugriff':'Zugriff und Sichtbarkeit',NZ?[pg.length?pg.length+(pg.length===1?' Gruppe':' Gruppen'):'',x.members.filter(o=>!x.leads.includes(o)&&uid(o)).length?x.members.filter(o=>!x.leads.includes(o)&&uid(o)).length+' Personen':''].filter(Boolean).join(' · ')||'nur Verantwortliche':VISL[x.vis]+(lead&&rq.length?` · ${rq.length} ${rq.length===1?'Anfrage':'Anfragen'}`:''),true,body);
 }
 function archHTML(){
   return `<div class="card">${ib('back','Zurück','back',{sm:1})}<div class="crow"><h2 style="margin:8px 0 0">Archiv <span class="hint">${ARCHR.length}</span></h2>${ARCHR.some(r=>isAdm()||isLead(r))?'<button class="btn sm ghost" data-act="archdelall">Archiv leeren</button>':''}</div>

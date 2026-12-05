@@ -71,8 +71,8 @@ function rmSec(){
   <p class="rmtxt">PL = Projektleiter. Verantw. = Mitglied, das als verantwortlich eingetragen ist. Ersteller = wer den Eintrag darüber angelegt hat.</p>
   ${RS2()?rmEdit():rmTable(RM_A,'Aktion')}
   <h3 class="rmh">Sichtbarkeit</h3>
-  <p class="rmtxt">Beteiligt ist, wer die Veranstaltung angelegt hat, darin eingetragen ist oder in einer zugeordneten Gruppe ist.</p>
-  ${rmTable(RM_B,'Veranstaltung ist …')}
+  <p class="rmtxt">Beteiligt ist, wer die Veranstaltung angelegt hat, darin eingetragen ist oder in einer zugeordneten Gruppe ist.${MOD_ON('nur_zugriff')?' Jede Veranstaltung sehen nur Beteiligte, auch der Admin. Entwürfe sieht nur der Ersteller. Gruppen sieht nur, wer drin ist, sie angelegt hat oder eine Veranstaltung damit leitet; der Admin sieht alle.':''}</p>
+  ${MOD_ON('nur_zugriff')?'':rmTable(RM_B,'Veranstaltung ist …')}
   <p class="rmtxt" style="margin:8px 0 0">${RS2()?'Die Rechte prüft die Datenbank. Admin und Ersteller sowie graue Zellen sind fest. Änderungen gelten nach „Übernehmen“ sofort für alle.':'Die Rechte prüft die Datenbank. Diese Übersicht zeigt sie an. Ändern geht im Moment nur über ein neues Modul.'}</p></div>`);
 }
 

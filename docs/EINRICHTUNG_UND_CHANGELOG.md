@@ -733,3 +733,9 @@ M167 (Rolle Vorstand entfällt: nicht mehr wählbar; Vorstände mit Leitung werd
 M171 (Anfrage-Fenster aus Aktuell einheitlich: Kopf mit Art, Titel, Pfad und Datum fest, „Schließen“ fest unten, nur der Inhalt scrollt; Knöpfe im Fenster ohne Unschärfe, behebt den grauen Schleier über Serien mit vielen Terminen auf Android-Chrome; bei Serien keine Datumszeile, gleiche Daten nur einmal). M166 (Mitglieder-Hilfe auf Stand 2.80.0). Service-Worker-Cache `kt-v164`.
 
 **SQL:** keins.
+
+
+## 2.82.0
+M172 (Nur mit Zugriff: Sichtbarkeit Offen/Geschlossen/Geheim entfällt, alle Veranstaltungen sind „geheim“, auch der Admin sieht nur, wo er beteiligt ist; keine Schloss-Einträge und Beitrittsanfragen; Gruppen sieht nur, wer drin ist, sie angelegt hat oder eine Veranstaltung damit leitet (nur Name), die Mitgliederliste nur Admin, Gruppenmitglieder und Ersteller; „Weitere Gruppen“ im Konto entfällt; Gruppe „Alle“ nicht mehr zuordenbar). Service-Worker-Cache `kt-v165`.
+
+**SQL:** `supabase/63_nur_mit_zugriff.sql` ausführen (idempotent). Stellt alle Veranstaltungen auf „geheim“ und ergänzt fehlende Leitung (Ersteller).
