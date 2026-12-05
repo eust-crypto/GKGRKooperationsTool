@@ -299,6 +299,7 @@ async function act(a,e){
      if(Object.keys(d).every(q=>(d[q]===null?!(q in cur):cur[q]===d[q])))delete S.rdraft[id];break}
    case 'rsave':await rightsSave(id);break;
    case 'rdrop':delete S.rdraft[id];break;
+   case 'bcgx':{const m=S.modal;if(m&&m.bc){m.title=$('#bc-title').value;m.text=$('#bc-text').value;m.gx=!m.gx;S.draft['gx-q']=''}break}/*M174*/
    case 'modpanel':S.modp=S.modp===id?null:id;S.gx.delete('tog:fbq:'+id);/*M165*/break;
    case 'modbtn':{const x=node(id),m=a.dataset.m,set=new Set(x.mods);
      let on=false;
@@ -382,7 +383,7 @@ document.addEventListener('change',async e=>{
     }
     else if(k==='nppar'){const f=$('#np-multi-f');if(f){f.hidden=!t.value;if(!t.value&&$('#np-multi'))$('#np-multi').value=''}const of=$('#np-off-f'),df=$('#np-dt-f');if(of)of.hidden=!t.value;if(df)df.hidden=!!t.value;const dh=$('#np-dt-h');if(dh)dh.hidden=!!t.value;if(MOD_ON('termin_erben')&&t.value&&$('#np-offn')){const o=inhOff(t.value);$('#np-offn').value=o==null?'':Math.abs(o);$('#np-offd').value=o!=null&&o>=0?'nach':'vor'}}
     else if(k==='npfill'){const to=$('#'+t.dataset.to);if(to&&t.value&&!to.value)to.value=t.dataset.h?plusH(t.value):t.value}
-    else if(k==='bcgrp'){const m=S.modal;if(m&&m.bc){m.title=$('#bc-title').value;m.text=$('#bc-text').value;m.sel=t.checked?[...new Set([...m.sel,t.dataset.id])]:m.sel.filter(x=>x!==t.dataset.id)}return}
+    else if(k==='bcgrp'){const m=S.modal;if(m&&m.bc){m.title=$('#bc-title').value;m.text=$('#bc-text').value;m.sel=t.checked?[...new Set([...m.sel,t.dataset.id])]:m.sel.filter(x=>x!==t.dataset.id);if(MOD_ON('grp_expander')){const s=$('.gxp .gxs');if(s){const nm=GROUPS.filter(g=>m.sel.includes(g.id)).map(g=>g.name);s.textContent=nm.length?nm.join(', '):'noch keine gewählt'}}}return}
     else if(k==='notes'){const id=t.dataset.id;await DB.updateProject(id,{notes:t.value});await sync();delete S.draft['n:'+id];toast('Notizen gespeichert')}
     else if(k==='addowner'&&t.value){const r=await DB.setOwner(t.dataset.id,t.value);if(r==='leitung')toast('Diese Person leitet die Veranstaltung schon.');await sync();render()}
     else if(k==='addlead'&&t.value){await DB.removeMember(t.dataset.id,t.value);await DB.addMembers([{project_id:t.dataset.id,user_id:t.value,role:'leitung'}]);await sync();render()}
