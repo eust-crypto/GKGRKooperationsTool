@@ -62,7 +62,7 @@ function exportJSON(){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:'application/json'}));a.download=`KooperationsTool_Export_${TODAY}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
 }
 const myEsc=()=>{const e=new Set(escList().map(x=>x.id));return NODES.filter(x=>x.owners.includes(S.user)&&x.status!=='erledigt'&&e.has(x.id)).length};
-const ovSeg=v=>`<div class="seg${MOD_ON('nobaum')?' nobaum':''}" role="group" aria-label="Ansicht"><button data-act="nav" data-id="projects" aria-pressed="${v==='projects'}" title="Baum">${ic('list',18)}Baum</button>${MOD_ON('kacheln_weg')?'':`<button data-act="nav" data-id="home" aria-pressed="${v==='home'}" title="Kacheln">${ic('home',18)}Kacheln</button>`}<button class="deskonly" data-act="nav" data-id="table" aria-pressed="${v==='table'}" title="Tabelle">${ic('list',18)}Tabelle</button></div>
+const ovSeg=v=>MOD_ON('immer_baum')?'':`<div class="seg${MOD_ON('nobaum')?' nobaum':''}" role="group" aria-label="Ansicht"><button data-act="nav" data-id="projects" aria-pressed="${v==='projects'}" title="Baum">${ic('list',18)}Baum</button>${MOD_ON('kacheln_weg')?'':`<button data-act="nav" data-id="home" aria-pressed="${v==='home'}" title="Kacheln">${ic('home',18)}Kacheln</button>`}<button class="deskonly" data-act="nav" data-id="table" aria-pressed="${v==='table'}" title="Tabelle">${ic('list',18)}Tabelle</button></div>
 `;
 function rqDate(t){const m=String(t).match(/ · (?:Mo|Di|Mi|Do|Fr|Sa|So)\., (\d\d)\.(\d\d)\.(\d{4})?$/);if(!m)return '';let y=m[3]?+m[3]:+TODAY.slice(0,4);let d=`${y}-${m[2]}-${m[1]}`;if(!m[3]&&d<iso(new Date(Date.now()-180*864e5)))d=`${y+1}-${m[2]}-${m[1]}`;return d}
 function myCalItems(){
@@ -278,6 +278,7 @@ function render(){
   app.classList.toggle('auth',!!S.auth);
   if(S.auth){main.innerHTML=authView();$('#modal').innerHTML='';document.title='GKGR KooperationsTool';return}
   if(S.view==='home'&&MOD_ON('kacheln_weg'))S.view='projects';
+  if(S.view==='table'&&MOD_ON('immer_baum'))S.view='projects';/*M178*/
   if(S.view==='admin'&&!(isAdm()||isVor()||isPLG()))S.view='today';
   if(S.sel&&!/^(__|stub:)/.test(S.sel)&&!node(S.sel))S.sel=null;
   {const hk=S.view+'|'+(S.view==='projects'?(S.sel||''):'');

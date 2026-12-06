@@ -876,7 +876,8 @@ html,body{max-width:100%;overflow-x:hidden}
  .dkstep.on{background:var(--gelb-hell);font-weight:700}
  .dkck{width:16px;flex:none;color:var(--gut)}
  .dkdot{width:9px;height:9px;border-radius:50%;flex:none}
-}
+ /*M178 Immer Baum: ohne Umschalter steht „Neues Projekt“ rechts neben der Überschrift*/
+ .page-head.ovhead:not(:has(.seg)){flex-wrap:nowrap!important}.ovhead:not(:has(.seg))>div:first-child{flex:1 1 auto}.ovhead:not(:has(.seg)) .ovtools{flex:0 0 auto;justify-content:flex-end}
 
 /*M93 Dashboard: auf dem Handy nur Hinweis*/
 .dkwrap{display:none}
