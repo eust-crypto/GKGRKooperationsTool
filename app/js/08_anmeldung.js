@@ -15,7 +15,8 @@ document.addEventListener('submit',async e=>{
       S.auth='loading';render();await enter();
     }else if(f==='register'){
       if(fd.get('password')!==fd.get('password2')){say('Die beiden Passwörter stimmen nicht überein.');btn.disabled=false;return}
-      const r=await sb.auth.signUp({email:fd.get('email').trim(),password:fd.get('password'),options:{data:{name:fd.get('name').trim(),groups:fd.getAll('grp')}}});
+      const ph=String(fd.get('phone')||'').trim();if(ph&&typeof phOk==='function'&&!phOk(ph)){say('Bitte eine gültige Telefonnummer eintragen oder das Feld leer lassen.');btn.disabled=false;return}/*M180*/
+      const r=await sb.auth.signUp({email:fd.get('email').trim(),password:fd.get('password'),options:{data:{name:fd.get('name').trim(),groups:fd.getAll('grp'),...(ph?{phone:ph,phone_wa:!!fd.get('phone_wa')}:{})}}});
       if(r.error)throw r.error;
       if(r.data.session){S.auth='loading';render();await enter()}else{S.auth='mail';render()}
     }else if(f==='forgot'){

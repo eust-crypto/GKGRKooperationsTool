@@ -39,7 +39,7 @@ function mlRow(i){
   const icn=i.ty==='Aufgabe'?ic('check',20):i.ty==='Projekt'?ic('folder',20):i.ty==='Termin'?ic('tm',20):tIc(i.ty,20),key='mlx:'+i.k,op=S.gx.has('tog:'+key);
   const sub=[i.tm,i.over?'überfällig':''].filter(Boolean).join(' · '),ty=(i.part?i.part+' · ':'')+(ML_TY[i.ty]||i.ty)+(i.lb?': '+i.lb:'')+(i.mute?' · entfolgt':'');
   const go=i.tmid||!op?'':`<button class="rbtn mlgo" data-act="open" data-id="${i.id}"${i.jump?` data-jump="${i.jump}"`:''} title="Ins Projekt" aria-label="${esc(i.t)}: ins Projekt">${ic('back',18)}</button>`;
-  return `<div class="mlrow${op?' op':''}"><div class="mlr"><button class="mkit mlit${i.over?' mlover':''}${i.done?' mldone':''}${i.mute?' tmmute':''}${i.ty==='Termin'?' mltmr':''}" data-act="xtog" data-id="${key}" aria-expanded="${op}"><span class="car ${op?'open':''}">${ic('caret',14)}</span><span class="mkic">${icn}</span><span class="grow"><span class="mkt">${esc(i.t)}</span>${i.an?`<span class="mkans mneu">${esc(i.an)}</span>`:''}${sub?`<span class="mkd">${esc(sub)}</span>`:''}<span class="mkp">${esc(ty)}${i.p?' · '+esc(i.p):''}</span></span>${i.done||i.ok?`<span class="mlok" title="${i.an?'Beantwortet':'Erledigt'}" aria-label="${i.an?'Beantwortet':'Erledigt'}">${ic('check',16)}</span>`:''}</button>${go}</div>${op?`<div class="mlx">${mlBody(i)}</div>`:''}</div>`;
+  return `<div class="mlrow${op?' op':''}"><div class="mlr"><button class="mkit mlit${i.over?' mlover':''}${i.done?' mldone':''}${i.mute?' tmmute':''}${i.ty==='Termin'?' mltmr':''}" data-act="xtog" data-id="${key}" aria-expanded="${op}"><span class="car ${op?'open':''}">${ic('caret',14)}</span><span class="mkic">${icn}</span><span class="grow"><span class="mkt">${esc(i.t)}</span>${i.an?`<span class="mkans mneu">${esc(i.an)}</span>`:''}${sub?`<span class="mkd">${esc(sub)}</span>`:''}${MOD_ON('termin_ohne')&&i.ty==='Termin'?(i.p?`<span class="mkp mneu">${esc(i.p)}</span>`:''):`<span class="mkp">${esc(ty)}${i.p?' · '+esc(i.p):''}</span>`}</span>${i.done||i.ok?`<span class="mlok" title="${i.an?'Beantwortet':'Erledigt'}" aria-label="${i.an?'Beantwortet':'Erledigt'}">${ic('check',16)}</span>`:''}</button>${go}</div>${op?`<div class="mlx">${mlBody(i)}</div>`:''}</div>`;
 }
 function mlDays(L,anchor){
   if(MOD_ON('zugweg'))return zwDays(L,anchor);
@@ -65,7 +65,7 @@ function mlCal(){
     if(i>=off+dim-1&&(i+1)%7===0)break;
   }
   const day=S.mday&&S.mday.startsWith(mp)?S.mday:null,dl=day?L.filter(e=>e.d===day):L.filter(e=>e.d.startsWith(mp));
-  const add=day&&typeof tmNew==='function'&&tmNew()?`<div class="addrow tmadd"><button class="btn sm pri" data-act="tmnew" data-v="${day}">${ic('plus',16)}Termin anlegen</button></div>`:'';
+  const add=!MOD_ON('termin_statt')&&day&&typeof tmNew==='function'&&tmNew()?`<div class="addrow tmadd"><button class="btn sm pri" data-act="tmnew" data-v="${day}">${ic('plus',16)}Termin anlegen</button></div>`:'';
   return `<div class="tint gelb mkal"><div class="stack"><div class="crow mkhead" style="gap:8px;flex-wrap:nowrap"><button class="btn sm" data-act="mcnav" data-v="-1" aria-label="Vorheriger Monat">${ic('back',16)}</button><b style="font:700 20px var(--display);min-width:140px;text-align:center">${MON[m]} ${y}</b><button class="btn sm" data-act="mcnav" data-v="1" aria-label="Nächster Monat" style="transform:scaleX(-1)">${ic('back',16)}</button><button class="btn sm" data-act="mctoday">Heute</button>${MOD_ON('termintaste')?'':(typeof tmHeadBtn==='function'?tmHeadBtn():'')}</div>
   <div class="calgrid">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(d=>`<div class="wd">${d}</div>`).join('')}${cells}</div></div></div>
   <section class="card mllist"><h2 class="mlh">${day?esc(tmWdL(day)):esc(MON[m]+' '+y)}<span class="hint">${dl.length}</span></h2>${dl.length?(day?`<div class="mklist">${dl.map(mlRow).join('')}</div>`:mlDays(dl,0)):`<p class="empty" style="margin:0">${day?'An diesem Tag bist du nirgends beteiligt.':'In diesem Monat steht nichts an.'}</p>`}${add}</section>`;
@@ -73,7 +73,7 @@ function mlCal(){
 function mlMode(){if(!S.mmode){let v=null;try{v=localStorage.getItem('kt-mmode')}catch(e){}S.mmode=v==='kal'?'kal':'liste'}return S.mmode}
 function meinsML(){
   const md=mlMode(),seg=`<div class="seg mlseg" role="group" aria-label="Ansicht"><button data-act="mlmode" data-v="liste" aria-pressed="${md==='liste'}">${ic('list',18)}Liste</button><button data-act="mlmode" data-v="kal" aria-pressed="${md==='kal'}">${ic('cal',18)}Kalender</button></div>`;
-  const tb=MOD_ON('termintaste')&&typeof tmNew==='function'&&tmNew()?`<button class="rbtn mltmnew mneu" data-act="tmnew" data-v="${md==='kal'&&S.mday?S.mday:TODAY}" title="Neuer Termin" aria-label="Neuer Termin">${ic('tm',18)}</button>`:'';
+  const tb=!MOD_ON('termin_statt')&&MOD_ON('termintaste')&&typeof tmNew==='function'&&tmNew()?`<button class="rbtn mltmnew mneu" data-act="tmnew" data-v="${md==='kal'&&S.mday?S.mday:TODAY}" title="Neuer Termin" aria-label="Neuer Termin">${ic('tm',18)}</button>`:'';
   return `<div class="page meinsml${MOD_ON('zugweg')?' zw':''}"><div class="page-head"><div><h1>Meins</h1><p class="sub">${esc(me().name)}</p></div><div class="mltop">${seg}${tb}</div></div>${md==='kal'?mlCal():mlList()}</div>`;
 }
 // Liste beim Öffnen auf „heute“ stellen
@@ -86,7 +86,7 @@ function mlScrollTo(root){
 
 /*M137 Datumsspalte: Tageszahl und Wochentag links, Einträge rechts*/
 const zwMon=d=>MON[+d.slice(5,7)-1]+(d.slice(0,4)!==TODAY.slice(0,4)?' '+d.slice(0,4):'');
-function zwDate(d){const t=new Date(d+'T12:00');return `<div class="zwd" aria-hidden="true"><span class="zwn">${t.getDate()}</span><span class="zww">${t.toLocaleDateString('de-DE',{weekday:'short'}).replace('.','')}</span>${d===TODAY?'<span class="zwh">Heute</span>':''}</div>`}
+function zwDate(d){const t=new Date(d+'T12:00');return `<div class="zwd" data-d="${d}" aria-hidden="true"><span class="zwn">${t.getDate()}</span><span class="zww">${t.toLocaleDateString('de-DE',{weekday:'short'}).replace('.','')}</span>${d===TODAY?'<span class="zwh">Heute</span>':''}</div>`}
 /*M142 Spanne: Start oben, Linie mit Tagesanzahl, Ende unten*/
 function zwSpan(d1,d2,mode){const a=new Date(d1+'T12:00'),b=new Date(d2+'T12:00'),n=Math.round((b-a)/864e5)+1,sm=d1.slice(0,7)===d2.slice(0,7),mo=t=>MON[t.getMonth()].slice(0,3);
   const top=mode==='wd'?a.toLocaleDateString('de-DE',{weekday:'short'}).replace('.',''):(sm?'':mo(a));
@@ -94,7 +94,7 @@ function zwSpan(d1,d2,mode){const a=new Date(d1+'T12:00'),b=new Date(d2+'T12:00'
 function zwDays(L,anchor){
   const by=new Map();L.forEach(i=>(by.get(i.d)||by.set(i.d,[]).get(i.d)).push(i));
   let first=true,lm=null,o='';
-  const mh=d=>{const m=d.slice(0,7);if(m===lm)return '';const show=lm!==null||anchor;lm=m;return show?`<div class="zwmon">${esc(zwMon(d))}</div>`:''};
+  const mh=d=>{const m=d.slice(0,7);if(m===lm)return '';const show=lm!==null||anchor||MOD_ON('monatskachel');lm=m;return show?`<div class="zwmon">${esc(zwMon(d))}</div>`:''};
   [...by.entries()].forEach(([d,l])=>{const isA=anchor&&first&&d>=TODAY;if(isA)first=false;
     if(isA&&d>TODAY)o+=mh(TODAY)+`<div class="zwday heute" id="mlanchor"><div class="zwr">${zwDate(TODAY)}<p class="zwnix">Heute steht nichts an.</p></div></div>`;
     o+=mh(d)+`<div class="zwday${d===TODAY?' heute':''}${d<TODAY?' vorbei':''}"${isA&&d===TODAY?' id="mlanchor"':''} aria-label="${esc(tmWdL(d))}">${(()=>{const pl=l.filter(i=>!i.e),sp=l.filter(i=>i.e);return (pl.length?`<div class="zwr">${zwDate(d)}<div class="mklist">${pl.map(mlRow).join('')}</div></div>`:'')+sp.map(i=>`<div class="zwr">${zwSpan(d,i.e,'wd')}<div class="mklist">${mlRow(i)}</div></div>`).join('')})()}</div>`});

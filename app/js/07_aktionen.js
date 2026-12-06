@@ -192,7 +192,7 @@ async function act(a,e){
    case 'dl':{const u=await DB.fileUrl(a.dataset.path,a.dataset.name);location.href=u;return}
    case 'rmatt':S.att=null;break;
    case 'mf':S.mf=v;break;
-   case 'nohide':await DB.run(sb.from('free_hidden').insert({project_id:id,user_id:S.user}));await sync();toast('Ausgeblendet. In der Aufgabe oder unten in Aktuell wieder einblendbar.');break
+   case 'nohide':await DB.run(sb.from('free_hidden').insert({project_id:id,user_id:S.user}));await sync();toast(`Ausgeblendet. In der Aufgabe oder unten in ${MOD_ON('neues')?'Neues':'Aktuell'} wieder einblendbar.`);break
    case 'sugy':{const r=await sb.rpc('answer_owner_suggestion',{p_project:id,p_accept:true});if(r.error)throw r.error;await sync();toast('Du bist jetzt verantwortlich.');break}
    case 'sugn':{const r=await sb.rpc('answer_owner_suggestion',{p_project:id,p_accept:false});if(r.error)throw r.error;await sync();toast('Vorschlag abgelehnt.');break}
    case 'domove':{const sel=$('#mv-to-'+id);if(!sel||!sel.value)return;const r=await sb.rpc('move_project',{p_id:id,p_parent:sel.value});if(r.error){toast(r.error.message);return}await sync();S.modp=null;toast('Verschoben.');break}
@@ -350,7 +350,7 @@ async function act(a,e){
      await DB.run(sb.from('groups').insert({name:n}));delete S.draft['grp-new'];await sync();toast('Gruppe angelegt');break}
    case 'grpdel':{const g=GROUPS.find(q=>q.id===id);if(!confirm(`Gruppe „${g.name}“ löschen? Mitglieder verlieren den Zugriff, den sie nur über diese Gruppe hatten.`))return;await DB.run(sb.from('groups').delete().eq('id',id));await sync();break}
    case 'gmdel':await DB.run(sb.from('group_members').delete().eq('group_id',id).eq('user_id',a.dataset.u));await sync();break;
-   default:if(typeof dashAct==='function'&&await dashAct(a,e,id,v))break;if(typeof tmAct==='function'&&await tmAct(a,e,id,v))break;return;
+   default:if(typeof dashAct==='function'&&await dashAct(a,e,id,v))break;if(typeof tmAct==='function'&&await tmAct(a,e,id,v))break;if(typeof phAct==='function'&&await phAct(a,e,id,v))break;return;
   }
   render();
 }

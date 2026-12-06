@@ -6,12 +6,12 @@ const P=(id,parent,root,title,o)=>Object.assign({id,parent_id:parent,root_id:roo
 const DATA={
  app_meta:[{key:'schema_version',value:'2.19.0'}],
  profiles:[
-  {last_active:ts(0,21),id:U.bernd,name:'Bernd Beispiel',status:'active',role:'admin',is_admin:true,created_at:ts(-60)},
-  {last_active:ts(0,9),id:U.vera,name:'Vera Vogt',status:'active',role:'projektleiter',is_admin:false,created_at:ts(-60)},
-  {last_active:ts(-1,18),id:U.petra,name:'Petra Projektleiterin',status:'active',role:'projektleiter',is_admin:false,created_at:ts(-50)},
+  {last_active:ts(0,21),id:U.bernd,name:'Bernd Beispiel',phone:'0171 2345678',phone_wa:true,status:'active',role:'admin',is_admin:true,created_at:ts(-60)},
+  {last_active:ts(0,9),id:U.vera,name:'Vera Vogt',phone:'02841 98765',phone_wa:false,status:'active',role:'projektleiter',is_admin:false,created_at:ts(-60)},
+  {last_active:ts(-1,18),id:U.petra,name:'Petra Projektleiterin',phone:'+49 160 1112233',phone_wa:true,status:'active',role:'projektleiter',is_admin:false,created_at:ts(-50)},
   {last_active:ts(-3),id:U.anna,name:'Anna Mitglied',status:'active',role:'mitglied',is_admin:false,created_at:ts(-40)},
-  {last_active:ts(-12),id:U.max,name:'Max Mitglied',status:'active',role:'mitglied',is_admin:false,created_at:ts(-40)},
-  {id:U.gerd,name:'Gerd Gast',status:'active',role:'gast',gast_bis:iso(60),is_admin:false,created_at:ts(-10)},
+  {last_active:ts(-12),id:U.max,name:'Max Mitglied',phone:'0152 7654321',phone_wa:true,status:'active',role:'mitglied',is_admin:false,created_at:ts(-40)},
+  {id:U.gerd,name:'Gerd Grün',status:'active',role:'mitglied',gast_bis:null,is_admin:false,created_at:ts(-10)},
   {id:'00000000-0000-4000-8000-000000000007',name:'Nina Neu',status:'pending',role:'mitglied',is_admin:false,group_wish:['g1','g2'],created_at:ts(-1)}],
  profile_emails:[],
  projects:[
@@ -144,6 +144,6 @@ window.__fake={auth:{getSession:async()=>({data:{session:{user:{id:cur(),email:'
    if(p.visibility==='geheim'&&!vis(p.id)){out.push({root_id:p.id,title:'(geheim)',visibility:p.visibility,level:lvl,sees_content:ok})}else out.push({root_id:p.id,title:p.title,visibility:p.visibility,level:lvl,sees_content:ok})});return {data:out,error:null}}return {data:null,error:null}},
  storage:{from:()=>({createSignedUrl:async()=>({data:{signedUrl:''}}),upload:async()=>({})})}};
 window.supabase={createClient:()=>window.__fake};
-window.__DEMO={users:[['Admin',U.bernd,'Bernd Beispiel'],['Projektleiterin (früher Vorstand)',U.vera,'Vera Vogt'],['Projektleiterin',U.petra,'Petra Projektleiterin'],['Mitglied',U.anna,'Anna Mitglied'],['Gast',U.gerd,'Gerd Gast']],start:U.anna};
+window.__DEMO={users:[['Admin',U.bernd,'Bernd Beispiel'],['Projektleiterin (früher Vorstand)',U.vera,'Vera Vogt'],['Projektleiterin',U.petra,'Petra Projektleiterin'],['Mitglied',U.anna,'Anna Mitglied'],['Mitglied',U.gerd,'Gerd Grün']],start:U.anna};
 window.__U=U.anna;
 })();

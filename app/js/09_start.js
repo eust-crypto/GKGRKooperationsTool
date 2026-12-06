@@ -59,7 +59,7 @@ async function enter(){
     const m=uid(S.user);
     if(!m)S.auth='noprofile';
     else if(!SCHEMA||vcmp(SCHEMA,SCHEMA_NEEDED)<0)S.auth='schema';
-    else if(m.role==='gast'&&m.gast_bis&&m.gast_bis<TODAY)S.auth='expired';
+    else if(!MOD_ON('gast_weg')&&m.role==='gast'&&m.gast_bis&&m.gast_bis<TODAY)S.auth='expired';
     else if(m.status==='pending')S.auth='pending';
     else if(m.status==='blocked')S.auth='blocked';
     else{S.auth=null;subscribe();runDaily()}

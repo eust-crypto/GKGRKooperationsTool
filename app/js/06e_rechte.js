@@ -1,5 +1,6 @@
 /*M167 Rolle Vorstand entfällt: nicht mehr wählbar*/
 if(MOD_ON('vorstand_weg'))delete ROLES.vorstand;
+if(MOD_ON('gast_weg'))delete ROLES.gast;/*M173*/
 
 /*M168 Verwalter tragen andere aus einem Dienst aus*/
 function kickChips(sid,su){

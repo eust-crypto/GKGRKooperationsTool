@@ -1367,7 +1367,7 @@
   "2026-12-05",
   "2.83.0"
  ],
-"immer_baum": [
+ "immer_baum": [
   "Immer Baum",
   "Projekte-Seite (Desktop): Umschalter Baum/Tabelle entfällt, die Seite zeigt immer den Baum.",
   false,
@@ -1380,6 +1380,62 @@
   "Farbverläufe und Lichtflecken im Hintergrund entfernt, einfarbig ruhiges Hellgrau/Dunkelgrau; Hauptknöpfe einfarbig blau; Glas-Effekt bleibt",
   false,
   182,
+  "2026-12-06",
+  null
+ ],
+ "gast_weg": [
+  "Gast entfällt",
+  "Rolle Gast entfällt; nur noch Admin, Projektleiter, Mitglied. Spalte gast_bis bleibt, wird nicht mehr genutzt.",
+  false,
+  173,
+  "2026-12-06",
+  null
+ ],
+ "termin_ohne": [
+  "Termin ohne Vorgaben",
+  "Termin: Ort ohne Platzhalter; in Meins steht statt „Vereinstermin“ nur der eingetragene Ort.",
+  false,
+  176,
+  "2026-12-06",
+  null
+ ],
+ "monatskachel": [
+  "Monate als Kacheln",
+  "Listen mit Datumsspalte: jeder Monat als eigene Kachel mit Monatsnamen, auch bei nur einem Monat.",
+  false,
+  177,
+  "2026-12-06",
+  null
+ ],
+ "neues": [
+  "Aktuell heißt Neues",
+  "Reiter „Aktuell“ heißt „Neues“, Symbol Glocke.",
+  false,
+  179,
+  "2026-12-06",
+  null
+ ],
+ "telefon": [
+  "Telefonnummer",
+  "Telefon freiwillig bei Registrierung, einmaliges Fenster, Konto-Abschnitt, WhatsApp-Haken; Tipp auf Mitglieder-Kreise zeigt Liste mit Anrufen/WhatsApp.",
+  false,
+  180,
+  "2026-12-06",
+  null
+ ],
+ "termin_statt": [
+  "Termin statt Mitteilung",
+  "Aktuell: „+ Termin“ statt „+ Mitteilung“ (Mitteilung entfällt), Datum leer; Termin-Tasten in Meins entfallen.",
+  false,
+  181,
+  "2026-12-06",
+  null
+ ],
+ "uhrzeit": [
+  "Uhrzeiten fest",
+  "Uhrzeitauswahl nur Minuten 00, 11, 15, 30, 31, 45.",
+  false,
+  183,
   "2026-12-06",
   null
  ]

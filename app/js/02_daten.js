@@ -119,7 +119,7 @@ const MSGS={};
 const hue=id=>{let h=0;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))>>>0;return h%6};
 const uid=id=>PROFILES.find(u=>u.id===id);
 const ini=n=>(n||'?').split(' ').filter(Boolean).map(x=>x[0]).join('').slice(0,2).toUpperCase();
-const av=id=>{const u=uid(id);return u?`<span class="av c${u.c}" title="${esc(u.name)}">${ini(u.name)}</span>`:''};
+const av=id=>{const u=uid(id);return u?`<span class="av c${u.c}" title="${esc(u.name)}"${MOD_ON('telefon')?` data-u="${u.id}"`:''}>${ini(u.name)}</span>`:''};
 const byName=(a,b)=>a.name.localeCompare(b.name,'de');
 
 const DB={

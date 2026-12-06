@@ -878,6 +878,7 @@ html,body{max-width:100%;overflow-x:hidden}
  .dkdot{width:9px;height:9px;border-radius:50%;flex:none}
  /*M178 Immer Baum: ohne Umschalter steht „Neues Projekt“ rechts neben der Überschrift*/
  .page-head.ovhead:not(:has(.seg)){flex-wrap:nowrap!important}.ovhead:not(:has(.seg))>div:first-child{flex:1 1 auto}.ovhead:not(:has(.seg)) .ovtools{flex:0 0 auto;justify-content:flex-end}
+}
 
 /*M93 Dashboard: auf dem Handy nur Hinweis*/
 .dkwrap{display:none}
@@ -1315,3 +1316,16 @@ body::before{background:#e4e6ea}
 :root[data-theme=dark] body,:root[data-theme=dark] body::before{background:#141518}
 :root[data-theme=light] body,:root[data-theme=light] body::before{background:#e4e6ea}
 /*END M182*/
+/*M180 Telefon*/
+.phb{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--blau,#254aa5)}.phb.wa{color:#1da851}
+.phrow{align-items:center;gap:10px}.phrow .av{flex:0 0 auto}
+.phwa{display:flex;align-items:center;gap:8px;font-size:15px}.phwa input{width:20px;height:20px;margin:0}
+.av[data-u]{cursor:pointer}
+/*M183 Uhrzeit-Auswahl*/
+.pkb select.uzsel{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:0!important;margin:0!important;padding:0!important;border:0;cursor:pointer;font-size:16px}
+/*M177 Monate als Kacheln*/
+.mkach{border:1px solid var(--linie);border-radius:16px;padding:8px 10px 6px;margin:0 0 14px;background:var(--card,transparent)}
+.mkach .mkh{font:700 17px/1.2 var(--display);padding:2px 2px 8px}
+.mkach>.zwday:last-child,.mkach>.pjsh:last-child{margin-bottom:0}
+.list>.mkach{margin:8px 0}
+.field label.phwa,label.phwa{text-transform:none;letter-spacing:0;font:400 15px var(--body);color:var(--text)}

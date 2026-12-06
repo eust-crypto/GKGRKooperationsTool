@@ -45,7 +45,7 @@ function tmCard(t,o={}){
 // Tageskarte im Meins-Kalender
 function tmDay(d){
   if(!TM_ON())return '';const L=tmOn(d);
-  return `${L.map(t=>tmCard(t)).join('')}${tmNew()?`<div class="addrow tmadd"><button class="btn sm pri" data-act="tmnew" data-v="${d}">${ic('plus',16)}Termin anlegen</button></div>`:''}`;
+  return `${L.map(t=>tmCard(t)).join('')}${tmNew()&&!MOD_ON('termin_statt')?`<div class="addrow tmadd"><button class="btn sm pri" data-act="tmnew" data-v="${d}">${ic('plus',16)}Termin anlegen</button></div>`:''}`;
 }
 // Nächste Termine unter dem Kalender, wenn kein Tag gewählt ist
 function tmNext(){
@@ -55,7 +55,7 @@ function tmNext(){
 // Abschnitt unter Aktuell: offene Umfragen zu Terminen, direkt abstimmen
 function tmAkt(){
   const L=tmOpen();if(!L.length)return '';
-  if(MOD_ON('aktuellstil')&&typeof zwDate==='function')return `<section class="card"><h2>Umfragen zu Terminen <span class="hint">${L.length}</span></h2><div class="zwweg akw">${[...new Set(L.map(x=>x.t))].slice(0,6).map(t=>`<div class="zwday${t.datum===TODAY?' heute':''}"><div class="zwr">${zwDate(t.datum)}<div class="tmakt akl"><button class="tmakth" data-act="tmgo" data-v="${t.datum}"><span class="tpill tmic">${ic('tm',16)}</span><span class="grow"><b>${esc(t.title)}</b>${t.beginn?`<span class="hint akz">${esc(tmZeit(t))}</span>`:''}</span></button>${L.filter(x=>x.t===t).map(x=>tmPoll(t,x.p)).join('')}</div></div></div>`).join('')}</div></section>`;
+  if(MOD_ON('aktuellstil')&&typeof zwDate==='function')return `<section class="card"><h2>Umfragen zu Terminen <span class="hint">${L.length}</span></h2><div class="zwweg akw">${(lm=>[...new Set(L.map(x=>x.t))].slice(0,6).map(t=>{const m=t.datum.slice(0,7),mh=MOD_ON('monatskachel')&&m!==lm?`<div class="zwmon">${esc(zwMon(t.datum))}</div>`:'';lm=m;return mh+`<div class="zwday${t.datum===TODAY?' heute':''}"><div class="zwr">${zwDate(t.datum)}<div class="tmakt akl"><button class="tmakth" data-act="tmgo" data-v="${t.datum}"><span class="tpill tmic">${ic('tm',16)}</span><span class="grow"><b>${esc(t.title)}</b>${t.beginn?`<span class="hint akz">${esc(tmZeit(t))}</span>`:''}</span></button>${L.filter(x=>x.t===t).map(x=>tmPoll(t,x.p)).join('')}</div></div></div>`}).join(''))(null)}</div></section>`;
   return `<section class="card"><h2>Umfragen zu Terminen <span class="hint">${L.length}</span></h2>${[...new Set(L.map(x=>x.t))].slice(0,6).map(t=>`<div class="tmakt"><button class="tmakth" data-act="tmgo" data-v="${t.datum}"><span class="tpill tmic">${ic('tm',16)}</span><span class="grow"><b>${esc(t.title)}</b><span class="hint"> · ${esc(tmWd(t.datum))}${t.beginn?' · '+esc(tmZeit(t)):''}</span></span></button>${L.filter(x=>x.t===t).map(x=>tmPoll(t,x.p)).join('')}</div>`).join('')}</section>`;
 }
 // Kopf des Meins-Kalenders: Liste aller Termine (Export/Import) für Admin, Vorstand, Projektleiter
@@ -70,11 +70,11 @@ function tmForm(){
   <h2 id="mt">${t?'Termin bearbeiten':'Neuer Termin'}</h2>${!t&&MOD_ON('termintaste')&&!(m.back)?`<button class="btn sm ghost tmalle mneu" data-act="tmlist">${ic('list',16)}Alle Termine, Export und Import</button>`:''}
   <div class="field"><label for="tm-t">Titel</label><input type="text" id="tm-t" data-in="gen" maxlength="120" value="${esc(v('t'))}" placeholder="z. B. Jahreshauptversammlung" autocomplete="off"></div>
   <div class="pkrow">${pkBtn('tm-d','date',ic('cal',24),'Datum',v('d'))}${pkBtn('tm-z1','time',ic('clock',24)+'<svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+PKAR.r+'</svg>','Beginn',v('z1'))}${pkBtn('tm-z2','time','<svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+PKAR.l+'</svg>'+ic('clock',24),'Ende',v('z2'))}</div>
-  <div class="field"><label for="tm-o">Ort (optional)</label><input type="text" id="tm-o" data-in="gen" maxlength="120" value="${esc(v('o'))}" placeholder="z. B. Vereinsheim"></div>
+  <div class="field"><label for="tm-o">Ort (optional)</label><input type="text" id="tm-o" data-in="gen" maxlength="120" value="${esc(v('o'))}"${MOD_ON('termin_ohne')?' autocomplete="off"':' placeholder="z. B. Vereinsheim"'}></div>
   <div class="field"><label for="tm-b">Beschreibung (optional)</label><textarea id="tm-b" data-in="gen" rows="3" maxlength="1000">${esc(v('b'))}</textarea></div>
   ${(()=>{const chips=`<div class="tmg" role="group" aria-label="Für wen">
     <button class="tmchip${gsel.size?'':' on'}" data-act="tmgrp" data-id="" aria-pressed="${!gsel.size}">Alle</button>${gs.map(g=>`<button class="tmchip${gsel.has(g.id)?' on':''}" data-gn="${esc(g.name)}" ${MOD_ON('grp_expander')&&!gxHit(g.name)?'hidden':''} data-act="tmgrp" data-id="${g.id}" aria-pressed="${gsel.has(g.id)}">${esc(g.name)}</button>`).join('')}</div>
-    <span class="hint">${gsel.size?'Nur Mitglieder dieser Gruppen sehen den Termin.':'Alle Mitglieder sehen den Termin, Gäste nicht.'}</span>`;
+    <span class="hint">${gsel.size?'Nur Mitglieder dieser Gruppen sehen den Termin.':(MOD_ON('gast_weg')?'Alle Mitglieder sehen den Termin.':'Alle Mitglieder sehen den Termin, Gäste nicht.')}</span>`;
     if(!MOD_ON('grp_expander'))return `<div class="field"><span class="lbl">Für wen?</span>${chips}</div>`;
     const nm=gs.filter(g=>gsel.has(g.id)).map(g=>g.name);
     return grpExp('tmgx',!!S.draft['tm-gx'],'Für wen?',nm.length?nm.join(', '):'Alle Mitglieder',chips)})()}
@@ -129,7 +129,7 @@ document.addEventListener('change',e=>{if(e.target.id==='tm-imp'&&e.target.files
 
 /* ----- Aktionen ----- */
 function tmFill(t,d){Object.keys(S.draft).filter(k=>k.startsWith('tm-')).forEach(k=>delete S.draft[k]);
-  if(t)Object.assign(S.draft,{'tm-t':t.title,'tm-d':t.datum,'tm-z1':hm(t.beginn),'tm-z2':hm(t.ende),'tm-o':t.ort||'','tm-b':t.beschreibung||'','tm-g':tmGrp(t)});else S.draft['tm-d']=d||TODAY}
+  if(t)Object.assign(S.draft,{'tm-t':t.title,'tm-d':t.datum,'tm-z1':hm(t.beginn),'tm-z2':hm(t.ende),'tm-o':t.ort||'','tm-b':t.beschreibung||'','tm-g':tmGrp(t)});else S.draft['tm-d']=d||(MOD_ON('termin_statt')?'':TODAY)}
 async function tmAct(a,e,id,v){
   switch(a.dataset.act){
     case 'tmnew':tmFill(null,v);S.modal={tm:'new',back:S.modal&&S.modal.tmlist?1:0};return true;

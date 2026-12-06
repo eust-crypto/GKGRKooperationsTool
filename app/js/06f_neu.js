@@ -1,0 +1,79 @@
+/* M180 Telefonnummer, M183 Uhrzeiten, (Sammel-Demo 06.12.) */
+ICON.phone='<path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/>';
+ICON.wa='<path d="M3.5 20.5l1.3-4A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4.4-1.2z"/><path d="M9 8.6c0 3 2.4 5.6 5.5 6l1-1.3-1.7-1-1 .7a4 4 0 01-2.2-2.2l.7-1-1-1.7z" fill="currentColor" stroke="none"/>';
+const PH_ON=()=>MOD_ON('telefon');
+const phOk=v=>/^[0-9+\-\/ ]{6,20}$/.test(v)&&/[0-9]{5,}/.test(v.replace(/\D/g,''));
+const phTel=p=>'tel:'+String(p).replace(/[^0-9+]/g,'');
+const phWaNr=p=>{let d=String(p).replace(/[^0-9+]/g,'');if(d.startsWith('+'))d=d.slice(1);else if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='49'+d.slice(1);return d};
+function phWaText(u){const n=S.sel&&typeof rootOf==='function'?rootOf(S.sel):null;
+  return `Hallo ${u.name.split(' ')[0]}, hier ist ${me().name.split(' ')[0]}`+(n?` wegen „${n.title}“`:'')+': '}
+const phWa=u=>`https://wa.me/${phWaNr(u.phone)}?text=${encodeURIComponent(phWaText(u))}`;
+function phBtns(u){if(!u||!u.phone||u.id===S.user)return '';
+  return `<a class="rbtn sm phb" href="${phTel(u.phone)}" title="${esc(u.name)} anrufen" aria-label="${esc(u.name)} anrufen">${ic('phone',18)}</a>${u.phone_wa?`<a class="rbtn sm phb wa" href="${phWa(u)}" target="_blank" rel="noopener" title="WhatsApp an ${esc(u.name)}" aria-label="WhatsApp an ${esc(u.name)}">${ic('wa',18)}</a>`:''}`}
+/* Liste beim Tippen auf Mitglieder-Kreise */
+function phModal(){const L=S.modal.ph.map(uid).filter(Boolean);
+  return `<div class="scrim" data-act="closemodal"><div class="modal mneu" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
+  <h2 id="mt">${L.length===1?esc(L[0].name):`${L.length} Personen`}</h2>
+  <div class="list">${L.map(u=>`<div class="trow2 phrow">${av(u.id)}<div class="grow"><div class="t">${esc(u.name)}${u.id===S.user?' <span class="hint">(du)</span>':''}</div><div class="p">${u.phone?esc(u.phone):'keine Nummer'}</div></div>${phBtns(u)}</div>`).join('')}</div>
+  <p class="hint" style="margin:8px 0 0">Nummern nur für Vereinsabsprachen nutzen.</p></div></div>`}
+/* Einmaliges Fenster für Bestehende */
+const PH_HINT='Freiwillig. Alle Vereinsmitglieder in der App sehen sie, nur für Vereinsabsprachen. Du kannst sie jederzeit löschen.';
+function phAskModal(){
+  return `<div class="scrim"><div class="modal mneu" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <h2 id="mt">${ic('phone',20)} Deine Telefonnummer</h2>
+  <p style="margin:0 0 10px">Damit dich andere bei Diensten und Absprachen schnell erreichen.</p>
+  <div class="field"><label for="ph-ask">Telefon (Handy)</label><input type="text" id="ph-ask" data-in="gen" value="${esc(S.draft['ph-ask']||'')}" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="0171 1234567"></div>
+  <label class="phwa"><input type="checkbox" id="ph-ask-wa" ${S.draft['ph-ask-wa']!==false?'checked':''}> Über WhatsApp erreichbar</label>
+  <p class="hint" style="margin:8px 0 12px">${PH_HINT}</p>
+  <div class="crow" style="gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="phsave" data-v="ask">${ic('check',16)}Speichern</button><button class="btn" data-act="phlater">Später</button><button class="btn ghost" data-act="phnever">Nein danke</button></div></div></div>`}
+function phNeedAsk(){const p=me();if(!PH_ON()||!p||p.phone||S.modal||S.auth!=='ok'&&S.auth!==undefined&&S.auth!==null)return false;
+  const a=p.phone_ask;return !a||(a!=='nie'&&a<=TODAY)}
+/* Konto-Abschnitt */
+function telSec(){if(!PH_ON())return '';const p=me(),ed=S.gx.has('tog:phed')||!p.phone;
+  return `<section class="card mneu" id="telefon"><h2>Telefon</h2>
+  ${ed?`<div class="field"><label for="ph-k">Telefon (Handy)</label><input type="text" id="ph-k" data-in="gen" value="${esc(S.draft['ph-k']!==undefined?S.draft['ph-k']:(p.phone||''))}" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="0171 1234567"></div>
+  <label class="phwa"><input type="checkbox" id="ph-k-wa" ${p.phone?(p.phone_wa?'checked':''):'checked'}> Über WhatsApp erreichbar</label>
+  <p class="hint" style="margin:8px 0 10px">${PH_HINT}</p>
+  <div class="crow" style="gap:8px">${p.phone?`<button class="btn sm" data-act="xtog" data-id="phed">Abbrechen</button>`:''}<button class="btn sm pri" data-act="phsave" data-v="k">${ic('check',16)}Speichern</button></div>`
+  :`<div class="trow2"><div class="grow"><div class="t">${esc(p.phone)}</div><div class="p">${p.phone_wa?'Über WhatsApp erreichbar':'Nur Anrufe'}</div></div><button class="btn sm" data-act="xtog" data-id="phed">Ändern</button><button class="btn sm ghost" data-act="phdel" aria-label="Nummer löschen" title="Nummer löschen">${ic('trash',16)}</button></div>
+  <p class="hint" style="margin:6px 0 0">${PH_HINT}</p>`}</section>`}
+async function phAct(a,e,id,v){
+  switch(a.dataset.act){
+    case 'phsave':{const k=v==='ask'?'ph-ask':'ph-k',el=$('#'+k),wa=$('#'+k+'-wa'),n=(el?el.value:'').trim();
+      if(!phOk(n)){toast('Bitte eine gültige Nummer eintragen (6 bis 20 Zeichen: Ziffern, +, -, /).');return true}
+      await DB.run(sb.from('profiles').update({phone:n,phone_wa:!!(wa&&wa.checked)}).eq('id',S.user));
+      delete S.draft[k];S.gx.delete('tog:phed');if(v==='ask')S.modal=null;await sync();toast('Nummer gespeichert');return true}
+    case 'phlater':await DB.run(sb.from('profiles').update({phone_ask:addDays(TODAY,7)}).eq('id',S.user));S.modal=null;await sync();toast('Wir fragen in einer Woche noch einmal.');return true;
+    case 'phnever':await DB.run(sb.from('profiles').update({phone_ask:'nie'}).eq('id',S.user));S.modal=null;await sync();toast('In Ordnung. Du kannst sie jederzeit unter Konto eintragen.');return true;
+    case 'phdel':if(!confirm('Telefonnummer löschen?'))return true;await DB.run(sb.from('profiles').update({phone:null,phone_wa:false}).eq('id',S.user));await sync();toast('Nummer gelöscht');return true;
+  }
+  return false}
+/* Tipp auf Mitglieder-Kreise: Liste mit Telefon/WhatsApp (überall, wo Kreise stehen) */
+document.addEventListener('click',e=>{if(!PH_ON())return;const a=e.target.closest('.av[data-u]');if(!a||a.closest('.topbar,.nav,.side,.tabs,.modal'))return;
+  const box=a.closest('.avs,.ownrow,.chips')||a.parentElement;
+  const ids=[...new Set([...box.querySelectorAll('.av[data-u]')].map(x=>x.dataset.u))];
+  e.preventDefault();e.stopPropagation();S.modal={ph:ids.length?ids:[a.dataset.u]};render()},true);
+/* M183 Uhrzeiten nur 00, 11, 15, 30, 31, 45 */
+const UZ_MIN=['00','11','15','30','31','45'];
+function enhanceTime(root){if(!root||!MOD_ON('uhrzeit'))return;
+  root.querySelectorAll('input[type=time]').forEach(i=>{if(i.dataset.uz)return;i.dataset.uz='1';
+    const s=document.createElement('select');s.className='uzsel';s.setAttribute('aria-label',i.getAttribute('aria-label')||'Uhrzeit');
+    const v=(i.value||'').slice(0,5);let opts='<option value="">--:--</option>',hit=!v;
+    for(let h=0;h<24;h++)UZ_MIN.forEach(m=>{const t=String(h).padStart(2,'0')+':'+m;if(t===v)hit=true;opts+=`<option${t===v?' selected':''}>${t}</option>`});
+    if(!hit)opts+=`<option selected>${v}</option>`;
+    s.innerHTML=opts;i.style.display='none';i.after(s);
+    if(!v){/*Liste beim Öffnen bei 18 Uhr beginnen lassen*/}
+    s.addEventListener('change',()=>{i.value=s.value;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))});
+    const b=i.closest('.pkb');if(b)b.classList.add('mneu');
+  })}
+/* M177 Monate als Kacheln: jede Monatsgruppe in Listen mit Datumsspalte bekommt eine eigene Kachel */
+function enhanceMonths(root){if(!root||!MOD_ON('monatskachel'))return;
+  const mk=t=>{const k=document.createElement('div');k.className='mkach';if(t){const h=document.createElement('div');h.className='mkh mneu';h.textContent=t;k.appendChild(h)}return k};
+  root.querySelectorAll('.zwweg').forEach(w=>{if(w.dataset.mk)return;w.dataset.mk='1';let cur=null;
+    [...w.children].forEach(c=>{if(c.classList.contains('zwmon')){cur=mk(c.textContent);w.insertBefore(cur,c);c.remove();return}
+      if(!cur){const z=c.querySelector('.zwd[data-d]');cur=mk(z?zwMon(z.dataset.d):'');w.insertBefore(cur,c)}cur.appendChild(c)})});
+  root.querySelectorAll('.pjsh').forEach(p=>{if(p.parentElement.dataset.mk)return;const par=p.parentElement;par.dataset.mk='1';let cur=null,lm=null;
+    [...par.children].forEach(c=>{const z=c.classList.contains('pjsh')?c.querySelector('.zwd[data-d]'):null;
+      if(!z){cur=null;lm=null;return}const m=z.dataset.d.slice(0,7);
+      if(m!==lm){lm=m;cur=mk(zwMon(z.dataset.d));par.insertBefore(cur,c)}cur.appendChild(c)})});
+}
