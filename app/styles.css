@@ -1306,3 +1306,12 @@ button.rmc.chg{outline:2px solid var(--rot);outline-offset:1px}
 .gxb label.chk .hint{font-weight:400;margin-left:auto}
 .gxq{margin-bottom:4px}
 .gxb [hidden]{display:none!important}
+
+/*M182 Ruhige Farben: keine Verlaeufe, einfarbiger Hintergrund*/
+body{background:#e4e6ea}
+body::before{background:#e4e6ea}
+.btn.pri,.rbtn.pri{background:#254aa5;box-shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) body,:root:not([data-theme=light]) body::before{background:#141518}}
+:root[data-theme=dark] body,:root[data-theme=dark] body::before{background:#141518}
+:root[data-theme=light] body,:root[data-theme=light] body::before{background:#e4e6ea}
+/*END M182*/

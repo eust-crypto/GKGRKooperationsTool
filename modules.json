@@ -1367,12 +1367,20 @@
   "2026-12-05",
   "2.83.0"
  ],
- "immer_baum": [
+"immer_baum": [
   "Immer Baum",
   "Projekte-Seite (Desktop): Umschalter Baum/Tabelle entfällt, die Seite zeigt immer den Baum.",
   false,
   178,
   "2026-12-06",
   ""
+ ],
+ "ruhig": [
+  "Ruhige Farben",
+  "Farbverläufe und Lichtflecken im Hintergrund entfernt, einfarbig ruhiges Hellgrau/Dunkelgrau; Hauptknöpfe einfarbig blau; Glas-Effekt bleibt",
+  false,
+  182,
+  "2026-12-06",
+  null
  ]
 }
