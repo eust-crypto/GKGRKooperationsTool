@@ -89,6 +89,18 @@ function tmTeil(t){const q=tmTQ(t);if(!q)return '';
   h+=`<div class="rrow3" role="group" aria-label="Meine Antwort: Teilnahme ${esc(t.title)}">${items.map(([k,tx,ids])=>{const mx=k==='ja'?q.max_ja:null,op=S.gx.has('tog:tz:'+t.id+':'+k);
     return `<div class="rcol k-${k}"><div class="seg"><button data-act="tmz" data-id="${t.id}" data-v="${k}" aria-pressed="${!!mine&&mine.answer===k}" ${can?'':'disabled'} style="display:inline-flex;align-items:center;gap:6px">${MOD_ON('rsvpbadge')?'':face(k,20)}${tx}</button></div><button class="rcnt${ids.length?'':' z'}${MOD_ON('rsvpbadge')?' rb':''}" data-act="xtog" data-id="tz:${t.id}:${k}" aria-expanded="${op}" aria-label="${tx}: ${ids.length}${mx?' von '+mx:''}. Zeigt, wer es ist." ${mx&&ids.length>mx?'style="background:var(--rot)"':''}>${ids.length}${mx?`<small>/${mx}</small>`:''}</button></div>`}).join('')}</div>`;
   h+=items.map(([k,tx,ids])=>S.gx.has('tog:tz:'+t.id+':'+k)?`<div class="rcp"><b>${tx}</b><div class="chips" style="margin-top:6px">${names(ids)||'<span class="hint">niemand</span>'}</div></div>`:'').join('');
-  if(tmEdit(t)){const no=USERS.filter(u=>tmFor(t,u.id)&&!l.some(r=>r.user_id===u.id)),op=S.gx.has('tog:tz:'+t.id+':offen');
-    h+=`<button class="lnk" data-act="xtog" data-id="tz:${t.id}:offen" aria-expanded="${op}" style="margin-top:6px">Noch nicht geantwortet: ${no.length}</button>${op?`<div class="chips" style="margin-top:6px">${names(no.map(u=>u.id))||'<span class="hint">niemand</span>'}</div>`:''}`}
   return h+'</div>'}
+/* M185 Später in Neues: alle Einträge ab 4 Wochen in eigene Gruppe ganz unten (offen, mit Abstand) */
+function enhanceLater(root){const sp=root&&root.querySelector('#spaet');if(!sp)return;const lim=sp.dataset.lim,tgt=sp.querySelector('#spaetz');
+  const cnt=el=>el.querySelectorAll('.tmpoll,.tmteil').length||el.querySelectorAll('.akl>.trow2').length||1;
+  let n=+sp.querySelector('#spaetn').textContent||0;
+  root.querySelectorAll('section.card:not(#spaet) .zwweg').forEach(w=>{const sec=w.closest('section');let moved=0;
+    [...w.querySelectorAll(':scope>.zwday')].forEach(z=>{const d=z.querySelector('.zwd[data-d]');if(d&&d.dataset.d>=lim){const c=cnt(z);moved+=c;n+=c;
+      const prev=z.previousElementSibling;tgt.appendChild(z)}});
+    /* verwaiste Monatszeilen entfernen */
+    [...w.querySelectorAll(':scope>.zwmon')].forEach(m=>{const nx=m.nextElementSibling;if(!nx||nx.classList.contains('zwmon'))m.remove()});
+    if(moved&&sec){const h=sec.querySelector('h2 .hint');if(h){const r=(+h.textContent||0)-moved;if(r<=0&&!w.querySelector('.zwday'))sec.remove();else h.textContent=r}}});
+  /* Monatszeilen im Später-Block neu setzen */
+  const days=[...tgt.querySelectorAll(':scope>.zwday')].sort((a,b)=>a.querySelector('.zwd').dataset.d.localeCompare(b.querySelector('.zwd').dataset.d));
+  tgt.innerHTML='';let lm=null;days.forEach(z=>{const d=z.querySelector('.zwd').dataset.d;if(d.slice(0,7)!==lm){lm=d.slice(0,7);const m=document.createElement('div');m.className='zwmon';m.textContent=zwMon(d);tgt.appendChild(m)}tgt.appendChild(z)});
+  sp.querySelector('#spaetn').textContent=n;if(!n)sp.remove()}

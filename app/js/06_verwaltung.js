@@ -286,7 +286,7 @@ function render(){
   $('#side').innerHTML=side();$('#top').innerHTML=topbar();$('#corner').innerHTML=S.auth?'':syncHTML()+themeBtn();$('#tabs').innerHTML=tabs();
   main.innerHTML=VIEWS[S.view]();
   if(typeof phNeedAsk==='function'&&!S.phAsked&&phNeedAsk()){S.phAsked=1;S.modal={phask:1}}/*M180*/
-  $('#modal').innerHTML=modal();enhanceExplain(main);jumpTo(main);if(typeof mlScrollTo==='function')mlScrollTo(main);rightsHide(main);enhanceDelete(main);if(typeof enhanceAnf==='function')enhanceAnf(main);enhanceTbMenu(main);if(MOD_ON('pickertasten')){enhancePickers(main);enhancePickers($('#modal'))}enhanceInitials(main);enhanceVoice(main);document.body.classList.toggle('sortmode',!!S.sortmode);enhanceButtons(main);fitAvatars(main);enhanceCombos(main);enhanceCombos($('#modal'));if(typeof enhanceTime==='function'){enhanceTime(main);enhanceTime($('#modal'))}if(typeof enhanceMonths==='function')enhanceMonths(main);
+  $('#modal').innerHTML=modal();enhanceExplain(main);jumpTo(main);if(typeof mlScrollTo==='function')mlScrollTo(main);rightsHide(main);enhanceDelete(main);if(typeof enhanceAnf==='function')enhanceAnf(main);enhanceTbMenu(main);if(MOD_ON('pickertasten')){enhancePickers(main);enhancePickers($('#modal'))}enhanceInitials(main);enhanceVoice(main);document.body.classList.toggle('sortmode',!!S.sortmode);enhanceButtons(main);fitAvatars(main);enhanceCombos(main);enhanceCombos($('#modal'));if(typeof enhanceTime==='function'){enhanceTime(main);enhanceTime($('#modal'))}if(typeof enhanceLater==='function')enhanceLater(main);if(typeof enhanceMonths==='function')enhanceMonths(main);
   main.scrollTop=st;
   const lg=$('#chatlog');if(lg){lg.scrollTop=(lgNear||S.lastSel!==S.sel)?lg.scrollHeight:lgTop}
   S.lastSel=S.sel;syncChip();

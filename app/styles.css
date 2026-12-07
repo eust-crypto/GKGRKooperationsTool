@@ -1337,3 +1337,6 @@ body::before{background:#e4e6ea}
 .tmteil .rrow3{margin-top:12px}
 .tmteil{padding:10px 12px!important;border:1px solid var(--linie);border-radius:14px;margin:8px 0}
 .tmteil .qnote{margin:8px 0 0!important;max-width:100%;box-sizing:border-box}
+/*M185 Später in Neues*/
+#spaet{margin-top:34px!important;border-top:3px solid var(--linie)}
+#spaet .spaeth{font:700 16px/1.2 var(--display);margin:14px 0 6px}
