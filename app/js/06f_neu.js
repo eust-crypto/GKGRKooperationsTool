@@ -6,14 +6,24 @@ const phOk=v=>/^[0-9+\-\/ ]{6,20}$/.test(v)&&/[0-9]{5,}/.test(v.replace(/\D/g,''
 const phTel=p=>'tel:'+String(p).replace(/[^0-9+]/g,'');
 const phWaNr=p=>{let d=String(p).replace(/[^0-9+]/g,'');if(d.startsWith('+'))d=d.slice(1);else if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='49'+d.slice(1);return d};
 function phWaText(u){const n=S.sel&&typeof rootOf==='function'?rootOf(S.sel):null;
+  if(MOD_ON('wa_vorlage')){const c=(S.modal&&S.modal.phc)||{},pr=c.proj!==undefined?c.proj:(n?n.title:''),L=['GKGR KooperationsTool'];
+    if(c.termin)L.push('Termin: '+c.termin);else{if(pr)L.push('Projekt: '+pr);if(c.entry&&c.entry!==pr)L.push('Eintrag: '+c.entry)}
+    L.push('Von: '+me().name,'----------------------------',`Hallo ${u.name.split(' ')[0]},`,'');return L.join('\n')}
   return `Hallo ${u.name.split(' ')[0]}, hier ist ${me().name.split(' ')[0]}`+(n?` wegen „${n.title}“`:'')+': '}
+/*M198 Kontext beim Tippen auf Kreise: Projekt, Eintrag oder Termin*/
+function phCtx(a){const c={},T=el=>{const h=el&&el.querySelector('.tmt,.mkt,b,.t,h3,h2');return h?h.textContent.replace(/\s+/g,' ').trim():''};
+  try{const ml=a.closest('.mlrow');if(ml&&typeof mlItems==='function'){const k=(ml.querySelector('.mlit')||{dataset:{}}).dataset.id||'',i=mlItems().find(x=>'mlx:'+x.k===k);
+      if(i){if(i.tmid){c.termin=i.t;return c}const r=i.id&&rootOf(i.id);c.proj=r?r.title:'';const ent=a.closest('.poll,.shift,.sh,.trow2,.ownrow');c.entry=ent&&!ent.classList.contains('ownrow')?T(ent)||i.t:i.t;return c}}
+    const tc=a.closest('.tmcard');if(tc){c.termin=T(tc);return c}
+    const ent=a.closest('.poll,.shift,.sh,.trow2');const x=S.sel&&node(S.sel);if(x){c.proj=rootOf(S.sel).title;c.entry=ent?T(ent):(x.parent?x.title:'')}}catch(err){}
+  return c}
 const phWa=u=>`https://wa.me/${phWaNr(u.phone)}?text=${encodeURIComponent(phWaText(u))}`;
 function phBtns(u){if(!u||!u.phone||u.id===S.user)return '';
   return `<a class="rbtn sm phb" href="${phTel(u.phone)}" title="${esc(u.name)} anrufen" aria-label="${esc(u.name)} anrufen">${ic('phone',18)}</a>${u.phone_wa?`<a class="rbtn sm phb wa" href="${phWa(u)}" target="_blank" rel="noopener" title="WhatsApp an ${esc(u.name)}" aria-label="WhatsApp an ${esc(u.name)}">${ic('wa',18)}</a>`:''}`}
 /* Liste beim Tippen auf Mitglieder-Kreise */
 function phModal(){const L=S.modal.ph.map(uid).filter(Boolean);
   return `<div class="scrim" data-act="closemodal"><div class="modal mneu" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
-  <h2 id="mt">${L.length===1?esc(L[0].name):`${L.length} Personen`}</h2>
+  <h2 id="mt">${L.length===1&&!MOD_ON('eine_person')?esc(L[0].name):L.length===1?'1 Person':`${L.length} Personen`}</h2>
   <div class="list">${L.map(u=>`<div class="trow2 phrow">${av(u.id)}<div class="grow"><div class="t">${esc(u.name)}${u.id===S.user?' <span class="hint">(du)</span>':''}</div><div class="p">${u.phone?esc(u.phone):'keine Nummer'}</div></div>${phBtns(u)}</div>`).join('')}</div>
   <p class="hint" style="margin:8px 0 0">Nummern nur für Vereinsabsprachen nutzen.</p></div></div>`}
 /* Einmaliges Fenster für Bestehende */
@@ -52,7 +62,7 @@ async function phAct(a,e,id,v){
 document.addEventListener('click',e=>{if(!PH_ON())return;const a=e.target.closest('.av[data-u]');if(!a||a.closest('.topbar,.nav,.side,.tabs,.modal'))return;
   const box=a.closest('.avs,.ownrow,.chips')||a.parentElement;
   const ids=[...new Set([...box.querySelectorAll('.av[data-u]')].map(x=>x.dataset.u))];
-  e.preventDefault();e.stopPropagation();S.modal={ph:ids.length?ids:[a.dataset.u]};render()},true);
+  e.preventDefault();e.stopPropagation();S.modal={ph:ids.length?ids:[a.dataset.u],phc:MOD_ON('wa_vorlage')?phCtx(a):null};render()},true);
 /* M183 Uhrzeiten nur 00, 11, 15, 30, 31, 45 */
 const UZ_MIN=['00','11','15','30','31','45'];
 function enhanceTime(root){if(!root||!MOD_ON('uhrzeit'))return;
@@ -76,6 +86,8 @@ function enhanceMonths(root){if(!root||!MOD_ON('monatskachel'))return;
     [...par.children].forEach(c=>{const z=c.classList.contains('pjsh')?c.querySelector('.zwd[data-d]'):null;
       if(!z){cur=null;lm=null;return}const m=z.dataset.d.slice(0,7);
       if(m!==lm){lm=m;cur=mk(zwMon(z.dataset.d));par.insertBefore(cur,c)}cur.appendChild(c)})});
+  /*M199 Monatskacheln abwechselnd getönt, nach Reihenfolge auf dem Bildschirm*/
+  if(MOD_ON('kachel_wechsel'))root.querySelectorAll('.mkach').forEach((k,i)=>k.classList.toggle('alt',i%2===1));
 }
 /* M184 Teilnahme beim Termin: genau wie Zusage-Abfrage im Projekt (Ja/Vielleicht/Nein, min/max, Hinweis), läuft bis zum Termin */
 const tmTQ=t=>MOD_ON('termin_teilnahme')?TMT.find(x=>x.termin_id===t.id):null;

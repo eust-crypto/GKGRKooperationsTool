@@ -1366,3 +1366,10 @@ body::before{background:#e4e6ea}
 /*M197 Abgelehnt: schräge Linie quer über den Eintrag*/
 .mlit.mlnein{position:relative}
 .mlit.mlnein::after{content:'';position:absolute;inset:6px 8px;pointer-events:none;background:linear-gradient(to bottom right,transparent calc(50% - 1px),rgba(120,120,130,.75) calc(50% - 1px),rgba(120,120,130,.75) calc(50% + 1px),transparent calc(50% + 1px))}
+/*M199 Monatskacheln abwechselnd leicht blau getönt*/
+.mkach.alt{background:var(--blau-hell,rgba(37,74,165,.08))}
+:root:not([data-theme=dark]) .mkach.alt{background:#e9eef9}
+/*M200 Neues: abgelehnte Anfrage in der Stunde danach grau mit schräger Linie*/
+.trow2.anfnein{position:relative}
+.trow2.anfnein>*{opacity:.5}
+.trow2.anfnein::after{content:'';position:absolute;inset:4px 6px;pointer-events:none;background:linear-gradient(to bottom right,transparent calc(50% - 1px),rgba(120,120,130,.75) calc(50% - 1px),rgba(120,120,130,.75) calc(50% + 1px),transparent calc(50% + 1px))}
