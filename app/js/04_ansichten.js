@@ -5,7 +5,7 @@ function side(){
   <div class="nav">${items.map(i=>`<button data-act="${i.act||'nav'}" data-id="${i.id}" class="${i.pulse?'pulse':''}${i.desk?' deskonly':''}${i.mneu?' mneu trole':''}" ${(S.view===i.id||(i.id==='projects'&&(S.view==='home'||S.view==='cal'||S.view==='table')))?'aria-current="page"':''}>${ic(i.ic)}${i.t}${i.b?`<span class="badge">${i.b}</span>`:''}</button>`).join('')}</div>`;
 }
 function navItems(){
-  const a=[{id:'today',t:MOD_ON('neues')?'Neues':'Aktuell',ic:MOD_ON('neues')?'bell':'cal',mneu:MOD_ON('neues'),b:(NOEXT?0:openItems().length)+(typeof ttAktList==='function'?ttAktList().length:0)+(typeof tmOpen==='function'?tmOpen().length:0)+unread()+(isAdm()?GREQ.length:0)},{id:'projects',t:'Projekte',ic:'folder'},{id:'meins',t:'Meins',ic:'check',b:myEsc(),pulse:NODES.some(x=>x.owners.includes(S.user)&&x.status!=='erledigt'&&(x.due===TODAY||x.start===TODAY))},{id:'konto',t:'Konto',ic:'users'}];
+  const a=[{id:'today',t:MOD_ON('neues')?'Neues':'Aktuell',ic:MOD_ON('neues')?'bell':'cal',mneu:MOD_ON('neues'),b:(NOEXT?0:openItems().length)+(typeof ttAktList==='function'?ttAktList().length:0)+(typeof tmOpen==='function'?tmOpen().length:0)+unread()+(isAdm()?GREQ.length:0)},{id:'projects',t:'Projekte',ic:'folder'},{id:'meins',t:'Meins',ic:'check',b:myEsc(),pulse:!MOD_ON('meins_ruhig')&&NODES.some(x=>x.owners.includes(S.user)&&x.status!=='erledigt'&&(x.due===TODAY||x.start===TODAY))},{id:'konto',t:'Konto',ic:'users'}];
   if(canRoot()&&MOD_ON('dashboard'))a.splice(2,0,{id:'dash',t:'Dashboard',ic:'dash',desk:1});
   if(isAdm()||isVor())a.push({id:'admin',t:'Mitglieder',ic:'users',b:PENDING.length});
   else if(isPLG())a.push({id:'admin',t:'Gruppen',ic:'grp'});
@@ -145,6 +145,7 @@ function aktDays(L){
   return `<div class="zwweg akw">${[...by.entries()].map(([d,l])=>{let mh='';if(d){const m=d.slice(0,7);if(m!==lm){lm=m;mh=`<div class="zwmon">${esc(MON[+d.slice(5,7)-1]+(d.slice(0,4)!==TODAY.slice(0,4)?' '+d.slice(0,4):''))}</div>`}}else mh='<div class="zwmon">Ohne Termin</div>';
     return mh+`<div class="zwday${d===TODAY?' heute':''}"><div class="zwr">${d?zwDate(d):'<div class="zwd" aria-hidden="true"><span class="zww">–</span></div>'}<div class="list akl">${l.map(i=>i.h).join('')}</div></div></div>`}).join('')}</div>`;
 }
+let AKT_LEER='';
 function today(){
   const RUHIG=MOD_ON('aktuell_ruhig');/*M152 Offene Anfragen nur Text*/
   const hid=hidSet(),dd=x=>{const r=rootOf(x.id);return x.start||x.due||(r&&(r.start||r.due))||''};
@@ -164,6 +165,7 @@ function today(){
   const nfmH=!nHid?'':NFMX?`<section class="card nfm nfmlow"><button class="grp-h" data-act="xtog" data-id="nfm" aria-expanded="${op}"><span class="car ${op?'open':''}">${ic('caret',16)}</span><span class="gt">Nichts für mich</span><span class="pill plain">${nHid}</span></button>${op?NFML:''}</section>`:`<section class="card nfm"><h2>Nichts für mich <span class="hint">${nHid}</span></h2>${NFML}</section>`;
   const leer=NFMX?`<div class="card empty narr"><div class="narr-ic">🎉</div><b>Helau!</b><span>${MOD_ON('neues')?'Gerade ist nichts Neues für dich offen.':'Aktuell ist nichts Neues für dich offen.'}</span><span class="hint">Deine Projekte und Dienste findest du unter <button class="lnk" data-act="nav" data-id="meins">Meins</button>.</span></div>`:'<div class="card empty">Für dich ist gerade nichts offen. Deine eigenen Projekte und Schichten stehen unter <button class="lnk" data-act="nav" data-id="meins">Meins</button>.</div>';
 
+  AKT_LEER=leer;/*M189*/
   return `<div class="page"><div class="page-head"><div><h1 class="hello">Hallo, ${esc(me().name.split(' ')[0])} <small>${new Date().toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'})}</small></h1></div>${MOD_ON('termin_statt')?(typeof tmNew==='function'&&tmNew()?`<button class="btn sm pri mneu" data-act="tmnew" data-v="" title="Neuer Termin" aria-label="Neuer Termin">${ic('plus',16)}Termin</button>`:''):MOD_ON('weniger')&&canRoot()&&!isGuest()?`<button class="btn sm pri mneu" data-act="newbc" title="Neue Mitteilung an Mitglieder" aria-label="Neue Mitteilung">${ic('plus',16)}Mitteilung</button>`:''}</div>
   ${greqSec()}${notesSec()}${NFMX?`<div class="aktop">${body||leer}</div>${nfmH}`:(body+nfmH)||leer}</div>`;
 }

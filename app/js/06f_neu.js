@@ -103,7 +103,11 @@ function enhanceLater(root){const sp=root&&root.querySelector('#spaet');if(!sp)r
   /* Monatszeilen im Später-Block neu setzen */
   const days=[...tgt.querySelectorAll(':scope>.zwday')].sort((a,b)=>a.querySelector('.zwd').dataset.d.localeCompare(b.querySelector('.zwd').dataset.d));
   tgt.innerHTML='';let lm=null;days.forEach(z=>{const d=z.querySelector('.zwd').dataset.d;if(d.slice(0,7)!==lm){lm=d.slice(0,7);const m=document.createElement('div');m.className='zwmon';m.textContent=zwMon(d);tgt.appendChild(m)}tgt.appendChild(z)});
-  sp.querySelector('#spaetn').textContent=n;if(!n)sp.remove()}
+  sp.querySelector('#spaetn').textContent=n;if(!n)sp.remove();
+  /*M189 Helau nur, wenn gar nichts offen ist (auch nichts unter Später)*/
+  if(MOD_ON('leer_neues')&&AKT_LEER){const box=root.querySelector('.aktop');
+    if(box){if(!box.querySelector('section'))box.innerHTML=AKT_LEER}
+    else if(!root.querySelector('.page section.card:not(.nfm)')){const pg=root.querySelector('.page');if(pg)pg.insertAdjacentHTML('beforeend',AKT_LEER)}}}
 /* M186 Eine Liste in Neues: Termin-Umfragen als kurze Zeile, Abstimmen im Fenster */
 function tmAktItems(){const L=tmOpen(),ts=[...new Set(L.map(x=>x.t))];
   return ts.map(t=>{const my=L.filter(x=>x.t===t),np=my.filter(x=>x.p).length,tz=my.some(x=>x.z);

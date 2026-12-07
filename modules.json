@@ -1470,5 +1470,21 @@
   187,
   "2026-12-07",
   "2.84.0"
+ ],
+ "meins_ruhig": [
+  "Meins ohne Pulsieren",
+  "Meins-Taste pulsiert nicht mehr bei heute fälliger Aufgabe",
+  false,
+  188,
+  "2026-12-07",
+  null
+ ],
+ "leer_neues": [
+  "Helau in Neues",
+  "Später nur mit Einträgen; Helau-Hinweis wieder, wenn gar nichts offen ist",
+  false,
+  189,
+  "2026-12-07",
+  null
  ]
 }
