@@ -1357,3 +1357,12 @@ body::before{background:#e4e6ea}
 .rcol .seg button,.rcol:has(.rcnt.rb) .seg button{padding-left:4px!important;padding-right:4px!important;font-size:13px!important;justify-content:center;gap:4px!important;min-width:0;letter-spacing:-.2px}
 .rrow3{margin-top:12px}
 .akr{min-width:18px;min-height:18px;box-sizing:border-box}
+/*M195 Meins: nur Abgelehntes grau, Erledigtes und Checklisten nie grau*/
+.mlit.mldone .mkt{opacity:1}
+/*M196 Termin-Symbol in Symbolfarbe (blau) statt rot*/
+.mlit.mltmr .mkic,.mkit .mkic{color:#254aa5}
+.tmic{background:var(--blau-hell,rgba(37,74,165,.1))!important;color:#254aa5!important}
+.day .dot.tmdot{background:#254aa5}
+/*M197 Abgelehnt: schräge Linie quer über den Eintrag*/
+.mlit.mlnein{position:relative}
+.mlit.mlnein::after{content:'';position:absolute;inset:6px 8px;pointer-events:none;background:linear-gradient(to bottom right,transparent calc(50% - 1px),rgba(120,120,130,.75) calc(50% - 1px),rgba(120,120,130,.75) calc(50% + 1px),transparent calc(50% + 1px))}

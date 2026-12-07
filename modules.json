@@ -1502,5 +1502,29 @@
   194,
   "2026-12-07",
   null
+ ],
+ "ohne_kreise": [
+  "Ohne Kreise",
+  "Meins und Abstimmungstasten ohne Kreise; nur Abgelehntes grau, Erledigtes nie grau",
+  false,
+  195,
+  "2026-12-07",
+  null
+ ],
+ "termin_blau": [
+  "Termin-Symbol blau",
+  "Termin-Symbol in Symbolfarbe statt rot",
+  false,
+  196,
+  "2026-12-07",
+  null
+ ],
+ "grau_strich": [
+  "Grau mit Schrägstrich",
+  "Abgelehnte Einträge in Meins mit schräger Linie",
+  false,
+  197,
+  "2026-12-07",
+  null
  ]
 }

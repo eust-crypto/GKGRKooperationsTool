@@ -127,4 +127,4 @@ function tmMyStat(t){const z=typeof tmTMine==='function'?tmTMine(t):null;if(z&&z
   return r==='ja'?(MOD_ON('abst_kreise')?'ja':''):r}
 
 /*M194 Kreis-Symbole: Ja grüner Haken, Vielleicht gelber Strich, Nein rotes X*/
-const akr=k=>k==='ja'?`<span class="akr ja" aria-hidden="true">${ic('check',12)}</span>`:k==='nein'?`<span class="akr nein" aria-hidden="true">${ic('x',12)}</span>`:`<span class="akr vl" aria-hidden="true"></span>`;
+const akr=k=>MOD_ON('ohne_kreise')?'':k==='ja'?`<span class="akr ja" aria-hidden="true">${ic('check',12)}</span>`:k==='nein'?`<span class="akr nein" aria-hidden="true">${ic('x',12)}</span>`:`<span class="akr vl" aria-hidden="true"></span>`;
