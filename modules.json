@@ -1446,5 +1446,13 @@
   184,
   "2026-12-07",
   null
+ ],
+ "spaeter_gruppe": [
+  "Später in Neues",
+  "Neues: alle Einträge ab 4 Wochen (28 Tage) in eigener Gruppe „Später“ ganz unten, offen (nicht eingeklappt), deutlich abgesetzt mit Abstand nach oben.",
+  false,
+  185,
+  "2026-12-07",
+  null
  ]
 }
