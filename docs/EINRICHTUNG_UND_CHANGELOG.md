@@ -745,3 +745,9 @@ M172 (Nur mit Zugriff: Sichtbarkeit Offen/Geschlossen/Geheim entfällt, alle Ver
 M174 (Gruppenauswahl eingeklappt: Termin-Fenster „Für wen?“ und neue Mitteilung „An Gruppen“ als Expander mit Auswahl in der Kopfzeile und Suchfeld). Service-Worker-Cache `kt-v166`.
 
 **SQL:** keins.
+
+
+## 2.84.0
+M173 (Rolle Gast entfällt). M176 (Termin ohne Vorgaben: Ort ohne Platzhalter, in Meins nur der Ort). M177 (Monate als Kacheln in Listen mit Datumsspalte). M178 (Projekte immer als Baum). M179 (Reiter „Aktuell“ heißt „Neues“, Glocke). M180 (Telefonnummer freiwillig: Registrierung, einmaliges Fenster, Konto-Abschnitt, WhatsApp-Haken; Tipp auf Mitglieder-Kreise zeigt Liste mit Anrufen/WhatsApp). M181 (Termin statt Mitteilung: „+ Termin“ in Neues, Datum leer, Mitteilungen und Termin-Tasten in Meins entfallen). M182 (Ruhige Farben, Hintergrund #e4e6ea/#141518, Hauptknöpfe einfarbig blau). M183 (Uhrzeiten nur Minuten 00, 11, 15, 30, 31, 45). M184 (Teilnahme beim Termin wie Zu-/Absage im Projekt, läuft bis zum Termin). M185 (Später: Einträge ab 4 Wochen ganz unten). M186 (Eine Liste „Offen für dich“ in Neues, Termin-Umfragen als Zeile mit Fenster). M187 (Vergangene Zu-/Absagen verschwinden aus Neues). Hilfe Mitglied/Leitung angepasst. Service-Worker-Cache `kt-v167`.
+
+**SQL:** `supabase/64_gast_weg.sql`, `65_telefon.sql`, `66_termin_teilnahme.sql` in dieser Reihenfolge ausführen (idempotent). 65 ersetzt `handle_new_user` (übernimmt Telefon aus der Registrierung).

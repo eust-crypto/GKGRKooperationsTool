@@ -482,7 +482,7 @@ function openItems(withFree){
     if(withFree&&!g&&x.parent&&isLeaf(x)&&!x.owners.length&&x.status!=='erledigt'&&pub(x)&&!hid.has(x.id)&&(part||memberOfRoot(r)))L.push({n:x.id,k:'Frei',tx:x.title});
     if(!g&&SUGG.some(z=>z.project_id===x.id&&z.user_id===u))L.push({n:x.id,k:'Vorschlag',tx:'Wieder verantwortlich übernehmen?'+(SUGG.find(z=>z.project_id===x.id&&z.user_id===u).from_title?' (Vorjahr: '+SUGG.find(z=>z.project_id===x.id&&z.user_id===u).from_title+')':'')});
     if(!part)return;
-    if(x.mods.has('rsvp'))rqOne(RQS.filter(q=>q.project_id===x.id&&!q.closed&&!RSVPS.some(r=>r.query_id===q.id&&r.user_id===u))).forEach(q=>L.push({n:x.id,k:'Zu-/Absage',i:q._ser?q._ser.join(','):q.id,tx:'Noch keine Antwort: '+q.title}));
+    if(x.mods.has('rsvp'))rqOne(RQS.filter(q=>q.project_id===x.id&&!q.closed&&!(MOD_ON('vergangen_weg')&&rqD(q)&&rqD(q)<TODAY)/*M187*/&&!RSVPS.some(r=>r.query_id===q.id&&r.user_id===u))).forEach(q=>L.push({n:x.id,k:'Zu-/Absage',i:q._ser?q._ser.join(','):q.id,tx:'Noch keine Antwort: '+q.title}));
     if(MOD_ON('serie_aktuell')&&x.mods.has('shifts'))shOpen(x,u).forEach(q=>L.push({n:x.id,k:'Schicht',_sh:1,i:q._ser?q._ser.join(','):q.id,tx:'Noch offen: '+q.title+(q._ser?' ('+q._ser.length+' Termine)':'')}));
     if(x.mods.has('polls'))POLLS.filter(q=>q.project_id===x.id&&!q.closed&&!VOTES.some(v=>v.poll_id===q.id&&v.user_id===u&&!anfRecent(v.created_at))).forEach(q=>L.push({n:x.id,k:'Umfrage',i:q.id,tx:q.question}));
   });
