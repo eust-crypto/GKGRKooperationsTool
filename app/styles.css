@@ -876,6 +876,8 @@ html,body{max-width:100%;overflow-x:hidden}
  .dkstep.on{background:var(--gelb-hell);font-weight:700}
  .dkck{width:16px;flex:none;color:var(--gut)}
  .dkdot{width:9px;height:9px;border-radius:50%;flex:none}
+ /*M178 Immer Baum: ohne Umschalter steht „Neues Projekt“ rechts neben der Überschrift*/
+ .page-head.ovhead:not(:has(.seg)){flex-wrap:nowrap!important}.ovhead:not(:has(.seg))>div:first-child{flex:1 1 auto}.ovhead:not(:has(.seg)) .ovtools{flex:0 0 auto;justify-content:flex-end}
 }
 
 /*M93 Dashboard: auf dem Handy nur Hinweis*/
@@ -1305,3 +1307,36 @@ button.rmc.chg{outline:2px solid var(--rot);outline-offset:1px}
 .gxb label.chk .hint{font-weight:400;margin-left:auto}
 .gxq{margin-bottom:4px}
 .gxb [hidden]{display:none!important}
+
+/*M182 Ruhige Farben: keine Verlaeufe, einfarbiger Hintergrund*/
+body{background:#e4e6ea}
+body::before{background:#e4e6ea}
+.btn.pri,.rbtn.pri{background:#254aa5;box-shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) body,:root:not([data-theme=light]) body::before{background:#141518}}
+:root[data-theme=dark] body,:root[data-theme=dark] body::before{background:#141518}
+:root[data-theme=light] body,:root[data-theme=light] body::before{background:#e4e6ea}
+/*END M182*/
+/*M180 Telefon*/
+.phb{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--blau,#254aa5)}.phb.wa{color:#1da851}
+.phrow{align-items:center;gap:10px}.phrow .av{flex:0 0 auto}
+.phwa{display:flex;align-items:center;gap:8px;font-size:15px}.phwa input{width:20px;height:20px;margin:0}
+.av[data-u]{cursor:pointer}
+/*M183 Uhrzeit-Auswahl*/
+.pkb select.uzsel{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:0!important;margin:0!important;padding:0!important;border:0;cursor:pointer;font-size:16px}
+/*M177 Monate als Kacheln*/
+.mkach{border:1px solid var(--linie);border-radius:16px;padding:8px 10px 6px;margin:0 0 14px;background:var(--card,transparent)}
+.mkach .mkh{font:700 17px/1.2 var(--display);padding:2px 2px 8px}
+.mkach>.zwday:last-child,.mkach>.pjsh:last-child{margin-bottom:0}
+.list>.mkach{margin:8px 0}
+.field label.phwa,label.phwa{text-transform:none;letter-spacing:0;font:400 15px var(--body);color:var(--text)}
+/*M184 Teilnahme beim Termin (schmalere Spalte neben Datum)*/
+.tmteil .rrow3{gap:3px}.tmteil .rcol .seg button{padding-left:2px!important;padding-right:2px!important;font-size:13px;letter-spacing:-.2px;min-width:0}
+.tmteil .rcol{min-width:0}
+.tmteil .rcol .rcnt.rb{top:-8px!important;right:-3px!important;transform:none!important}
+.tmteil .rcol:has(.rcnt.rb) .seg button,.tmteil .rcol .seg button{padding-left:4px!important;padding-right:4px!important;font-size:13px!important;justify-content:center}
+.tmteil .rrow3{margin-top:12px}
+.tmteil{padding:10px 12px!important;border:1px solid var(--linie);border-radius:14px;margin:8px 0}
+.tmteil .qnote{margin:8px 0 0!important;max-width:100%;box-sizing:border-box}
+/*M185 Später in Neues*/
+#spaet{margin-top:34px!important;border-top:3px solid var(--linie)}
+#spaet .spaeth{font:700 16px/1.2 var(--display);margin:14px 0 6px}

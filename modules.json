@@ -1366,5 +1366,109 @@
   174,
   "2026-12-05",
   "2.83.0"
+ ],
+ "immer_baum": [
+  "Immer Baum",
+  "Projekte-Seite (Desktop): Umschalter Baum/Tabelle entfällt, die Seite zeigt immer den Baum.",
+  true,
+  178,
+  "2026-12-06",
+  "2.84.0"
+ ],
+ "ruhig": [
+  "Ruhige Farben",
+  "Farbverläufe und Lichtflecken im Hintergrund entfernt, einfarbig ruhiges Hellgrau/Dunkelgrau; Hauptknöpfe einfarbig blau; Glas-Effekt bleibt",
+  true,
+  182,
+  "2026-12-06",
+  "2.84.0"
+ ],
+ "gast_weg": [
+  "Gast entfällt",
+  "Rolle Gast entfällt; nur noch Admin, Projektleiter, Mitglied. Spalte gast_bis bleibt, wird nicht mehr genutzt.",
+  true,
+  173,
+  "2026-12-06",
+  "2.84.0"
+ ],
+ "termin_ohne": [
+  "Termin ohne Vorgaben",
+  "Termin: Ort ohne Platzhalter; in Meins steht statt „Vereinstermin“ nur der eingetragene Ort.",
+  true,
+  176,
+  "2026-12-06",
+  "2.84.0"
+ ],
+ "monatskachel": [
+  "Monate als Kacheln",
+  "Listen mit Datumsspalte: jeder Monat als eigene Kachel mit Monatsnamen, auch bei nur einem Monat.",
+  true,
+  177,
+  "2026-12-06",
+  "2.84.0"
+ ],
+ "neues": [
+  "Aktuell heißt Neues",
+  "Reiter „Aktuell“ heißt „Neues“, Symbol Glocke.",
+  true,
+  179,
+  "2026-12-06",
+  "2.84.0"
+ ],
+ "telefon": [
+  "Telefonnummer",
+  "Telefon freiwillig bei Registrierung, einmaliges Fenster, Konto-Abschnitt, WhatsApp-Haken; Tipp auf Mitglieder-Kreise zeigt Liste mit Anrufen/WhatsApp.",
+  true,
+  180,
+  "2026-12-06",
+  "2.84.0"
+ ],
+ "termin_statt": [
+  "Termin statt Mitteilung",
+  "Aktuell: „+ Termin“ statt „+ Mitteilung“ (Mitteilung entfällt), Datum leer; Termin-Tasten in Meins entfallen.",
+  true,
+  181,
+  "2026-12-06",
+  "2.84.0"
+ ],
+ "uhrzeit": [
+  "Uhrzeiten fest",
+  "Uhrzeitauswahl nur Minuten 00, 11, 15, 30, 31, 45.",
+  true,
+  183,
+  "2026-12-06",
+  "2.84.0"
+ ],
+ "termin_teilnahme": [
+  "Teilnahme beim Termin",
+  "Termin anlegen: neben „+ Umfrage“ auch „+ Teilnahme“ (Ja/Vielleicht/Nein, Mindest-/Höchstzahl, Hinweis wie im Projekt), läuft bis zum Termin; offen in Neues, Antwort in Meins.",
+  true,
+  184,
+  "2026-12-07",
+  "2.84.0"
+ ],
+ "spaeter_gruppe": [
+  "Später in Neues",
+  "Neues: alle Einträge ab 4 Wochen (28 Tage) in eigener Gruppe „Später“ ganz unten, offen (nicht eingeklappt), deutlich abgesetzt mit Abstand nach oben.",
+  true,
+  185,
+  "2026-12-07",
+  "2.84.0"
+ ],
+ "eine_liste": [
+  "Eine Liste in Neues",
+  "Neues: Termin-Umfragen und offene Anfragen in einer Liste „Offen für dich“ nach Datum mit Monatskacheln; Termin-Umfragen als kurze Zeile, Abstimmen im Fenster; „Projektverantwortung übernehmen?“ bleibt eigener Block.",
+  true,
+  186,
+  "2026-12-07",
+  "2.84.0"
+ ],
+ "vergangen_weg": [
+  "Vergangene Anfragen weg",
+  "Neues: Zu-/Absagen, deren Datum vorbei ist, verschwinden (wie Dienste und Termin-Umfragen).",
+  true,
+  187,
+  "2026-12-07",
+  "2.84.0"
  ]
 }

@@ -32,7 +32,7 @@
   <li><a href="#umfragen">Umfragen, Checklisten, Notizen</a></li>
   <li><a href="#rueckmeldung">Rückmeldung einrichten</a></li>
   <li><a href="#termine">Vereinstermine anlegen</a></li>
-  <li><a href="#mitteilung">Mitteilungen an Gruppen</a></li>
+  <li><a href="#mitteilung">Mitteilungen</a></li>
   <li><a href="#gruppen">Gruppen verwalten</a></li>
   <li><a href="#archiv">Kopieren, Archiv, Papierkorb</a></li>
   <li><a href="#dashboard">Dashboard am PC</a></li>
@@ -63,7 +63,7 @@
   <li><span class="taste">+ Hinzufügen</span> legt eine neue Aufgabe an. In einer Aufgabe legst du so Unteraufgaben an.</li>
   <li><span class="taste">Übernehmen</span> steht bei Aufgaben ohne Verantwortliche.</li>
   <li><b>überfällig</b> ist rot, das Warndreieck zeigt Eskaliertes: überfällig, heute fällig oder unbesetzt und bald fällig. Einmal am Tag kommt dazu eine Eskalations-Mitteilung an die Leitung des Projekts und die Verantwortlichen der Aufgabe, nicht an alle Admins.</li>
-  <li>Freie Aufgaben erscheinen bei allen Mitgliedern in <b>Aktuell</b> unter „Projektverantwortung übernehmen?“.</li>
+  <li>Freie Aufgaben erscheinen bei allen Mitgliedern in <b>Neues</b> unter „Projektverantwortung übernehmen?“.</li>
 </ul>
 
 <!-- 3 -->
@@ -105,7 +105,7 @@
   <li><b>Geheim</b>: nur Mitglieder sehen die Veranstaltung überhaupt.</li>
 </ul>
 <h3>Gruppen und Einzelpersonen mit Zugriff</h3>
-<p>Bei geschlossenen und geheimen Veranstaltungen gibst du Zugriff über <span class="taste">Gruppe hinzufügen …</span> (z. B. Garde) oder <span class="taste">Person hinzufügen …</span>. Gäste sind mit „(Gast)“ markiert. Mit dem × nimmst du den Zugriff wieder weg. Die Verantwortlichen der Veranstaltung haben immer Zugriff.</p>
+<p>Bei geschlossenen und geheimen Veranstaltungen gibst du Zugriff über <span class="taste">Gruppe hinzufügen …</span> (z. B. Garde) oder <span class="taste">Person hinzufügen …</span>. Mit dem × nimmst du den Zugriff wieder weg. Die Verantwortlichen der Veranstaltung haben immer Zugriff.</p>
 <h3>Beitrittsanfragen</h3>
 <p>Fragt jemand den Beitritt an, zeigt der Stift eine rote Zahl. Unter Module, Zugriff und Sichtbarkeit erscheint dann <b>Beitrittsanfragen</b> mit Name und Nachricht: annehmen oder ablehnen.</p>
 <h3>Ins Archiv verschieben</h3>
@@ -123,7 +123,7 @@
 </ol>
 <ul>
   <li><b>Zeitraum aufteilen</b>: aus z. B. 18 bis 24 Uhr werden automatisch Dienste mit der gewählten <b>Dauer je Dienst</b> (15 Minuten bis 8 Stunden).</li>
-  <li><b>Wiederholen</b>: von, bis und Wochentage wählen. So entsteht eine Serie, z. B. jeden Mittwoch und Samstag Wagenbau. In Aktuell erscheint die Serie als ein Eintrag.</li>
+  <li><b>Wiederholen</b>: von, bis und Wochentage wählen. So entsteht eine Serie, z. B. jeden Mittwoch und Samstag Wagenbau. In Neues erscheint die Serie als ein Eintrag.</li>
   <li>Wer sich eingetragen hat, bekommt am Vortag eine Erinnerung. Wer „Nein“ sagt, wird nicht mehr gefragt.</li>
 </ul>
 
@@ -135,7 +135,7 @@
   <li>Überschrift eingeben, z. B. „Anreise“ oder „Essen“.</li>
   <li>Optional <b>Zusagen mindestens</b> und <b>höchstens</b>, z. B. für einen Bus mit 50 Plätzen.</li>
   <li>Optional <b>Wiederholen</b> (wie bei Diensten) und einen <b>Hinweis</b>.</li>
-  <li><span class="taste">Abfrage anlegen</span>. Alle Beteiligten sehen sie sofort in Aktuell.</li>
+  <li><span class="taste">Abfrage anlegen</span>. Alle Beteiligten sehen sie sofort in Neues.</li>
 </ol>
 
 <!-- 7 -->
@@ -162,18 +162,18 @@
 <figure class="klein"><img src="img/pl_termin.jpg" alt="Formular Neuer Termin" loading="lazy"></figure>
 <p>Für Termine ohne viel Planung (Stammtisch, Versammlung) brauchst du kein Projekt.</p>
 <ol>
-  <li><span class="taste">Meins</span> › <span class="taste">Neuer Termin</span> (oben neben Liste/Kalender).</li>
-  <li>Titel, Datum, Beginn und Ende, optional Ort und Beschreibung.</li>
-  <li><b>Für wen?</b> <b>Alle</b> (alle Mitglieder, keine Gäste) oder bestimmte Gruppen.</li>
+  <li><span class="taste">Neues</span> › <span class="taste">+ Termin</span> (oben rechts).</li>
+  <li>Titel, Datum, Beginn und Ende (Minuten 00, 11, 15, 30, 31 oder 45), optional Ort und Beschreibung.</li>
+  <li><b>Für wen?</b> <b>Alle</b> (alle Mitglieder) oder bestimmte Gruppen.</li>
+  <li>Optional <span class="taste">+ Teilnahme</span>: alle antworten mit Ja, Vielleicht oder Nein, wie bei Zu-/Absagen im Projekt, mit Mindest- und Höchstzahl und Hinweis. Die Abfrage läuft bis zum Termin.</li>
   <li>Optional <span class="taste">+ Umfrage</span>, z. B. „Isst du danach mit?“.</li>
-  <li><span class="taste">Speichern</span>. Alle Gewählten sehen den Termin in Meins, Umfragen in Aktuell, und bekommen am Vortag eine Erinnerung.</li>
+  <li><span class="taste">Speichern</span>. Alle Gewählten sehen den Termin in Meins, Teilnahme und Umfragen in Neues, und bekommen am Vortag eine Erinnerung.</li>
 </ol>
 <p>Eigene Termine änderst oder löschst du über den Stift am Termin. Unter <b>Alle Termine, Export und Import</b> gibt es die Liste aller Termine, auch als Datei für Excel.</p>
 
 <!-- 10 -->
-<h2 id="mitteilung"><span class="nr">10</span>Mitteilungen an Gruppen</h2>
-<figure class="klein"><img src="img/pl_mitteilung.jpg" alt="Formular Neue Mitteilung" loading="lazy"></figure>
-<p>In <b>Aktuell</b> im Bereich <b>Mitteilungen</b> auf <span class="taste">+ Neue Mitteilung</span>. Gruppen ankreuzen, Betreff und Text schreiben, <span class="taste">Senden</span>. Die Nachricht erscheint bei allen Mitgliedern der Gruppen unter Mitteilungen, mit Push. Du selbst bekommst sie nicht. Die Taste steht immer da, auch wenn du selbst noch keine Mitteilungen hast.</p>
+<h2 id="mitteilung"><span class="nr">10</span>Mitteilungen</h2>
+<p>Mitteilungen an Gruppen gibt es nicht mehr. Für Treffen und Versammlungen legst du in <b>Neues</b> mit <span class="taste">+ Termin</span> einen Vereinstermin an, für Absprachen in einer Veranstaltung nutzt du den Chat.</p>
 
 <!-- 11 -->
 <h2 id="gruppen"><span class="nr">11</span>Gruppen verwalten</h2>
@@ -226,7 +226,7 @@
     <li><span class="taste">+ Neues Projekt</span> (am PC schneller über das <a href="#dashboard">Dashboard</a>), Titel „Adventssingen“, Gehört zu leer, Sichtbarkeit Offen, Datum 19.12., <span class="taste">Anlegen</span>.</li>
     <li>Im Projekt unter <b>Aufgaben</b> <span class="taste">+ Hinzufügen</span>: „Theke“, „Garderobe“, „Glühwein“, „Werbung“.</li>
     <li>In „Theke“ den Schichtplan einschalten und drei Dienste anlegen, z. B. 17 bis 23 Uhr mit <b>Zeitraum aufteilen</b> und 2 h je Dienst, Anzahl 3.</li>
-    <li>„Werbung“ frei lassen. Sie erscheint bei allen in Aktuell zum Übernehmen.</li>
+    <li>„Werbung“ frei lassen. Sie erscheint bei allen in Neues zum Übernehmen.</li>
     <li>Im Chat der Veranstaltung kurz Bescheid geben. Helau!</li>
   </ol>
 </div>
