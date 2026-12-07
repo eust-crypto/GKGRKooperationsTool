@@ -1345,3 +1345,15 @@ body::before{background:#e4e6ea}
 .mlit.mlnein>.grow,.mlit.mlnein>.mkic{opacity:.5}
 .mlx0{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--rot,#ed1c24);color:#fff;align-self:center}
 .mlvl{flex:none;position:relative;width:26px;height:26px;border-radius:50%;background:#f2c200;align-self:center}.mlvl::after{content:'';position:absolute;left:7px;right:7px;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:#fff}
+
+/*M194 Kreise in Ja/Vielleicht/Nein-Tasten*/
+.akr{flex:none;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;color:#fff;position:relative}
+.akr svg{stroke-width:3}
+.akr.ja{background:var(--gut,#2e8b57)}.akr.nein{background:var(--rot,#ed1c24)}.akr.vl{background:#f2c200}
+.akr.vl::after{content:'';position:absolute;left:4px;right:4px;top:50%;height:2px;margin-top:-1px;border-radius:1px;background:#fff}
+/*M191+M194 Ja/Vielleicht/Nein überall wie Termin-Teilnahme: Zähler oben rechts an der Taste, nichts abgeschnitten*/
+.rrow3{gap:4px}.rcol{min-width:0}
+.rcol .rcnt.rb{top:-8px!important;right:-3px!important;transform:none!important}
+.rcol .seg button,.rcol:has(.rcnt.rb) .seg button{padding-left:4px!important;padding-right:4px!important;font-size:13px!important;justify-content:center;gap:4px!important;min-width:0;letter-spacing:-.2px}
+.rrow3{margin-top:12px}
+.akr{min-width:18px;min-height:18px;box-sizing:border-box}

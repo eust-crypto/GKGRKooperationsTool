@@ -1494,5 +1494,13 @@
   193,
   "2026-12-07",
   null
+ ],
+ "abst_kreise": [
+  "Kreise bei Abstimmung",
+  "Ja/Vielleicht/Nein-Tasten mit Kreis-Symbolen; grüner Haken-Kreis in Meins bei Termin-Teilnahme Ja",
+  false,
+  194,
+  "2026-12-07",
+  null
  ]
 }

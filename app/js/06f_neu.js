@@ -87,7 +87,7 @@ function tmTeil(t){const q=tmTQ(t);if(!q)return '';
   let h=`<div class="poll tmteil mneu"><div class="crow"><span class="tpill" title="Teilnahme">${tIc('Zu-/Absage',16)}</span><b class="grow">Teilnahme</b></div>`;
   if(q.note)h+=`<p class="qnote">${ic('note',16)}<span>${esc(q.note)}</span></p>`;
   h+=`<div class="rrow3" role="group" aria-label="Meine Antwort: Teilnahme ${esc(t.title)}">${items.map(([k,tx,ids])=>{const mx=k==='ja'?q.max_ja:null,op=S.gx.has('tog:tz:'+t.id+':'+k);
-    return `<div class="rcol k-${k}"><div class="seg"><button data-act="tmz" data-id="${t.id}" data-v="${k}" aria-pressed="${!!mine&&mine.answer===k}" ${can?'':'disabled'} style="display:inline-flex;align-items:center;gap:6px">${MOD_ON('rsvpbadge')?'':face(k,20)}${tx}</button></div><button class="rcnt${ids.length?'':' z'}${MOD_ON('rsvpbadge')?' rb':''}" data-act="xtog" data-id="tz:${t.id}:${k}" aria-expanded="${op}" aria-label="${tx}: ${ids.length}${mx?' von '+mx:''}. Zeigt, wer es ist." ${mx&&ids.length>mx?'style="background:var(--rot)"':''}>${ids.length}${mx?`<small>/${mx}</small>`:''}</button></div>`}).join('')}</div>`;
+    return `<div class="rcol k-${k}"><div class="seg"><button data-act="tmz" data-id="${t.id}" data-v="${k}" aria-pressed="${!!mine&&mine.answer===k}" ${can?'':'disabled'} style="display:inline-flex;align-items:center;gap:6px">${MOD_ON('abst_kreise')?akr(k):MOD_ON('rsvpbadge')?'':face(k,20)}${tx}</button></div><button class="rcnt${ids.length?'':' z'}${MOD_ON('rsvpbadge')?' rb':''}" data-act="xtog" data-id="tz:${t.id}:${k}" aria-expanded="${op}" aria-label="${tx}: ${ids.length}${mx?' von '+mx:''}. Zeigt, wer es ist." ${mx&&ids.length>mx?'style="background:var(--rot)"':''}>${ids.length}${mx?`<small>/${mx}</small>`:''}</button></div>`}).join('')}</div>`;
   h+=items.map(([k,tx,ids])=>S.gx.has('tog:tz:'+t.id+':'+k)?`<div class="rcp"><b>${tx}</b><div class="chips" style="margin-top:6px">${names(ids)||'<span class="hint">niemand</span>'}</div></div>`:'').join('');
   return h+'</div>'}
 /* M185 Später in Neues: alle Einträge ab 4 Wochen in eigene Gruppe ganz unten (offen, mit Abstand) */
@@ -121,7 +121,10 @@ function tmAkModal(){const t=TMS.find(x=>x.id===S.modal.tmak);if(!t)return '';co
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act=tmak]');if(!b)return;e.preventDefault();e.stopPropagation();S.modal={tmak:b.dataset.id};render()},true);
 
 /*M193 Meins: eigene Absage (Nein) bzw. Vielleicht bei Vereinsterminen (Teilnahme oder Umfrage-Option „Nein“/„Vielleicht“)*/
-function tmMyStat(t){const z=typeof tmTMine==='function'?tmTMine(t):null;if(z&&z.answer!=='ja')return z.answer;if(z)return '';
+function tmMyStat(t){const z=typeof tmTMine==='function'?tmTMine(t):null;if(z&&z.answer!=='ja')return z.answer;if(z)return MOD_ON('abst_kreise')?'ja':'';
   let r='';tmPolls(t).forEach(q=>TMV.filter(v=>v.poll_id===q.id&&v.user_id===S.user).forEach(v=>{const o=TMO.find(x=>x.id===v.option_id),w=o?String(o.text).trim().toLowerCase():'';
-    if(/^nein\b/.test(w)&&!r)r='nein';else if(/^vielleicht\b/.test(w))r=r==='nein'?r:'vielleicht';else if(/^ja\b/.test(w))r='ja'}));
-  return r==='ja'?'':r}
+    if(/^nein\b/.test(w)&&!r)r='nein';else if(/^vielleicht\b/.test(w))r=r==='nein'?r:'vielleicht';else if(/^ja\b/.test(w)&&!r)r='ja'}));
+  return r==='ja'?(MOD_ON('abst_kreise')?'ja':''):r}
+
+/*M194 Kreis-Symbole: Ja grüner Haken, Vielleicht gelber Strich, Nein rotes X*/
+const akr=k=>k==='ja'?`<span class="akr ja" aria-hidden="true">${ic('check',12)}</span>`:k==='nein'?`<span class="akr nein" aria-hidden="true">${ic('x',12)}</span>`:`<span class="akr vl" aria-hidden="true"></span>`;
