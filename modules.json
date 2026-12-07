@@ -1454,5 +1454,13 @@
   185,
   "2026-12-07",
   null
+ ],
+ "eine_liste": [
+  "Eine Liste in Neues",
+  "Neues: Termin-Umfragen und offene Anfragen in einer Liste „Offen für dich“ nach Datum mit Monatskacheln; Termin-Umfragen als kurze Zeile, Abstimmen im Fenster; „Projektverantwortung übernehmen?“ bleibt eigener Block.",
+  false,
+  186,
+  "2026-12-07",
+  null
  ]
 }
