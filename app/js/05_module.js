@@ -405,6 +405,7 @@ const descIds=id=>[id,...kids(id).flatMap(c=>descIds(c.id))];
 function modal(){
   if(!S.modal)return '';
   if(S.modal.anf&&typeof anfModal==='function')return anfModal();
+  if(S.modal.tmak&&typeof tmAkModal==='function')return tmAkModal();/*M186*/
   if(S.modal.ph&&typeof phModal==='function')return phModal();if(S.modal.phask&&typeof phAskModal==='function')return phAskModal();/*M180*/
   if(S.modal.tm&&typeof tmForm==='function')return tmForm();if(S.modal.tmlist&&typeof tmListModal==='function')return tmListModal();
   if(S.modal.log)return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}<h2 id="mt">Was ist neu? · Version ${APP_VERSION}</h2>${CHANGELOG.map(c=>`<div class="field"><b>${c[0]}</b><p style="margin:2px 0 0">${esc(c[1])}</p></div>`).join('')}<p class="hint" style="margin:0">Datenbank-Version: ${esc(SCHEMA||'unbekannt')}. Die vorherige Version bleibt bei Netlify unter „Deploys“ erhalten und kann dort mit „Publish deploy“ wieder aktiv gesetzt werden.</p></div></div>`;

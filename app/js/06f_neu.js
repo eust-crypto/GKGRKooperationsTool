@@ -104,3 +104,14 @@ function enhanceLater(root){const sp=root&&root.querySelector('#spaet');if(!sp)r
   const days=[...tgt.querySelectorAll(':scope>.zwday')].sort((a,b)=>a.querySelector('.zwd').dataset.d.localeCompare(b.querySelector('.zwd').dataset.d));
   tgt.innerHTML='';let lm=null;days.forEach(z=>{const d=z.querySelector('.zwd').dataset.d;if(d.slice(0,7)!==lm){lm=d.slice(0,7);const m=document.createElement('div');m.className='zwmon';m.textContent=zwMon(d);tgt.appendChild(m)}tgt.appendChild(z)});
   sp.querySelector('#spaetn').textContent=n;if(!n)sp.remove()}
+/* M186 Eine Liste in Neues: Termin-Umfragen als kurze Zeile, Abstimmen im Fenster */
+function tmAktItems(){const L=tmOpen(),ts=[...new Set(L.map(x=>x.t))];
+  return ts.map(t=>{const my=L.filter(x=>x.t===t),np=my.filter(x=>x.p).length,tz=my.some(x=>x.z);
+    const what=[tz?'Teilnahme':'',np?(np===1?'Umfrage: '+my.find(x=>x.p).p.question:np+' Umfragen'):''].filter(Boolean).join(' · ');
+    return {d:t.datum,h:`<div class="trow2"><span class="tpill tmic" title="Vereinstermin">${ic('tm',18)}</span><button class="grow" data-act="tmak" data-id="${t.id}" style="background:none;border:0;padding:0;text-align:left"><div class="t">${esc(t.title)}${t.beginn?' · '+esc(String(t.beginn).slice(0,5)):''}</div><div class="p mneu">${esc(what)}</div></button></div>`}})}
+function tmAkModal(){const t=TMS.find(x=>x.id===S.modal.tmak);if(!t)return '';const L=tmOpen().filter(x=>x.t===t),done=!L.length;
+  return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
+  <h2 id="mt">${esc(t.title)}</h2><p class="hint" style="margin:0 0 10px">${esc([tmWd(t.datum),tmZeit(t),t.ort||''].filter(Boolean).join(' · '))}</p>
+  ${typeof tmTeil==='function'?tmTeil(t):''}${tmPolls(t).map(q=>tmPoll(t,q)).join('')}
+  ${done?'<p class="hint" style="margin:8px 0 0">Alles beantwortet. Danke!</p>':''}</div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act=tmak]');if(!b)return;e.preventDefault();e.stopPropagation();S.modal={tmak:b.dataset.id};render()},true);
