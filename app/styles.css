@@ -1335,3 +1335,5 @@ body::before{background:#e4e6ea}
 .tmteil .rcol .rcnt.rb{top:-8px!important;right:-3px!important;transform:none!important}
 .tmteil .rcol:has(.rcnt.rb) .seg button,.tmteil .rcol .seg button{padding-left:4px!important;padding-right:4px!important;font-size:13px!important;justify-content:center}
 .tmteil .rrow3{margin-top:12px}
+.tmteil{padding:10px 12px!important;border:1px solid var(--linie);border-radius:14px;margin:8px 0}
+.tmteil .qnote{margin:8px 0 0!important;max-width:100%;box-sizing:border-box}
