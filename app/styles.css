@@ -1340,3 +1340,36 @@ body::before{background:#e4e6ea}
 /*M185 Später in Neues*/
 #spaet{margin-top:34px!important;border-top:3px solid var(--linie)}
 #spaet .spaeth{font:700 16px/1.2 var(--display);margin:14px 0 6px}
+
+/*M193 Abgesagte Vereinstermine in Meins: leicht grau mit rotem X, Vielleicht gelber Strich*/
+.mlit.mlnein>.grow,.mlit.mlnein>.mkic{opacity:.5}
+.mlx0{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--rot,#ed1c24);color:#fff;align-self:center}
+.mlvl{flex:none;position:relative;width:26px;height:26px;border-radius:50%;background:#f2c200;align-self:center}.mlvl::after{content:'';position:absolute;left:7px;right:7px;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:#fff}
+
+/*M194 Kreise in Ja/Vielleicht/Nein-Tasten*/
+.akr{flex:none;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;color:#fff;position:relative}
+.akr svg{stroke-width:3}
+.akr.ja{background:var(--gut,#2e8b57)}.akr.nein{background:var(--rot,#ed1c24)}.akr.vl{background:#f2c200}
+.akr.vl::after{content:'';position:absolute;left:4px;right:4px;top:50%;height:2px;margin-top:-1px;border-radius:1px;background:#fff}
+/*M191+M194 Ja/Vielleicht/Nein überall wie Termin-Teilnahme: Zähler oben rechts an der Taste, nichts abgeschnitten*/
+.rrow3{gap:4px}.rcol{min-width:0}
+.rcol .rcnt.rb{top:-8px!important;right:-3px!important;transform:none!important}
+.rcol .seg button,.rcol:has(.rcnt.rb) .seg button{padding-left:4px!important;padding-right:4px!important;font-size:13px!important;justify-content:center;gap:4px!important;min-width:0;letter-spacing:-.2px}
+.rrow3{margin-top:12px}
+.akr{min-width:18px;min-height:18px;box-sizing:border-box}
+/*M195 Meins: nur Abgelehntes grau, Erledigtes und Checklisten nie grau*/
+.mlit.mldone .mkt{opacity:1}
+/*M196 Termin-Symbol in Symbolfarbe (blau) statt rot*/
+.mlit.mltmr .mkic,.mkit .mkic{color:#254aa5}
+.tmic{background:var(--blau-hell,rgba(37,74,165,.1))!important;color:#254aa5!important}
+.day .dot.tmdot{background:#254aa5}
+/*M197 Abgelehnt: schräge Linie quer über den Eintrag*/
+.mlit.mlnein{position:relative}
+.mlit.mlnein::after{content:'';position:absolute;inset:6px 8px;pointer-events:none;background:linear-gradient(to bottom right,transparent calc(50% - 1px),rgba(120,120,130,.75) calc(50% - 1px),rgba(120,120,130,.75) calc(50% + 1px),transparent calc(50% + 1px))}
+/*M199 Monatskacheln abwechselnd leicht blau getönt*/
+.mkach.alt{background:var(--blau-hell,rgba(37,74,165,.08))}
+:root:not([data-theme=dark]) .mkach.alt{background:#e9eef9}
+/*M200 Neues: abgelehnte Anfrage in der Stunde danach grau mit schräger Linie*/
+.trow2.anfnein{position:relative}
+.trow2.anfnein>*{opacity:.5}
+.trow2.anfnein::after{content:'';position:absolute;inset:4px 6px;pointer-events:none;background:linear-gradient(to bottom right,transparent calc(50% - 1px),rgba(120,120,130,.75) calc(50% - 1px),rgba(120,120,130,.75) calc(50% + 1px),transparent calc(50% + 1px))}

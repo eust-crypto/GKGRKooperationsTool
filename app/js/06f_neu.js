@@ -6,14 +6,24 @@ const phOk=v=>/^[0-9+\-\/ ]{6,20}$/.test(v)&&/[0-9]{5,}/.test(v.replace(/\D/g,''
 const phTel=p=>'tel:'+String(p).replace(/[^0-9+]/g,'');
 const phWaNr=p=>{let d=String(p).replace(/[^0-9+]/g,'');if(d.startsWith('+'))d=d.slice(1);else if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='49'+d.slice(1);return d};
 function phWaText(u){const n=S.sel&&typeof rootOf==='function'?rootOf(S.sel):null;
+  if(MOD_ON('wa_vorlage')){const c=(S.modal&&S.modal.phc)||{},pr=c.proj!==undefined?c.proj:(n?n.title:''),L=['GKGR KooperationsTool'];
+    if(c.termin)L.push('Termin: '+c.termin);else{if(pr)L.push('Projekt: '+pr);if(c.entry&&c.entry!==pr)L.push('Eintrag: '+c.entry)}
+    L.push('Von: '+me().name,'----------------------------',`Hallo ${u.name.split(' ')[0]},`,'');return L.join('\n')}
   return `Hallo ${u.name.split(' ')[0]}, hier ist ${me().name.split(' ')[0]}`+(n?` wegen „${n.title}“`:'')+': '}
+/*M198 Kontext beim Tippen auf Kreise: Projekt, Eintrag oder Termin*/
+function phCtx(a){const c={},T=el=>{const h=el&&el.querySelector('.tmt,.mkt,b,.t,h3,h2');return h?h.textContent.replace(/\s+/g,' ').trim():''};
+  try{const ml=a.closest('.mlrow');if(ml&&typeof mlItems==='function'){const k=(ml.querySelector('.mlit')||{dataset:{}}).dataset.id||'',i=mlItems().find(x=>'mlx:'+x.k===k);
+      if(i){if(i.tmid){c.termin=i.t;return c}const r=i.id&&rootOf(i.id);c.proj=r?r.title:'';const ent=a.closest('.poll,.shift,.sh,.trow2,.ownrow');c.entry=ent&&!ent.classList.contains('ownrow')?T(ent)||i.t:i.t;return c}}
+    const tc=a.closest('.tmcard');if(tc){c.termin=T(tc);return c}
+    const ent=a.closest('.poll,.shift,.sh,.trow2');const x=S.sel&&node(S.sel);if(x){c.proj=rootOf(S.sel).title;c.entry=ent?T(ent):(x.parent?x.title:'')}}catch(err){}
+  return c}
 const phWa=u=>`https://wa.me/${phWaNr(u.phone)}?text=${encodeURIComponent(phWaText(u))}`;
 function phBtns(u){if(!u||!u.phone||u.id===S.user)return '';
   return `<a class="rbtn sm phb" href="${phTel(u.phone)}" title="${esc(u.name)} anrufen" aria-label="${esc(u.name)} anrufen">${ic('phone',18)}</a>${u.phone_wa?`<a class="rbtn sm phb wa" href="${phWa(u)}" target="_blank" rel="noopener" title="WhatsApp an ${esc(u.name)}" aria-label="WhatsApp an ${esc(u.name)}">${ic('wa',18)}</a>`:''}`}
 /* Liste beim Tippen auf Mitglieder-Kreise */
 function phModal(){const L=S.modal.ph.map(uid).filter(Boolean);
   return `<div class="scrim" data-act="closemodal"><div class="modal mneu" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
-  <h2 id="mt">${L.length===1?esc(L[0].name):`${L.length} Personen`}</h2>
+  <h2 id="mt">${L.length===1&&!MOD_ON('eine_person')?esc(L[0].name):L.length===1?'1 Person':`${L.length} Personen`}</h2>
   <div class="list">${L.map(u=>`<div class="trow2 phrow">${av(u.id)}<div class="grow"><div class="t">${esc(u.name)}${u.id===S.user?' <span class="hint">(du)</span>':''}</div><div class="p">${u.phone?esc(u.phone):'keine Nummer'}</div></div>${phBtns(u)}</div>`).join('')}</div>
   <p class="hint" style="margin:8px 0 0">Nummern nur für Vereinsabsprachen nutzen.</p></div></div>`}
 /* Einmaliges Fenster für Bestehende */
@@ -52,7 +62,7 @@ async function phAct(a,e,id,v){
 document.addEventListener('click',e=>{if(!PH_ON())return;const a=e.target.closest('.av[data-u]');if(!a||a.closest('.topbar,.nav,.side,.tabs,.modal'))return;
   const box=a.closest('.avs,.ownrow,.chips')||a.parentElement;
   const ids=[...new Set([...box.querySelectorAll('.av[data-u]')].map(x=>x.dataset.u))];
-  e.preventDefault();e.stopPropagation();S.modal={ph:ids.length?ids:[a.dataset.u]};render()},true);
+  e.preventDefault();e.stopPropagation();S.modal={ph:ids.length?ids:[a.dataset.u],phc:MOD_ON('wa_vorlage')?phCtx(a):null};render()},true);
 /* M183 Uhrzeiten nur 00, 11, 15, 30, 31, 45 */
 const UZ_MIN=['00','11','15','30','31','45'];
 function enhanceTime(root){if(!root||!MOD_ON('uhrzeit'))return;
@@ -76,6 +86,8 @@ function enhanceMonths(root){if(!root||!MOD_ON('monatskachel'))return;
     [...par.children].forEach(c=>{const z=c.classList.contains('pjsh')?c.querySelector('.zwd[data-d]'):null;
       if(!z){cur=null;lm=null;return}const m=z.dataset.d.slice(0,7);
       if(m!==lm){lm=m;cur=mk(zwMon(z.dataset.d));par.insertBefore(cur,c)}cur.appendChild(c)})});
+  /*M199 Monatskacheln abwechselnd getönt, nach Reihenfolge auf dem Bildschirm*/
+  if(MOD_ON('kachel_wechsel'))root.querySelectorAll('.mkach').forEach((k,i)=>k.classList.toggle('alt',i%2===1));
 }
 /* M184 Teilnahme beim Termin: genau wie Zusage-Abfrage im Projekt (Ja/Vielleicht/Nein, min/max, Hinweis), läuft bis zum Termin */
 const tmTQ=t=>MOD_ON('termin_teilnahme')?TMT.find(x=>x.termin_id===t.id):null;
@@ -87,7 +99,7 @@ function tmTeil(t){const q=tmTQ(t);if(!q)return '';
   let h=`<div class="poll tmteil mneu"><div class="crow"><span class="tpill" title="Teilnahme">${tIc('Zu-/Absage',16)}</span><b class="grow">Teilnahme</b></div>`;
   if(q.note)h+=`<p class="qnote">${ic('note',16)}<span>${esc(q.note)}</span></p>`;
   h+=`<div class="rrow3" role="group" aria-label="Meine Antwort: Teilnahme ${esc(t.title)}">${items.map(([k,tx,ids])=>{const mx=k==='ja'?q.max_ja:null,op=S.gx.has('tog:tz:'+t.id+':'+k);
-    return `<div class="rcol k-${k}"><div class="seg"><button data-act="tmz" data-id="${t.id}" data-v="${k}" aria-pressed="${!!mine&&mine.answer===k}" ${can?'':'disabled'} style="display:inline-flex;align-items:center;gap:6px">${MOD_ON('rsvpbadge')?'':face(k,20)}${tx}</button></div><button class="rcnt${ids.length?'':' z'}${MOD_ON('rsvpbadge')?' rb':''}" data-act="xtog" data-id="tz:${t.id}:${k}" aria-expanded="${op}" aria-label="${tx}: ${ids.length}${mx?' von '+mx:''}. Zeigt, wer es ist." ${mx&&ids.length>mx?'style="background:var(--rot)"':''}>${ids.length}${mx?`<small>/${mx}</small>`:''}</button></div>`}).join('')}</div>`;
+    return `<div class="rcol k-${k}"><div class="seg"><button data-act="tmz" data-id="${t.id}" data-v="${k}" aria-pressed="${!!mine&&mine.answer===k}" ${can?'':'disabled'} style="display:inline-flex;align-items:center;gap:6px">${MOD_ON('abst_kreise')?akr(k):MOD_ON('rsvpbadge')?'':face(k,20)}${tx}</button></div><button class="rcnt${ids.length?'':' z'}${MOD_ON('rsvpbadge')?' rb':''}" data-act="xtog" data-id="tz:${t.id}:${k}" aria-expanded="${op}" aria-label="${tx}: ${ids.length}${mx?' von '+mx:''}. Zeigt, wer es ist." ${mx&&ids.length>mx?'style="background:var(--rot)"':''}>${ids.length}${mx?`<small>/${mx}</small>`:''}</button></div>`}).join('')}</div>`;
   h+=items.map(([k,tx,ids])=>S.gx.has('tog:tz:'+t.id+':'+k)?`<div class="rcp"><b>${tx}</b><div class="chips" style="margin-top:6px">${names(ids)||'<span class="hint">niemand</span>'}</div></div>`:'').join('');
   return h+'</div>'}
 /* M185 Später in Neues: alle Einträge ab 4 Wochen in eigene Gruppe ganz unten (offen, mit Abstand) */
@@ -103,7 +115,11 @@ function enhanceLater(root){const sp=root&&root.querySelector('#spaet');if(!sp)r
   /* Monatszeilen im Später-Block neu setzen */
   const days=[...tgt.querySelectorAll(':scope>.zwday')].sort((a,b)=>a.querySelector('.zwd').dataset.d.localeCompare(b.querySelector('.zwd').dataset.d));
   tgt.innerHTML='';let lm=null;days.forEach(z=>{const d=z.querySelector('.zwd').dataset.d;if(d.slice(0,7)!==lm){lm=d.slice(0,7);const m=document.createElement('div');m.className='zwmon';m.textContent=zwMon(d);tgt.appendChild(m)}tgt.appendChild(z)});
-  sp.querySelector('#spaetn').textContent=n;if(!n)sp.remove()}
+  sp.querySelector('#spaetn').textContent=n;if(!n)sp.remove();
+  /*M189 Helau nur, wenn gar nichts offen ist (auch nichts unter Später)*/
+  if(MOD_ON('leer_neues')&&AKT_LEER){const box=root.querySelector('.aktop');
+    if(box){if(!box.querySelector('section'))box.innerHTML=AKT_LEER}
+    else if(!root.querySelector('.page section.card:not(.nfm)')){const pg=root.querySelector('.page');if(pg)pg.insertAdjacentHTML('beforeend',AKT_LEER)}}}
 /* M186 Eine Liste in Neues: Termin-Umfragen als kurze Zeile, Abstimmen im Fenster */
 function tmAktItems(){const L=tmOpen(),ts=[...new Set(L.map(x=>x.t))];
   return ts.map(t=>{const my=L.filter(x=>x.t===t),np=my.filter(x=>x.p).length,tz=my.some(x=>x.z);
@@ -115,3 +131,12 @@ function tmAkModal(){const t=TMS.find(x=>x.id===S.modal.tmak);if(!t)return '';co
   ${typeof tmTeil==='function'?tmTeil(t):''}${tmPolls(t).map(q=>tmPoll(t,q)).join('')}
   ${done?'<p class="hint" style="margin:8px 0 0">Alles beantwortet. Danke!</p>':''}</div></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act=tmak]');if(!b)return;e.preventDefault();e.stopPropagation();S.modal={tmak:b.dataset.id};render()},true);
+
+/*M193 Meins: eigene Absage (Nein) bzw. Vielleicht bei Vereinsterminen (Teilnahme oder Umfrage-Option „Nein“/„Vielleicht“)*/
+function tmMyStat(t){const z=typeof tmTMine==='function'?tmTMine(t):null;if(z&&z.answer!=='ja')return z.answer;if(z)return MOD_ON('abst_kreise')?'ja':'';
+  let r='';tmPolls(t).forEach(q=>TMV.filter(v=>v.poll_id===q.id&&v.user_id===S.user).forEach(v=>{const o=TMO.find(x=>x.id===v.option_id),w=o?String(o.text).trim().toLowerCase():'';
+    if(/^nein\b/.test(w)&&!r)r='nein';else if(/^vielleicht\b/.test(w))r=r==='nein'?r:'vielleicht';else if(/^ja\b/.test(w)&&!r)r='ja'}));
+  return r==='ja'?(MOD_ON('abst_kreise')?'ja':''):r}
+
+/*M194 Kreis-Symbole: Ja grüner Haken, Vielleicht gelber Strich, Nein rotes X*/
+const akr=k=>MOD_ON('ohne_kreise')?'':k==='ja'?`<span class="akr ja" aria-hidden="true">${ic('check',12)}</span>`:k==='nein'?`<span class="akr nein" aria-hidden="true">${ic('x',12)}</span>`:`<span class="akr vl" aria-hidden="true"></span>`;

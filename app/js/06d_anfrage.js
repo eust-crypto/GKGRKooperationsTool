@@ -53,4 +53,5 @@ function enhanceAnf(root){
   root.querySelectorAll('[data-act=anf]').forEach(b=>{const a=anfAns(b.dataset.k,String(b.dataset.v||'').split(',').filter(Boolean));if(!a)return;
     const row=b.classList.contains('trow2')?b:(b.closest('.trow2')||b);row.classList.add('anfdone');
     const t=b.querySelector('.t');if(t&&!b.querySelector('.mkans'))t.insertAdjacentHTML('afterend',`<span class="mkans mneu" style="display:block">${esc(a)}</span>`);
-    if(!row.querySelector('.mlok'))row.insertAdjacentHTML('beforeend',`<span class="mlok" title="Beantwortet" aria-label="Beantwortet">${ic('check',16)}</span>`)})}
+    if(MOD_ON('neues_grau')&&/^nein\b/i.test(a.trim()))row.classList.add('anfnein');/*M200*/
+    if(!MOD_ON('ohne_kreise')&&!row.querySelector('.mlok'))row.insertAdjacentHTML('beforeend',`<span class="mlok" title="Beantwortet" aria-label="Beantwortet">${ic('check',16)}</span>`)})}

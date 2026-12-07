@@ -1470,5 +1470,101 @@
   187,
   "2026-12-07",
   "2.84.0"
+ ],
+ "meins_ruhig": [
+  "Meins ohne Pulsieren",
+  "Meins-Taste pulsiert nicht mehr bei heute fälliger Aufgabe",
+  true,
+  188,
+  "2026-12-07",
+  "2.85.0"
+ ],
+ "leer_neues": [
+  "Helau in Neues",
+  "Später nur mit Einträgen; Helau-Hinweis wieder, wenn gar nichts offen ist",
+  true,
+  189,
+  "2026-12-07",
+  "2.85.0"
+ ],
+ "abgesagt_grau": [
+  "Abgesagt grau",
+  "Meins: Vereinstermine mit eigenem Nein leicht grau mit rotem X, Vielleicht mit gelbem Strich",
+  true,
+  193,
+  "2026-12-07",
+  "2.85.0"
+ ],
+ "abst_kreise": [
+  "Kreise bei Abstimmung",
+  "Ja/Vielleicht/Nein-Tasten mit Kreis-Symbolen; grüner Haken-Kreis in Meins bei Termin-Teilnahme Ja",
+  true,
+  194,
+  "2026-12-07",
+  "2.85.0"
+ ],
+ "ohne_kreise": [
+  "Ohne Kreise",
+  "Meins und Abstimmungstasten ohne Kreise; nur Abgelehntes grau, Erledigtes nie grau",
+  true,
+  195,
+  "2026-12-07",
+  "2.85.0"
+ ],
+ "termin_blau": [
+  "Termin-Symbol blau",
+  "Termin-Symbol in Symbolfarbe statt rot",
+  true,
+  196,
+  "2026-12-07",
+  "2.85.0"
+ ],
+ "grau_strich": [
+  "Grau mit Schrägstrich",
+  "Abgelehnte Einträge in Meins mit schräger Linie",
+  true,
+  197,
+  "2026-12-07",
+  "2.85.0"
+ ],
+ "eine_person": [
+  "1 Person",
+  "Personenliste mit einer Person: Überschrift 1 Person statt Name",
+  true,
+  192,
+  "2026-12-07",
+  "2.85.0"
+ ],
+ "wa_vorlage": [
+  "WhatsApp-Vorlage",
+  "WhatsApp-Text mit GKGR KooperationsTool, Projekt/Termin, Eintrag, Von, Trennlinie, Hallo Name",
+  true,
+  198,
+  "2026-12-07",
+  "2.85.0"
+ ],
+ "kachel_wechsel": [
+  "Kacheln abwechselnd",
+  "Monatskacheln abwechselnd leicht blau getönt",
+  true,
+  199,
+  "2026-12-07",
+  "2.85.0"
+ ],
+ "neues_grau": [
+  "Neues: Nein grau",
+  "Abgelehnte Anfrage in Neues in der Stunde danach grau mit schräger Linie",
+  true,
+  200,
+  "2026-12-07",
+  "2.85.0"
+ ],
+ "zaehler_oben": [
+  "Zähler oben rechts",
+  "Ja/Vielleicht/Nein: Zähler oben rechts an der Taste, „Vielleicht“ nicht mehr abgeschnitten",
+  true,
+  191,
+  "2026-12-07",
+  "2.85.0"
  ]
 }
