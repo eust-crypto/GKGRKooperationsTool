@@ -1329,3 +1329,9 @@ body::before{background:#e4e6ea}
 .mkach>.zwday:last-child,.mkach>.pjsh:last-child{margin-bottom:0}
 .list>.mkach{margin:8px 0}
 .field label.phwa,label.phwa{text-transform:none;letter-spacing:0;font:400 15px var(--body);color:var(--text)}
+/*M184 Teilnahme beim Termin (schmalere Spalte neben Datum)*/
+.tmteil .rrow3{gap:3px}.tmteil .rcol .seg button{padding-left:2px!important;padding-right:2px!important;font-size:13px;letter-spacing:-.2px;min-width:0}
+.tmteil .rcol{min-width:0}
+.tmteil .rcol .rcnt.rb{top:-8px!important;right:-3px!important;transform:none!important}
+.tmteil .rcol:has(.rcnt.rb) .seg button,.tmteil .rcol .seg button{padding-left:4px!important;padding-right:4px!important;font-size:13px!important;justify-content:center}
+.tmteil .rrow3{margin-top:12px}

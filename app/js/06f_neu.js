@@ -77,3 +77,19 @@ function enhanceMonths(root){if(!root||!MOD_ON('monatskachel'))return;
       if(!z){cur=null;lm=null;return}const m=z.dataset.d.slice(0,7);
       if(m!==lm){lm=m;cur=mk(zwMon(z.dataset.d));par.insertBefore(cur,c)}cur.appendChild(c)})});
 }
+/* M184 Teilnahme beim Termin: genau wie Zusage-Abfrage im Projekt (Ja/Vielleicht/Nein, min/max, Hinweis), läuft bis zum Termin */
+const tmTQ=t=>MOD_ON('termin_teilnahme')?TMT.find(x=>x.termin_id===t.id):null;
+const tmTMine=t=>TMZ.find(z=>z.termin_id===t.id&&z.user_id===S.user);
+const tmTOpen=t=>{const q=tmTQ(t);return !!q&&!q.closed&&t.datum>=TODAY&&tmFor(t)&&!tmTMine(t)};
+function tmTeil(t){const q=tmTQ(t);if(!q)return '';
+  const l=TMZ.filter(z=>z.termin_id===t.id),mine=tmTMine(t),by=a=>l.filter(r=>r.answer===a).map(r=>r.user_id),can=tmFor(t)&&!q.closed&&t.datum>=TODAY&&!NOEXT;
+  const items=[['ja','Ja',by('ja')],['vielleicht','Vielleicht',by('vielleicht')],['nein','Nein',by('nein')]];
+  let h=`<div class="poll tmteil mneu"><div class="crow"><span class="tpill" title="Teilnahme">${tIc('Zu-/Absage',16)}</span><b class="grow">Teilnahme</b></div>`;
+  if(q.note)h+=`<p class="qnote">${ic('note',16)}<span>${esc(q.note)}</span></p>`;
+  {const nj=by('ja').length;if(q.min_ja&&nj<q.min_ja)h+=`<p class="rqmin">Noch ${q.min_ja-nj} ${q.min_ja-nj===1?'Zusage':'Zusagen'} nötig (mindestens ${q.min_ja})</p>`}
+  h+=`<div class="rrow3" role="group" aria-label="Meine Antwort: Teilnahme ${esc(t.title)}">${items.map(([k,tx,ids])=>{const mx=k==='ja'?q.max_ja:null,op=S.gx.has('tog:tz:'+t.id+':'+k);
+    return `<div class="rcol k-${k}"><div class="seg"><button data-act="tmz" data-id="${t.id}" data-v="${k}" aria-pressed="${!!mine&&mine.answer===k}" ${can?'':'disabled'} style="display:inline-flex;align-items:center;gap:6px">${MOD_ON('rsvpbadge')?'':face(k,20)}${tx}</button></div><button class="rcnt${ids.length?'':' z'}${MOD_ON('rsvpbadge')?' rb':''}" data-act="xtog" data-id="tz:${t.id}:${k}" aria-expanded="${op}" aria-label="${tx}: ${ids.length}${mx?' von '+mx:''}. Zeigt, wer es ist." ${mx&&ids.length>mx?'style="background:var(--rot)"':''}>${ids.length}${mx?`<small>/${mx}</small>`:''}</button></div>`}).join('')}</div>`;
+  h+=items.map(([k,tx,ids])=>S.gx.has('tog:tz:'+t.id+':'+k)?`<div class="rcp"><b>${tx}</b><div class="chips" style="margin-top:6px">${names(ids)||'<span class="hint">niemand</span>'}</div></div>`:'').join('');
+  if(tmEdit(t)){const no=USERS.filter(u=>tmFor(t,u.id)&&!l.some(r=>r.user_id===u.id)),op=S.gx.has('tog:tz:'+t.id+':offen');
+    h+=`<button class="lnk" data-act="xtog" data-id="tz:${t.id}:offen" aria-expanded="${op}" style="margin-top:6px">Noch nicht geantwortet: ${no.length}</button>${op?`<div class="chips" style="margin-top:6px">${names(no.map(u=>u.id))||'<span class="hint">niemand</span>'}</div>`:''}`}
+  return h+'</div>'}

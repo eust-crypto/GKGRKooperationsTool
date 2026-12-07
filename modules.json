@@ -1438,5 +1438,13 @@
   183,
   "2026-12-06",
   null
+ ],
+ "termin_teilnahme": [
+  "Teilnahme beim Termin",
+  "Termin anlegen: neben „+ Umfrage“ auch „+ Teilnahme“ (Ja/Vielleicht/Nein, Mindest-/Höchstzahl, Hinweis wie im Projekt), läuft bis zum Termin; offen in Neues, Antwort in Meins.",
+  false,
+  184,
+  "2026-12-07",
+  null
  ]
 }
