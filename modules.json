@@ -1486,5 +1486,13 @@
   189,
   "2026-12-07",
   null
+ ],
+ "abgesagt_grau": [
+  "Abgesagt grau",
+  "Meins: Vereinstermine mit eigenem Nein leicht grau mit rotem X, Vielleicht mit gelbem Strich",
+  false,
+  193,
+  "2026-12-07",
+  null
  ]
 }

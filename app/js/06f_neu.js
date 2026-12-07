@@ -119,3 +119,9 @@ function tmAkModal(){const t=TMS.find(x=>x.id===S.modal.tmak);if(!t)return '';co
   ${typeof tmTeil==='function'?tmTeil(t):''}${tmPolls(t).map(q=>tmPoll(t,q)).join('')}
   ${done?'<p class="hint" style="margin:8px 0 0">Alles beantwortet. Danke!</p>':''}</div></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act=tmak]');if(!b)return;e.preventDefault();e.stopPropagation();S.modal={tmak:b.dataset.id};render()},true);
+
+/*M193 Meins: eigene Absage (Nein) bzw. Vielleicht bei Vereinsterminen (Teilnahme oder Umfrage-Option „Nein“/„Vielleicht“)*/
+function tmMyStat(t){const z=typeof tmTMine==='function'?tmTMine(t):null;if(z&&z.answer!=='ja')return z.answer;if(z)return '';
+  let r='';tmPolls(t).forEach(q=>TMV.filter(v=>v.poll_id===q.id&&v.user_id===S.user).forEach(v=>{const o=TMO.find(x=>x.id===v.option_id),w=o?String(o.text).trim().toLowerCase():'';
+    if(/^nein\b/.test(w)&&!r)r='nein';else if(/^vielleicht\b/.test(w))r=r==='nein'?r:'vielleicht';else if(/^ja\b/.test(w))r='ja'}));
+  return r==='ja'?'':r}

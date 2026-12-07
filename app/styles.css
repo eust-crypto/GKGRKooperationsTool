@@ -1340,3 +1340,8 @@ body::before{background:#e4e6ea}
 /*M185 Später in Neues*/
 #spaet{margin-top:34px!important;border-top:3px solid var(--linie)}
 #spaet .spaeth{font:700 16px/1.2 var(--display);margin:14px 0 6px}
+
+/*M193 Abgesagte Vereinstermine in Meins: leicht grau mit rotem X, Vielleicht gelber Strich*/
+.mlit.mlnein>.grow,.mlit.mlnein>.mkic{opacity:.5}
+.mlx0{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--rot,#ed1c24);color:#fff;align-self:center}
+.mlvl{flex:none;width:22px;height:5px;border-radius:3px;background:var(--gelb,#fee41b);align-self:center;margin:0 2px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
