@@ -1567,6 +1567,14 @@
   "2026-12-07",
   "2.85.0"
  ],
+ "teilnehmerliste": [
+  "Antwort-Fenster überall",
+  "Umfragen, Zu-/Absagen, Termin-Teilnahme, Termin-Umfragen, Dienste: Tasten nur zum Antworten (Zahl nur Anzeige), darunter eigene Zeile „Ergebnis: N Antworten · Namen ›“, Fenster mit Balken, Namen nach Antwort, Telefon/Anruf/WhatsApp, Dienst-Austragen für Leitung",
+  true,
+  201,
+  "2026-12-10",
+  "2.86.0"
+ ],
  "termin_serie": [
   "Termin-Wiederholung",
   "Neuer Termin: Wiederholen nach Wochentagen bis Datum, eigener Termin je Treffer (serie_id), in Neues als eine Zeile, Serie löschen",
