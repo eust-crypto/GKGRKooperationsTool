@@ -1569,7 +1569,7 @@
  ],
  "teilnehmerliste": [
   "Teilnehmerliste",
-  "Umfragen (Projekt und Vereinstermin): Abstimm-Taste und Teilnehmer-Feld getrennt, Tippen auf Kreise/Zahl öffnet Fenster „Wer hat abgestimmt?“ mit Namen je Antwort, für alle sichtbar",
+  "Umfragen (Projekt und Vereinstermin): Zeile wie bisher, Tippen links stimmt ab, Tippen auf Kreise/Zahl rechts öffnet Fenster „Wer hat abgestimmt?“ mit Namen je Antwort, für alle sichtbar",
   false,
   201,
   "2026-12-10",
