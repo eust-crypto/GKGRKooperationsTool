@@ -59,7 +59,7 @@ async function phAct(a,e,id,v){
   }
   return false}
 /* Tipp auf Mitglieder-Kreise: Liste mit Telefon/WhatsApp (überall, wo Kreise stehen) */
-document.addEventListener('click',e=>{if(!PH_ON())return;const a=e.target.closest('.av[data-u]');if(!a||a.closest('.topbar,.nav,.side,.tabs,.modal'))return;
+document.addEventListener('click',e=>{if(!PH_ON())return;const a=e.target.closest('.av[data-u]');if(!a||a.closest('.topbar,.nav,.side,.tabs,.modal,.optwho'))return;
   const box=a.closest('.avs,.ownrow,.chips')||a.parentElement;
   const ids=[...new Set([...box.querySelectorAll('.av[data-u]')].map(x=>x.dataset.u))];
   e.preventDefault();e.stopPropagation();S.modal={ph:ids.length?ids:[a.dataset.u],phc:MOD_ON('wa_vorlage')?phCtx(a):null};render()},true);

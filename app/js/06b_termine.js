@@ -33,6 +33,7 @@ function tmPoll(t,q){
   const os=TMO.filter(o=>o.poll_id===q.id).sort((a,b)=>a.sort-b.sort),vs=TMV.filter(v=>v.poll_id===q.id),voters=new Set(vs.map(v=>v.user_id)).size,can=tmFor(t)&&!q.closed&&!NOEXT;
   return `<div class="poll tmpoll"><div class="crow"><span class="tpill" title="Umfrage">${tIc('Umfrage',16)}</span><b class="grow">${esc(q.question)}</b><span class="pill plain" title="${q.multi?'Mehrfachauswahl':'Eine Antwort'}">${voters}${q.closed?' · zu':''}</span></div>
   ${os.map(o=>{const ov=vs.filter(v=>v.option_id===o.id),mine=ov.some(v=>v.user_id===S.user),pc=voters?Math.round(ov.length/voters*100):0;
+    if(MOD_ON('teilnehmerliste'))return optRow('tmvote',o,ov,mine,pc,!can,'t',q.id);
     return `<button class="opt" data-act="tmvote" data-id="${o.id}" aria-pressed="${mine}" ${can?'':'disabled'}><i style="width:${pc}%"></i><span class="ol">${esc(o.text)}</span>${ov.length?`<span class="avs fit vv">${ov.map(v=>av(v.user_id)).join('')}</span>`:''}<span class="on">${ov.length}</span></button>`}).join('')}
   ${tmEdit(t)?`<div class="addrow"><button class="btn sm" data-act="tmclose" data-id="${q.id}">${q.closed?'Wieder öffnen':'Umfrage schließen'}</button></div>`:''}</div>`;
 }

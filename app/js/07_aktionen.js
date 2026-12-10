@@ -1,7 +1,7 @@
 /* ---------- Aktionen ---------- */
 window.addEventListener('popstate',e=>{
   if(S.auth||!S.user)return;
-  if(S.modal){S.modal=null;try{history.pushState({hk:S.hk},'',location.pathname)}catch(x){}render();return}
+  if(S.modal){S.modal=S.modal.who&&S.modal.prev||null;try{history.pushState({hk:S.hk},'',location.pathname)}catch(x){}render();return}
   const hk=e.state&&e.state.hk;if(!hk)return;
   const i=hk.indexOf('|');S.view=hk.slice(0,i);S.sel=hk.slice(i+1)||null;S.hk=hk;S.att=null;render();
 });
@@ -267,7 +267,8 @@ async function act(a,e){
    /*M164 Titel im Stift-Fenster*/case 'ttlsave':{const el=$('#ttl-'+id),t=el?el.value.trim():'';if(!t){toast('Der Titel darf nicht leer sein.');return}await DB.updateProject(id,{title:t});delete S.draft['ttl-'+id];await sync();toast('Titel gespeichert');break}
    case 'dorename':{const t=$('#rn-title').value.trim();if(!t){$('#rn-err').textContent='Der Titel darf nicht leer sein.';return}await DB.updateProject(id,{title:t});await sync();S.modal=null;toast('Umbenannt');break}
    case 'newproj':S.modal={parent:id||''};S.err='';break;
-   case 'closemodal':if(e.target!==a&&a.classList.contains('scrim'))return;S.modal=null;break;
+   case 'whovote':S.modal={who:{id,k:v},prev:S.modal};break;/*M201*/
+   case 'closemodal':if(e.target!==a&&a.classList.contains('scrim'))return;S.modal=S.modal&&S.modal.who&&S.modal.prev||null;break;
    case 'create':{
      const multi=($('#np-multi')?$('#np-multi').value:'').split('\n').map(z=>z.replace(/^\s*(?:[-*•–]|\d+[.)])\s*/,'').trim()).filter(Boolean);
      const t=$('#np-title').value.trim()||multi.shift()||'';
@@ -413,7 +414,7 @@ document.addEventListener('keydown',e=>{
   if(e.target.id==='cp-title'&&e.key==='Enter'){e.preventDefault();const b=document.querySelector('[data-act="docopy"]');if(b)b.click()}
   if(e.target.id==='rn-title'&&e.key==='Enter'){e.preventDefault();const b=document.querySelector('[data-act="dorename"]');if(b)b.click()}
   if(e.target.id&&e.target.id.startsWith('ck-')&&e.key==='Enter'){e.preventDefault();const b=document.querySelector('[data-act="ckadd"][data-id="'+e.target.id.slice(3)+'"]');if(b)b.click()}
-  if(e.key==='Escape'&&S.modal){S.modal=null;render()}
+  if(e.key==='Escape'&&S.modal){S.modal=S.modal.who&&S.modal.prev||null;render()}
 });
 
 

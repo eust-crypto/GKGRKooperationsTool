@@ -1373,3 +1373,18 @@ body::before{background:#e4e6ea}
 .trow2.anfnein{position:relative}
 .trow2.anfnein>*{opacity:.5}
 .trow2.anfnein::after{content:'';position:absolute;inset:4px 6px;pointer-events:none;background:linear-gradient(to bottom right,transparent calc(50% - 1px),rgba(120,120,130,.75) calc(50% - 1px),rgba(120,120,130,.75) calc(50% + 1px),transparent calc(50% + 1px))}
+/*M201 Teilnehmerliste: Abstimm-Taste links, Teilnehmer-Feld rechts, eigene Taste*/
+.optw{display:flex;align-items:stretch;gap:6px;margin:6px 0 4px}
+.optw .opt{flex:1 1 auto;min-width:0;margin:0}
+.optw .opt .ol{overflow-wrap:break-word;word-break:normal}
+.optwho{flex:none;display:flex;align-items:center;gap:6px;padding:0 10px;min-height:36px;border:1px solid var(--linie);border-radius:8px;background:var(--karte);color:var(--text);font:inherit;cursor:pointer}
+.optwho:disabled{cursor:default;opacity:.6}
+.optwho .avs{display:flex;flex-wrap:nowrap}
+.optwho .av{width:24px;height:24px;font-size:9.5px;border-width:1.5px;margin-left:2px;flex:none}
+.optwho .avs .av:first-child{margin-left:0}
+.optwho .avm{font-size:12px;font-weight:600;color:var(--text2);margin-left:4px;white-space:nowrap}
+.optwho .on{font-weight:600;min-width:1.2em;text-align:right}
+.whoopt{padding:10px 0;border-top:1px solid var(--linie)}
+.whoopt:first-of-type{border-top:0}
+.chip.me{outline:2px solid var(--blau)}
+.optwho .avs .av,.optwho .avs .av+.av{margin-left:2px}

@@ -90,6 +90,14 @@ function checkBody(id){
   return (ls.length?ls.map(one).join(''):'<p class="hint">Noch keine Checkliste.</p>')+
   (can?`<div class="newpoll"><button class="btn sm" data-act="xtog" data-id="nc:${id}" aria-expanded="${S.gx.has('tog:nc:'+id)}">${ic('plus',16)}Neue Checkliste</button>${S.gx.has('tog:nc:'+id)?`<div class="stack" style="margin-top:8px"><input type="text" id="cl-t-${id}" data-in="gen" value="${dv('cl-t-'+id)}" maxlength="120" placeholder="Bezeichnung, z. B. Einkauf oder Aufbau" aria-label="Bezeichnung"><textarea id="cl-o-${id}" data-in="gen" rows="3" placeholder="Punkte, einer pro Zeile (optional)" aria-label="Punkte">${dv('cl-o-'+id)}</textarea><div class="addrow"><button class="btn sm pri" data-act="cladd" data-id="${id}">Checkliste anlegen</button></div></div>`:''}</div>`:'');
 }
+/*M201 Teilnehmerliste: Abstimm-Taste und Teilnehmer getrennt, Fenster „Wer hat abgestimmt?“*/
+function optRow(act,o,ov,mine,pc,dis,k,pid){const n=ov.length,sh=ov.slice(0,3);
+  return `<div class="optw mneu"><button class="opt" data-act="${act}" data-id="${o.id}" aria-pressed="${mine}" ${dis?'disabled':''}><i style="width:${pc}%"></i><span class="ol">${esc(o.text)}</span></button><button class="optwho" data-act="whovote" data-id="${pid}" data-v="${k}" ${n?'':'disabled'} aria-label="${esc(o.text)}: ${n} ${n===1?'Stimme':'Stimmen'}, Namen zeigen">${n?`<span class="avs">${sh.map(v=>av(v.user_id)).join('')}${n>3?`<span class="avm">+${n-3}</span>`:''}</span>`:''}<span class="on">${n}</span></button></div>`}
+function whoModal(){const m=S.modal.who,t=m.k==='t',q=(t?TMP:POLLS).find(x=>x.id===m.id);if(!q)return '';
+  const os=(t?TMO:OPTS).filter(o=>o.poll_id===q.id).sort((a,b)=>a.sort-b.sort),vs=(t?TMV:VOTES).filter(v=>v.poll_id===q.id);
+  const row=o=>{const ids=vs.filter(v=>v.option_id===o.id).map(v=>v.user_id).filter(u=>uid(u)).sort((a,b)=>(b===S.user)-(a===S.user)||uid(a).name.localeCompare(uid(b).name,'de'));
+    return `<div class="whoopt"><div class="crow"><b class="grow">${esc(o.text)}</b><span class="pill plain">${ids.length}</span></div><div class="chips" style="margin-top:6px">${ids.length?ids.map(u=>`<span class="chip${u===S.user?' me':''}">${av(u)}${u===S.user?'Du':esc(uid(u).name)}</span>`).join(''):'<span class="hint">niemand</span>'}</div></div>`};
+  return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}<h2 id="mt">Wer hat abgestimmt?</h2><p class="hint" style="margin:0">${esc(q.question)}</p>${os.map(row).join('')}</div></div>`}
 /*M148: Umfrage verwalten (schließen, löschen, sortieren): Ersteller, Projektleitung, Vorstand, Admin*/
 const pollMay=q=>!!q&&!isGuest()&&(RS2()?rOk('inhalt',q.project_id,q.created_by):MOD_ON('feste_rechte')?canMng(q.project_id):(q.created_by===S.user||isAdm()||isVor()||isLead(rootOf(q.project_id))));
 function pollBody(id){
@@ -97,6 +105,7 @@ function pollBody(id){
   const one=q=>{const os=OPTS.filter(o=>o.poll_id===q.id).sort((a,b)=>a.sort-b.sort),vs=VOTES.filter(v=>v.poll_id===q.id),voters=new Set(vs.map(v=>v.user_id)).size;
     return `<div class="poll"><div class="crow">${pollMay(q)&&!NOEXT?mvB('poll',q.id,l.indexOf(q),l.length,q.question):''}<b>${esc(q.question)}</b><span class="pill plain" title="${q.multi?'Mehrfachauswahl':'Eine Antwort'}">${voters}${q.closed?' · zu':''}</span></div>
     ${os.map(o=>{const ov=vs.filter(v=>v.option_id===o.id),mine=ov.some(v=>v.user_id===S.user),pc=voters?Math.round(ov.length/voters*100):0;
+      if(MOD_ON('teilnehmerliste'))return optRow('vote',o,ov,mine,pc,q.closed,'p',q.id);
       return `<button class="opt" data-act="vote" data-id="${o.id}" aria-pressed="${mine}" ${q.closed?'disabled':''}><i style="width:${pc}%"></i><span class="ol">${esc(o.text)}</span>${ov.length?`<span class="avs fit vv">${ov.map(v=>av(v.user_id)).join('')}</span>`:''}<span class="on">${ov.length}</span></button>`}).join('')}
     ${pollMay(q)||(MOD_ON('weniger')&&canStatus(node(q.project_id)))?`<div class="addrow"><button class="btn sm" data-act="pollclose" data-id="${q.id}">${q.closed?'Wieder öffnen':'Schließen'}</button>${pollMay(q)?`<button class="btn sm ghost" data-act="polldel" data-id="${q.id}">Löschen</button>`:''}</div>`:''}</div>`};
   return (l.length?l.map(one).join(''):'<p class="hint">Noch keine Umfrage.</p>')+
@@ -404,6 +413,7 @@ function admin(){
 const descIds=id=>[id,...kids(id).flatMap(c=>descIds(c.id))];
 function modal(){
   if(!S.modal)return '';
+  if(S.modal.who)return whoModal();/*M201*/
   if(S.modal.anf&&typeof anfModal==='function')return anfModal();
   if(S.modal.tmak&&typeof tmAkModal==='function')return tmAkModal();/*M186*/
   if(S.modal.ph&&typeof phModal==='function')return phModal();if(S.modal.phask&&typeof phAskModal==='function')return phAskModal();/*M180*/
