@@ -1570,9 +1570,9 @@
  "teilnehmerliste": [
   "Antwort-Fenster überall",
   "Umfragen, Zu-/Absagen, Termin-Teilnahme, Termin-Umfragen, Dienste: Tasten nur zum Antworten (Zahl nur Anzeige), darunter eigene Zeile „Ergebnis: N Antworten · Namen ›“, Fenster mit Balken, Namen nach Antwort, Telefon/Anruf/WhatsApp, Dienst-Austragen für Leitung",
-  false,
+  true,
   201,
   "2026-12-10",
-  null
+  "2.86.0"
  ]
 }

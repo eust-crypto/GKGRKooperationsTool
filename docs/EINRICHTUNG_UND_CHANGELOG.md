@@ -757,3 +757,9 @@ M173 (Rolle Gast entfällt). M176 (Termin ohne Vorgaben: Ort ohne Platzhalter, i
 M188 (Meins pulsiert nicht mehr). M189 („Helau“ in Neues wieder, „Später“ nur mit Einträgen). M191 (Ja/Vielleicht/Nein: Zähler oben rechts an der Taste). M192 (Personenliste mit einer Person: Überschrift „1 Person“). M193 (Abgelehntes in Meins bleibt sichtbar und ist grau: Zusagen, Dienste, Umfragen, Teilnahme, Vereinstermine). M194/M195 (Kreise bei Antworten erst eingeführt, dann wieder ganz entfernt; Erledigtes nie grau). M196 (Termin-Symbol blau). M197 (Abgelehntes schräg durchgestrichen). M198 (WhatsApp-Vorlage mit Kopf: GKGR KooperationsTool, Projekt/Termin, Eintrag, Von, Trennlinie, „Hallo Name,“). M199 (Monatskacheln abwechselnd hellblau). M200 (Neues: nach „Nein“ eine Stunde grau durchgestrichen). Hilfe Mitglied angepasst. Service-Worker-Cache `kt-v168`.
 
 **SQL:** keins.
+
+
+## 2.86.0
+M201 (Antwort-Fenster überall: Tasten nur zum Antworten, Zähler nur Anzeige; eigene Zeile „Ergebnis: N Antworten · Namen ›“ unter Umfragen, Termin-Umfragen, Zu-/Absagen, Termin-Teilnahme und Diensten öffnet ein Fenster mit Balken, Namen nach Antwort, Telefon/Anruf/WhatsApp; Dienst-Austragen für die Leitung im Fenster). Hilfe Mitglied angepasst. Service-Worker-Cache `kt-v170`.
+
+**SQL:** keins.
