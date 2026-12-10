@@ -59,7 +59,7 @@ async function phAct(a,e,id,v){
   }
   return false}
 /* Tipp auf Mitglieder-Kreise: Liste mit Telefon/WhatsApp (überall, wo Kreise stehen) */
-document.addEventListener('click',e=>{if(!PH_ON())return;const a=e.target.closest('.av[data-u]');if(!a||a.closest('.topbar,.nav,.side,.tabs,.modal,.optwho'))return;
+document.addEventListener('click',e=>{if(!PH_ON())return;const a=e.target.closest('.av[data-u]');if(!a||a.closest('.topbar,.nav,.side,.tabs,.modal,.resl'))return;
   const box=a.closest('.avs,.ownrow,.chips')||a.parentElement;
   const ids=[...new Set([...box.querySelectorAll('.av[data-u]')].map(x=>x.dataset.u))];
   e.preventDefault();e.stopPropagation();S.modal={ph:ids.length?ids:[a.dataset.u],phc:MOD_ON('wa_vorlage')?phCtx(a):null};render()},true);
@@ -99,8 +99,9 @@ function tmTeil(t){const q=tmTQ(t);if(!q)return '';
   let h=`<div class="poll tmteil mneu"><div class="crow"><span class="tpill" title="Teilnahme">${tIc('Zu-/Absage',16)}</span><b class="grow">Teilnahme</b></div>`;
   if(q.note)h+=`<p class="qnote">${ic('note',16)}<span>${esc(q.note)}</span></p>`;
   h+=`<div class="rrow3" role="group" aria-label="Meine Antwort: Teilnahme ${esc(t.title)}">${items.map(([k,tx,ids])=>{const mx=k==='ja'?q.max_ja:null,op=S.gx.has('tog:tz:'+t.id+':'+k);
-    return `<div class="rcol k-${k}"><div class="seg"><button data-act="tmz" data-id="${t.id}" data-v="${k}" aria-pressed="${!!mine&&mine.answer===k}" ${can?'':'disabled'} style="display:inline-flex;align-items:center;gap:6px">${MOD_ON('abst_kreise')?akr(k):MOD_ON('rsvpbadge')?'':face(k,20)}${tx}</button></div><button class="rcnt${ids.length?'':' z'}${MOD_ON('rsvpbadge')?' rb':''}" data-act="xtog" data-id="tz:${t.id}:${k}" aria-expanded="${op}" aria-label="${tx}: ${ids.length}${mx?' von '+mx:''}. Zeigt, wer es ist." ${mx&&ids.length>mx?'style="background:var(--rot)"':''}>${ids.length}${mx?`<small>/${mx}</small>`:''}</button></div>`}).join('')}</div>`;
-  h+=items.map(([k,tx,ids])=>S.gx.has('tog:tz:'+t.id+':'+k)?`<div class="rcp"><b>${tx}</b><div class="chips" style="margin-top:6px">${names(ids)||'<span class="hint">niemand</span>'}</div></div>`:'').join('');
+    return `<div class="rcol k-${k}"><div class="seg"><button data-act="tmz" data-id="${t.id}" data-v="${k}" aria-pressed="${!!mine&&mine.answer===k}" ${can?'':'disabled'} style="display:inline-flex;align-items:center;gap:6px">${MOD_ON('abst_kreise')?akr(k):MOD_ON('rsvpbadge')?'':face(k,20)}${tx}</button></div>${RES_ON()?`<span class="rcnt rcro${ids.length?'':' z'}${MOD_ON('rsvpbadge')?' rb':''}" aria-hidden="true">${ids.length}${mx?`<small>/${mx}</small>`:''}</span>`:`<button class="rcnt${ids.length?'':' z'}${MOD_ON('rsvpbadge')?' rb':''}" data-act="xtog" data-id="tz:${t.id}:${k}" aria-expanded="${op}" aria-label="${tx}: ${ids.length}${mx?' von '+mx:''}. Zeigt, wer es ist." ${mx&&ids.length>mx?'style="background:var(--rot)"':''}>${ids.length}${mx?`<small>/${mx}</small>`:''}</button>`}</div>`}).join('')}</div>`;
+  if(RES_ON())h+=resLine('z',t.id,l.length);
+  else h+=items.map(([k,tx,ids])=>S.gx.has('tog:tz:'+t.id+':'+k)?`<div class="rcp"><b>${tx}</b><div class="chips" style="margin-top:6px">${names(ids)||'<span class="hint">niemand</span>'}</div></div>`:'').join('');
   return h+'</div>'}
 /* M185 Später in Neues: alle Einträge ab 4 Wochen in eigene Gruppe ganz unten (offen, mit Abstand) */
 function enhanceLater(root){const sp=root&&root.querySelector('#spaet');if(!sp)return;const lim=sp.dataset.lim,tgt=sp.querySelector('#spaetz');

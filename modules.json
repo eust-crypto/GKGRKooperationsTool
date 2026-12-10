@@ -1568,8 +1568,8 @@
   "2.85.0"
  ],
  "teilnehmerliste": [
-  "Teilnehmerliste",
-  "Umfragen (Projekt und Vereinstermin): Zeile wie bisher, Tippen links stimmt ab, Tippen auf Kreise/Zahl rechts öffnet Fenster „Wer hat abgestimmt?“ mit Namen je Antwort, für alle sichtbar",
+  "Antwort-Fenster überall",
+  "Umfragen, Zu-/Absagen, Termin-Teilnahme, Termin-Umfragen, Dienste: Tasten nur zum Antworten (Zahl nur Anzeige), darunter eigene Zeile „Ergebnis: N Antworten · Namen ›“, Fenster mit Balken, Namen nach Antwort, Telefon/Anruf/WhatsApp, Dienst-Austragen für Leitung",
   false,
   201,
   "2026-12-10",

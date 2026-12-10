@@ -1373,15 +1373,20 @@ body::before{background:#e4e6ea}
 .trow2.anfnein{position:relative}
 .trow2.anfnein>*{opacity:.5}
 .trow2.anfnein::after{content:'';position:absolute;inset:4px 6px;pointer-events:none;background:linear-gradient(to bottom right,transparent calc(50% - 1px),rgba(120,120,130,.75) calc(50% - 1px),rgba(120,120,130,.75) calc(50% + 1px),transparent calc(50% + 1px))}
-/*M201 Teilnehmerliste: Aussehen wie bisher (eine Zeile), nur zwei Tippbereiche: links abstimmen, rechts Kreise+Zahl öffnen Namensliste*/
-.opt.optw{padding:0;align-items:stretch;gap:0}
-.optw>button{position:relative;z-index:1;background:none;border:0;font:inherit;color:inherit;display:flex;align-items:center;min-height:36px;cursor:pointer}
-.optw .optv{flex:1 1 auto;min-width:0;padding:4px 8px 4px 12px;text-align:left}
-.optw .optv .ol{overflow-wrap:break-word;word-break:normal}
-.optw .optwho{flex:0 1 auto;max-width:60%;min-width:0;padding:4px 12px 4px 4px;gap:8px}
-.optw .optwho .avs.vv{margin:0;max-width:none;flex:0 1 auto;min-width:0}
-.optw .optwho:disabled{cursor:default}
-.optw[data-dis]{opacity:.7}
-.whoopt{padding:10px 0;border-top:1px solid var(--linie)}
-.whoopt:first-of-type{border-top:0}
-.chip.me{outline:2px solid var(--blau)}
+/*M201 Antwort-Fenster: Tasten nur antworten, Ergebnis-Zeile mit Abstand darunter, Fenster mit Balken + Namen + Telefon*/
+.rcnt.rcro{pointer-events:none}
+.resl{display:flex;align-items:center;gap:10px;width:100%;margin:14px 0 2px;padding:9px 12px;border:1px solid var(--linie);border-radius:10px;background:var(--grund);color:var(--text2);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.resl b{color:var(--text)}
+.resl .resn{color:var(--blau);font-weight:600;white-space:nowrap}
+:root[data-theme=dark] .resl .resn{color:#8fb0ff}
+.shift .resl{margin-top:10px}
+.resbars{margin:12px 0 4px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px 10px;font-size:14px}
+.resbar{display:contents}
+.resbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45vw}
+.resbt{height:8px;border-radius:4px;background:var(--grund);overflow:hidden}
+.resbt i{display:block;height:100%;background:var(--blau);border-radius:4px}
+.resbar b{min-width:1.5em;text-align:right}.resbar small{font-weight:400;color:var(--text2)}
+.resg{padding:12px 0 4px;border-top:1px solid var(--linie);margin-top:10px}
+.resg .list{margin-top:4px}
+.resm .phrow{gap:10px}
+.resl .grow{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
