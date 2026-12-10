@@ -71,6 +71,7 @@ function tmForm(){
   <h2 id="mt">${t?'Termin bearbeiten':'Neuer Termin'}</h2>${!t&&MOD_ON('termintaste')&&!(m.back)?`<button class="btn sm ghost tmalle mneu" data-act="tmlist">${ic('list',16)}Alle Termine, Export und Import</button>`:''}
   <div class="field"><label for="tm-t">Titel</label><input type="text" id="tm-t" data-in="gen" maxlength="120" value="${esc(v('t'))}" placeholder="z. B. Jahreshauptversammlung" autocomplete="off"></div>
   <div class="pkrow">${pkBtn('tm-d','date',ic('cal',24),'Datum',v('d'))}${pkBtn('tm-z1','time',ic('clock',24)+'<svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+PKAR.r+'</svg>','Beginn',v('z1'))}${pkBtn('tm-z2','time','<svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+PKAR.l+'</svg>'+ic('clock',24),'Ende',v('z2'))}</div>
+  ${!t&&MOD_ON('termin_serie')?tmRepHTML():''}
   <div class="field"><label for="tm-o">Ort (optional)</label><input type="text" id="tm-o" data-in="gen" maxlength="120" value="${esc(v('o'))}"${MOD_ON('termin_ohne')?' autocomplete="off"':' placeholder="z. B. Vereinsheim"'}></div>
   <div class="field"><label for="tm-b">Beschreibung (optional)</label><textarea id="tm-b" data-in="gen" rows="3" maxlength="1000">${esc(v('b'))}</textarea></div>
   ${(()=>{const chips=`<div class="tmg" role="group" aria-label="Für wen">
@@ -88,7 +89,7 @@ function tmForm(){
    <div class="meta"><div class="field"><label for="tm-tn-m">Zusagen mindestens</label><input type="number" min="1" inputmode="numeric" id="tm-tn-m" data-in="gen" value="${esc(v('tn-m'))}" placeholder="–"></div><div class="field"><label for="tm-tn-j">Zusagen höchstens</label><input type="number" min="1" inputmode="numeric" id="tm-tn-j" data-in="gen" value="${esc(v('tn-j'))}" placeholder="–"></div></div>
    <p class="hint" style="margin:0">Leer lassen = keine Grenze. Unter der Mindestzahl zeigt die Abfrage, wie viele noch fehlen. Über der Höchstzahl kann man sich trotzdem eintragen.</p>
    <div class="field"><label for="tm-tn-h">Hinweis (optional)</label><textarea id="tm-tn-h" data-in="gen" rows="2" maxlength="300" placeholder="z. B. Treffpunkt Hintereingang">${esc(v('tn-h'))}</textarea></div></div>`:''}
-  <div class="crow" style="justify-content:space-between;margin-top:6px">${t?`<button class="btn ghost" data-act="tmdel" data-id="${t.id}">${ic('trash',16)}Löschen</button>`:'<span></span>'}<button class="btn pri" data-act="tmsave">${ic('check',16)}Speichern</button></div>
+  <div class="crow" style="justify-content:space-between;margin-top:6px">${t?`<span class="crow" style="gap:6px;flex-wrap:wrap"><button class="btn ghost" data-act="tmdel" data-id="${t.id}">${ic('trash',16)}Löschen</button>${MOD_ON('termin_serie')&&t.serie_id&&tmSer(t).length>1?`<button class="btn ghost mneu" data-act="tmdelser" data-id="${t.id}">${ic('trash',16)}Ganze Serie (${tmSer(t).length})</button>`:''}</span>`:'<span></span>'}<button class="btn pri" data-act="tmsave">${ic('check',16)}Speichern</button></div>
   </div></div>`;
 }
 function tmListModal(){
@@ -164,6 +165,11 @@ async function tmAct(a,e,id,v){
       const row={title:t.slice(0,120),datum:d,beginn:z1,ende:z2,ort:g('o')||null,beschreibung:g('b')||null};
       const np=[];for(let i=0;i<(S.draft['tm-pn']||0);i++){if(S.draft['tm-px-'+i])continue;const q=g('pq-'+i),os=String(g('po-'+i)).split('\n').map(s=>s.trim()).filter(Boolean);if(!q)continue;
         if(os.length<2){toast(`Umfrage „${q}“: bitte mindestens zwei Antworten eintragen.`);return true}np.push({q:q.slice(0,200),os,m:!!g('pm-'+i)})}
+      /*M202 Wiederholung: ein eigener Termin je Treffer, gemeinsame serie_id*/
+      const RP=!edit&&MOD_ON('termin_serie')&&S.draft['tm-rp'],DS=RP?tmRepDates(d,g('bis'),S.draft['tm-wd']||[]):[d];
+      if(RP&&typeof DS==='string'){toast(DS);return true}
+      const SER=RP?crypto.randomUUID():null;
+      for(const [di,dx] of DS.entries()){row.datum=dx;if(SER)row.serie_id=SER;
       const tid=edit?edit.id:crypto.randomUUID();
       if(edit)await DB.run(sb.from('termine').update(row).eq('id',tid));else await DB.run(sb.from('termine').insert({id:tid,...row}));
       const s0=edit?tmPolls(edit).length:0;
@@ -176,8 +182,13 @@ async function tmAct(a,e,id,v){
       const add=[...want].filter(x=>!have.has(x)),rem=[...have].filter(x=>!want.has(x));
       if(rem.length)await DB.run(sb.from('termin_groups').delete().eq('termin_id',tid).in('group_id',rem));
       if(add.length)await DB.run(sb.from('termin_groups').insert(add.map(x=>({termin_id:tid,group_id:x}))));
+      }/*M202 Ende Schleife*/
       const back=S.modal.back;tmFill(null);S.modal=back?{tmlist:1}:null;S.mday=d;const dd=new Date(d+'T12:00');S.mcal={y:dd.getFullYear(),m:dd.getMonth()};
-      await sync();toast(edit?'Termin gespeichert':'Termin angelegt');return true}
+      await sync();toast(edit?'Termin gespeichert':DS.length>1?DS.length+' Termine angelegt':'Termin angelegt');return true}
+    case 'tmrp':S.draft['tm-rp']=!S.draft['tm-rp'];return true;
+    case 'tmwd':{const w=new Set(S.draft['tm-wd']||[]),n=+id;w.has(n)?w.delete(n):w.add(n);S.draft['tm-wd']=[...w];return true}
+    case 'tmdelser':{const t=TMS.find(x=>x.id===id);if(!t)return true;const L=tmSer(t);if(!confirm(`Ganze Serie „${t.title}“ löschen? Das sind ${L.length} Termine mit allen Antworten.`))return true;
+      await DB.run(sb.from('termine').delete().eq('serie_id',t.serie_id));S.modal=S.modal&&S.modal.back?{tmlist:1}:null;await sync();toast(L.length+' Termine gelöscht');return true}
     case 'tmdel':{const t=TMS.find(x=>x.id===id);if(!t||!confirm(`Termin „${t.title}“ am ${fmt(t.datum)} löschen?`))return true;
       await DB.run(sb.from('termine').delete().eq('id',id));S.modal=S.modal&&S.modal.back?{tmlist:1}:null;await sync();toast('Termin gelöscht');return true}
     case 'tmvote':{const o=TMO.find(z=>z.id===id);if(!o)return true;const q=TMP.find(x=>x.id===o.poll_id),mine=TMV.some(z=>z.option_id===id&&z.user_id===S.user);
@@ -190,3 +201,18 @@ async function tmAct(a,e,id,v){
   }
   return false;
 }
+
+/*M202 Termin-Wiederholung nach Wochentagen*/
+const TM_WD=[[1,'Mo'],[2,'Di'],[3,'Mi'],[4,'Do'],[5,'Fr'],[6,'Sa'],[0,'So']];
+const tmSer=t=>t&&t.serie_id?TMS.filter(x=>x.serie_id===t.serie_id):[t];
+function tmRepHTML(){const on=!!S.draft['tm-rp'],wd=new Set(S.draft['tm-wd']||[]),d=S.draft['tm-d'];
+  if(on&&!wd.size&&d){wd.add(new Date(d+'T12:00').getDay());S.draft['tm-wd']=[...wd]}
+  const cnt=on?tmRepDates(d,S.draft['tm-bis']||'',[...wd]):null;
+  return `<div class="field tmrp mneu"><label class="chk"><input type="checkbox" data-act="tmrp" ${on?'checked':''}> Wiederholen</label>
+  ${on?`<div class="tmg" role="group" aria-label="Wochentage">${TM_WD.map(([n,l])=>`<button class="tmchip${wd.has(n)?' on':''}" data-act="tmwd" data-id="${n}" aria-pressed="${wd.has(n)}">${l}</button>`).join('')}</div>
+  <div class="field" style="margin-top:8px"><label for="tm-bis">Bis</label><input type="date" id="tm-bis" data-in="gen" value="${esc(S.draft['tm-bis']||'')}" min="${esc(d||TODAY)}"></div>
+  <span class="hint">${typeof cnt==='string'?esc(cnt):cnt.length+' Termine, jeder einzeln mit gleicher Uhrzeit, Ort und Gruppe.'}</span>`:''}</div>`}
+function tmRepDates(d,bis,wd){if(!d)return 'Bitte zuerst ein Datum wählen.';if(!bis)return 'Bitte ein Bis-Datum wählen.';if(bis<d)return 'Das Bis-Datum liegt vor dem Datum.';
+  const W=new Set(wd.map(Number));if(!W.size)return 'Bitte mindestens einen Wochentag wählen.';
+  const L=[],x=new Date(d+'T12:00'),e=new Date(bis+'T12:00');while(x<=e){if(W.has(x.getDay()))L.push(iso(x));x.setDate(x.getDate()+1);if(L.length>60)break}
+  if(!L.length)return 'In diesem Zeitraum liegt kein gewählter Wochentag.';if(L.length>60)return 'Höchstens 60 Termine. Bitte den Zeitraum verkürzen.';return L}

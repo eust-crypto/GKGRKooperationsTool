@@ -763,3 +763,9 @@ M188 (Meins pulsiert nicht mehr). M189 („Helau“ in Neues wieder, „Später�
 M201 (Antwort-Fenster überall: Tasten nur zum Antworten, Zähler nur Anzeige; eigene Zeile „Ergebnis: N Antworten · Namen ›“ unter Umfragen, Termin-Umfragen, Zu-/Absagen, Termin-Teilnahme und Diensten öffnet ein Fenster mit Balken, Namen nach Antwort, Telefon/Anruf/WhatsApp; Dienst-Austragen für die Leitung im Fenster). Hilfe Mitglied angepasst. Service-Worker-Cache `kt-v170`.
 
 **SQL:** keins.
+
+
+## 2.87.0
+M202 (Termin-Wiederholung: beim neuen Termin Wochentage und Bis-Datum, ein eigener Termin je Treffer mit gemeinsamer `serie_id`, in Neues als eine Zeile „+N weitere“, „Ganze Serie“ löschen). Hilfe Projektleitung angepasst. Service-Worker-Cache `kt-v171`.
+
+**SQL:** `supabase/67_termin_serie.sql` ausführen (idempotent, neue Spalte `termine.serie_id`).

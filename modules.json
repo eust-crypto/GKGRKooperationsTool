@@ -1574,5 +1574,13 @@
   201,
   "2026-12-10",
   "2.86.0"
+ ],
+ "termin_serie": [
+  "Termin-Wiederholung",
+  "Neuer Termin: Wiederholen nach Wochentagen bis Datum, eigener Termin je Treffer (serie_id), in Neues als eine Zeile, Serie löschen",
+  true,
+  202,
+  "2026-12-10",
+  "2.87.0"
  ]
 }
