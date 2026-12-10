@@ -1578,9 +1578,9 @@
  "termin_serie": [
   "Termin-Wiederholung",
   "Neuer Termin: Wiederholen nach Wochentagen bis Datum, eigener Termin je Treffer (serie_id), in Neues als eine Zeile, Serie löschen",
-  false,
+  true,
   202,
   "2026-12-10",
-  null
+  "2.87.0"
  ]
 }
