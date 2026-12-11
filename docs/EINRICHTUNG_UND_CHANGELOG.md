@@ -769,3 +769,9 @@ M201 (Antwort-Fenster überall: Tasten nur zum Antworten, Zähler nur Anzeige; e
 M202 (Termin-Wiederholung: beim neuen Termin Wochentage und Bis-Datum, ein eigener Termin je Treffer mit gemeinsamer `serie_id`, in Neues als eine Zeile „+N weitere“, „Ganze Serie“ löschen). Hilfe Projektleitung angepasst. Service-Worker-Cache `kt-v171`.
 
 **SQL:** `supabase/67_termin_serie.sql` ausführen (idempotent, neue Spalte `termine.serie_id`).
+
+
+## 2.88.0
+M203 (Teilnahme wie Umfrage: Ja/Vielleicht/Nein bei Zu-/Absagen und Termin-Teilnahme als Zeilen mit Balken und Zahl rechts, eigene Antwort umrandet, Nein rot; Gesamtzahl oben rechts im Kopf öffnet das Antwort-Fenster, die Zeile „Ergebnis … Namen ›“ entfällt, auch bei Projekt- und Termin-Umfragen). Service-Worker-Cache `kt-v172`.
+
+**SQL:** keins.

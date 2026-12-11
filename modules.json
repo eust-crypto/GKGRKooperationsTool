@@ -1586,9 +1586,9 @@
  "teilnahme_wie_umfrage": [
   "Teilnahme wie Umfrage",
   "Ja/Vielleicht/Nein als Zeilen untereinander mit Zahl rechts (eigene Antwort blau, Nein rot). Zeile Ergebnis/Namen entfällt, Gesamtzahl oben rechts im Kopf öffnet Namensfenster. Gilt für Projekt-Zusagen, Termin-Teilnahme und alle Umfragen.",
-  false,
+  true,
   203,
   "2026-12-11",
-  null
+  "2.88.0"
  ]
 }
