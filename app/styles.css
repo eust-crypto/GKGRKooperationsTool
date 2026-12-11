@@ -1390,3 +1390,15 @@ body::before{background:#e4e6ea}
 .resg .list{margin-top:4px}
 .resm .phrow{gap:10px}
 .resl .grow{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/*M203 Teilnahme wie Umfrage: Zeilen wie Umfrage-Optionen, Nein rot, Gesamtzahl im Kopf tippbar*/
+.ansrows{margin-top:4px}
+.opt.ans .on small{font-weight:400;color:var(--text2)}
+.opt.ans.k-nein i{background:var(--rot-hell)}
+.opt.ans.k-nein[aria-pressed=true]{border-color:var(--rot);color:var(--rot)}
+.poll .crow button.reshd,.poll .crow span.reshd{display:inline-flex!important;align-items:center;justify-content:center;border:0;font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--blau);background:var(--blau-hell)!important;width:auto!important;min-width:34px;height:30px;padding:0 12px!important;border-radius:999px;box-shadow:none!important}
+.poll .crow button.reshd::before,.poll .crow button.reshd::after{display:none!important}
+.poll .crow span.reshd{cursor:default;color:var(--text2);background:var(--grund)!important}
+:root:not([data-theme=light]) .poll .crow button.reshd{color:#8fb0ff}
+.reshd.z{opacity:.6}
+.poll .crow .reshd{margin-left:auto;flex:0 0 auto}
