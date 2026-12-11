@@ -96,11 +96,12 @@ const tmTOpen=t=>{const q=tmTQ(t);return !!q&&!q.closed&&t.datum>=TODAY&&tmFor(t
 function tmTeil(t){const q=tmTQ(t);if(!q)return '';
   const l=TMZ.filter(z=>z.termin_id===t.id),mine=tmTMine(t),by=a=>l.filter(r=>r.answer===a).map(r=>r.user_id),can=tmFor(t)&&!q.closed&&t.datum>=TODAY&&!NOEXT;
   const items=[['ja','Ja',by('ja')],['vielleicht','Vielleicht',by('vielleicht')],['nein','Nein',by('nein')]];
-  let h=`<div class="poll tmteil mneu"><div class="crow"><span class="tpill" title="Teilnahme">${tIc('Zu-/Absage',16)}</span><b class="grow">Teilnahme</b></div>`;
+  let h=`<div class="poll tmteil mneu"><div class="crow"><span class="tpill" title="Teilnahme">${tIc('Zu-/Absage',16)}</span><b class="grow">Teilnahme</b>${TWU()?resHd('z',t.id,l.length):''}</div>`;
   if(q.note)h+=`<p class="qnote">${ic('note',16)}<span>${esc(q.note)}</span></p>`;
+  if(TWU())h+=ansRows('tmz',t.id,items,mine,!can,q.max_ja);else
   h+=`<div class="rrow3" role="group" aria-label="Meine Antwort: Teilnahme ${esc(t.title)}">${items.map(([k,tx,ids])=>{const mx=k==='ja'?q.max_ja:null,op=S.gx.has('tog:tz:'+t.id+':'+k);
     return `<div class="rcol k-${k}"><div class="seg"><button data-act="tmz" data-id="${t.id}" data-v="${k}" aria-pressed="${!!mine&&mine.answer===k}" ${can?'':'disabled'} style="display:inline-flex;align-items:center;gap:6px">${MOD_ON('abst_kreise')?akr(k):MOD_ON('rsvpbadge')?'':face(k,20)}${tx}</button></div>${RES_ON()?`<span class="rcnt rcro${ids.length?'':' z'}${MOD_ON('rsvpbadge')?' rb':''}" aria-hidden="true">${ids.length}${mx?`<small>/${mx}</small>`:''}</span>`:`<button class="rcnt${ids.length?'':' z'}${MOD_ON('rsvpbadge')?' rb':''}" data-act="xtog" data-id="tz:${t.id}:${k}" aria-expanded="${op}" aria-label="${tx}: ${ids.length}${mx?' von '+mx:''}. Zeigt, wer es ist." ${mx&&ids.length>mx?'style="background:var(--rot)"':''}>${ids.length}${mx?`<small>/${mx}</small>`:''}</button>`}</div>`}).join('')}</div>`;
-  if(RES_ON())h+=resLine('z',t.id,l.length);
+  if(TWU()){}else if(RES_ON())h+=resLine('z',t.id,l.length);
   else h+=items.map(([k,tx,ids])=>S.gx.has('tog:tz:'+t.id+':'+k)?`<div class="rcp"><b>${tx}</b><div class="chips" style="margin-top:6px">${names(ids)||'<span class="hint">niemand</span>'}</div></div>`:'').join('');
   return h+'</div>'}
 /* M185 Später in Neues: alle Einträge ab 4 Wochen in eigene Gruppe ganz unten (offen, mit Abstand) */
