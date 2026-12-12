@@ -74,7 +74,7 @@ const DATA={
 DATA.profiles.filter(p=>p.role!=='gast'&&p.status==='active').forEach(p=>DATA.group_members.push({group_id:'g0',user_id:p.id}));
 DATA.group_members.push({group_id:'g1',user_id:U.anna},{group_id:'g1',user_id:U.max});
 /*M172 wie SQL 63: alles nur mit Zugriff, Gruppen nur für Beteiligte*/
-DATA.groups.push({id:'g3',name:'Elferrat',created_by:U.bernd});DATA.group_members.push({group_id:'g3',user_id:U.bernd},{group_id:'g3',user_id:U.vera});
+DATA.groups.push({id:'g3',name:'Elferrat',created_by:U.bernd},{id:'g4',name:'Fanfarenzug',created_by:U.bernd});DATA.group_members.push({group_id:'g4',user_id:U.max});DATA.group_members.push({group_id:'g3',user_id:U.bernd},{group_id:'g3',user_id:U.vera});
 DATA.project_groups=DATA.project_groups.filter(g=>g.group_id!=='g0');DATA.project_groups.push({project_id:'p6',group_id:'g3'},{project_id:'p6',group_id:'g1'},{project_id:'p8',group_id:'g1'});
 DATA.projects.forEach(p=>{p.visibility='geheim'});
 const fbPeople=root=>{const ids=new Set(DATA.project_members.filter(m=>DATA.projects.some(p=>p.id===m.project_id&&p.root_id===root)&&['leitung','verantwortlich'].includes(m.role)).map(m=>m.user_id));
@@ -91,7 +91,7 @@ function canView(user,pid){const pr=DATA.profiles.find(p=>p.id===user);if(!pr||p
  if(pr.role!=='gast'&&DATA.project_groups.some(g=>g.project_id===r.id&&DATA.group_members.some(m=>m.group_id===g.group_id&&m.user_id===user)))return true;
  if(pr.role==='gast')return false;if(r.visibility==='offen')return true;if(r.visibility==='geschlossen'&&(pr.role==='vorstand'||pr.role==='admin'))return true;/*M167 Admin sieht alle geschlossenen*/return false}
 const vis=pid=>canView(cur(),pid);
-const seesGroup=g=>{const p=me(),x=DATA.groups.find(z=>z.id===g);if(!p||!x)return false;return p.role==='admin'||x.is_all||x.created_by===p.id||DATA.group_members.some(m=>m.group_id===g&&m.user_id===p.id)||DATA.project_groups.some(pg=>pg.group_id===g&&DATA.project_members.some(m=>m.project_id===pg.project_id&&m.user_id===p.id&&m.role==='leitung'))};/*M172*/
+const seesGroup=g=>{const p=me(),x=DATA.groups.find(z=>z.id===g);if(!p||!x)return false;return p.role==='admin'||p.role==='projektleiter'/*M204*/||x.is_all||x.created_by===p.id||DATA.group_members.some(m=>m.group_id===g&&m.user_id===p.id)||DATA.project_groups.some(pg=>pg.group_id===g&&DATA.project_members.some(m=>m.project_id===pg.project_id&&m.user_id===p.id&&m.role==='leitung'))};/*M172*/
 const BYPROJ=new Set(['rsvp_queries','checklists','project_notes','rsvps','shifts','checklist_items','polls','messages','project_members','project_groups','join_requests']);
 const D1=86400000,dadd=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*D1).toISOString().slice(0,10),ddiff=(a,b)=>Math.round((Date.parse(a+'T00:00:00Z')-Date.parse(b+'T00:00:00Z'))/D1);
 function derive(){DATA.projects.forEach(p=>{if(!p.parent_id){p.due_offset=null;p.own_range=false;return}if(p.own_range){p.due_offset=null;return}const r=DATA.projects.find(x=>x.id===p.root_id),ref=r&&(r.start_date||r.due_date),own=p.due_date||p.start_date;
@@ -108,7 +108,7 @@ function visible(table,r){
  if(table==='notifications'||table==='free_hidden'||table==='push_prefs'||table==='termin_unfollow')return r.user_id===cur();
  if(table==='group_requests')return r.user_id===cur()||me().role==='admin';
  if(table==='groups')return seesGroup(r.id);
- if(table==='group_members'){const p=me(),x=DATA.groups.find(z=>z.id===r.group_id);return r.user_id===cur()||!!p&&!!x&&(p.role==='admin'||x.created_by===p.id||DATA.group_members.some(m=>m.group_id===x.id&&m.user_id===p.id))}
+ if(table==='group_members'){const p=me(),x=DATA.groups.find(z=>z.id===r.group_id);return r.user_id===cur()||!!p&&!!x&&(p.role==='admin'||p.role==='projektleiter'/*M204*/||x.created_by===p.id||DATA.group_members.some(m=>m.group_id===x.id&&m.user_id===p.id))}
  return true}
 function B(table){DATA[table]=DATA[table]||[];const f=[];const b={_op:'select',_o:[],_l:null,_s:false,_ret:false,
  select(){if(b._op!=='select')b._ret=true;return b},order(k,o){b._o.push([k,!(o&&o.ascending===false)]);return b},limit(n){b._l=n;return b},
