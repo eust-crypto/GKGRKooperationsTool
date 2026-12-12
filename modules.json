@@ -1598,5 +1598,13 @@
   204,
   "2026-12-12",
   "2.89.0"
+ ],
+ "dash_bearbeiten": [
+  "Dashboard bearbeiten",
+  "Dashboard (PC): neuer Reiter Termine als Tabelle mit + Termin, Stift, Löschen (Serie: Nur diesen/Ganze Serie), Vergangene zeigen, Excel-Export/Import; Projektbeobachtung mit + Veranstaltung, Stift (öffnet Bearbeiten) und Papierkorb je Zeile. Rechte nach Rechte-Matrix. Kein SQL.",
+  true,
+  205,
+  "2026-12-12",
+  "2.90.0"
  ]
 }

@@ -859,6 +859,7 @@ html,body{max-width:100%;overflow-x:hidden}
  .dkfoot{margin-top:12px;gap:10px;align-items:center}
  .dkfilter{margin:0 0 12px}
  .dktiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
+ /*M205 Dashboard bearbeiten*/.dkfilter{align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-start}.dkfilter .grow{flex:1 1 auto}.dtable td.dkact{white-space:nowrap;text-align:right;width:1%}.dtable td.dkact .rbtn{margin-left:4px}.dtable tr.dkold td{opacity:.55}.dkask{display:inline-flex;gap:6px;align-items:center;font-size:13px}.dkwrap .dtable td{padding:9px 8px}.dkwrap .dtable .dkth{padding:10px 8px}.dkwrap .dtable td:first-child,.dkwrap .dtable th:first-child .dkth{padding-left:14px}.dtable td.dkact .btn{padding-left:10px;padding-right:10px}
  .dktile{display:flex;flex-direction:column;gap:2px;padding:14px 18px;margin:0}
  .dktile b{font-size:30px;line-height:1.1}
  .dktile span{color:var(--text2);font-size:14px}
