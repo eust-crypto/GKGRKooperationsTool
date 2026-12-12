@@ -775,3 +775,9 @@ M202 (Termin-Wiederholung: beim neuen Termin Wochentage und Bis-Datum, ein eigen
 M203 (Teilnahme wie Umfrage: Ja/Vielleicht/Nein bei Zu-/Absagen und Termin-Teilnahme als Zeilen mit Balken und Zahl rechts, eigene Antwort umrandet, Nein rot; Gesamtzahl oben rechts im Kopf öffnet das Antwort-Fenster, die Zeile „Ergebnis … Namen ›“ entfällt, auch bei Projekt- und Termin-Umfragen). Service-Worker-Cache `kt-v172`.
 
 **SQL:** keins.
+
+
+## 2.89.0
+M204 (Projektleiter sehen alle Gruppen wie der Admin: Gruppenauswahl bei Terminen, Projekten und Veranstaltungen, Mitgliederlisten, Konto „Weitere Gruppen“, Gruppen-Seite; Bearbeiten weiter nach Rechte-Matrix; Mitglieder unverändert). Service-Worker-Cache `kt-v173`.
+
+**SQL:** `supabase/68_pl_alle_gruppen.sql` ausführen (idempotent, neue Funktion `is_pl()`, `sees_group` und `sees_group_list` um Projektleiter erweitert).
