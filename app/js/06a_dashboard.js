@@ -30,8 +30,8 @@ function dkDue(rd,m){
 
 function dashView(){
   const d=DK();
-  const head=`<div class="page-head ovhead"><div><h1>Dashboard</h1></div><div class="ovtools"><div class="seg" role="group" aria-label="Modus"><button data-act="dkmode" data-v="neu" aria-pressed="${d.mode==='neu'}">${ic('plus',18)}Projekterstellung</button><button data-act="dkmode" data-v="blick" aria-pressed="${d.mode==='blick'}">${ic('eye',18)}Projektbeobachtung</button>${MOD_ON('pl_gruppen')?`<button data-act="dkmode" data-v="grp" aria-pressed="${d.mode==='grp'}">${ic('grp',18)}Gruppen</button>`:''}</div></div></div>`;
-  const body=!canRoot()?'<div class="card empty">Das Dashboard ist für Admin, Vorstand und Projektleiter.</div>':d.wiz&&node(d.wiz.root)?dkWiz():d.mode==='blick'?dkBlick():d.mode==='grp'&&MOD_ON('pl_gruppen')?`<section class="card">${grpBody()}</section>`:dkNeu();
+  const head=`<div class="page-head ovhead"><div><h1>Dashboard</h1></div><div class="ovtools"><div class="seg" role="group" aria-label="Modus"><button data-act="dkmode" data-v="neu" aria-pressed="${d.mode==='neu'}">${ic('plus',18)}Projekterstellung</button><button data-act="dkmode" data-v="blick" aria-pressed="${d.mode==='blick'}">${ic('eye',18)}Projektbeobachtung</button>${MOD_ON('pl_gruppen')?`<button data-act="dkmode" data-v="grp" aria-pressed="${d.mode==='grp'}">${ic('grp',18)}Gruppen</button>`:''}${dkTmOn()?`<button class="mneu" data-act="dkmode" data-v="tm" aria-pressed="${d.mode==='tm'}">${ic('tm',18)}Termine</button>`:''}</div></div></div>`;
+  const body=!canRoot()?'<div class="card empty">Das Dashboard ist für Admin, Vorstand und Projektleiter.</div>':d.wiz&&node(d.wiz.root)?dkWiz():d.mode==='blick'?dkBlick():d.mode==='grp'&&MOD_ON('pl_gruppen')?`<section class="card">${grpBody()}</section>`:d.mode==='tm'&&dkTmOn()?dkTm():dkNeu();
   return `<div class="page"><div class="card empty dkmob">Das Dashboard gibt es nur am PC (Fenster ab 1000 px breit).</div><div class="dkwrap">${head}${body}</div></div>`;
 }
 
@@ -130,14 +130,15 @@ function dkBlick(){
     let rs=0;[r,...D].filter(x=>x.mods.has('rsvp')).forEach(x=>{const ppl=people(x.id);RQS.filter(q=>q.project_id===x.id).forEach(q=>{const ans=new Set(RSVPS.filter(z=>z.query_id===q.id).map(z=>z.user_id));ppl.forEach(u=>{if(!ans.has(u))rs++})})});
     OV.push(...ov);FR.push(...fr);rsAll+=rs;
     return {r,all:lv.length,done,ov:ov.length,fr:fr.length,rs}});
+  const DKB=MOD_ON('dash_bearbeiten');
   const tile=(n,l,c)=>`<div class="card dktile${n&&c?' '+c:''}"><b>${n}</b><span>${l}</span></div>`;
   const pct=s=>s.all?Math.round(s.done/s.all*100):0;
   const num=(n,c)=>n?`<span class="pill ${c}">${n}</span>`:'<span class="hint">–</span>';
-  const tr=st.map(s=>`<tr data-act="open" data-id="${s.r.id}"><td class="tt">${esc(s.r.title)}${MOD_ON('nur_zugriff')?'':` <span class="pill">${VISL[s.r.vis]}</span>`}</td><td>${duePill(s.r)}</td><td><div class="dkbar" title="${s.done} von ${s.all} erledigt"><i style="width:${pct(s)}%"></i></div><span class="hint">${s.done}/${s.all}</span></td><td>${num(s.ov,'rot')}</td><td>${num(s.fr,'gelb')}</td><td>${num(s.rs,'blau')}</td><td>${s.r.leads.length?`<span class="avs">${s.r.leads.map(u=>av(u)).join('')}</span>`:'<span class="hint">–</span>'}</td><td>${isLead(s.r)||isAdm()||isVor()?`<button class="btn sm" data-act="dkwiz" data-id="${s.r.id}" title="Alle Einträge der Reihe nach durchgehen und Module einrichten">Durchgehen</button>`:''}</td></tr>`).join('');
+  const tr=st.map(s=>`<tr data-act="open" data-id="${s.r.id}"><td class="tt">${esc(s.r.title)}${MOD_ON('nur_zugriff')?'':` <span class="pill">${VISL[s.r.vis]}</span>`}</td><td>${duePill(s.r)}</td><td><div class="dkbar" title="${s.done} von ${s.all} erledigt"><i style="width:${pct(s)}%"></i></div><span class="hint">${s.done}/${s.all}</span></td><td>${num(s.ov,'rot')}</td><td>${num(s.fr,'gelb')}</td><td>${num(s.rs,'blau')}</td><td>${s.r.leads.length?`<span class="avs">${s.r.leads.map(u=>av(u)).join('')}</span>`:'<span class="hint">–</span>'}</td><td${DKB?' class="dkact"':''}>${isLead(s.r)||isAdm()||isVor()?`<button class="btn sm" data-act="dkwiz" data-id="${s.r.id}" title="Alle Einträge der Reihe nach durchgehen und Module einrichten">Durchgehen</button>`:''}${DKB?`${dkVerEd(s.r)?`<button class="rbtn sm mneu" data-act="dkedit" data-id="${s.r.id}" title="Bearbeiten" aria-label="„${esc(s.r.title)}“ bearbeiten">${ic('pencil',16)}</button>`:''}${dkVerDel(s.r)?`<button class="rbtn sm mneu noenh" data-act="dkdel" data-id="${s.r.id}" title="In den Papierkorb" aria-label="„${esc(s.r.title)}“ in den Papierkorb">${ic('trash',16)}</button>`:''}`:''}</td></tr>`).join('');
   const lst=(L,empty)=>L.length?`<div class="list">${L.sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')).slice(0,40).map(x=>row(x)).join('')}</div>`:`<p class="empty">${empty}</p>`;
-  return `<div class="crow dkfilter"><label><input type="checkbox" data-dk="mine" ${d.mine?'checked':''}> Nur Veranstaltungen, bei denen ich dabei bin</label></div>
+  return `<div class="crow dkfilter"><label><input type="checkbox" data-dk="mine" ${d.mine?'checked':''}> Nur Veranstaltungen, bei denen ich dabei bin</label>${DKB&&dkVerNeu()?`<span class="grow"></span><button class="btn sm pri mneu" data-act="newproj" data-id="">${ic('plus',16)}Veranstaltung</button>`:''}</div>
    <div class="dktiles">${tile(R.length,'Veranstaltungen')}${tile(OV.length,'überfällig','rot')}${tile(FR.length,'ohne Verantwortliche','gelb')}${tile(rsAll,'Antworten offen (Zu-/Absagen)','blau')}</div>
-   <div class="card tblwrap">${R.length?`<table class="dtable"><thead><tr><th><span class="dkth">Veranstaltung</span></th><th><span class="dkth">Termin</span></th><th><span class="dkth">Fortschritt</span></th><th><span class="dkth">Überfällig</span></th><th><span class="dkth">Unbesetzt</span></th><th><span class="dkth">Antworten offen</span></th><th><span class="dkth">Leitung</span></th><th><span class="dkth">Module einrichten</span></th></tr></thead><tbody>${tr}</tbody></table>`:'<p class="empty">Keine laufenden Veranstaltungen.</p>'}</div>
+   <div class="card tblwrap">${R.length?`<table class="dtable"><thead><tr><th><span class="dkth">Veranstaltung</span></th><th><span class="dkth">Termin</span></th><th><span class="dkth">Fortschritt</span></th><th><span class="dkth">Überfällig</span></th><th><span class="dkth">Unbesetzt</span></th><th><span class="dkth">Antworten offen</span></th><th><span class="dkth">Leitung</span></th><th><span class="dkth">${DKB?'Bearbeiten':'Module einrichten'}</span></th></tr></thead><tbody>${tr}</tbody></table>`:'<p class="empty">Keine laufenden Veranstaltungen.</p>'}</div>
    <div class="dkgrid2"><section class="card"><h2>Überfällig <span class="hint">${OV.length}</span></h2>${lst(OV,'Nichts überfällig.')}</section><section class="card"><h2>Ohne Verantwortliche <span class="hint">${FR.length}</span></h2>${lst(FR,'Alles besetzt.')}</section></div>`;
 }
 
@@ -154,6 +155,13 @@ async function dashAct(a,e,id,v){
     case 'dkstep':dkGo(Number(v));return true;
     case 'dkend':{const r=d.wiz&&d.wiz.root;d.wiz=null;if(r&&node(r))openNode(r);return true}
     case 'dkback':d.wiz=null;return true;
+    /*M205 Veranstaltungen und Termine im Dashboard bearbeiten*/
+    case 'dkedit':{const x=node(id);if(!x||!dkVerEd(x))return true;openNode(id);S.modp=id;return true}
+    case 'dkdel':{const x=node(id);if(!x||!dkVerDel(x))return true;if(!confirm(`„${x.title}“ in den Papierkorb legen?\n\nDu kannst die Veranstaltung dort wiederherstellen.`))return false;
+      await DB.trashProject(id,true);await sync();toastUndo(`„${x.title}“ im Papierkorb`,async()=>{await DB.trashProject(id,false)});return true}
+    case 'dktmdel':{const t=TMS.find(x=>x.id===id);if(!t)return true;if(MOD_ON('termin_serie')&&t.serie_id&&tmSer(t).length>1){d.tmdel=d.tmdel===id?null:id;return true}
+      return await tmAct({dataset:{act:'tmdel'}},e,id,v)}
+    case 'dktmx':d.tmdel=null;return true;
   }
   return false;
 }
@@ -162,6 +170,7 @@ document.addEventListener('change',e=>{
   if(k==='tpl'){if(t.value&&d.text.trim()&&!confirm('Die Struktur links wird durch die Vorlage ersetzt. Weiter?')){t.value=d.tpl;return}
     if(t.value)dkFromTpl(t.value);else d.tpl='';render();return}
   if(k==='mine'){d.mine=t.checked;render();return}
+  if(k==='tmold'){d.tmold=t.checked;render();return}
   if(k==='vis'){d.vis=t.value;return}
   if(k==='grp'){d.grp=t.checked?[...new Set([...d.grp,t.dataset.k])]:d.grp.filter(g=>g!==t.dataset.k);return}
   if(k==='start'){d.start=t.value;if(d.start&&d.due&&d.due<d.start)d.due=d.start}
@@ -202,3 +211,19 @@ function dkWiz(){
     <div class="crow dkfoot"><button class="btn" data-act="dkstep" data-v="${w.i-1}" ${w.i?'':'disabled'}>${ic('back',16)}Zurück</button><span class="grow"></span>${last?'':`<button class="btn" data-act="dkend">Fertig, Projekt öffnen</button>`}<button class="btn pri" data-act="${last?'dkend':'dkstep'}" data-v="${w.i+1}">${last?'Fertig, Projekt öffnen':'Weiter'}</button></div></section></div>`;
 }
 VIEWS.dash=dashView;
+
+/* ----- M205 Termine im Dashboard: Tabelle mit Anlegen, Bearbeiten, Löschen (vorhandene Termin-Fenster) ----- */
+const dkTmOn=()=>MOD_ON('dash_bearbeiten')&&typeof tmNew==='function'&&tmNew();
+const dkVerNeu=()=>RS2()?rOk('ver_neu'):canRoot();
+const dkVerEd=r=>!r.arch&&(canEdit(r)||canMng(r.id));
+const dkVerDel=r=>!r.arch&&(RS2()?rOk('ver_loeschen',r.id):canMng(r.id));
+function dkTm(){
+  const d=DK(),A=tmAll(),L=d.tmold?A:A.filter(t=>t.datum>=TODAY),old=A.length-A.filter(t=>t.datum>=TODAY).length;
+  const tr=L.map(t=>{const ed=tmEdit(t),n=MOD_ON('termin_serie')&&t.serie_id?tmSer(t).length:1,ask=d.tmdel===t.id;
+    return `<tr${ed?` data-act="tmedit" data-id="${t.id}"`:''}${t.datum<TODAY?' class="dkold"':''}><td>${esc(tmWd(t.datum))}</td><td>${esc(tmZeit(t))||'<span class="hint">–</span>'}</td><td class="tt">${esc(t.title)}${n>1?` <span class="pill" title="Teil einer Serie">Serie · ${n}</span>`:''}</td><td>${t.ort?esc(t.ort):'<span class="hint">–</span>'}</td><td>${esc(tmGn(t))}</td>
+     <td class="dkact">${ed?(ask?`<span class="dkask">Löschen: <button class="btn sm ghost" data-act="tmdel" data-id="${t.id}">Nur diesen</button><button class="btn sm ghost" data-act="tmdelser" data-id="${t.id}">Ganze Serie (${n})</button><button class="btn sm" data-act="dktmx">Abbrechen</button></span>`
+       :`<button class="rbtn sm" data-act="tmedit" data-id="${t.id}" title="Bearbeiten" aria-label="„${esc(t.title)}“ bearbeiten">${ic('pencil',16)}</button><button class="rbtn sm noenh" data-act="dktmdel" data-id="${t.id}" title="Löschen" aria-label="„${esc(t.title)}“ löschen">${ic('trash',16)}</button>`):''}</td></tr>`}).join('');
+  return `<div class="crow dkfilter"><label><input type="checkbox" data-dk="tmold" ${d.tmold?'checked':''}> Vergangene zeigen${old?` <span class="hint">(${old})</span>`:''}</label><span class="grow"></span>
+    <button class="btn sm" data-act="tmexp">${ic('down',16)}Excel-Export</button><label class="btn sm">${ic('up',16)}Excel-Import<input type="file" id="tm-imp" accept=".csv,text/csv" hidden></label><button class="btn sm pri" data-act="tmnew" data-v="">${ic('plus',16)}Termin</button></div>
+   <div class="card tblwrap">${L.length?`<table class="dtable dktm"><thead><tr><th><span class="dkth">Datum</span></th><th><span class="dkth">Zeit</span></th><th><span class="dkth">Titel</span></th><th><span class="dkth">Ort</span></th><th><span class="dkth">Für</span></th><th><span class="dkth">Bearbeiten</span></th></tr></thead><tbody>${tr}</tbody></table>`:`<p class="empty">${A.length?'Keine kommenden Termine.':'Noch keine Termine.'}</p>`}</div>`;
+}

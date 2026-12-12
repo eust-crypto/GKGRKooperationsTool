@@ -781,3 +781,9 @@ M203 (Teilnahme wie Umfrage: Ja/Vielleicht/Nein bei Zu-/Absagen und Termin-Teiln
 M204 (Projektleiter sehen alle Gruppen wie der Admin: Gruppenauswahl bei Terminen, Projekten und Veranstaltungen, Mitgliederlisten, Konto „Weitere Gruppen“, Gruppen-Seite; Bearbeiten weiter nach Rechte-Matrix; Mitglieder unverändert). Service-Worker-Cache `kt-v173`.
 
 **SQL:** `supabase/68_pl_alle_gruppen.sql` ausführen (idempotent, neue Funktion `is_pl()`, `sees_group` und `sees_group_list` um Projektleiter erweitert).
+
+
+## 2.90.0
+M205 (Dashboard bearbeiten: neuer Reiter „Termine“ als Tabelle mit „+ Termin“, Stift und Löschen je Zeile, bei Serien Wahl „Nur diesen“ oder „Ganze Serie“, „Vergangene zeigen“, Excel-Export/Import; Projektbeobachtung mit „+ Veranstaltung“, Stift öffnet die Veranstaltung im Bearbeiten-Modus, Papierkorb mit Rückgängig; Rechte nach Rechte-Matrix; Handy unverändert). Service-Worker-Cache `kt-v174`.
+
+**SQL:** keins.
