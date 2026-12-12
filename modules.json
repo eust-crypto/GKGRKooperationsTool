@@ -1590,5 +1590,13 @@
   203,
   "2026-12-11",
   "2.88.0"
+ ],
+ "pl_alle_gruppen": [
+  "PL sehen alle Gruppen",
+  "Projektleiter sehen alle Gruppen wie der Admin: Auswahl bei Termin/Projekt/Veranstaltung, Mitgliederlisten, Konto Weitere Gruppen, Gruppen-Seite. Bearbeiten weiter nach Rechte-Matrix. SQL 68 (sees_group, sees_group_list + Projektleiter).",
+  false,
+  204,
+  "2026-12-12",
+  null
  ]
 }
