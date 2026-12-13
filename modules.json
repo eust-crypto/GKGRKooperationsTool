@@ -1607,6 +1607,14 @@
   "2026-12-12",
   "2.90.0"
  ],
+ "elferrat_info": [
+  "Elferrat-Kleiderordnung",
+  "Termin: ist die Gruppe Elferrat gewählt, Bereich Kleiderordnung (Zivil/Ornat/Schild, Einfachwahl, optional) plus Ergänzung. Anzeige „Elferratsinfo“ nur für Elferratsmitglieder, Sichtschutz in der DB. SQL 69 (termin_elferrat, is_elferrat).",
+  false,
+  206,
+  "2026-12-13",
+  null
+ ],
  "uhrzeit_15": [
   "Uhrzeit ab 15:00",
   "Alle leeren Uhrzeitfelder (Beginn und Ende, Termine, Dienste, Abfragen) stehen bei neuen Einträgen auf 15:00. --:-- bleibt wählbar. Bearbeiten ohne Uhrzeit bleibt leer.",
