@@ -787,3 +787,9 @@ M204 (Projektleiter sehen alle Gruppen wie der Admin: Gruppenauswahl bei Termine
 M205 (Dashboard bearbeiten: neuer Reiter „Termine“ als Tabelle mit „+ Termin“, Stift und Löschen je Zeile, bei Serien Wahl „Nur diesen“ oder „Ganze Serie“, „Vergangene zeigen“, Excel-Export/Import; Projektbeobachtung mit „+ Veranstaltung“, Stift öffnet die Veranstaltung im Bearbeiten-Modus, Papierkorb mit Rückgängig; Rechte nach Rechte-Matrix; Handy unverändert). Service-Worker-Cache `kt-v174`.
 
 **SQL:** keins.
+
+
+## 2.91.0
+M206 (Elferrat-Kleiderordnung: beim Termin mit Gruppe Elferrat Einfachwahl Zivil/Ornat/Schild, optional, plus Ergänzung bis 300 Zeichen; Anzeige „Elferratsinfo“ nur für Elferratsmitglieder, Sichtschutz in der DB), M207 (leere Uhrzeitfelder bei neuen Einträgen auf 15:00, Beginn und Ende; „--:--“ bleibt wählbar, Bearbeiten ohne Uhrzeit bleibt leer), M208 (Reiter Konto mit Symbol einer Person). Service-Worker-Cache `kt-v175`.
+
+**SQL:** `supabase/69_elferrat_info.sql` ausführen (idempotent, neue Tabelle `termin_elferrat`, Funktion `is_elferrat()`, RLS).

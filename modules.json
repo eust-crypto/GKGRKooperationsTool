@@ -1606,5 +1606,29 @@
   205,
   "2026-12-12",
   "2.90.0"
+ ],
+ "elferrat_info": [
+  "Elferrat-Kleiderordnung",
+  "Termin: ist die Gruppe Elferrat gewählt, Bereich Kleiderordnung (Zivil/Ornat/Schild, Einfachwahl, optional) plus Ergänzung. Anzeige „Elferratsinfo“ nur für Elferratsmitglieder, Sichtschutz in der DB. SQL 69 (termin_elferrat, is_elferrat).",
+  true,
+  206,
+  "2026-12-13",
+  "2.91.0"
+ ],
+ "uhrzeit_15": [
+  "Uhrzeit ab 15:00",
+  "Alle leeren Uhrzeitfelder (Beginn und Ende, Termine, Dienste, Abfragen) stehen bei neuen Einträgen auf 15:00. --:-- bleibt wählbar. Bearbeiten ohne Uhrzeit bleibt leer.",
+  true,
+  207,
+  "2026-12-13",
+  "2.91.0"
+ ],
+ "konto_symbol": [
+  "Konto eine Person",
+  "Reiter Konto hat ein Symbol mit einer Person, Mitglieder bleibt zwei Personen.",
+  true,
+  208,
+  "2026-12-13",
+  "2.91.0"
  ]
 }

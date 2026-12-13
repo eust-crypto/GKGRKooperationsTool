@@ -68,11 +68,12 @@ const UZ_MIN=['00','11','15','30','31','45'];
 function enhanceTime(root){if(!root||!MOD_ON('uhrzeit'))return;
   root.querySelectorAll('input[type=time]').forEach(i=>{if(i.dataset.uz)return;i.dataset.uz='1';
     const s=document.createElement('select');s.className='uzsel';s.setAttribute('aria-label',i.getAttribute('aria-label')||'Uhrzeit');
+    /*M207 leere Uhrzeitfelder starten bei 15:00 (nur neue Einträge, nicht beim Bearbeiten ohne Uhrzeit)*/
+    if(MOD_ON('uhrzeit_15')&&!i.value&&i.id&&!/^rl-/.test(i.id)&&S.draft[i.id]===undefined){i.value='15:00';S.draft[i.id]='15:00';const b=i.closest('.pkb');if(b){b.classList.add('has');const pv=b.querySelector('.pkv');if(pv)pv.textContent='15:00'}}
     const v=(i.value||'').slice(0,5);let opts='<option value="">--:--</option>',hit=!v;
     for(let h=0;h<24;h++)UZ_MIN.forEach(m=>{const t=String(h).padStart(2,'0')+':'+m;if(t===v)hit=true;opts+=`<option${t===v?' selected':''}>${t}</option>`});
     if(!hit)opts+=`<option selected>${v}</option>`;
     s.innerHTML=opts;i.style.display='none';i.after(s);
-    if(!v){/*Liste beim Öffnen bei 18 Uhr beginnen lassen*/}
     s.addEventListener('change',()=>{i.value=s.value;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))});
     const b=i.closest('.pkb');if(b)b.classList.add('mneu');
   })}

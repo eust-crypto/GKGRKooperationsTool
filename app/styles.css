@@ -1403,3 +1403,7 @@ body::before{background:#e4e6ea}
 :root:not([data-theme=light]) .poll .crow button.reshd{color:#8fb0ff}
 .reshd.z{opacity:.6}
 .poll .crow .reshd{margin-left:auto;flex:0 0 auto}
+/*M206 Elferratsinfo*/
+.tmelf{margin:8px 0 2px;padding:8px 12px;border-left:3px solid var(--blau);border-radius:8px;background:var(--blau-hell);display:flex;flex-direction:column;gap:2px;font-size:15px}
+.tmelf .tmelfh{font:700 12px var(--body);text-transform:uppercase;letter-spacing:.04em;color:var(--blau)}
+.tmelff input{width:100%}
