@@ -1606,5 +1606,21 @@
   205,
   "2026-12-12",
   "2.90.0"
+ ],
+ "uhrzeit_15": [
+  "Uhrzeit ab 15:00",
+  "Alle leeren Uhrzeitfelder (Beginn und Ende, Termine, Dienste, Abfragen) stehen bei neuen Einträgen auf 15:00. --:-- bleibt wählbar. Bearbeiten ohne Uhrzeit bleibt leer.",
+  false,
+  207,
+  "2026-12-13",
+  null
+ ],
+ "konto_symbol": [
+  "Konto eine Person",
+  "Reiter Konto hat ein Symbol mit einer Person, Mitglieder bleibt zwei Personen.",
+  false,
+  208,
+  "2026-12-13",
+  null
  ]
 }

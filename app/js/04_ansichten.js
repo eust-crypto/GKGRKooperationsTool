@@ -5,7 +5,7 @@ function side(){
   <div class="nav">${items.map(i=>`<button data-act="${i.act||'nav'}" data-id="${i.id}" class="${i.pulse?'pulse':''}${i.desk?' deskonly':''}${i.mneu?' mneu trole':''}" ${(S.view===i.id||(i.id==='projects'&&(S.view==='home'||S.view==='cal'||S.view==='table')))?'aria-current="page"':''}>${ic(i.ic)}${i.t}${i.b?`<span class="badge">${i.b}</span>`:''}</button>`).join('')}</div>`;
 }
 function navItems(){
-  const a=[{id:'today',t:MOD_ON('neues')?'Neues':'Aktuell',ic:MOD_ON('neues')?'bell':'cal',mneu:MOD_ON('neues'),b:(NOEXT?0:openItems().length)+(typeof ttAktList==='function'?ttAktList().length:0)+(typeof tmOpen==='function'?tmOpen().length:0)+unread()+(isAdm()?GREQ.length:0)},{id:'projects',t:'Projekte',ic:'folder'},{id:'meins',t:'Meins',ic:'check',b:myEsc(),pulse:!MOD_ON('meins_ruhig')&&NODES.some(x=>x.owners.includes(S.user)&&x.status!=='erledigt'&&(x.due===TODAY||x.start===TODAY))},{id:'konto',t:'Konto',ic:'users'}];
+  const a=[{id:'today',t:MOD_ON('neues')?'Neues':'Aktuell',ic:MOD_ON('neues')?'bell':'cal',mneu:MOD_ON('neues'),b:(NOEXT?0:openItems().length)+(typeof ttAktList==='function'?ttAktList().length:0)+(typeof tmOpen==='function'?tmOpen().length:0)+unread()+(isAdm()?GREQ.length:0)},{id:'projects',t:'Projekte',ic:'folder'},{id:'meins',t:'Meins',ic:'check',b:myEsc(),pulse:!MOD_ON('meins_ruhig')&&NODES.some(x=>x.owners.includes(S.user)&&x.status!=='erledigt'&&(x.due===TODAY||x.start===TODAY))},{id:'konto',t:'Konto',ic:MOD_ON('konto_symbol')?'user':'users',mneu:MOD_ON('konto_symbol')}];
   if(canRoot()&&MOD_ON('dashboard'))a.splice(2,0,{id:'dash',t:'Dashboard',ic:'dash',desk:1});
   if(isAdm()||isVor())a.push({id:'admin',t:'Mitglieder',ic:'users',b:PENDING.length});
   else if(isPLG())a.push({id:'admin',t:'Gruppen',ic:'grp'});
