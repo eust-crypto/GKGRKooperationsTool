@@ -793,3 +793,9 @@ M205 (Dashboard bearbeiten: neuer Reiter „Termine“ als Tabelle mit „+ Term
 M206 (Elferrat-Kleiderordnung: beim Termin mit Gruppe Elferrat Einfachwahl Zivil/Ornat/Schild, optional, plus Ergänzung bis 300 Zeichen; Anzeige „Elferratsinfo“ nur für Elferratsmitglieder, Sichtschutz in der DB), M207 (leere Uhrzeitfelder bei neuen Einträgen auf 15:00, Beginn und Ende; „--:--“ bleibt wählbar, Bearbeiten ohne Uhrzeit bleibt leer), M208 (Reiter Konto mit Symbol einer Person). Service-Worker-Cache `kt-v175`.
 
 **SQL:** `supabase/69_elferrat_info.sql` ausführen (idempotent, neue Tabelle `termin_elferrat`, Funktion `is_elferrat()`, RLS).
+
+
+## 2.92.0
+M210 (Kleiderordnung Elferrat auch bei Termin für „Alle“; Anzeige weiter nur für Elferratsmitglieder), M211 (Reiter Meins in der unteren Leiste mit Kalender-Symbol), M212 (Reiter Projekte in der unteren Leiste mit Liste und Zahnrad; Desktop-Seitenleiste unverändert). Service-Worker-Cache `kt-v176`.
+
+**SQL:** keins (Sichtschutz aus SQL 69 deckt Termine ohne Gruppe schon ab).
