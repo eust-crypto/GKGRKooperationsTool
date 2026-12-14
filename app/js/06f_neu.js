@@ -83,7 +83,7 @@ function enhanceMonths(root){if(!root||!MOD_ON('monatskachel'))return;
   root.querySelectorAll('.zwweg').forEach(w=>{if(w.dataset.mk)return;w.dataset.mk='1';let cur=null;
     [...w.children].forEach(c=>{if(c.classList.contains('zwmon')){cur=mk(c.textContent);w.insertBefore(cur,c);c.remove();return}
       if(!cur){const z=c.querySelector('.zwd[data-d]');cur=mk(z?zwMon(z.dataset.d):'');w.insertBefore(cur,c)}cur.appendChild(c)})});
-  root.querySelectorAll('.pjsh').forEach(p=>{if(p.parentElement.dataset.mk)return;const par=p.parentElement;par.dataset.mk='1';let cur=null,lm=null;
+  root.querySelectorAll('.pjsh').forEach(p=>{/*M213 schon in Monatskachel: nicht erneut einpacken*/if(p.parentElement.dataset.mk||p.parentElement.classList.contains('mkach'))return;const par=p.parentElement;par.dataset.mk='1';let cur=null,lm=null;
     [...par.children].forEach(c=>{const z=c.classList.contains('pjsh')?c.querySelector('.zwd[data-d]'):null;
       if(!z){cur=null;lm=null;return}const m=z.dataset.d.slice(0,7);
       if(m!==lm){lm=m;cur=mk(zwMon(z.dataset.d));par.insertBefore(cur,c)}cur.appendChild(c)})});

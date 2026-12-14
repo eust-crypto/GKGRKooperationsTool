@@ -799,3 +799,9 @@ M206 (Elferrat-Kleiderordnung: beim Termin mit Gruppe Elferrat Einfachwahl Zivil
 M210 (Kleiderordnung Elferrat auch bei Termin für „Alle“; Anzeige weiter nur für Elferratsmitglieder), M211 (Reiter Meins in der unteren Leiste mit Kalender-Symbol), M212 (Reiter Projekte in der unteren Leiste mit Liste und Zahnrad; Desktop-Seitenleiste unverändert). Service-Worker-Cache `kt-v176`.
 
 **SQL:** keins (Sichtschutz aus SQL 69 deckt Termine ohne Gruppe schon ab).
+
+
+## 2.92.1
+M213 (Monatskachel doppelt: bei mehreren Diensten im selben Monat wurden die Monatskacheln in der Projektansicht ineinander verschachtelt, eine Ebene pro Dienst; Fehler in `enhanceMonths()` behoben).
+
+**SQL:** keins.
