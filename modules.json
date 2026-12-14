@@ -1634,25 +1634,25 @@
  "elferrat_alle": [
   "Kleiderordnung auch bei Alle",
   "Termin für „Alle“: Kleiderordnung Elferrat erscheint im Formular wie bei Gruppe Elferrat. Sichtbar weiter nur für Elferratsmitglieder. Kein SQL nötig.",
-  false,
+  true,
   210,
   "2026-12-14",
-  null
+  "2.92.0"
  ],
  "meins_icon": [
   "Meins Kalender-Symbol",
   "Reiter Meins in der unteren Leiste mit Kalender-Symbol, nur dort.",
-  false,
+  true,
   211,
   "2026-12-14",
-  null
+  "2.92.0"
  ],
  "projekte_icon": [
   "Projekte Liste mit Zahnrad",
   "Reiter Projekte in der unteren Leiste mit Symbol Liste mit Zahnrad, nur dort.",
-  false,
+  true,
   212,
   "2026-12-14",
-  null
+  "2.92.0"
  ]
 }
