@@ -1654,5 +1654,13 @@
   212,
   "2026-12-14",
   "2.92.0"
+ ],
+ "monatskachel_fix": [
+  "Monatskachel doppelt",
+  "Mehrere Dienste im selben Monat: Monatskacheln wurden ineinander verschachtelt (eine Ebene pro Dienst). Jetzt eine Kachel je Monat.",
+  true,
+  213,
+  "2026-12-14",
+  "2.92.1"
  ]
 }
