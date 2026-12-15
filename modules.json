@@ -1694,5 +1694,13 @@
   217,
   "2026-12-15",
   null
+ ],
+ "termin_taste_neues": [
+  "+ Termin als Taste mit Symbol",
+  "In Neues ist „+ Termin“ eine Taste mit Termin-Symbol und Unterschrift, wie die Tasten im +Termin-Fenster (M217).",
+  false,
+  218,
+  "2026-12-15",
+  null
  ]
 }

@@ -1419,3 +1419,6 @@ body::before{background:#e4e6ea}
 .mrow[hidden]{display:none!important}
 /*M214 Neue Nachrichten in Neues*/
 .chnsec .trow2 .p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/*M218 + Termin in Neues als Taste mit Symbol*/
+.tmbt.tmneu{min-height:64px;min-width:84px;padding:8px 12px;gap:4px;font-size:14px;border-radius:14px}
+.tmneuw{display:inline-flex;padding:3px}
