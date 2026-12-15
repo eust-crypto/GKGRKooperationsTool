@@ -19,8 +19,8 @@ function anfModal(){
   const path=anc(x.id).slice(0,-1).map(a=>a.title).join(' › ');
   const dl=MOD_ON('anfrage_1h')?anfDate(m,x):'';
   if(MOD_ON('fenster_einheit')){const K=ANF_K[m.k]||['Eintrag','users'];/*M171 einheitlich: Kopf und Fuß fest, Inhalt scrollt*/
-    return `<div class="scrim anfs"><div class="modal anfm anfe" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="anfh">${MOD_ON('fenster_ruhig')?'':ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}<p class="anfk mneu">${ic(K[1],15)}<span>${K[0]}</span></p><h2 id="mt">${esc(t)}</h2>${path?`<p class="hint anfp">${esc(path)}</p>`:''}${dl?`<p class="anfd mneu">${ic('cal',16)}<span>${esc(dl)}</span></p>`:''}</div><div class="anfb">${b}</div><div class="anff"><button class="btn pri" data-act="closemodal">Schließen</button></div></div></div>`}
-  return `<div class="scrim anfs"><div class="modal anfm" role="dialog" aria-modal="true" aria-labelledby="mt">${MOD_ON('fenster_ruhig')?'':ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}<h2 id="mt" class="mneu">${esc(t)}</h2>${path?`<p class="hint anfp">${esc(path)}</p>`:''}${dl?`<p class="anfd mneu">${ic('cal',16)}<span>${esc(dl)}</span></p>`:''}<div class="anfb">${b}</div><div class="crow" style="justify-content:flex-end;margin-top:12px"><button class="btn pri" data-act="closemodal">Schließen</button></div></div></div>`;
+    return `<div class="scrim anfs"><div class="modal anfm anfe" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="anfh">${MOD_ON('fenster_ruhig')?'':ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}<p class="anfk">${ic(K[1],15)}<span>${K[0]}</span></p><h2 id="mt">${esc(t)}</h2>${path?`<p class="hint anfp">${esc(path)}</p>`:''}${dl?`<p class="anfd">${ic('cal',16)}<span>${esc(dl)}</span></p>`:''}</div><div class="anfb">${b}</div><div class="anff"><button class="btn pri" data-act="closemodal">Schließen</button></div></div></div>`}
+  return `<div class="scrim anfs"><div class="modal anfm" role="dialog" aria-modal="true" aria-labelledby="mt">${MOD_ON('fenster_ruhig')?'':ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}<h2 id="mt">${esc(t)}</h2>${path?`<p class="hint anfp">${esc(path)}</p>`:''}${dl?`<p class="anfd">${ic('cal',16)}<span>${esc(dl)}</span></p>`:''}<div class="anfb">${b}</div><div class="crow" style="justify-content:flex-end;margin-top:12px"><button class="btn pri" data-act="closemodal">Schließen</button></div></div></div>`;
 }
 
 /*M161 Datum im Fenster; beantwortete Anfragen bleiben 1 Stunde in Aktuell*/
@@ -52,6 +52,6 @@ function enhanceAnf(root){
   if(!MOD_ON('anfrage_1h')||S.view!=='today')return;
   root.querySelectorAll('[data-act=anf]').forEach(b=>{const a=anfAns(b.dataset.k,String(b.dataset.v||'').split(',').filter(Boolean));if(!a)return;
     const row=b.classList.contains('trow2')?b:(b.closest('.trow2')||b);row.classList.add('anfdone');
-    const t=b.querySelector('.t');if(t&&!b.querySelector('.mkans'))t.insertAdjacentHTML('afterend',`<span class="mkans mneu" style="display:block">${esc(a)}</span>`);
+    const t=b.querySelector('.t');if(t&&!b.querySelector('.mkans'))t.insertAdjacentHTML('afterend',`<span class="mkans" style="display:block">${esc(a)}</span>`);
     if(MOD_ON('neues_grau')&&/^nein\b/i.test(a.trim()))row.classList.add('anfnein');/*M200*/
     if(!MOD_ON('ohne_kreise')&&!row.querySelector('.mlok'))row.insertAdjacentHTML('beforeend',`<span class="mlok" title="Beantwortet" aria-label="Beantwortet">${ic('check',16)}</span>`)})}

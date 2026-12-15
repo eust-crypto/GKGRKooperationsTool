@@ -38,7 +38,7 @@ function subscribe(){
    .on('postgres_changes',{event:'*',schema:'public',table:'termin_options'},()=>{if(MOD_ON('termine_live'))softRefresh()})
    .on('postgres_changes',{event:'*',schema:'public',table:'termin_votes'},()=>{if(MOD_ON('termine_live'))softRefresh()})
    .on('postgres_changes',{event:'*',schema:'public',table:'termin_unfollow'},()=>{if(MOD_ON('termine_live'))softRefresh()})
-   .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},p=>{const pid=p.new.project_id;if(MSGS[pid]!==undefined)ensureMsgs(pid,true)})
+   .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},p=>{const pid=p.new.project_id;if(MSGS[pid]!==undefined)ensureMsgs(pid,true);if(typeof chnRt==='function')chnRt(p.new)/*M214*/})
    .on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:'user_id=eq.'+S.user},p=>{toast(p.new.title||p.new.text);softRefresh();try{if(document.hidden&&'Notification' in window&&Notification.permission==='granted')navigator.serviceWorker.ready.then(r=>r.showNotification('KooperationsTool',{body:p.new.text,icon:'icon-192.png',tag:'kt-'+p.new.id}))}catch(_){}})
    .subscribe();
 }

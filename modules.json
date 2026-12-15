@@ -1662,5 +1662,37 @@
   213,
   "2026-12-14",
   "2.92.1"
+ ],
+ "chat_neues": [
+  "Projektchat unter Neues",
+  "Neue Chat-Nachrichten anderer (letzte 7 Tage) aus sichtbaren Projekten stehen in Neues unter „Neue Nachrichten“, je Projekt eine Zeile. Gelesen, sobald das Projekt geöffnet wird. Kein Push, zählt nicht im roten Kreis.",
+  false,
+  214,
+  "2026-12-15",
+  null
+ ],
+ "mitglied_suche": [
+  "Suche Aktive Mitglieder",
+  "Suchfeld im Abschnitt Aktive Mitglieder: filtert beim Tippen nach Name und Gruppe.",
+  false,
+  215,
+  "2026-12-15",
+  null
+ ],
+ "elferrat_aus": [
+  "Kleiderordnung ausgeblendet",
+  "Elferrat-Kleiderordnung (M206/M210) vorerst unsichtbar: keine Auswahl bei +Termin, keine Info in Terminkarten. Code und Daten bleiben.",
+  false,
+  216,
+  "2026-12-15",
+  null
+ ],
+ "termin_tasten": [
+  "Umfrage/Teilnahme als Tasten",
+  "Im +Termin-Fenster Umfrage und Teilnahme als große Tasten mit Symbol und Unterschrift.",
+  false,
+  217,
+  "2026-12-15",
+  null
  ]
 }

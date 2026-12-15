@@ -22,14 +22,14 @@ function phBtns(u){if(!u||!u.phone||u.id===S.user)return '';
   return `<a class="rbtn sm phb" href="${phTel(u.phone)}" title="${esc(u.name)} anrufen" aria-label="${esc(u.name)} anrufen">${ic('phone',18)}</a>${u.phone_wa?`<a class="rbtn sm phb wa" href="${phWa(u)}" target="_blank" rel="noopener" title="WhatsApp an ${esc(u.name)}" aria-label="WhatsApp an ${esc(u.name)}">${ic('wa',18)}</a>`:''}`}
 /* Liste beim Tippen auf Mitglieder-Kreise */
 function phModal(){const L=S.modal.ph.map(uid).filter(Boolean);
-  return `<div class="scrim" data-act="closemodal"><div class="modal mneu" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
+  return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
   <h2 id="mt">${L.length===1&&!MOD_ON('eine_person')?esc(L[0].name):L.length===1?'1 Person':`${L.length} Personen`}</h2>
   <div class="list">${L.map(u=>`<div class="trow2 phrow">${av(u.id)}<div class="grow"><div class="t">${esc(u.name)}${u.id===S.user?' <span class="hint">(du)</span>':''}</div><div class="p">${u.phone?esc(u.phone):'keine Nummer'}</div></div>${phBtns(u)}</div>`).join('')}</div>
   <p class="hint" style="margin:8px 0 0">Nummern nur für Vereinsabsprachen nutzen.</p></div></div>`}
 /* Einmaliges Fenster für Bestehende */
 const PH_HINT='Freiwillig. Alle Vereinsmitglieder in der App sehen sie, nur für Vereinsabsprachen. Du kannst sie jederzeit löschen.';
 function phAskModal(){
-  return `<div class="scrim"><div class="modal mneu" role="dialog" aria-modal="true" aria-labelledby="mt">
+  return `<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
   <h2 id="mt">${ic('phone',20)} Deine Telefonnummer</h2>
   <p style="margin:0 0 10px">Damit dich andere bei Diensten und Absprachen schnell erreichen.</p>
   <div class="field"><label for="ph-ask">Telefon (Handy)</label><input type="text" id="ph-ask" data-in="gen" value="${esc(S.draft['ph-ask']||'')}" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="0171 1234567"></div>
@@ -40,7 +40,7 @@ function phNeedAsk(){const p=me();if(!PH_ON()||!p||p.phone||S.modal||S.auth!=='o
   const a=p.phone_ask;return !a||(a!=='nie'&&a<=TODAY)}
 /* Konto-Abschnitt */
 function telSec(){if(!PH_ON())return '';const p=me(),ed=S.gx.has('tog:phed')||!p.phone;
-  return `<section class="card mneu" id="telefon"><h2>Telefon</h2>
+  return `<section class="card" id="telefon"><h2>Telefon</h2>
   ${ed?`<div class="field"><label for="ph-k">Telefon (Handy)</label><input type="text" id="ph-k" data-in="gen" value="${esc(S.draft['ph-k']!==undefined?S.draft['ph-k']:(p.phone||''))}" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="0171 1234567"></div>
   <label class="phwa"><input type="checkbox" id="ph-k-wa" ${p.phone?(p.phone_wa?'checked':''):'checked'}> Über WhatsApp erreichbar</label>
   <p class="hint" style="margin:8px 0 10px">${PH_HINT}</p>
@@ -75,11 +75,11 @@ function enhanceTime(root){if(!root||!MOD_ON('uhrzeit'))return;
     if(!hit)opts+=`<option selected>${v}</option>`;
     s.innerHTML=opts;i.style.display='none';i.after(s);
     s.addEventListener('change',()=>{i.value=s.value;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))});
-    const b=i.closest('.pkb');if(b)b.classList.add('mneu');
+    
   })}
 /* M177 Monate als Kacheln: jede Monatsgruppe in Listen mit Datumsspalte bekommt eine eigene Kachel */
 function enhanceMonths(root){if(!root||!MOD_ON('monatskachel'))return;
-  const mk=t=>{const k=document.createElement('div');k.className='mkach';if(t){const h=document.createElement('div');h.className='mkh mneu';h.textContent=t;k.appendChild(h)}return k};
+  const mk=t=>{const k=document.createElement('div');k.className='mkach';if(t){const h=document.createElement('div');h.className='mkh';h.textContent=t;k.appendChild(h)}return k};
   root.querySelectorAll('.zwweg').forEach(w=>{if(w.dataset.mk)return;w.dataset.mk='1';let cur=null;
     [...w.children].forEach(c=>{if(c.classList.contains('zwmon')){cur=mk(c.textContent);w.insertBefore(cur,c);c.remove();return}
       if(!cur){const z=c.querySelector('.zwd[data-d]');cur=mk(z?zwMon(z.dataset.d):'');w.insertBefore(cur,c)}cur.appendChild(c)})});
@@ -97,7 +97,7 @@ const tmTOpen=t=>{const q=tmTQ(t);return !!q&&!q.closed&&t.datum>=TODAY&&tmFor(t
 function tmTeil(t){const q=tmTQ(t);if(!q)return '';
   const l=TMZ.filter(z=>z.termin_id===t.id),mine=tmTMine(t),by=a=>l.filter(r=>r.answer===a).map(r=>r.user_id),can=tmFor(t)&&!q.closed&&t.datum>=TODAY&&!NOEXT;
   const items=[['ja','Ja',by('ja')],['vielleicht','Vielleicht',by('vielleicht')],['nein','Nein',by('nein')]];
-  let h=`<div class="poll tmteil mneu"><div class="crow"><span class="tpill" title="Teilnahme">${tIc('Zu-/Absage',16)}</span><b class="grow">Teilnahme</b>${TWU()?resHd('z',t.id,l.length):''}</div>`;
+  let h=`<div class="poll tmteil"><div class="crow"><span class="tpill" title="Teilnahme">${tIc('Zu-/Absage',16)}</span><b class="grow">Teilnahme</b>${TWU()?resHd('z',t.id,l.length):''}</div>`;
   if(q.note)h+=`<p class="qnote">${ic('note',16)}<span>${esc(q.note)}</span></p>`;
   if(TWU())h+=ansRows('tmz',t.id,items,mine,!can,q.max_ja);else
   h+=`<div class="rrow3" role="group" aria-label="Meine Antwort: Teilnahme ${esc(t.title)}">${items.map(([k,tx,ids])=>{const mx=k==='ja'?q.max_ja:null,op=S.gx.has('tog:tz:'+t.id+':'+k);
@@ -128,7 +128,7 @@ function tmAktItems(){const L=tmOpen();let ts=[...new Set(L.map(x=>x.t))];
   /*M202 Serie in Neues als eine Zeile mit +N weitere*/const SN={};if(MOD_ON('termin_serie'))ts=ts.filter(t=>{if(!t.serie_id)return true;if(SN[t.serie_id]!==undefined){SN[t.serie_id]++;return false}SN[t.serie_id]=0;return true});
   return ts.map(t=>{const more=t.serie_id&&SN[t.serie_id]?` (+${SN[t.serie_id]} weitere)`:'';const my=L.filter(x=>x.t===t),np=my.filter(x=>x.p).length,tz=my.some(x=>x.z);
     const what=[tz?'Teilnahme':'',np?(np===1?'Umfrage: '+my.find(x=>x.p).p.question:np+' Umfragen'):''].filter(Boolean).join(' · ');
-    return {d:t.datum,h:`<div class="trow2"><span class="tpill tmic" title="Vereinstermin">${ic('tm',18)}</span><button class="grow" data-act="tmak" data-id="${t.id}" style="background:none;border:0;padding:0;text-align:left"><div class="t">${esc(t.title)}${t.beginn?' · '+esc(String(t.beginn).slice(0,5)):''}${more}</div><div class="p mneu">${esc(what)}</div></button></div>`}})}
+    return {d:t.datum,h:`<div class="trow2"><span class="tpill tmic" title="Vereinstermin">${ic('tm',18)}</span><button class="grow" data-act="tmak" data-id="${t.id}" style="background:none;border:0;padding:0;text-align:left"><div class="t">${esc(t.title)}${t.beginn?' · '+esc(String(t.beginn).slice(0,5)):''}${more}</div><div class="p">${esc(what)}</div></button></div>`}})}
 function tmAkModal(){const t=TMS.find(x=>x.id===S.modal.tmak);if(!t)return '';const L=tmOpen().filter(x=>x.t===t),done=!L.length;
   return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
   <h2 id="mt">${esc(t.title)}</h2><p class="hint" style="margin:0 0 10px">${esc([tmWd(t.datum),tmZeit(t),t.ort||''].filter(Boolean).join(' · '))}</p>

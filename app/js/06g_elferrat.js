@@ -3,7 +3,7 @@
    Zivil / Ornat / Schild (Einfachwahl, optional) plus freier Hinweis. Angezeigt als „Elferratsinfo“
    nur für Elferratsmitglieder. Sichtschutz liegt in der DB (Tabelle termin_elferrat, RLS). */
 let TME=[];
-const ELF_ON=()=>MOD_ON('elferrat_info')&&TM_ON();
+const ELF_ON=()=>MOD_ON('elferrat_info')&&!MOD_ON('elferrat_aus')/*M216 vorerst unsichtbar, Daten bleiben*/&&TM_ON();
 const ELF_K=[['zivil','Zivil'],['ornat','Ornat'],['schild','Schild']];
 const elfGrp=()=>GROUPS.find(g=>String(g.name||'').trim().toLowerCase()==='elferrat');
 const isElf=()=>{const g=elfGrp();return !!g&&GMEM.some(m=>m.group_id===g.id&&m.user_id===S.user)};
@@ -25,7 +25,7 @@ function tmElfInfo(t){
 function tmElfForm(){
   if(!ELF_ON())return '';if(!elfSel())return '';const alle=!(S.draft['tm-g']||[]).length;
   const k=S.draft['tm-elk']||'',n=S.draft['tm-eln']!==undefined?S.draft['tm-eln']:'';
-  return `<div class="field tmelff${alle?' mneu':''}"><span class="lbl">Kleiderordnung Elferrat (optional)</span>
+  return `<div class="field tmelff${alle?'':''}"><span class="lbl">Kleiderordnung Elferrat (optional)</span>
   <div class="tmg" role="group" aria-label="Kleiderordnung">${ELF_K.map(([v,l])=>`<button class="tmchip${k===v?' on':''}" data-act="tmelk" data-v="${v}" aria-pressed="${k===v}">${l}</button>`).join('')}</div>
   <input type="text" id="tm-eln" data-in="gen" maxlength="300" value="${esc(n)}" placeholder="Ergänzung, z. B. Orden anlegen" aria-label="Ergänzung zur Kleiderordnung" style="margin-top:8px">
   <span class="hint">${alle?'Bei „Alle“ ist der Elferrat dabei. ':''}Nur der Elferrat sieht das.</span></div>`;

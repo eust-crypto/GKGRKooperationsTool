@@ -71,7 +71,7 @@ const DATA={
  termin_teilnahme:[{termin_id:'t3',min_ja:null,max_ja:null,note:null,closed:false,created_by:U.petra,created_at:ts(-1)},{termin_id:'t5',min_ja:null,max_ja:null,note:null,closed:false,created_by:U.petra,created_at:ts(-1)},{termin_id:'t1',min_ja:6,max_ja:12,note:'Bitte bis eine Woche vorher Bescheid geben.',closed:false,created_by:U.petra,created_at:ts(-3)}],
  termin_zusagen:[{termin_id:'t1',user_id:U.petra,answer:'ja',updated_at:ts(-2)},{termin_id:'t1',user_id:U.vera,answer:'ja',updated_at:ts(-2)},{termin_id:'t1',user_id:U.max,answer:'vielleicht',updated_at:ts(-1)},{termin_id:'t5',user_id:U.anna,answer:'vielleicht',updated_at:ts(-1)},{termin_id:'t3',user_id:U.anna,answer:'ja',updated_at:ts(-1)}],
  termin_votes:[{option_id:'to1',poll_id:'tp1',termin_id:'t1',user_id:U.petra},{option_id:'to1',poll_id:'tp1',termin_id:'t1',user_id:U.vera},{option_id:'to2',poll_id:'tp1',termin_id:'t1',user_id:U.max},{option_id:'to7',poll_id:'tp2',termin_id:'t1',user_id:U.vera},{option_id:'to2',poll_id:'tp1',termin_id:'t1',user_id:U.anna}],
- messages:[{id:'m1',project_id:'p1',user_id:U.petra,body:'Willkommen zur Session! Hier koordinieren wir alles.',created_at:ts(-2,10)},{id:'m2',project_id:'p2',user_id:U.anna,body:'Ich bin ab 8 Uhr da.',created_at:ts(-1,18)},{id:'m3',project_id:'p5',user_id:U.max,body:'Die Fässer kommen am Freitag.',created_at:ts(-1,12)}],
+ messages:[{id:'m1',project_id:'p1',user_id:U.petra,body:'Willkommen zur Session! Hier koordinieren wir alles.',created_at:ts(-2,10)},{id:'m2',project_id:'p2',user_id:U.anna,body:'Ich bin ab 8 Uhr da.',created_at:ts(-1,18)},{id:'m3',project_id:'p5',user_id:U.max,body:'Die Fässer kommen am Freitag.',created_at:ts(-1,12)},{id:'m4',project_id:'p1',user_id:U.max,body:'Wer bringt die Tischdecken mit? Ich habe nur zehn.',created_at:ts(0,8)},{id:'m5',project_id:'p1',user_id:U.petra,body:'Ich frage Gerd, der hat noch welche.',created_at:ts(0,9)}],
  notifications:[],audit_log:[],project_notes:[{id:'n1',project_id:'p2',user_id:U.anna,body:'Bäckerei bestellt bis Donnerstag, Tel. 0123 456',created_at:ts(-2)},{id:'n2',project_id:'p2',user_id:U.max,body:'Kaffeemaschine steht im Keller.',created_at:ts(-1)}]};
 DATA.profiles.filter(p=>p.role!=='gast'&&p.status==='active').forEach(p=>DATA.group_members.push({group_id:'g0',user_id:p.id}));
 DATA.group_members.push({group_id:'g1',user_id:U.anna},{group_id:'g1',user_id:U.max});
@@ -115,7 +115,7 @@ function visible(table,r){
  return true}
 function B(table){DATA[table]=DATA[table]||[];const f=[];const b={_op:'select',_o:[],_l:null,_s:false,_ret:false,
  select(){if(b._op!=='select')b._ret=true;return b},order(k,o){b._o.push([k,!(o&&o.ascending===false)]);return b},limit(n){b._l=n;return b},
- eq(k,v){f.push(r=>r[k]===v);return b},in(k,a){f.push(r=>a.includes(r[k]));return b},contains(k,a){f.push(r=>[].concat(r[k]||[]).some(x=>a.includes(x))&&a.every(x=>(r[k]||[]).includes(x)));return b},
+ eq(k,v){f.push(r=>r[k]===v);return b},gte(k,v){f.push(r=>String(r[k])>=String(v));return b},in(k,a){f.push(r=>a.includes(r[k]));return b},contains(k,a){f.push(r=>[].concat(r[k]||[]).some(x=>a.includes(x))&&a.every(x=>(r[k]||[]).includes(x)));return b},
  single(){b._s=true;return b},insert(r){b._op='insert';b._r=r;return b},update(r){b._op='update';b._r=r;return b},delete(){b._op='delete';return b},upsert(r,o){b._op='upsert';b._r=r;b._u=o;return b},
  then(res,rej){return Promise.resolve(run()).then(res,rej)}};
  const m=r=>f.every(g=>g(r));
