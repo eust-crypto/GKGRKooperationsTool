@@ -805,3 +805,9 @@ M210 (Kleiderordnung Elferrat auch bei Termin für „Alle“; Anzeige weiter nu
 M213 (Monatskachel doppelt: bei mehreren Diensten im selben Monat wurden die Monatskacheln in der Projektansicht ineinander verschachtelt, eine Ebene pro Dienst; Fehler in `enhanceMonths()` behoben).
 
 **SQL:** keins.
+
+
+## 2.93.0
+M214 (Projektchat unter Neues: Abschnitt „Neue Nachrichten“, neue Nachrichten anderer der letzten 7 Tage je Projekt, Antippen öffnet das Projekt mit Chat, Haken „Alle gelesen“; gelesen wird je Gerät gemerkt (localStorage), zählt nicht im roten Kreis, kein Push; neue Datei `js/06h_chatneu.js`), M215 (Suchfeld in Aktive Mitglieder, Name und Gruppe, filtert beim Tippen), M216 (Elferrat-Kleiderordnung vorerst ausgeblendet, Tabelle `termin_elferrat` und Daten bleiben), M217 (im Termin-Fenster Umfrage und Teilnahme als große Tasten mit Symbol und Unterschrift), M218 („+ Termin“ in Neues als Taste mit Symbol). Hilfe Mitglied/Leitung ergänzt. Service-Worker-Cache `kt-v178`.
+
+**SQL:** keins.
