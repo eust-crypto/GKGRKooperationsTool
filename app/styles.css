@@ -1407,3 +1407,18 @@ body::before{background:#e4e6ea}
 .tmelf{margin:8px 0 2px;padding:8px 12px;border-left:3px solid var(--blau);border-radius:8px;background:var(--blau-hell);display:flex;flex-direction:column;gap:2px;font-size:15px}
 .tmelf .tmelfh{font:700 12px var(--body);text-transform:uppercase;letter-spacing:.04em;color:var(--blau)}
 .tmelff input{width:100%}
+/*M217 Umfrage/Teilnahme als Tasten im +Termin-Fenster*/
+.tmbig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.tmbt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px;padding:10px 8px;border:1.5px solid var(--linie);border-radius:16px;background:var(--karte);color:var(--blau);font:600 15px var(--body);cursor:pointer}
+.tmbt span{color:var(--text,inherit)}
+.tmbt:active{transform:scale(.97)}
+.tmbt.on{background:var(--blau);border-color:var(--blau);color:#fff}.tmbt.on span{color:#fff}
+/*M215 Suche in Aktive Mitglieder*/
+.msq{width:100%;margin:0 0 8px}
+.msq0{margin:4px 0}
+.mrow[hidden]{display:none!important}
+/*M214 Neue Nachrichten in Neues*/
+.chnsec .trow2 .p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/*M218 + Termin in Neues als Taste mit Symbol*/
+.tmbt.tmneu{min-height:64px;min-width:84px;padding:8px 12px;gap:4px;font-size:14px;border-radius:14px}
+.tmneuw{display:inline-flex;padding:3px}

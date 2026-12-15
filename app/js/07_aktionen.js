@@ -20,6 +20,7 @@ async function act(a,e){
   if(a.closest('.tbmenu'))S.tbm=null;
   if(a.dataset.edk){if(!S.ed)S.ed=new Set();S.ed.has(a.dataset.edk)?S.ed.delete(a.dataset.edk):S.ed.add(a.dataset.edk)}
   if(RO_ACTS.has(a.dataset.act)&&id&&node(id)&&roFor(id)){toast(roMsg());return}
+  if(typeof chnAct==='function'&&chnAct(a))return;/*M214*/
   if(typeof rmAct==='function'&&/^rm(tap|drop|std|save|log)$/.test(a.dataset.act||'')&&await rmAct(a))return;
   if(S.rmd&&['sel','nav','back','open','mcnav','day','mday'].includes(a.dataset.act)&&typeof rmLeave==='function')await rmLeave();
   if(RON()){const g=rightsGate(a);if(g){toast(g);return}

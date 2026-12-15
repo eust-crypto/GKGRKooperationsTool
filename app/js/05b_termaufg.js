@@ -14,7 +14,7 @@ const ttBox=t=>`<label class="chk ttck"><input type="checkbox" data-chg="ttdone"
 const ttWho=t=>t.done?`<span class="hint" style="display:block;font-size:12.5px"><b>${t.done_by?(t.done_by===S.user?'Abgehakt von dir':'Abgehakt von '+(uid(t.done_by)?esc(uid(t.done_by).name):'unbekannt')):'Erledigt'}</b>${t.done_at?' · '+fmtTs(new Date(t.done_at)):''}</span>`:'';
 function ttForm(pid,t){
   const f=t?t.id:'n'+pid,v=(k,d)=>{const z=S.draft['tt-'+k+'-'+f];return esc(z!==undefined?z:d||'')};
-  return `<div class="stack ttform mneu" style="margin-top:8px">
+  return `<div class="stack ttform" style="margin-top:8px">
   <input type="text" id="tt-t-${f}" data-in="gen" value="${v('t',t&&t.title)}" maxlength="200" placeholder="Aufgabe, z. B. Saal reservieren" aria-label="Aufgabe">
   <div class="addrow"><label for="tt-d-${f}" class="hint">Fällig am</label><input type="date" id="tt-d-${f}" data-in="gen" value="${v('d',t&&t.datum)}" aria-label="Fällig am" style="width:auto"></div>
   <textarea id="tt-n-${f}" data-in="gen" rows="2" maxlength="2000" placeholder="Notiz (optional)" aria-label="Notiz">${v('n',t&&t.note)}</textarea>

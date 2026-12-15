@@ -67,7 +67,7 @@ function rmTable(rows,first){
   return `<div class="rmscroll"><table class="rmt"><thead><tr><th class="rma">${first}</th>${RM_ROLES.map(r=>`<th>${r}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>r.length===1?`<tr class="rmg"><td class="rma">${r[0]}</td><td colspan="5"></td></tr>`:`<tr><td class="rma">${r[0]}</td>${r.slice(1).map(c).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 function rmSec(){
-  return xsec('adm','rechte','Rechte',null,false,`<div class="mneu"><p class="rmtxt">Nur der Admin darf überall alles. Projektleiter verwalten dort, wo sie Leitung oder verantwortlich sind, und alles darunter. Wer einen Eintrag angelegt hat, verwaltet alles darunter. Mitglieder machen mit und legen Checklisten und Notizen an. Ein verantwortliches Mitglied hakt ab, verwaltet aber nicht.</p>
+  return xsec('adm','rechte','Rechte',null,false,`<div><p class="rmtxt">Nur der Admin darf überall alles. Projektleiter verwalten dort, wo sie Leitung oder verantwortlich sind, und alles darunter. Wer einen Eintrag angelegt hat, verwaltet alles darunter. Mitglieder machen mit und legen Checklisten und Notizen an. Ein verantwortliches Mitglied hakt ab, verwaltet aber nicht.</p>
   <div class="rmleg"><span><i class="rmc y">✓</i>darf</span><span><i class="rmc w">V</i>nur wo verantwortlich</span><span><i class="rmc e">E</i>nur Eigenes</span><span><i class="rmc b">B</i>wenn beteiligt</span><span><i class="rmc n">–</i>darf nicht</span></div>
   <p class="rmtxt">PL = Projektleiter. Verantw. = Mitglied, das als verantwortlich eingetragen ist. Ersteller = wer den Eintrag darüber angelegt hat.</p>
   ${RS2()?rmEdit():rmTable(RM_A,'Aktion')}
