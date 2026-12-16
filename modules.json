@@ -1750,5 +1750,13 @@
   224,
   "2026-12-16",
   null
+ ],
+ "termin_farbe": [
+  "Termin: Umfrage blau, Felder farblich verbunden",
+  "+Termin Schritt 3: Umfrage-Taste wird blau, sobald eine Umfrage angelegt ist (wie Teilnahme). Umfrage- und Teilnahme-Feld farblich mit ihrer Taste verbunden (blauer Rahmen/Hintergrund).",
+  false,
+  225,
+  "2026-12-16",
+  null
  ]
 }
