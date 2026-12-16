@@ -403,6 +403,7 @@ document.addEventListener('change',async e=>{
     else if(k==='addgroup'&&t.value){await DB.run(sb.from('project_groups').insert({project_id:t.dataset.id,group_id:t.value}));await sync();render()}
     else if(k==='pushpref'){const g=t.dataset.v,off=new Set(ppOff());if(t.checked)off.delete(g);else off.add(g);await DB.run(sb.from('push_prefs').upsert({user_id:S.user,off:[...off],updated_at:new Date().toISOString()}));await sync();render()}
     else if(k==='grpreg'){await DB.run(sb.from('groups').update({registrable:t.checked}).eq('id',t.dataset.id));await sync();render()}
+    else if(k==='mgadd'&&t.value){S.gx.delete('tog:mg:'+t.dataset.u);await DB.run(sb.from('group_members').insert({group_id:t.value,user_id:t.dataset.u}));await sync();render();toast('Gruppe hinzugefügt')}/*M219*/
     else if(k==='gmadd'&&t.value){await DB.run(sb.from('group_members').insert({group_id:t.dataset.id,user_id:t.value}));await sync();render()}
     else if(k==='file'&&t.files[0]){const f=t.files[0],img=f.type.startsWith('image/');
       if(f.size>20*1024*1024){toast('Die Datei ist größer als 20 MB.');return}

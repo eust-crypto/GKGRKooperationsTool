@@ -811,3 +811,9 @@ M213 (Monatskachel doppelt: bei mehreren Diensten im selben Monat wurden die Mon
 M214 (Projektchat unter Neues: Abschnitt „Neue Nachrichten“, neue Nachrichten anderer der letzten 7 Tage je Projekt, Antippen öffnet das Projekt mit Chat, Haken „Alle gelesen“; gelesen wird je Gerät gemerkt (localStorage), zählt nicht im roten Kreis, kein Push; neue Datei `js/06h_chatneu.js`), M215 (Suchfeld in Aktive Mitglieder, Name und Gruppe, filtert beim Tippen), M216 (Elferrat-Kleiderordnung vorerst ausgeblendet, Tabelle `termin_elferrat` und Daten bleiben), M217 (im Termin-Fenster Umfrage und Teilnahme als große Tasten mit Symbol und Unterschrift), M218 („+ Termin“ in Neues als Taste mit Symbol). Hilfe Mitglied/Leitung ergänzt. Service-Worker-Cache `kt-v178`.
 
 **SQL:** keins.
+
+
+## 2.94.0
+M219 (Mitgliederkarte aufgeräumt: „0 offene Aufgaben“ weg; Auge, Sperren, Papierkorb hinter dem Stift; Gruppen als Etiketten unter dem Namen mit „+“ zum Hinzufügen, bei offenem Stift mit x zum Entfernen; Rolle und letzte Aktivität direkt sichtbar), M220 (Telefonnummer nur auf Format prüfen: Ziffern, +, Leerzeichen, -, /, Klammern, 6–15 Ziffern; Hinweis beim Tippen unter dem Feld, Speichern bleibt möglich, auch bei der Registrierung; Feld bis 25 Zeichen). Hilfe Mitglied ergänzt. Service-Worker-Cache `kt-v179`.
+
+**SQL:** keins.
