@@ -1555,3 +1555,6 @@ body::before{background:#e4e6ea}
 /*M230 Anlegen-Taste am Ende*/
 .addbtm{display:flex;margin-top:10px}
 .addbtm .btn.pri,.addbtm .btn.pri:hover{background:var(--blau)!important;color:#fff!important;border-color:var(--blau)!important}
+/*M231 Erklärtexte weg, Anlegen-Tasten blau*/
+.m231 .xh{display:none!important}
+.m231 :is([data-act=rqadd],[data-act=polladd],[data-act=cladd],[data-act=ttsave],[data-act=shiftadd]):is(.btn),.m231 :is([data-act=rqadd],[data-act=polladd],[data-act=cladd],[data-act=ttsave],[data-act=shiftadd]):is(.btn):hover{background:var(--blau)!important;color:#fff!important;border-color:var(--blau)!important}
