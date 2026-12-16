@@ -1726,5 +1726,13 @@
   221,
   "2026-12-16",
   null
+ ],
+ "termin_schritte_v2": [
+  "Termin in Schritten V2",
+  "Moderne Variante zu M221: Blatt von unten, Fortschrittsbalken, Frage als Überschrift, große Taste unten, Übergang zwischen Schritten",
+  false,
+  222,
+  "2026-12-16",
+  null
  ]
 }
