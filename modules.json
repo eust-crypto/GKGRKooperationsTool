@@ -1706,9 +1706,17 @@
  "mitglied_karte": [
   "Mitgliederkarte aufgeräumt",
   "Mitglieder: 0 offene Aufgaben weg; Auge, Sperren, Papierkorb hinter dem Stift; Gruppen als Etiketten unter dem Namen mit + zum Hinzufügen; Rolle und letzte Aktivität direkt sichtbar",
-  false,
+  true,
   219,
   "2026-12-16",
-  null
+  "2.94.0"
+ ],
+ "telefon_warnung": [
+  "Telefon nur Warnung",
+  "Telefonnummer nur auf Format prüfen (Ziffern, +, Leerzeichen, -, /, Klammern; 6–15 Ziffern), Warnung beim Tippen, Speichern bleibt möglich",
+  true,
+  220,
+  "2026-12-16",
+  "2.94.0"
  ]
 }

@@ -2,7 +2,11 @@
 ICON.phone='<path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/>';
 ICON.wa='<path d="M3.5 20.5l1.3-4A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4.4-1.2z"/><path d="M9 8.6c0 3 2.4 5.6 5.5 6l1-1.3-1.7-1-1 .7a4 4 0 01-2.2-2.2l.7-1-1-1.7z" fill="currentColor" stroke="none"/>';
 const PH_ON=()=>MOD_ON('telefon');
-const phOk=v=>/^[0-9+\-\/ ]{6,20}$/.test(v)&&/[0-9]{5,}/.test(v.replace(/\D/g,''));
+/*M220 Telefon nur Formatprüfung, nur Warnung*/
+const phOk=v=>{v=String(v||'').trim();const d=v.replace(/\D/g,'').length;return /^\+?[0-9 ()\/-]+$/.test(v)&&d>=6&&d<=15};
+const PH_WARN='Nummer sieht ungewöhnlich aus, bitte prüfen (6 bis 15 Ziffern, erlaubt: + - / ( ) und Leerzeichen).';
+const phW=(id,v)=>`<span class="phw" id="${id}-w" role="status"${!String(v||'').trim()||phOk(v)?' hidden':''}>${ic('warn',14)} ${PH_WARN}</span>`;
+document.addEventListener('input',e=>{const t=e.target;if(!t||!['phone','ph-k','ph-ask'].includes(t.id))return;const w=document.getElementById(t.id+'-w');if(w)w.hidden=!t.value.trim()||phOk(t.value)});
 const phTel=p=>'tel:'+String(p).replace(/[^0-9+]/g,'');
 const phWaNr=p=>{let d=String(p).replace(/[^0-9+]/g,'');if(d.startsWith('+'))d=d.slice(1);else if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='49'+d.slice(1);return d};
 function phWaText(u){const n=S.sel&&typeof rootOf==='function'?rootOf(S.sel):null;
@@ -32,7 +36,7 @@ function phAskModal(){
   return `<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
   <h2 id="mt">${ic('phone',20)} Deine Telefonnummer</h2>
   <p style="margin:0 0 10px">Damit dich andere bei Diensten und Absprachen schnell erreichen.</p>
-  <div class="field"><label for="ph-ask">Telefon (Handy)</label><input type="text" id="ph-ask" data-in="gen" value="${esc(S.draft['ph-ask']||'')}" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="0171 1234567"></div>
+  <div class="field"><label for="ph-ask">Telefon (Handy)</label><input type="text" id="ph-ask" data-in="gen" value="${esc(S.draft['ph-ask']||'')}" maxlength="25" inputmode="tel" autocomplete="tel" placeholder="0171 1234567">${phW('ph-ask',S.draft['ph-ask'])}</div>
   <label class="phwa"><input type="checkbox" id="ph-ask-wa" ${S.draft['ph-ask-wa']!==false?'checked':''}> Über WhatsApp erreichbar</label>
   <p class="hint" style="margin:8px 0 12px">${PH_HINT}</p>
   <div class="crow" style="gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="phsave" data-v="ask">${ic('check',16)}Speichern</button><button class="btn" data-act="phlater">Später</button><button class="btn ghost" data-act="phnever">Nein danke</button></div></div></div>`}
@@ -41,7 +45,7 @@ function phNeedAsk(){const p=me();if(!PH_ON()||!p||p.phone||S.modal||S.auth!=='o
 /* Konto-Abschnitt */
 function telSec(){if(!PH_ON())return '';const p=me(),ed=S.gx.has('tog:phed')||!p.phone;
   return `<section class="card" id="telefon"><h2>Telefon</h2>
-  ${ed?`<div class="field"><label for="ph-k">Telefon (Handy)</label><input type="text" id="ph-k" data-in="gen" value="${esc(S.draft['ph-k']!==undefined?S.draft['ph-k']:(p.phone||''))}" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="0171 1234567"></div>
+  ${ed?`<div class="field"><label for="ph-k">Telefon (Handy)</label><input type="text" id="ph-k" data-in="gen" value="${esc(S.draft['ph-k']!==undefined?S.draft['ph-k']:(p.phone||''))}" maxlength="25" inputmode="tel" autocomplete="tel" placeholder="0171 1234567">${phW('ph-k',S.draft['ph-k']!==undefined?S.draft['ph-k']:(p.phone||''))}</div>
   <label class="phwa"><input type="checkbox" id="ph-k-wa" ${p.phone?(p.phone_wa?'checked':''):'checked'}> Über WhatsApp erreichbar</label>
   <p class="hint" style="margin:8px 0 10px">${PH_HINT}</p>
   <div class="crow" style="gap:8px">${p.phone?`<button class="btn sm" data-act="xtog" data-id="phed">Abbrechen</button>`:''}<button class="btn sm pri" data-act="phsave" data-v="k">${ic('check',16)}Speichern</button></div>`
@@ -50,9 +54,9 @@ function telSec(){if(!PH_ON())return '';const p=me(),ed=S.gx.has('tog:phed')||!p
 async function phAct(a,e,id,v){
   switch(a.dataset.act){
     case 'phsave':{const k=v==='ask'?'ph-ask':'ph-k',el=$('#'+k),wa=$('#'+k+'-wa'),n=(el?el.value:'').trim();
-      if(!phOk(n)){toast('Bitte eine gültige Nummer eintragen (6 bis 20 Zeichen: Ziffern, +, -, /).');return true}
+      if(!n){toast('Bitte eine Nummer eintragen.');return true}const ok=phOk(n);
       await DB.run(sb.from('profiles').update({phone:n,phone_wa:!!(wa&&wa.checked)}).eq('id',S.user));
-      delete S.draft[k];S.gx.delete('tog:phed');if(v==='ask')S.modal=null;await sync();toast('Nummer gespeichert');return true}
+      delete S.draft[k];S.gx.delete('tog:phed');if(v==='ask')S.modal=null;await sync();toast(ok?'Nummer gespeichert':'Gespeichert. Bitte Nummer prüfen, sie sieht ungewöhnlich aus.');return true}
     case 'phlater':await DB.run(sb.from('profiles').update({phone_ask:addDays(TODAY,7)}).eq('id',S.user));S.modal=null;await sync();toast('Wir fragen in einer Woche noch einmal.');return true;
     case 'phnever':await DB.run(sb.from('profiles').update({phone_ask:'nie'}).eq('id',S.user));S.modal=null;await sync();toast('In Ordnung. Du kannst sie jederzeit unter Konto eintragen.');return true;
     case 'phdel':if(!confirm('Telefonnummer löschen?'))return true;await DB.run(sb.from('profiles').update({phone:null,phone_wa:false}).eq('id',S.user));await sync();toast('Nummer gelöscht');return true;

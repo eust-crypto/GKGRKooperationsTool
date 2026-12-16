@@ -1433,3 +1433,9 @@ body::before{background:#e4e6ea}
 .mgplus[aria-expanded=true]{background:var(--blau);color:#fff;border-style:solid}
 .mgsel{margin-top:6px;width:100%}
 .mkback{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0 0;margin-top:8px;border-top:1px solid var(--linie)}
+/*M220 Telefon-Warnung*/
+.phw{display:flex;gap:6px;align-items:flex-start;margin-top:6px;font-size:13px;line-height:1.35;color:#9a5b00}
+.phw[hidden]{display:none}
+.phw svg{flex:none;margin-top:1px}
+:root[data-theme=dark] .phw{color:#ffc857}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .phw{color:#ffc857}}
