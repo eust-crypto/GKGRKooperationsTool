@@ -817,3 +817,9 @@ M214 (Projektchat unter Neues: Abschnitt „Neue Nachrichten“, neue Nachrichte
 M219 (Mitgliederkarte aufgeräumt: „0 offene Aufgaben“ weg; Auge, Sperren, Papierkorb hinter dem Stift; Gruppen als Etiketten unter dem Namen mit „+“ zum Hinzufügen, bei offenem Stift mit x zum Entfernen; Rolle und letzte Aktivität direkt sichtbar), M220 (Telefonnummer nur auf Format prüfen: Ziffern, +, Leerzeichen, -, /, Klammern, 6–15 Ziffern; Hinweis beim Tippen unter dem Feld, Speichern bleibt möglich, auch bei der Registrierung; Feld bis 25 Zeichen). Hilfe Mitglied ergänzt. Service-Worker-Cache `kt-v179`.
 
 **SQL:** keins.
+
+
+## 2.95.0
+M221 (+ Termin und Termin bearbeiten in drei Schritten: Was & wann, Wo & für wen, Abfragen; Zusammenfassung, beim Bearbeiten Speichern in jedem Schritt), M222 (moderne Variante: Blatt von unten, Fortschrittsbalken, Frage als Überschrift, große Taste unten; Min/Max nebeneinander, Erklärtexte weg, Zurück gleich groß), M223 (Termin-Recht für Mitglieder: „+ Termin“ richtet sich nach dem Recht „Termin anlegen“ der Rechte-Matrix statt „Veranstaltung anlegen“; Terminliste mit Excel bleibt bei „Veranstaltung anlegen“).
+
+**SQL:** keins.

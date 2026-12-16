@@ -213,7 +213,7 @@ function dkWiz(){
 VIEWS.dash=dashView;
 
 /* ----- M205 Termine im Dashboard: Tabelle mit Anlegen, Bearbeiten, Löschen (vorhandene Termin-Fenster) ----- */
-const dkTmOn=()=>MOD_ON('dash_bearbeiten')&&typeof tmNew==='function'&&tmNew();
+const dkTmOn=()=>MOD_ON('dash_bearbeiten')&&typeof tmListOk==='function'&&tmListOk();/*M223*/
 const dkVerNeu=()=>RS2()?rOk('ver_neu'):canRoot();
 const dkVerEd=r=>!r.arch&&(canEdit(r)||canMng(r.id));
 const dkVerDel=r=>!r.arch&&(RS2()?rOk('ver_loeschen',r.id):canMng(r.id));
