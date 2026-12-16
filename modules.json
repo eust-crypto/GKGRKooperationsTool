@@ -1782,5 +1782,13 @@
   228,
   "2026-12-16",
   null
+ ],
+ "datum_nebeneinander": [
+  "Datumsauswahl nebeneinander",
+  "Von/Bis bzw. Beginn/Ende-Datumsfelder immer nebeneinander in einer Zeile (Projekt-Blatt, Stift, Unterprojekt eigenes Datum, überall).",
+  false,
+  229,
+  "2026-12-16",
+  null
  ]
 }
