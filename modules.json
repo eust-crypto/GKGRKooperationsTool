@@ -1742,5 +1742,13 @@
   223,
   "2026-12-16",
   "2.95.0"
+ ],
+ "projekt_schritte": [
+  "Neues Projekt in Schritten",
+  "Neues Projekt/Aufgabe als Schritt-Blatt wie +Termin V2b: Was, Wann, Wer, Module (Kacheln, Etiketten mit x), danach je Modul ein Einrichtungs-Schritt. Stift öffnet dasselbe Blatt (Was, Wann, Wer, Module, Mehr).",
+  false,
+  224,
+  "2026-12-16",
+  null
  ]
 }

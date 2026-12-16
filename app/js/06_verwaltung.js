@@ -24,7 +24,7 @@ function stubHTML(id){
    :`${rq==='abgelehnt'?'<p class="hint" style="color:#b3121a;margin:0">Deine letzte Anfrage wurde abgelehnt. Du kannst es erneut versuchen.</p>':''}<div class="field"><label for="jr-note">Nachricht an die Verantwortlichen (optional)</label><input type="text" id="jr-note" data-in="gen" value="${dv('jr-note')}" placeholder="z. B. Ich möchte beim Aufbau helfen" autocomplete="off"></div><div><button class="btn pri" data-act="jrnew" data-id="${z.id}">Beitritt anfragen</button></div>`}
   </section></div>`;
 }
-function accessHTML(id,x,raw){
+function accessHTML(id,x,raw,noArch){/*M224 noArch: Archiv steht im Schritt „Mehr“*/
   const lead=isLead(x),ro=!!x.arch;
   const pg=PGRP.filter(g=>g.project_id===id).map(g=>GROUPS.find(z=>z.id===g.group_id)).filter(Boolean);
   const NZ=MOD_ON('nur_zugriff');/*M172 keine Sichtbarkeit, keine Beitrittsanfragen, „Alle“ nicht zuordnen*/
@@ -39,7 +39,7 @@ function accessHTML(id,x,raw){
    ${lead&&!ro?`<div class="addrow" style="margin-top:8px"><select data-chg="addmem" data-id="${id}" aria-label="Person hinzufügen"><option value="">Person hinzufügen …</option>${USERS.filter(u=>!x.members.includes(u.id)).map(u=>`<option value="${u.id}">${esc(u.name)}${u.role==='gast'?' (Gast)':''}</option>`).join('')}</select></div>`:''}
    <span class="hint">Die Verantwortlichen der Veranstaltung haben immer Zugriff.</span></div>
   ${lead&&rq.length?`<div class="field"><span class="lbl">Beitrittsanfragen</span><div class="list">${rq.map(r=>`<div class="trow2">${av(r.user_id)}<div class="grow"><div class="t">${esc(uid(r.user_id).name)}</div>${r.note?`<div class="p">${esc(r.note)}</div>`:''}</div><button class="btn sm pri" data-act="jrok" data-id="${r.id}">Annehmen</button><button class="btn sm" data-act="jrno" data-id="${r.id}">Ablehnen</button></div>`).join('')}</div></div>`:''}
-  ${lead?`<div class="addrow">${x.arch?`<button class="btn sm pri" data-act="unarchive" data-id="${id}">Aus dem Archiv holen</button>`:`<button class="btn sm" data-act="archive" data-id="${id}">${ic('box',16)}Ins Archiv verschieben</button>`}</div><span class="hint">Archivierte Projekte sind nur lesbar, dienen als Vorlage fürs nächste Jahr und wandern nach 2 Jahren in den Papierkorb.</span>`:''}`;
+  ${lead&&!noArch?`<div class="addrow">${x.arch?`<button class="btn sm pri" data-act="unarchive" data-id="${id}">Aus dem Archiv holen</button>`:`<button class="btn sm" data-act="archive" data-id="${id}">${ic('box',16)}Ins Archiv verschieben</button>`}</div><span class="hint">Archivierte Projekte sind nur lesbar, dienen als Vorlage fürs nächste Jahr und wandern nach 2 Jahren in den Papierkorb.</span>`:''}`;
   return raw?body:xsec(id,'acc',NZ?'Zugriff':'Zugriff und Sichtbarkeit',NZ?[pg.length?pg.length+(pg.length===1?' Gruppe':' Gruppen'):'',x.members.filter(o=>!x.leads.includes(o)&&uid(o)).length?x.members.filter(o=>!x.leads.includes(o)&&uid(o)).length+' Personen':''].filter(Boolean).join(' · ')||'nur Verantwortliche':VISL[x.vis]+(lead&&rq.length?` · ${rq.length} ${rq.length===1?'Anfrage':'Anfragen'}`:''),true,body);
 }
 function archHTML(){

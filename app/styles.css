@@ -1487,3 +1487,23 @@ body::before{background:#e4e6ea}
 .tmv2 .tmmm label{display:flex;align-items:center;gap:6px}
 .tmv2 .tmmm label .ic{color:var(--blau)}
 .tmv2go.tmv2bk,.tmv2go.tmv2bk:hover{background:transparent!important;color:var(--text)!important;border:1.5px solid var(--linie)!important}
+/*M224 Neues Projekt in Schritten (baut auf .tmv2 auf)*/
+.npform .tmv2q{display:flex;align-items:center;gap:10px}
+.npqi{display:inline-flex;flex:none}
+.npform #np-t{font-size:20px;padding:16px;border-radius:16px}
+.nplink{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:4px 0;color:var(--blau);font:600 15px var(--body);cursor:pointer}
+.npseg{display:grid;grid-template-columns:1fr 1fr}
+.npseg button{justify-content:center}
+.nptags{display:flex;flex-wrap:wrap;gap:6px}
+.nptag{display:inline-flex;align-items:center;gap:6px;padding:4px 4px 4px 10px;border-radius:999px;background:var(--blau);color:#fff;font:600 14px var(--body)}
+.nptag .ic{flex:none}
+.nptag .av{width:22px;height:22px;font-size:10px}
+.nptag button{display:inline-grid;place-items:center;width:26px;height:26px;border:0;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;cursor:pointer;padding:0}
+.npul{max-height:220px;overflow:auto;padding:2px}
+.npsrch{margin:8px 0}
+.npmods{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.npmods .tmbt{position:relative;min-height:92px;text-align:center;font-size:14px;line-height:1.15}
+.npmods .tmbt.on span{color:inherit}
+.nplock{position:absolute;top:6px;right:8px;opacity:.8}
+.npms>.card,.npms section{margin:0;box-shadow:none}
+.npms .xs-h,.npms .xsh{display:none}

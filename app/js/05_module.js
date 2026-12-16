@@ -493,6 +493,7 @@ function modal(){
    <div class="field"><label for="rn-title">Neuer Titel</label><input type="text" id="rn-title" value="${esc(x.title)}" autocomplete="off"></div>
    <div class="err" id="rn-err"></div>
    <div class="crow" style="justify-content:flex-end"><button class="btn pri" data-act="dorename" data-id="${x.id}">Speichern</button></div></div></div>`}
+  if(S.modal.np&&typeof npForm==='function')return npForm();/*M224*/
   const par=S.modal.parent||'';
   const opts=NODES.filter(x=>x.id===par||mayR(x.id,'add')).map(x=>`<option value="${x.id}" ${x.id===par?'selected':''}>${'— '.repeat(depth(x.id))}${esc(x.title)}</option>`).join('');
   return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}

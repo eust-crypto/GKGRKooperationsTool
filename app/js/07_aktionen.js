@@ -208,7 +208,7 @@ async function act(a,e){
    case 'caltoday':{const d=new Date();S.cal={y:d.getFullYear(),m:d.getMonth()};S.day=TODAY;break}
    case 'day':{if(S.rs&&!S.re&&v===S.rs){S.rs=null;S.re=null}else if(!S.rs||S.re){S.rs=v;S.re=null}else{S.re=S.rs<v?v:S.rs;S.rs=S.rs<v?S.rs:v}S.day=S.rs;break}
    case 'calclr':S.rs=null;S.re=null;S.day=null;break;
-   case 'calnew':S.modal={parent:'',pre:{start:S.rs,due:S.re||S.rs}};S.err='';break;
+   case 'calnew':if(typeof NP_ON==='function'&&NP_ON()){npOpen('',{start:S.rs,due:S.re||S.rs});break}/*M224*/S.modal={parent:'',pre:{start:S.rs,due:S.re||S.rs}};S.err='';break;
    case 'note':{const x=NOTES.find(n=>String(n.id)===id);if(!x.read){x.read=true;DB.markRead([x.id]).catch(()=>{})}if(x.node&&node(x.node))openNode(x.node);else if(x.kind==='eskalation'){S.view='projects';S.sel=ESC}break}
    case 'notedel':{await DB.delNote(id);NOTES=NOTES.filter(n=>String(n.id)!==String(id));break}
    case 'noteclear':{const n=NOTES.filter(x=>x.to===S.user&&x.read).length;if(!confirm(`${n} gelesene ${n===1?'Mitteilung':'Mitteilungen'} löschen?`))return;await DB.delRead();NOTES=NOTES.filter(x=>!(x.to===S.user&&x.read));break}
@@ -267,7 +267,7 @@ async function act(a,e){
    case 'rename':S.modal={rename:id};break;
    /*M164 Titel im Stift-Fenster*/case 'ttlsave':{const el=$('#ttl-'+id),t=el?el.value.trim():'';if(!t){toast('Der Titel darf nicht leer sein.');return}await DB.updateProject(id,{title:t});delete S.draft['ttl-'+id];await sync();toast('Titel gespeichert');break}
    case 'dorename':{const t=$('#rn-title').value.trim();if(!t){$('#rn-err').textContent='Der Titel darf nicht leer sein.';return}await DB.updateProject(id,{title:t});await sync();S.modal=null;toast('Umbenannt');break}
-   case 'newproj':S.modal={parent:id||''};S.err='';break;
+   case 'newproj':if(typeof NP_ON==='function'&&NP_ON()){npOpen(id||'');break}/*M224*/S.modal={parent:id||''};S.err='';break;
    case 'res':S.modal={res:{id,k:v},prev:S.modal,phc:(resData(v,id)||{}).c||null};break;/*M201*/
    case 'closemodal':if(e.target!==a&&a.classList.contains('scrim'))return;S.modal=S.modal&&S.modal.res&&S.modal.prev||null;break;
    case 'create':{
@@ -302,7 +302,7 @@ async function act(a,e){
    case 'rsave':await rightsSave(id);break;
    case 'rdrop':delete S.rdraft[id];break;
    case 'bcgx':{const m=S.modal;if(m&&m.bc){m.title=$('#bc-title').value;m.text=$('#bc-text').value;m.gx=!m.gx;S.draft['gx-q']=''}break}/*M174*/
-   case 'modpanel':S.modp=S.modp===id?null:id;S.gx.delete('tog:fbq:'+id);/*M165*/break;
+   case 'modpanel':if(typeof NP_ON==='function'&&NP_ON()){S.modp=null;npEdit(id);break}/*M224*/S.modp=S.modp===id?null:id;S.gx.delete('tog:fbq:'+id);/*M165*/break;
    case 'modbtn':{const x=node(id),m=a.dataset.m,set=new Set(x.mods);
      let on=false;
      if(set.has(m)){if(modCount(id,m)>0){toast(m==='rsvp'?'Es haben sich schon Personen eingetragen. Das Modul kann nicht abgeschaltet werden.':'Dieses Modul enthält schon Einträge und kann nicht abgeschaltet werden.');break}set.delete(m)}else{set.add(m);on=true}
@@ -352,7 +352,7 @@ async function act(a,e){
      await DB.run(sb.from('groups').insert({name:n}));delete S.draft['grp-new'];await sync();toast('Gruppe angelegt');break}
    case 'grpdel':{const g=GROUPS.find(q=>q.id===id);if(!confirm(`Gruppe „${g.name}“ löschen? Mitglieder verlieren den Zugriff, den sie nur über diese Gruppe hatten.`))return;await DB.run(sb.from('groups').delete().eq('id',id));await sync();break}
    case 'gmdel':await DB.run(sb.from('group_members').delete().eq('group_id',id).eq('user_id',a.dataset.u));await sync();break;
-   default:if(typeof dashAct==='function'&&await dashAct(a,e,id,v))break;if(typeof tmAct==='function'&&await tmAct(a,e,id,v))break;if(typeof phAct==='function'&&await phAct(a,e,id,v))break;return;
+   default:if(typeof dashAct==='function'&&await dashAct(a,e,id,v))break;if(typeof tmAct==='function'&&await tmAct(a,e,id,v))break;if(typeof npAct==='function'&&await npAct(a,e,id,v))break;if(typeof phAct==='function'&&await phAct(a,e,id,v))break;return;
   }
   render();
 }
