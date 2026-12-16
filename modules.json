@@ -1790,5 +1790,13 @@
   229,
   "2026-12-16",
   null
+ ],
+ "anlegen_unten": [
+  "Anlegen-Taste immer am Ende",
+  "In allen Hinzufügen-Formularen (Dienst, Anwesenheit, Umfrage, Checkliste, Aufgabe mit Termin …) steht die Anlegen-Taste (+ Dienst, Abfrage anlegen …) ganz unten nach Schaltern (Aufteilen, Wiederholen) und Hinweis.",
+  false,
+  230,
+  "2026-12-16",
+  null
  ]
 }
