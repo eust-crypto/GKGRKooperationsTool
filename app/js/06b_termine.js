@@ -67,12 +67,13 @@ function tmForm(){
   const m=S.modal,t=m.tm==='new'?null:TMS.find(x=>x.id===m.tm),k=f=>'tm-'+f,v=f=>S.draft[k(f)]!==undefined?S.draft[k(f)]:'';
   const gsel=new Set(S.draft['tm-g']||[]),pn=S.draft['tm-pn']||0,old=t?tmPolls(t):[];
   const gs=GROUPS.filter(g=>!g.is_all);
+  const SW=MOD_ON('termin_schritte'),st=SW?(S.draft['tm-st']||1):0,ST=n=>!SW||st===n;/*M221 Schritte*/
   return `<div class="scrim" data-act="closemodal"><div class="modal tmform" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
-  <h2 id="mt">${t?'Termin bearbeiten':'Neuer Termin'}</h2>${!t&&MOD_ON('termintaste')&&!(m.back)?`<button class="btn sm ghost tmalle" data-act="tmlist">${ic('list',16)}Alle Termine, Export und Import</button>`:''}
-  <div class="field"><label for="tm-t">Titel</label><input type="text" id="tm-t" data-in="gen" maxlength="120" value="${esc(v('t'))}" placeholder="z. B. Jahreshauptversammlung" autocomplete="off"></div>
+  <h2 id="mt">${t?'Termin bearbeiten':'Neuer Termin'}</h2>${!t&&ST(1)&&MOD_ON('termintaste')&&!(m.back)?`<button class="btn sm ghost tmalle" data-act="tmlist">${ic('list',16)}Alle Termine, Export und Import</button>`:''}${SW?tmStBar(st,!!t):''}
+  ${ST(1)?`<div class="field"><label for="tm-t">Titel</label><input type="text" id="tm-t" data-in="gen" maxlength="120" value="${esc(v('t'))}" placeholder="z. B. Jahreshauptversammlung" autocomplete="off"></div>
   <div class="pkrow">${pkBtn('tm-d','date',ic('cal',24),'Datum',v('d'))}${pkBtn('tm-z1','time',ic('clock',24)+'<svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+PKAR.r+'</svg>','Beginn',v('z1'))}${pkBtn('tm-z2','time','<svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+PKAR.l+'</svg>'+ic('clock',24),'Ende',v('z2'))}</div>
-  ${!t&&MOD_ON('termin_serie')?tmRepHTML():''}
-  <div class="field"><label for="tm-o">Ort (optional)</label><input type="text" id="tm-o" data-in="gen" maxlength="120" value="${esc(v('o'))}"${MOD_ON('termin_ohne')?' autocomplete="off"':' placeholder="z. B. Vereinsheim"'}></div>
+  ${!t&&MOD_ON('termin_serie')?tmRepHTML():''}`:''}
+  ${ST(2)?`<div class="field"><label for="tm-o">Ort (optional)</label><input type="text" id="tm-o" data-in="gen" maxlength="120" value="${esc(v('o'))}"${MOD_ON('termin_ohne')?' autocomplete="off"':' placeholder="z. B. Vereinsheim"'}></div>
   <div class="field"><label for="tm-b">Beschreibung (optional)</label><textarea id="tm-b" data-in="gen" rows="3" maxlength="1000">${esc(v('b'))}</textarea></div>
   ${(()=>{const chips=`<div class="tmg" role="group" aria-label="Für wen">
     <button class="tmchip${gsel.size?'':' on'}" data-act="tmgrp" data-id="" aria-pressed="${!gsel.size}">Alle</button>${gs.map(g=>`<button class="tmchip${gsel.has(g.id)?' on':''}" data-gn="${esc(g.name)}" ${MOD_ON('grp_expander')&&!gxHit(g.name)?'hidden':''} data-act="tmgrp" data-id="${g.id}" aria-pressed="${gsel.has(g.id)}">${esc(g.name)}</button>`).join('')}</div>
@@ -80,8 +81,8 @@ function tmForm(){
     if(!MOD_ON('grp_expander'))return `<div class="field"><span class="lbl">Für wen?</span>${chips}</div>`;
     const nm=gs.filter(g=>gsel.has(g.id)).map(g=>g.name);
     return grpExp('tmgx',!!S.draft['tm-gx'],'Für wen?',nm.length?nm.join(', '):'Alle Mitglieder',chips)})()}
-  ${typeof tmElfForm==='function'?tmElfForm():''}
-  <div class="field tmpf"><span class="lbl">${MOD_ON('termin_tasten')?'Umfrage oder Teilnahme (optional)':'Umfragen (optional)'}</span>
+  ${typeof tmElfForm==='function'?tmElfForm():''}`:''}
+  ${SW&&st===3?tmStSum(t):''}${ST(3)?`<div class="field tmpf"><span class="lbl">${MOD_ON('termin_tasten')?'Umfrage oder Teilnahme (optional)':'Umfragen (optional)'}</span>
   ${old.map(q=>`<div class="tmpold"><span class="tpill">${tIc('Umfrage',16)}</span><span class="grow">${esc(q.question)}<span class="hint"> · ${new Set(TMV.filter(z=>z.poll_id===q.id).map(z=>z.user_id)).size} Stimmen</span></span>${ib('tmpdel','Umfrage löschen','trash',{id:q.id,sm:1})}</div>`).join('')}
   ${Array.from({length:pn},(_,i)=>S.draft['tm-px-'+i]?'':`<div class="tmpnew stack"><div class="crow" style="gap:6px"><input type="text" id="tm-pq-${i}" data-in="gen" maxlength="200" value="${esc(v('pq-'+i))}" placeholder="Frage, z. B. Kommst du mit zum Essen?" aria-label="Frage" class="grow">${ib('tmprm','Umfrage entfernen','x',{id:String(i),sm:1})}</div><textarea id="tm-po-${i}" data-in="gen" rows="3" placeholder="Antworten, eine pro Zeile" aria-label="Antworten">${esc(S.draft['tm-po-'+i]!==undefined?S.draft['tm-po-'+i]:'Ja\nNein')}</textarea><label class="chk"><input type="checkbox" id="tm-pm-${i}" data-in="gen" ${S.draft['tm-pm-'+i]?'checked':''}> Mehrfachauswahl erlauben</label></div>`).join('')}
   ${MOD_ON('termin_tasten')&&MOD_ON('termin_teilnahme')?`<div class="tmbig mneu"><button class="tmbt" data-act="tmpadd">${ic('list',26)}<span>Umfrage</span></button><button class="tmbt${S.draft['tm-tn']?' on':''}" data-act="${S.draft['tm-tn']?'tmtnrm':'tmtnadd'}" aria-pressed="${!!S.draft['tm-tn']}" title="${S.draft['tm-tn']?'Teilnahme-Abfrage entfernen':'Teilnahme abfragen'}">${ic('users',26)}<span>Teilnahme</span></button></div>`/*M217*/:MOD_ON('termin_teilnahme')?`<div class="crow" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="tmpadd">${ic('plus',16)}Umfrage</button>${S.draft['tm-tn']?'':`<button class="btn sm" data-act="tmtnadd">${ic('plus',16)}Teilnahme</button>`}</div>`:`<button class="btn sm" data-act="tmpadd" style="align-self:flex-start">${ic('plus',16)}Umfrage</button>`}</div>
@@ -89,8 +90,8 @@ function tmForm(){
    <p class="hint" style="margin:0 0 6px">Alle, die den Termin sehen, antworten mit Ja, Vielleicht oder Nein. Die Abfrage läuft bis zum Termin.</p>
    <div class="meta"><div class="field"><label for="tm-tn-m">Zusagen mindestens</label><input type="number" min="1" inputmode="numeric" id="tm-tn-m" data-in="gen" value="${esc(v('tn-m'))}" placeholder="–"></div><div class="field"><label for="tm-tn-j">Zusagen höchstens</label><input type="number" min="1" inputmode="numeric" id="tm-tn-j" data-in="gen" value="${esc(v('tn-j'))}" placeholder="–"></div></div>
    <p class="hint" style="margin:0">Leer lassen = keine Grenze. Unter der Mindestzahl zeigt die Abfrage, wie viele noch fehlen. Über der Höchstzahl kann man sich trotzdem eintragen.</p>
-   <div class="field"><label for="tm-tn-h">Hinweis (optional)</label><textarea id="tm-tn-h" data-in="gen" rows="2" maxlength="300" placeholder="z. B. Treffpunkt Hintereingang">${esc(v('tn-h'))}</textarea></div></div>`:''}
-  <div class="crow" style="justify-content:space-between;margin-top:6px">${t?`<span class="crow" style="gap:6px;flex-wrap:wrap"><button class="btn ghost" data-act="tmdel" data-id="${t.id}">${ic('trash',16)}Löschen</button>${MOD_ON('termin_serie')&&t.serie_id&&tmSer(t).length>1?`<button class="btn ghost" data-act="tmdelser" data-id="${t.id}">${ic('trash',16)}Ganze Serie (${tmSer(t).length})</button>`:''}</span>`:'<span></span>'}<button class="btn pri" data-act="tmsave">${ic('check',16)}Speichern</button></div>
+   <div class="field"><label for="tm-tn-h">Hinweis (optional)</label><textarea id="tm-tn-h" data-in="gen" rows="2" maxlength="300" placeholder="z. B. Treffpunkt Hintereingang">${esc(v('tn-h'))}</textarea></div></div>`:''}`:''}
+  ${SW?tmStFoot(t,st):`<div class="crow" style="justify-content:space-between;margin-top:6px">${t?`<span class="crow" style="gap:6px;flex-wrap:wrap"><button class="btn ghost" data-act="tmdel" data-id="${t.id}">${ic('trash',16)}Löschen</button>${MOD_ON('termin_serie')&&t.serie_id&&tmSer(t).length>1?`<button class="btn ghost" data-act="tmdelser" data-id="${t.id}">${ic('trash',16)}Ganze Serie (${tmSer(t).length})</button>`:''}</span>`:'<span></span>'}<button class="btn pri" data-act="tmsave">${ic('check',16)}Speichern</button></div>`}
   </div></div>`;
 }
 function tmListModal(){
@@ -160,7 +161,9 @@ async function tmAct(a,e,id,v){
     case 'tmpdel':{const q=TMP.find(z=>z.id===id);if(!q||!confirm(`Umfrage „${q.question}“ mit allen Stimmen löschen?`))return true;await DB.run(sb.from('termin_polls').delete().eq('id',id));await sync();toast('Umfrage gelöscht');return true}
     case 'tmgrp':{const s=new Set(S.draft['tm-g']||[]);if(!id)s.clear();else s.has(id)?s.delete(id):s.add(id);S.draft['tm-g']=[...s];return true}
     case 'tmgo':{const d=new Date(v+'T12:00');S.view='meins';S.sel=null;S.mcal={y:d.getFullYear(),m:d.getMonth()};S.mday=v;S.modal=null;return true}
-    case 'tmsave':{const g=f=>{const el=$('#tm-'+f);return el?(el.type==='checkbox'?el.checked:el.value.trim()):''};
+    case 'tmst':{const n=+v,cur=S.draft['tm-st']||1;if(n>cur&&cur===1){const e1=tmStErr();if(e1){toast(e1);return true}}S.draft['tm-st']=Math.max(1,Math.min(3,n));setTimeout(()=>{const md=$('.tmform');if(md)md.scrollTop=0},0);return true}/*M221*/
+    case 'tmsave':{const g=f=>{const el=$('#tm-'+f);if(el)return el.type==='checkbox'?el.checked:el.value.trim();if(!MOD_ON('termin_schritte'))return '';/*M221: Felder anderer Schritte aus dem Entwurf*/
+        const x=S.draft['tm-'+f];if(x===undefined||x===null)return /^po-/.test(f)?'Ja\nNein':'';return typeof x==='boolean'?x:String(x).trim()};
       const t=g('t'),d=g('d'),z1=g('z1')||null,z2=g('z2')||null,edit=S.modal.tm!=='new'?TMS.find(x=>x.id===S.modal.tm):null;
       if(!t||!d){toast('Bitte Titel und Datum eintragen.');return true}
       if(z1&&z2&&z2<z1){toast('Das Ende liegt vor dem Beginn.');return true}
@@ -220,3 +223,21 @@ function tmRepDates(d,bis,wd){if(!d)return 'Bitte zuerst ein Datum wählen.';if(
   const W=new Set(wd.map(Number));if(!W.size)return 'Bitte mindestens einen Wochentag wählen.';
   const L=[],x=new Date(d+'T12:00'),e=new Date(bis+'T12:00');while(x<=e){if(W.has(x.getDay()))L.push(iso(x));x.setDate(x.getDate()+1);if(L.length>60)break}
   if(!L.length)return 'In diesem Zeitraum liegt kein gewählter Wochentag.';if(L.length>60)return 'Höchstens 60 Termine. Bitte den Zeitraum verkürzen.';return L}
+
+/*M221 Termin in Schritten: 1 Was & wann, 2 Wo & für wen, 3 Abfragen. Felder anderer Schritte bleiben im Entwurf (S.draft).*/
+ICON.fwd='<path d="M9 6l6 6-6 6"/>';
+const TM_ST=['Was & wann','Wo & für wen','Abfragen'];
+function tmStErr(){const d=S.draft,t=String(d['tm-t']||'').trim(),z1=d['tm-z1']||'',z2=d['tm-z2']||'';
+  if(!t||!d['tm-d'])return 'Bitte Titel und Datum eintragen.';if(z1&&z2&&z2<z1)return 'Das Ende liegt vor dem Beginn.';
+  if(d['tm-rp']&&S.modal&&S.modal.tm==='new'){const r=tmRepDates(d['tm-d'],d['tm-bis']||'',d['tm-wd']||[]);if(typeof r==='string')return r}return ''}
+function tmStBar(st,ed){return `<div class="tmst mneu" role="tablist" aria-label="Schritte">${TM_ST.map((l,i)=>`<button class="tmsti${st===i+1?' on':st>i+1?' ok':''}" data-act="tmst" data-v="${i+1}" role="tab" aria-selected="${st===i+1}"><b>${st>i+1?ic('check',14):i+1}</b><span>${l}</span></button>`).join('')}</div>`}
+function tmStSum(t){const d=S.draft,gs=(d['tm-g']||[]).map(id=>(GROUPS.find(g=>g.id===id)||{}).name).filter(Boolean),z1=d['tm-z1'],z2=d['tm-z2'];
+  const rp=!t&&d['tm-rp']?tmRepDates(d['tm-d'],d['tm-bis']||'',d['tm-wd']||[]):null;
+  const when=[d['tm-d']?tmWd(d['tm-d']):'',z1?hm(z1)+(z2?'–'+hm(z2):'')+' Uhr':''].filter(Boolean).join(' · ');
+  return `<div class="tmsum mneu"><b>${esc(d['tm-t']||'')}</b><span>${ic('cal',14)} ${esc(when)}${Array.isArray(rp)&&rp.length>1?` · ${rp.length} Termine`:''}</span>${d['tm-o']?`<span>${ic('pin',14)} ${esc(d['tm-o'])}</span>`:''}<span>${ic('users',14)} ${esc(gs.length?gs.join(', '):'Alle')}</span></div>`}
+function tmStFoot(t,st){
+  const left=st>1?(t?`<button class="rbtn" data-act="tmst" data-v="${st-1}" title="Zurück" aria-label="Zurück">${ic('back',20)}</button>`:`<button class="btn" data-act="tmst" data-v="${st-1}">${ic('back',16)}Zurück</button>`)
+    :t?`<span class="crow" style="gap:6px;flex-wrap:wrap"><button class="btn ghost" data-act="tmdel" data-id="${t.id}">${ic('trash',16)}Löschen</button>${MOD_ON('termin_serie')&&t.serie_id&&tmSer(t).length>1?`<button class="btn ghost" data-act="tmdelser" data-id="${t.id}">${ic('trash',16)}Ganze Serie (${tmSer(t).length})</button>`:''}</span>`:'<span></span>';
+  const next=st<3?(t?`<button class="rbtn" data-act="tmst" data-v="${st+1}" title="Weiter" aria-label="Weiter">${ic('fwd',20)}</button>`:`<button class="btn pri" data-act="tmst" data-v="${st+1}">Weiter${ic('fwd',16)}</button>`):'';/*Bearbeiten: Pfeile kompakt, Speichern in jedem Schritt*/
+  const save=st===3||t?`<button class="btn pri" data-act="tmsave">${ic('check',16)}Speichern</button>`:'';
+  return `<div class="tmstf">${left}<span class="crow" style="gap:6px;margin-left:auto">${next}${save}</span></div>`}

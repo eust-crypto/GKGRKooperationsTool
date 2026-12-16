@@ -1439,3 +1439,13 @@ body::before{background:#e4e6ea}
 .phw svg{flex:none;margin-top:1px}
 :root[data-theme=dark] .phw{color:#ffc857}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .phw{color:#ffc857}}
+/*M221 Termin in Schritten*/
+.tmst{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 14px}
+.tmsti{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px 4px;border:0;background:none;color:var(--text2);font:600 12px var(--body);cursor:pointer;position:relative;border-bottom:3px solid var(--linie)}
+.tmsti b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;font-size:13px}
+.tmsti.on{color:var(--blau);border-bottom-color:var(--blau)}.tmsti.on b{background:var(--blau);border-color:var(--blau);color:#fff}
+.tmsti.ok{color:var(--blau);border-bottom-color:var(--blau)}
+.tmsti span{white-space:nowrap}
+.tmsum{display:flex;flex-direction:column;gap:3px;padding:10px 12px;margin:0 0 12px;border:1.5px solid var(--linie);border-radius:14px;background:var(--karte);font-size:14px}
+.tmsum b{font-size:15px}.tmsum span{display:flex;align-items:center;gap:6px;color:var(--text2)}
+.tmstf{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--linie)}
