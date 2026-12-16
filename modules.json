@@ -1774,5 +1774,13 @@
   227,
   "2026-12-16",
   null
+ ],
+ "felder_kompakt": [
+  "Zahlenfelder kompakt, Beschriftung mittig",
+  "Kleine Eingabefelder (Dauer je Dienst, Anzahl, Min/Max, Tage …) nur so breit wie nötig; Beschriftung davor vertikal mittig zum Feld. Überall prüfen.",
+  false,
+  228,
+  "2026-12-16",
+  null
  ]
 }
