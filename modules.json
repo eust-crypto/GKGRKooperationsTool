@@ -1742,5 +1742,69 @@
   223,
   "2026-12-16",
   "2.95.0"
+ ],
+ "projekt_schritte": [
+  "Neues Projekt in Schritten",
+  "Neues Projekt/Aufgabe als Schritt-Blatt wie +Termin V2b: Was (Titel, Beschreibung, Gehört zu), Wann, Wer (Personen, Gruppen offen), Module als Kacheln; danach je Modul ein Einrichtungs-Schritt. Stift öffnet dasselbe Blatt (Was, Wann, Wer, Module, Mehr).",
+  true,
+  224,
+  "2026-12-16",
+  "2.96.0"
+ ],
+ "termin_farbe": [
+  "Termin: Umfrage blau, Felder farblich verbunden",
+  "+Termin Schritt 3: Umfrage-Taste wird blau, sobald eine Umfrage angelegt ist (wie Teilnahme). Umfrage- und Teilnahme-Feld farblich mit ihrer Taste verbunden (blauer Rahmen/Hintergrund).",
+  true,
+  225,
+  "2026-12-16",
+  "2.96.0"
+ ],
+ "anw_minmax": [
+  "Anwesenheit Min/Max wie Termin",
+  "Projekt-Anwesenheit (neue Abfrage): Zusagen mindestens/höchstens nebeneinander als Min/Max mit Personen-Symbol, wie +Termin V2b.",
+  true,
+  226,
+  "2026-12-16",
+  "2.96.0"
+ ],
+ "tasten_modern": [
+  "Checkboxen und x-Tasten moderner",
+  "Checkboxen und x-Tasten moderner und mit mehr Dynamik (Animation beim Antippen).",
+  true,
+  227,
+  "2026-12-16",
+  "2.96.0"
+ ],
+ "felder_kompakt": [
+  "Zahlenfelder kompakt, Beschriftung mittig",
+  "Kleine Eingabefelder (Dauer je Dienst, Anzahl, Min/Max, Tage …) nur so breit wie nötig; Beschriftung davor vertikal mittig zum Feld. Überall prüfen.",
+  true,
+  228,
+  "2026-12-16",
+  "2.96.0"
+ ],
+ "datum_nebeneinander": [
+  "Datumsauswahl nebeneinander",
+  "Von/Bis bzw. Beginn/Ende-Datumsfelder immer nebeneinander in einer Zeile (Projekt-Blatt, Stift, Unterprojekt eigenes Datum, überall).",
+  true,
+  229,
+  "2026-12-16",
+  "2.96.0"
+ ],
+ "anlegen_unten": [
+  "Anlegen-Taste immer am Ende",
+  "In allen Hinzufügen-Formularen (Dienst, Anwesenheit, Umfrage, Checkliste, Aufgabe mit Termin …) steht die Anlegen-Taste (+ Dienst, Abfrage anlegen …) ganz unten nach Schaltern (Aufteilen, Wiederholen) und Hinweis.",
+  true,
+  230,
+  "2026-12-16",
+  "2.96.0"
+ ],
+ "ohne_erklaerung": [
+  "Erklärtexte weg",
+  "Graue Erklärtexte in Anlege-Formularen und Schritt-Blättern entfernen (z. B. „Für jeden Termin entsteht …“, „Du kannst das auch später …“, „Noch keine Dienste. Lege unten …“, Aufteilen-Erklärung). Dazu alle Anlegen-Tasten einheitlich blau.",
+  true,
+  231,
+  "2026-12-16",
+  "2.96.0"
  ]
 }

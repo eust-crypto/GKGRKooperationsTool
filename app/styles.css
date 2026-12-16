@@ -1487,3 +1487,74 @@ body::before{background:#e4e6ea}
 .tmv2 .tmmm label{display:flex;align-items:center;gap:6px}
 .tmv2 .tmmm label .ic{color:var(--blau)}
 .tmv2go.tmv2bk,.tmv2go.tmv2bk:hover{background:transparent!important;color:var(--text)!important;border:1.5px solid var(--linie)!important}
+/*M224 Neues Projekt in Schritten (baut auf .tmv2 auf)*/
+.npform .tmv2q{display:flex;align-items:center;gap:10px}
+.npqi{display:inline-flex;flex:none}
+.npform #np-t{font-size:20px;padding:16px;border-radius:16px}
+.nplink{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:4px 0;color:var(--blau);font:600 15px var(--body);cursor:pointer}
+.npseg{display:grid;grid-template-columns:1fr 1fr}
+.npseg button{justify-content:center}
+.nptags{display:flex;flex-wrap:wrap;gap:6px}
+.nptag{display:inline-flex;align-items:center;gap:6px;padding:4px 4px 4px 10px;border-radius:999px;background:var(--blau);color:#fff;font:600 14px var(--body)}
+.nptag .ic{flex:none}
+.nptag .av{width:22px;height:22px;font-size:10px}
+.nptag button{display:inline-grid;place-items:center;width:26px;height:26px;border:0;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;cursor:pointer;padding:0}
+.npul{max-height:220px;overflow:auto;padding:2px}
+.npsrch{margin:8px 0}
+.npmods{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.npmods .tmbt{position:relative;min-height:92px;text-align:center;font-size:14px;line-height:1.15}
+.npmods .tmbt.on span{color:inherit}
+.nplock{position:absolute;top:6px;right:8px;opacity:.8}
+.npms>.card,.npms section{margin:0;box-shadow:none}
+.npms .xs-h,.npms .xsh{display:none}
+/*M226 Min/Max nebeneinander überall (wie Termin V2b)*/
+.tmmm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tmmm .field{margin:0;min-width:0}
+.tmmm label{display:flex;align-items:center;gap:6px}
+.tmmm label .ic{color:var(--blau)}
+/*M225 Umfrage/Teilnahme farblich mit ihrer Taste verbunden*/
+.m225 .tmpnew{border:1.5px solid var(--blau);background:color-mix(in srgb,var(--blau) 9%,transparent)}
+.m225 .tmtn{padding:12px;border:1.5px solid var(--blau);border-radius:16px;background:color-mix(in srgb,var(--blau) 9%,transparent)}
+.m225 .tmtn>.crow .lbl{color:var(--blau)}
+.m225 .tmv2 .tmpnew{border-radius:16px;padding:12px}
+/*M227 Schiebeschalter für Einstell-Häkchen, runde Haken mit Aufploppen, x-Tasten mit Bewegung*/
+.m227 input[type=checkbox]{-webkit-appearance:none;appearance:none;margin:0;flex:none;cursor:pointer;position:relative;transition:background .2s,border-color .2s,transform .15s}
+.m227 input[type=checkbox]:not(.ckrow input):not([data-chg=ttdone]):not([data-chg=bcgrp]):not([data-wg]):not([name=grp]):not([data-dk=grp]):not([id^=np-u-]):not(.shwd input){width:46px!important;height:28px!important;border-radius:14px;background:#8a8d99;border:0}
+.m227 input[type=checkbox]:not(.ckrow input):not([data-chg=ttdone]):not([data-chg=bcgrp]):not([data-wg]):not([name=grp]):not([data-dk=grp]):not([id^=np-u-]):not(.shwd input)::before{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff!important;forced-color-adjust:none;border:1.5px solid rgba(0,0,0,.25);box-sizing:border-box;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
+.m227 input[type=checkbox]:not(.ckrow input):not([data-chg=ttdone]):not([data-chg=bcgrp]):not([data-wg]):not([name=grp]):not([data-dk=grp]):not([id^=np-u-]):not(.shwd input):checked{background:var(--blau)}
+.m227 input[type=checkbox]:not(.ckrow input):not([data-chg=ttdone]):not([data-chg=bcgrp]):not([data-wg]):not([name=grp]):not([data-dk=grp]):not([id^=np-u-]):not(.shwd input):checked::before{transform:translateX(18px)}
+.m227 label.chk:has(> input[type=checkbox]:not(.ckrow input):not([data-chg=ttdone]):not([data-chg=bcgrp]):not([data-wg]):not([name=grp]):not([data-dk=grp]):not([id^=np-u-]):not(.shwd input)){gap:12px;min-height:40px}
+/*Auswahl-Häkchen (Listen, Wochentage) und Checklisten-Haken: rund bzw. abgerundet, Haken ploppt auf*/
+.m227 .ckrow input[type=checkbox],.m227 input[data-chg=ttdone]{width:26px!important;height:26px!important;border-radius:50%;border:2px solid var(--text2);background:transparent}
+.m227 :is(input[data-chg=bcgrp],input[data-wg],input[name=grp],input[data-dk=grp],input[id^=np-u-],.shwd input)[type=checkbox]{width:22px!important;height:22px!important;border-radius:7px;border:2px solid var(--text2);background:transparent}
+.m227 :is(.ckrow input,input[data-chg=ttdone],input[data-chg=bcgrp],input[data-wg],input[name=grp],input[data-dk=grp],input[id^=np-u-],.shwd input)[type=checkbox]:checked{background:var(--blau);border-color:var(--blau);animation:m227pop .28s cubic-bezier(.3,1.6,.5,1)}
+.m227 :is(.ckrow input,input[data-chg=ttdone])[type=checkbox]:checked{background:var(--gut,#2e9d4f);border-color:var(--gut,#2e9d4f)}
+.m227 :is(.ckrow input,input[data-chg=ttdone],input[data-chg=bcgrp],input[data-wg],input[name=grp],input[data-dk=grp],input[id^=np-u-],.shwd input)[type=checkbox]:checked::after{content:"";position:absolute;left:50%;top:45%;width:30%;height:55%;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translate(-50%,-50%) rotate(45deg)}
+.m227 input[type=checkbox]:active{transform:scale(.9)}
+.m227 input[type=checkbox]:disabled{opacity:.45;cursor:not-allowed}
+@keyframes m227pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.m227 button:has(> .ic-x){transition:transform .18s cubic-bezier(.3,1.5,.5,1),background .15s,color .15s}
+.m227 button:has(> .ic-x):active{transform:scale(.85) rotate(90deg)}
+.m227 button:has(> .ic-x):not(.nptag button):not(.chip button){border-radius:50%}
+.m227 .mclose{background:var(--karte);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.m227 .chip button:has(> .ic-x),.m227 .tmtn button:has(> .ic-x),.m227 .tmpnew button:has(> .ic-x){background:color-mix(in srgb,var(--text) 10%,transparent);border:0;color:var(--text)}
+@media (prefers-reduced-motion:reduce){.m227 *{animation:none!important;transition:none!important}}
+/*M228 Zahlenfelder kompakt, Beschriftung mittig*/
+.m228 input[type=number]{width:96px!important;max-width:96px;flex:0 0 auto!important;text-align:center}
+.m228 .addrow:has(> label.hint),.m228 .addrow:has(> label.lbl){align-items:center}
+.m228 .addrow > label.hint{margin:0;line-height:1.2}
+.m228 .addrow > label.hint + select{width:auto!important;flex:0 0 auto!important;min-width:96px}
+.m228 .tmmm{grid-template-columns:auto auto;justify-content:start;column-gap:24px}
+.m228 .meta:has(> .field > input[type=number]){display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 24px}
+.m228 .meta:has(> .field > input[type=number]) > .field{flex:0 0 auto;margin:0}
+.m228 .meta:has(> .field > input[type=number]) > .field:has(select){flex:1 1 140px}
+/*M229 Datumsauswahl immer nebeneinander*/
+.m229 .meta:has(> .field input[type=date]),.m229 .meta:has(> .field .pkb){grid-template-columns:1fr 1fr!important;gap:10px}
+.m229 .meta:has(> .field input[type=date]) > .field,.m229 .meta:has(> .field .pkb) > .field{min-width:0;margin:0}
+.m229 .meta:has(> .field .pkb) .pkb,.m229 .addrow:has(> div input[type=date]) .pkb{width:100%}
+/*M230 Anlegen-Taste am Ende*/
+.addbtm{display:flex;margin-top:10px}
+.addbtm .btn.pri,.addbtm .btn.pri:hover{background:var(--blau)!important;color:#fff!important;border-color:var(--blau)!important}
+/*M231 Erklärtexte weg, Anlegen-Tasten blau*/
+.m231 .xh{display:none!important}
+.m231 :is([data-act=rqadd],[data-act=polladd],[data-act=cladd],[data-act=ttsave],[data-act=shiftadd]):is(.btn),.m231 :is([data-act=rqadd],[data-act=polladd],[data-act=cladd],[data-act=ttsave],[data-act=shiftadd]):is(.btn):hover{background:var(--blau)!important;color:#fff!important;border-color:var(--blau)!important}

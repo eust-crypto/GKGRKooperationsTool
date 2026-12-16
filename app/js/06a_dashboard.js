@@ -156,7 +156,7 @@ async function dashAct(a,e,id,v){
     case 'dkend':{const r=d.wiz&&d.wiz.root;d.wiz=null;if(r&&node(r))openNode(r);return true}
     case 'dkback':d.wiz=null;return true;
     /*M205 Veranstaltungen und Termine im Dashboard bearbeiten*/
-    case 'dkedit':{const x=node(id);if(!x||!dkVerEd(x))return true;openNode(id);S.modp=id;return true}
+    case 'dkedit':{const x=node(id);if(!x||!dkVerEd(x))return true;openNode(id);if(typeof NP_ON==='function'&&NP_ON())npEdit(id);else S.modp=id;return true}
     case 'dkdel':{const x=node(id);if(!x||!dkVerDel(x))return true;if(!confirm(`„${x.title}“ in den Papierkorb legen?\n\nDu kannst die Veranstaltung dort wiederherstellen.`))return false;
       await DB.trashProject(id,true);await sync();toastUndo(`„${x.title}“ im Papierkorb`,async()=>{await DB.trashProject(id,false)});return true}
     case 'dktmdel':{const t=TMS.find(x=>x.id===id);if(!t)return true;if(MOD_ON('termin_serie')&&t.serie_id&&tmSer(t).length>1){d.tmdel=d.tmdel===id?null:id;return true}

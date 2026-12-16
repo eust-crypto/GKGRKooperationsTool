@@ -33,7 +33,7 @@ function ttRow(t,full){
 }
 function ttBody(id){
   const l=ttOf(id),mg=ttMgr(id);
-  return `<div class="list">${l.map(t=>ttRow(t)).join('')}${l.length?'':'<p class="hint">Noch keine Aufgabe mit Termin.</p>'}</div>`+
+  return `<div class="list">${l.map(t=>ttRow(t)).join('')}${l.length?'':'<p class="hint xh">Noch keine Aufgabe mit Termin.</p>'}</div>`+
   (mg?`<div class="newpoll"><button class="btn sm" data-act="xtog" data-id="nt:${id}" aria-expanded="${S.gx.has('tog:nt:'+id)}">${ic('plus',16)}Neue Aufgabe mit Termin</button>${S.gx.has('tog:nt:'+id)?ttForm(id,null):''}</div>`:'');
 }
 const ttBadge=id=>{const l=TTASKS.filter(t=>t.project_id===id);return l.length?`${l.filter(t=>t.done).length}/${l.length}`:''};

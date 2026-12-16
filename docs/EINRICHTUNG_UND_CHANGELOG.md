@@ -823,3 +823,9 @@ M219 (Mitgliederkarte aufgeräumt: „0 offene Aufgaben“ weg; Auge, Sperren, P
 M221 (+ Termin und Termin bearbeiten in drei Schritten: Was & wann, Wo & für wen, Abfragen; Zusammenfassung, beim Bearbeiten Speichern in jedem Schritt), M222 (moderne Variante: Blatt von unten, Fortschrittsbalken, Frage als Überschrift, große Taste unten; Min/Max nebeneinander, Erklärtexte weg, Zurück gleich groß), M223 (Termin-Recht für Mitglieder: „+ Termin“ richtet sich nach dem Recht „Termin anlegen“ der Rechte-Matrix statt „Veranstaltung anlegen“; Terminliste mit Excel bleibt bei „Veranstaltung anlegen“).
 
 **SQL:** keins.
+
+
+## 2.96.0
+M224 (Neues Projekt in Schritten wie + Termin: Was, Wann, Wer mit Gruppen, Module als Kacheln, danach je Modul ein Einrichtungs-Schritt mit den vorhandenen Formularen; das Projekt wird mit „Anlegen, weiter“ als Entwurf angelegt; gleiches Blatt für Aufgaben und Mikroaufgaben; der Stift öffnet das Blatt mit Was, Wann, Wer, Module, Mehr; neue Datei `js/06i_projschritte.js`), M225 (Termin: Umfrage-Taste blau, Umfrage- und Teilnahme-Feld blau umrandet), M226 (Anwesenheit im Projekt: Min/Max nebeneinander), M227 (Schiebeschalter statt Häkchen, runde Haken mit Aufploppen in Checklisten, x-Tasten rund mit Bewegung), M228 (Zahlenfelder kompakt, Beschriftung mittig), M229 (Von/Bis nebeneinander), M230 (Anlegen-Taste beim Dienst unten), M231 (Erklärtexte in Formularen weg, Anlegen-Tasten blau). Neue Datei `js/06j_modern.js`. Service-Worker-Cache `kt-v181`.
+
+**SQL:** keins.
