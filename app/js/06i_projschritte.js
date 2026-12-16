@@ -58,14 +58,13 @@ function npWer(m){
   if(par)return pers;
   const gs=GROUPS.filter(g=>!g.is_all),nm=gs.filter(g=>sg.has(g.id)).map(g=>g.name);
   const chips=`<div class="tmg" role="group" aria-label="Gruppen">${gs.map(g=>`<button class="tmchip${sg.has(g.id)?' on':''}" data-gn="${esc(g.name)}" ${!gxHit(g.name)?'hidden':''} data-act="npg" data-id="${g.id}" aria-pressed="${sg.has(g.id)}">${esc(g.name)}</button>`).join('')}</div>`;
-  return pers+grpExp('npgx',!!npD('gx'),'Gruppen mit Zugriff',nm.length?nm.join(', '):'keine',chips)}
+  return pers+`<div class="field"><span class="lbl">Gruppen mit Zugriff</span>${gs.length>8?`<input type="text" enterkeyhint="search" class="gxq" id="gx-q" data-in="gen" placeholder="Gruppe suchen …" aria-label="Gruppe suchen" value="${esc(S.draft['gx-q']||'')}" autocomplete="off">`:''}${chips}</div>`}
 function npMod(m){
   const x=m.ed?node(m.ed):null,par=x?x.parent:(npD('par')||''),L=x?MODS.filter(z=>z[0]!=='feedback'||!x.parent).map(z=>z[0]):npMods(par);
   const on=k=>x?x.mods.has(k):(npD('m')||[]).includes(k),act=x?'modbtn':'npm',sel=L.filter(on);
   const tile=k=>{const c=MC[k]||['','var(--blau)','var(--blau)'],o=on(k),n=x&&o?modCount(x.id,k):0;
     return `<button class="tmbt npmt${o?' on':''}" data-act="${act}" ${x?`data-id="${x.id}" data-m="${k}"`:`data-id="${k}"`} aria-pressed="${o}" ${o?'':`style="color:${k==='shifts'?c[1]:c[2]}"`}>${n?`<span class="nplock">${ic('lock',12)}</span>`:''}${ic(NP_MI[k]||'plus',26)}<span>${esc(NP_ML[k]||k)}</span></button>`};
-  return `${sel.length?`<div class="chips nptags">${sel.map(k=>npTag(x?'modbtn':'npm',x?x.id:k,NP_ML[k]||k,ic(NP_MI[k],14),x?` data-m="${k}"`:'')).join('')}</div>`:'<p class="hint" style="margin:0">Noch nichts gewählt. Tippe an, was das Projekt braucht.</p>'}
-  <div class="tmbig npmods">${L.map(tile).join('')}</div>${x?'<p class="hint" style="margin:0">Module mit Einträgen bleiben an.</p>':sel.some(k=>k!=='chat')?'<p class="hint" style="margin:0">Danach richtest du jedes Modul in einem eigenen Schritt ein.</p>':''}`}
+  return `<div class="tmbig npmods">${L.map(tile).join('')}</div>${x?'<p class="hint" style="margin:0">Antippen schaltet ein oder aus. Module mit Einträgen bleiben an.</p>':'<p class="hint" style="margin:0">Antippen schaltet ein oder aus. Danach richtest du jedes Modul in einem eigenen Schritt ein.</p>'}`}
 function npMehr(m){const x=node(m.ed);if(!x)return '';const isRoot=!x.parent;
   const mv=MOD_ON('move')&&!isRoot&&!x.arch&&!NOEXT&&!(MOD_ON('feste_rechte')&&!canMng(x.id))?moveHTML(x.id,x):'';
   const ar=isRoot&&isLead(x)?`<div class="field"><span class="lbl">Archiv</span><div class="addrow">${x.arch?`<button class="btn sm pri" data-act="unarchive" data-id="${x.id}">Aus dem Archiv holen</button>`:`<button class="btn sm" data-act="archive" data-id="${x.id}">${ic('box',16)}Ins Archiv verschieben</button>`}</div></div>`:'';

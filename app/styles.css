@@ -1519,8 +1519,8 @@ body::before{background:#e4e6ea}
 .m225 .tmv2 .tmpnew{border-radius:16px;padding:12px}
 /*M227 Schiebeschalter für Einstell-Häkchen, runde Haken mit Aufploppen, x-Tasten mit Bewegung*/
 .m227 input[type=checkbox]{-webkit-appearance:none;appearance:none;margin:0;flex:none;cursor:pointer;position:relative;transition:background .2s,border-color .2s,transform .15s}
-.m227 input[type=checkbox]:not(.ckrow input):not([data-chg=ttdone]):not([data-chg=bcgrp]):not([data-wg]):not([name=grp]):not([data-dk=grp]):not([id^=np-u-]):not(.shwd input){width:46px!important;height:28px!important;border-radius:14px;background:color-mix(in srgb,var(--text) 22%,transparent);border:0}
-.m227 input[type=checkbox]:not(.ckrow input):not([data-chg=ttdone]):not([data-chg=bcgrp]):not([data-wg]):not([name=grp]):not([data-dk=grp]):not([id^=np-u-]):not(.shwd input)::before{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff!important;forced-color-adjust:none;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
+.m227 input[type=checkbox]:not(.ckrow input):not([data-chg=ttdone]):not([data-chg=bcgrp]):not([data-wg]):not([name=grp]):not([data-dk=grp]):not([id^=np-u-]):not(.shwd input){width:46px!important;height:28px!important;border-radius:14px;background:#8a8d99;border:0}
+.m227 input[type=checkbox]:not(.ckrow input):not([data-chg=ttdone]):not([data-chg=bcgrp]):not([data-wg]):not([name=grp]):not([data-dk=grp]):not([id^=np-u-]):not(.shwd input)::before{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff!important;forced-color-adjust:none;border:1.5px solid rgba(0,0,0,.25);box-sizing:border-box;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
 .m227 input[type=checkbox]:not(.ckrow input):not([data-chg=ttdone]):not([data-chg=bcgrp]):not([data-wg]):not([name=grp]):not([data-dk=grp]):not([id^=np-u-]):not(.shwd input):checked{background:var(--blau)}
 .m227 input[type=checkbox]:not(.ckrow input):not([data-chg=ttdone]):not([data-chg=bcgrp]):not([data-wg]):not([name=grp]):not([data-dk=grp]):not([id^=np-u-]):not(.shwd input):checked::before{transform:translateX(18px)}
 .m227 label.chk:has(> input[type=checkbox]:not(.ckrow input):not([data-chg=ttdone]):not([data-chg=bcgrp]):not([data-wg]):not([name=grp]):not([data-dk=grp]):not([id^=np-u-]):not(.shwd input)){gap:12px;min-height:40px}
@@ -1548,3 +1548,10 @@ body::before{background:#e4e6ea}
 .m228 .meta:has(> .field > input[type=number]){display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 24px}
 .m228 .meta:has(> .field > input[type=number]) > .field{flex:0 0 auto;margin:0}
 .m228 .meta:has(> .field > input[type=number]) > .field:has(select){flex:1 1 140px}
+/*M229 Datumsauswahl immer nebeneinander*/
+.m229 .meta:has(> .field input[type=date]),.m229 .meta:has(> .field .pkb){grid-template-columns:1fr 1fr!important;gap:10px}
+.m229 .meta:has(> .field input[type=date]) > .field,.m229 .meta:has(> .field .pkb) > .field{min-width:0;margin:0}
+.m229 .meta:has(> .field .pkb) .pkb,.m229 .addrow:has(> div input[type=date]) .pkb{width:100%}
+/*M230 Anlegen-Taste am Ende*/
+.addbtm{display:flex;margin-top:10px}
+.addbtm .btn.pri,.addbtm .btn.pri:hover{background:var(--blau)!important;color:#fff!important;border-color:var(--blau)!important}
