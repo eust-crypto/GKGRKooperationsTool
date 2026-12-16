@@ -1520,7 +1520,7 @@ body::before{background:#e4e6ea}
 /*M227 Schiebeschalter für Einstell-Häkchen, runde Haken mit Aufploppen, x-Tasten mit Bewegung*/
 .m227 input[type=checkbox]{-webkit-appearance:none;appearance:none;margin:0;flex:none;cursor:pointer;position:relative;transition:background .2s,border-color .2s,transform .15s}
 .m227 input[type=checkbox]:not(.ckrow input):not([data-chg=ttdone]):not([data-chg=bcgrp]):not([data-wg]):not([name=grp]):not([data-dk=grp]):not([id^=np-u-]):not(.shwd input){width:46px!important;height:28px!important;border-radius:14px;background:color-mix(in srgb,var(--text) 22%,transparent);border:0}
-.m227 input[type=checkbox]:not(.ckrow input):not([data-chg=ttdone]):not([data-chg=bcgrp]):not([data-wg]):not([name=grp]):not([data-dk=grp]):not([id^=np-u-]):not(.shwd input)::before{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
+.m227 input[type=checkbox]:not(.ckrow input):not([data-chg=ttdone]):not([data-chg=bcgrp]):not([data-wg]):not([name=grp]):not([data-dk=grp]):not([id^=np-u-]):not(.shwd input)::before{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff!important;forced-color-adjust:none;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
 .m227 input[type=checkbox]:not(.ckrow input):not([data-chg=ttdone]):not([data-chg=bcgrp]):not([data-wg]):not([name=grp]):not([data-dk=grp]):not([id^=np-u-]):not(.shwd input):checked{background:var(--blau)}
 .m227 input[type=checkbox]:not(.ckrow input):not([data-chg=ttdone]):not([data-chg=bcgrp]):not([data-wg]):not([name=grp]):not([data-dk=grp]):not([id^=np-u-]):not(.shwd input):checked::before{transform:translateX(18px)}
 .m227 label.chk:has(> input[type=checkbox]:not(.ckrow input):not([data-chg=ttdone]):not([data-chg=bcgrp]):not([data-wg]):not([name=grp]):not([data-dk=grp]):not([id^=np-u-]):not(.shwd input)){gap:12px;min-height:40px}
@@ -1539,3 +1539,12 @@ body::before{background:#e4e6ea}
 .m227 .mclose{background:var(--karte);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .m227 .chip button:has(> .ic-x),.m227 .tmtn button:has(> .ic-x),.m227 .tmpnew button:has(> .ic-x){background:color-mix(in srgb,var(--text) 10%,transparent);border:0;color:var(--text)}
 @media (prefers-reduced-motion:reduce){.m227 *{animation:none!important;transition:none!important}}
+/*M228 Zahlenfelder kompakt, Beschriftung mittig*/
+.m228 input[type=number]{width:96px!important;max-width:96px;flex:0 0 auto!important;text-align:center}
+.m228 .addrow:has(> label.hint),.m228 .addrow:has(> label.lbl){align-items:center}
+.m228 .addrow > label.hint{margin:0;line-height:1.2}
+.m228 .addrow > label.hint + select{width:auto!important;flex:0 0 auto!important;min-width:96px}
+.m228 .tmmm{grid-template-columns:auto auto;justify-content:start;column-gap:24px}
+.m228 .meta:has(> .field > input[type=number]){display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 24px}
+.m228 .meta:has(> .field > input[type=number]) > .field{flex:0 0 auto;margin:0}
+.m228 .meta:has(> .field > input[type=number]) > .field:has(select){flex:1 1 140px}

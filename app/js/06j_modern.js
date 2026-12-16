@@ -1,3 +1,4 @@
 /*M225 Termin-Felder farblich mit ihrer Taste verbunden, M227 Schiebeschalter und moderne x-Tasten (nur CSS-Schalter am <html>)*/
 if(MOD_ON('termin_farbe'))document.documentElement.classList.add('m225');
+if(MOD_ON('felder_kompakt'))document.documentElement.classList.add('m228');
 if(MOD_ON('tasten_modern'))document.documentElement.classList.add('m227');
