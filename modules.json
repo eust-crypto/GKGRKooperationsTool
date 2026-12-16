@@ -1806,5 +1806,13 @@
   231,
   "2026-12-16",
   "2.96.0"
+ ],
+ "beschreibung_leer": [
+  "Projekt ohne Beschreibung",
+  "Fix M224: Neues Projekt ohne Beschreibung schlug live fehl (description null)",
+  true,
+  232,
+  "2026-12-16",
+  "2.96.1"
  ]
 }

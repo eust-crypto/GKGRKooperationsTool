@@ -98,10 +98,10 @@ function npErr(st){const par=npD('par')||'';
   return ''}
 async function npSaveText(){const m=S.modal,x=m&&m.ed?node(m.ed):null;if(!x)return true;
   const t=String(npD('t')||'').trim(),b=String(npD('b')||'').trim();if(!t){toast('Der Titel darf nicht leer sein.');return false}
-  if(t!==x.title||b!==(x.desc||'')){await DB.updateProject(x.id,{title:t,description:b||null});await sync();toast('Gespeichert')}return true}
+  if(t!==x.title||b!==(x.desc||'')){await DB.updateProject(x.id,{title:t,description:b||''});await sync();toast('Gespeichert')}return true}
 async function npCreate(){const par=npD('par')||null,e=npErr(3);if(e){toast(e);return}
   const multi=String(npD('multi')||'').split('\n').map(z=>z.replace(/^\s*(?:[-*•–]|\d+[.)])\s*/,'').trim()).filter(Boolean);
-  const t=String(npD('t')||'').trim()||multi.shift()||'',desc=String(npD('b')||'').trim()||null;
+  const t=String(npD('t')||'').trim()||multi.shift()||'',desc=String(npD('b')||'').trim();
   let st=null,due=null,off=null,own=false;
   if(!par){st=npD('start')||null;due=npD('due')||null;if(st&&!due)due=st;if(st===due)st=null}
   else if(MOD_ON('zeitraum_eigen')&&npD('omode')==='eigen'){own=true;st=npD('ostart')||null;due=npD('odue')||null}
@@ -109,7 +109,7 @@ async function npCreate(){const par=npD('par')||null,e=npErr(3);if(e){toast(e);r
   const sel=(npD('u')||[]).filter(uid),mods=(npD('m')||[]).filter(k=>k!=='feedback'||!par);
   let sort0=par?kids(par).reduce((mx,z)=>Math.max(mx,z.sort),0)+10:0,p=null;
   try{for(const tt of [t,...multi]){
-    const q=await DB.addProject({title:tt,parent_id:par,description:tt===t?desc:null,start_date:st,due_date:due,modules:mods,...(own?{own_range:true}:par&&off!==null?{due_offset:off}:{}),sort:sort0});
+    const q=await DB.addProject({title:tt,parent_id:par,description:tt===t?desc:'',start_date:st,due_date:due,modules:mods,...(own?{own_range:true}:par&&off!==null?{due_offset:off}:{}),sort:sort0});
     sort0+=10;if(!p)p=q;
     if(sel.length)await DB.addMembers(sel.map(u=>({project_id:q.id,user_id:u,role:par?'verantwortlich':'mitglied'})))}
    if(!par)for(const g of (npD('g')||[]))await DB.run(sb.from('project_groups').insert({project_id:p.id,group_id:g}));
