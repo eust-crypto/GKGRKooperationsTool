@@ -1758,5 +1758,21 @@
   225,
   "2026-12-16",
   null
+ ],
+ "anw_minmax": [
+  "Anwesenheit Min/Max wie Termin",
+  "Projekt-Anwesenheit (neue Abfrage): Zusagen mindestens/höchstens nebeneinander als Min/Max mit Personen-Symbol, wie +Termin V2b.",
+  false,
+  226,
+  "2026-12-16",
+  null
+ ],
+ "tasten_modern": [
+  "Checkboxen und x-Tasten moderner",
+  "Checkboxen und x-Tasten moderner und mit mehr Dynamik (Animation beim Antippen).",
+  false,
+  227,
+  "2026-12-16",
+  null
  ]
 }
