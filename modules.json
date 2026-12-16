@@ -1798,5 +1798,13 @@
   230,
   "2026-12-16",
   null
+ ],
+ "ohne_erklaerung": [
+  "Erklärtexte weg",
+  "Graue Erklärtexte in Anlege-Formularen und Schritt-Blättern entfernen (z. B. „Für jeden Termin entsteht …“, „Du kannst das auch später …“, „Noch keine Dienste. Lege unten …“, Aufteilen-Erklärung). Dazu alle Anlegen-Tasten einheitlich blau.",
+  false,
+  231,
+  "2026-12-16",
+  null
  ]
 }
