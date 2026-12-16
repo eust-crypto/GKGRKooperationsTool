@@ -1702,5 +1702,13 @@
   218,
   "2026-12-15",
   "2.93.0"
+ ],
+ "mitglied_karte": [
+  "Mitgliederkarte aufgeräumt",
+  "Mitglieder: 0 offene Aufgaben weg; Auge, Sperren, Papierkorb hinter dem Stift; Gruppen als Etiketten unter dem Namen mit + zum Hinzufügen; Rolle und letzte Aktivität direkt sichtbar",
+  false,
+  219,
+  "2026-12-16",
+  null
  ]
 }
