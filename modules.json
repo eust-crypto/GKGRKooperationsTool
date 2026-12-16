@@ -1722,17 +1722,25 @@
  "termin_schritte": [
   "Termin in Schritten",
   "+ Termin und Termin bearbeiten in drei Schritten (Was & wann, Wo & für wen, Abfragen) mit Schrittbalken, Zurück/Weiter, Zusammenfassung; beim Bearbeiten Speichern in jedem Schritt",
-  false,
+  true,
   221,
   "2026-12-16",
-  null
+  "2.95.0"
  ],
  "termin_schritte_v2": [
   "Termin in Schritten V2",
   "Moderne Variante zu M221: Blatt von unten, Fortschrittsbalken, Frage als Überschrift, große Taste unten, Übergang zwischen Schritten",
-  false,
+  true,
   222,
   "2026-12-16",
-  null
+  "2.95.0"
+ ],
+ "termin_recht": [
+  "Termin-Recht für Mitglieder",
+  "„+ Termin“ richtet sich nach dem Recht „Termin anlegen“ (Matrix) statt „Veranstaltung anlegen“; Terminliste/Excel bleibt bei Veranstaltung anlegen",
+  true,
+  223,
+  "2026-12-16",
+  "2.95.0"
  ]
 }

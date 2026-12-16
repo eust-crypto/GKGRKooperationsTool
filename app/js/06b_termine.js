@@ -14,7 +14,8 @@ const tmGrp=t=>TMG.filter(g=>g.termin_id===t.id).map(g=>g.group_id).filter(g=>GR
 // Für wen: ohne Gruppe alle aktiven Mitglieder außer Gästen, sonst nur die Mitglieder der Gruppen.
 const tmFor=(t,u=S.user)=>{const p=uid(u);if(!p||p.status!=='active')return false;const gs=tmGrp(t);if(!gs.length)return p.role!=='gast';return gs.some(g=>GMEM.some(m=>m.group_id===g&&m.user_id===u))};
 const tmSee=t=>tmFor(t)||t.created_by===S.user||isAdm()||isVor();
-const tmNew=()=>TM_ON()&&canRoot()&&!NOEXT;
+const tmNew=()=>TM_ON()&&(MOD_ON('termin_recht')&&RS2()?rOk('termin_neu'):canRoot())&&!NOEXT;/*M223*/
+const tmListOk=()=>TM_ON()&&canRoot()&&!NOEXT;/*M223 Terminliste/Excel*/
 const tmEdit=t=>RS2()?TM_ON()&&!NOEXT&&rOk('termin_aendern',null,t.created_by):tmNew()&&(isAdm()||isVor()||t.created_by===S.user);
 const tmAll=()=>TMS.filter(tmSee).sort((a,b)=>(a.datum+(a.beginn||'')).localeCompare(b.datum+(b.beginn||'')));
 const tmOn=d=>TM_ON()?tmAll().filter(t=>t.datum===d):[];
@@ -60,7 +61,7 @@ function tmAkt(){
   return `<section class="card"><h2>Umfragen zu Terminen <span class="hint">${L.length}</span></h2>${[...new Set(L.map(x=>x.t))].slice(0,6).map(t=>`<div class="tmakt"><button class="tmakth" data-act="tmgo" data-v="${t.datum}"><span class="tpill tmic">${ic('tm',16)}</span><span class="grow"><b>${esc(t.title)}</b><span class="hint"> · ${esc(tmWd(t.datum))}${t.beginn?' · '+esc(tmZeit(t)):''}</span></span></button>${L.filter(x=>x.t===t).map(x=>x.z?tmTeil(t):tmPoll(t,x.p)).join('')}</div>`).join('')}</section>`;
 }
 // Kopf des Meins-Kalenders: Liste aller Termine (Export/Import) für Admin, Vorstand, Projektleiter
-const tmHeadBtn=()=>tmNew()?`<button class="btn sm" data-act="tmlist" title="Alle Termine, Excel-Export und Import" aria-label="Alle Termine">${ic('tm',16)}</button>`:'';
+const tmHeadBtn=()=>tmListOk()?`<button class="btn sm" data-act="tmlist" title="Alle Termine, Excel-Export und Import" aria-label="Alle Termine">${ic('tm',16)}</button>`:'';
 
 /* ----- Formular ----- */
 function tmForm(){
@@ -69,7 +70,7 @@ function tmForm(){
   const gs=GROUPS.filter(g=>!g.is_all);
   const SW=MOD_ON('termin_schritte'),st=SW?(S.draft['tm-st']||1):0,ST=n=>!SW||st===n;/*M221 Schritte*/
   return `<div class="scrim" data-act="closemodal"><div class="modal tmform${SW&&MOD_ON('termin_schritte_v2')?' tmv2'+(S.draft['tm-anim']?' anim':''):''}" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
-  <h2 id="mt">${t?'Termin bearbeiten':'Neuer Termin'}</h2>${!t&&ST(1)&&MOD_ON('termintaste')&&!(m.back)?`<button class="btn sm ghost tmalle" data-act="tmlist">${ic('list',16)}Alle Termine, Export und Import</button>`:''}${SW?tmStBar(st,!!t):''}
+  <h2 id="mt">${t?'Termin bearbeiten':'Neuer Termin'}</h2>${!t&&ST(1)&&MOD_ON('termintaste')&&!(m.back)&&tmListOk()?`<button class="btn sm ghost tmalle" data-act="tmlist">${ic('list',16)}Alle Termine, Export und Import</button>`:''}${SW?tmStBar(st,!!t):''}
   ${ST(1)?`<div class="field"><label for="tm-t">Titel</label><input type="text" id="tm-t" data-in="gen" maxlength="120" value="${esc(v('t'))}" placeholder="z. B. Jahreshauptversammlung" autocomplete="off"></div>
   <div class="pkrow">${pkBtn('tm-d','date',ic('cal',24),'Datum',v('d'))}${pkBtn('tm-z1','time',ic('clock',24)+'<svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+PKAR.r+'</svg>','Beginn',v('z1'))}${pkBtn('tm-z2','time','<svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+PKAR.l+'</svg>'+ic('clock',24),'Ende',v('z2'))}</div>
   ${!t&&MOD_ON('termin_serie')?tmRepHTML():''}`:''}
