@@ -1830,5 +1830,13 @@
   234,
   "2026-12-17",
   "2.97.0"
+ ],
+ "push_anmeldung": [
+  "Push bei neuer Anmeldung",
+  "Admins bekommen einen Push (und Eintrag in Neues), wenn sich ein Mitglied registriert und auf Freigabe wartet. Neue SQL-Datei: Trigger auf profiles (status pending) legt notifications-Eintrag fuer alle Admins an; send-push liefert ihn aus.",
+  false,
+  235,
+  "2026-12-17",
+  null
  ]
 }
