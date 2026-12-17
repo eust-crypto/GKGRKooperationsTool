@@ -1614,3 +1614,11 @@ body::before{background:#e4e6ea}
 .akst1{flex:none;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;background:var(--grund);color:var(--text2)}
 .akst1.s-ja{background:var(--gut-hell);color:var(--gut)}.akst1.s-nein{background:var(--rot-hell);color:var(--rot)}.akst1.s-unent{background:var(--tinte);color:#fff}
 .akform .pkrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.akform .pkb{min-width:0;padding-left:8px;padding-right:8px;gap:4px;justify-content:center}.akform .pkb .pkv{font-size:15px}
+/*M236b Serie, Sortierung, Gruppierung*/
+.akser{display:flex;gap:6px;align-items:center;margin:4px 0 8px}
+.akdelw{display:flex;flex-wrap:wrap;gap:4px;margin-right:auto}.akdelw .edel{margin-right:0}
+.akmore{margin-top:8px}
+.aksob{display:inline-flex;gap:4px;align-items:center;background:none;border:0;padding:2px 4px;border-radius:6px;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.aksob.on{color:var(--blau)}.akar{font-size:11px}
+.akst tr.akgr td{background:var(--blau-hell);color:var(--blau);text-align:left;border-bottom:1px solid var(--linie)}
+.akst tr.akgr td.akp{background:var(--blau-hell)}

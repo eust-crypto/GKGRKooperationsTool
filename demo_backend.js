@@ -87,12 +87,12 @@ DATA.groups.push({id:'g3',name:'Elferrat',created_by:U.bernd},{id:'g4',name:'Fan
  DATA.group_members.push({group_id:'g4',user_id:U.petra},{group_id:'g4',user_id:U.bernd},{group_id:'g4',user_id:U.anna});
  const T=[];[-49,-42,-35,-28,-21,-14,-7].forEach((d,i)=>T.push({id:'ak'+i,typ:'training',titel:null,datum:iso(d),beginn:'19:00',ende:'21:00',ort:'Vereinsheim, Probenraum',hinweis:null}));
  T.push({id:'akA1',typ:'auftritt',titel:'Martinszug',datum:iso(-24),beginn:'17:00',ende:'19:00',ort:'Kirchplatz',hinweis:'Uniform mit Mantel.'},{id:'akA2',typ:'auftritt',titel:'Adventsmarkt',datum:iso(-10),beginn:'14:00',ende:'16:00',ort:'Marktplatz',hinweis:null});
- T.push({id:'akN1',typ:'training',titel:null,datum:iso(1),beginn:'19:00',ende:'21:00',ort:'Vereinsheim, Probenraum',hinweis:'Wir üben die neuen Märsche für Rosenmontag.'},{id:'akN2',typ:'auftritt',titel:'Weihnachtsmarkt',datum:iso(4),beginn:'11:00',ende:'13:00',ort:'Rathausplatz',hinweis:'Treffpunkt 10:30 Uhr am Rathaus, Uniform komplett.'},{id:'akN3',typ:'training',titel:null,datum:iso(8),beginn:'19:00',ende:'21:00',ort:'Vereinsheim, Probenraum',hinweis:null});
+ [1,8,15,22,29,36,43].forEach((d,i)=>T.push({id:i?'akS'+i:'akN1',serie_id:'sr1',typ:'training',titel:null,datum:iso(d),beginn:'19:00',ende:'21:00',ort:'Vereinsheim, Probenraum',hinweis:i?null:'Wir üben die neuen Märsche für Rosenmontag.'}));T.push({id:'akN2',typ:'auftritt',titel:'Weihnachtsmarkt',datum:iso(4),beginn:'11:00',ende:'13:00',ort:'Rathausplatz',hinweis:'Treffpunkt 10:30 Uhr am Rathaus, Uniform komplett.'});
  DATA.aktiv_termine=T.map(t=>({...t,group_id:'g4',created_by:U.petra,created_at:ts(-60)}));
  const G=['Arbeit','Urlaub','krank','Schulveranstaltung','Familienfeier','Spätschicht'];let z=7;const rnd=()=>{z=(z*9301+49297)%233280;return z/233280};
  DATA.aktiv_antworten=[];DATA.aktiv_gruende=[];
  const put=(t,u,st,gr,by)=>{DATA.aktiv_antworten.push({termin_id:t,user_id:u,status:st,set_by:by||u,updated_at:ts(-1)});if(gr)DATA.aktiv_gruende.push({termin_id:t,user_id:u,grund:gr})};
- T.forEach(t=>{const fut=t.datum>iso(0);ids.forEach(u=>{if(t.id==='akN3')return;if(u===U.anna&&fut)return;const x=rnd();
+ T.forEach(t=>{const fut=t.datum>iso(0);ids.forEach(u=>{if(t.datum>iso(5)&&t.serie_id)return;if(u===U.anna&&fut)return;const x=rnd();
    if(fut&&x>0.55)return;
    if(x<0.74)put(t.id,u,'ja');else if(x<0.88)put(t.id,u,'nein',G[Math.floor(rnd()*G.length)],u===U.max?U.petra:u);else if(x<0.93&&!fut)put(t.id,u,'unent',null,U.petra)})});
 }

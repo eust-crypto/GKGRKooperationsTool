@@ -6,6 +6,7 @@ ICON.drum='<ellipse cx="12" cy="9" rx="8" ry="3"/><path d="M4 9v7c0 1.7 3.6 3 8 
 ICON.star='<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>';
 ICON.tup='<path d="M7 11v9H4v-9z"/><path d="M7 11l4-7c1.5 0 2.5 1 2.5 2.5V10h5a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.3 20H7"/>';
 ICON.tdn='<g transform="rotate(180 12 12)"><path d="M7 11v9H4v-9z"/><path d="M7 11l4-7c1.5 0 2.5 1 2.5 2.5V10h5a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.3 20H7"/></g>';
+ICON.repeat='<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>';if(!ICON.minus)ICON.minus='<path d="M5 12h14"/>';
 ICON.stat='<path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/>';
 let AKT=[],AKA=[],AKG=[],AKR=[],AKM=[];
 const AK_ON=()=>MOD_ON('aktiv_termin');
@@ -90,29 +91,47 @@ function akForm(){const m=S.modal,t=m.akf==='new'?null:akT(m.akf),v=f=>S.draft['
   <div class="field"><span class="lbl">Für welche Gruppe?</span>${gs.length===1?`<div class="akg1">${ic('users',18)}${esc(gs[0].name)}</div>`:`<div class="tmg" role="group" aria-label="Gruppe">${gs.map(g=>`<button class="tmchip${gsel===g.id?' on':''}" data-act="akgrp" data-id="${g.id}" aria-pressed="${gsel===g.id}">${esc(g.name)}</button>`).join('')}</div>`}<span class="hint">Nur Gruppen mit „AktivTermin“, in denen du Mitglied bist.</span></div>
   <div class="field"><label for="ak-ti">Titel (optional)</label><input type="text" id="ak-ti" data-in="gen" maxlength="120" value="${esc(v('ti'))}" placeholder="${ty==='auftritt'?'z. B. Weihnachtsmarkt':'leer = „Training“'}" autocomplete="off"></div>
   <div class="pkrow">${pkBtn('ak-d','date',ic('cal',24),'Datum',v('d'))}${pkBtn('ak-z1','time',ic('clock',24)+PKARR('r'),'Beginn',v('z1'))}${pkBtn('ak-z2','time',PKARR('l')+ic('clock',24),'Ende',v('z2'))}</div>
+  ${!t&&ty==='training'?akRepHTML():''}${t&&t.serie_id?`<p class="hint akser">${ic('repeat',14)} Teil einer Serie (${akSer(t).length} Termine). Änderungen gelten nur für diesen Termin.</p>`:''}
   <div class="field"><label for="ak-o">Ort (optional)</label><input type="text" id="ak-o" data-in="gen" maxlength="120" value="${esc(v('o'))}" autocomplete="off"></div>
   <div class="field"><label for="ak-h">Hinweis (optional)</label><textarea id="ak-h" data-in="gen" rows="2" maxlength="500">${esc(v('h'))}</textarea></div>
   <p class="hint">Abstimmen geht bis 2 Stunden vor Beginn. 4 Stunden vorher bekommt jeder, der noch nicht geantwortet hat, eine Erinnerung.</p>
-  <div class="addrow akfoot">${t?`<button class="btn sm ghost edel" data-act="akdel" data-id="${t.id}">${ic('trash',16)}Löschen</button>`:''}<button class="btn pri" data-act="aksave">${t?'Speichern':'Anlegen'}</button></div></div></div>`}
+  <div class="addrow akfoot">${t?(t.serie_id&&akSer(t).length>1?`<span class="akdelw"><button class="btn sm ghost edel" data-act="akdel" data-id="${t.id}">${ic('trash',16)}Nur diesen löschen</button><button class="btn sm ghost edel" data-act="akdelser" data-id="${t.id}">${ic('trash',16)}Serie ab hier löschen</button></span>`:`<button class="btn sm ghost edel" data-act="akdel" data-id="${t.id}">${ic('trash',16)}Löschen</button>`):''}<button class="btn pri" data-act="aksave">${t?'Speichern':'Anlegen'}</button></div></div></div>`}
+// M236b Serie (nur Training): Wochentage + Bis, höchstens 60 Termine
+const akSer=t=>t&&t.serie_id?AKT.filter(x=>x.serie_id===t.serie_id).sort(akSrt):[];
+function akRepHTML(){const on=!!S.draft['ak-rp'],wd=new Set(S.draft['ak-wd']||[]),d=S.draft['ak-d'];
+  if(on&&!wd.size&&d){wd.add(new Date(d+'T12:00').getDay());S.draft['ak-wd']=[...wd]}
+  const cnt=on?tmRepDates(d,S.draft['ak-bis']||'',[...wd]):null;
+  return `<div class="field tmrp mneu"><label class="chk"><input type="checkbox" data-act="akrp" ${on?'checked':''}> Wiederholen (Serie)</label>
+  ${on?`<div class="tmg" role="group" aria-label="Wochentage">${TM_WD.map(([n,l])=>`<button class="tmchip${wd.has(n)?' on':''}" data-act="akwd" data-id="${n}" aria-pressed="${wd.has(n)}">${l}</button>`).join('')}</div>
+  <div class="field" style="margin-top:8px"><label for="ak-bis">Bis</label><input type="date" id="ak-bis" data-in="gen" data-akc="bisrp" value="${esc(S.draft['ak-bis']||'')}" min="${esc(d||TODAY)}"></div>
+  <span class="hint">${typeof cnt==='string'?esc(cnt):cnt.length+' Trainings mit gleicher Uhrzeit und gleichem Ort. Einzelne kannst du später löschen.'}</span>`:''}</div>`}
 
 /* ----- Statistik ----- */
-const AKS=()=>S.aks||(S.aks={von:addDays(TODAY,-56),bis:TODAY,ty:{training:1,auftritt:1},g:''});
+const AKS=()=>S.aks||(S.aks={von:addDays(TODAY,-56),bis:TODAY,ty:{training:1,auftritt:1},g:'',so:'p-',grp:false});
 const akStatGrps=()=>akGrps().filter(g=>akPL(g.id)||akIn(g.id));
 const akStatOk=()=>AK_ON()&&akGrps().some(g=>akPL(g.id));
 function akStatBody(){const f=AKS(),gs=akStatGrps();if(!gs.length)return '<p class="empty">Du bist in keiner Gruppe mit AktivTermin.</p>';
   if(!gs.some(g=>g.id===f.g))f.g=(gs.find(g=>akPL(g.id))||gs[0]).id;const g=f.g,pl=akPL(g);
   const T=AKT.filter(t=>t.group_id===g&&f.ty[t.typ]&&t.datum>=f.von&&t.datum<=f.bis).sort((a,b)=>akSrt(b,a)),nT=T.filter(t=>t.typ==='training').length,nA=T.length-nT;
   const rows=(pl?akMem(g):[S.user]).filter(uid).map(u=>{const c=T.map(t=>{const a=akAns(t,u);return a?a.status:''}),j=c.filter(x=>x==='ja').length;return {u,c,j,p:T.length?Math.round(j/T.length*100):0}})
-    .sort((a,b)=>b.p-a.p||uid(a.u).name.localeCompare(uid(b.u).name,'de'));
+    .sort((a,b)=>{const nm=uid(a.u).name.localeCompare(uid(b.u).name,'de'),so=f.so||'p-';return so==='n+'?nm:so==='n-'?-nm:so==='p+'?(a.p-b.p||nm):(b.p-a.p||nm)});
   const sym=s=>s==='ja'?ic('tup',18):s==='nein'?ic('tdn',18):s==='unent'?ic('x',18):'–';
   const filt=`<div class="akflt"><label class="akdt">Von<input type="date" data-akc="von" value="${f.von}"></label><label class="akdt">bis<input type="date" data-akc="bis" value="${f.bis}"></label>
     <div class="tmg" role="group" aria-label="Art">${Object.entries(AK_TY).map(([k,l])=>`<button class="tmchip${f.ty[k]?' on':''}" data-act="akfty" data-v="${k}" aria-pressed="${!!f.ty[k]}">${l}</button>`).join('')}</div>
+    ${pl?`<button class="tmchip${f.grp?' on':''}" data-act="akfgrp" aria-pressed="${!!f.grp}">${ic('list',16)} Nach Instrument</button>`:''}
     ${gs.length>1?`<div class="tmg" role="group" aria-label="Gruppe">${gs.map(x=>`<button class="tmchip${x.id===g?' on':''}" data-act="akfg" data-id="${x.id}" aria-pressed="${x.id===g}">${esc(x.name)}</button>`).join('')}</div>`:''}</div>`;
   const sum=`<div class="aksum">${T.length} ${T.length===1?'Termin':'Termine'}: ${nT} ${nT===1?'Training':'Trainings'} | ${nA} ${nA===1?'Auftritt':'Auftritte'}${pl?'':' · nur deine eigene Teilnahme'}</div>`;
   if(!T.length)return filt+sum+'<p class="empty">Keine Termine in diesem Zeitraum.</p>';
-  const tab=`<div class="akscroll"><table class="akst"><thead><tr><th class="akp">Person</th><th class="akq">Teilnahme</th>${T.map(t=>`<th><button class="akth" data-act="akopen" data-id="${t.id}" title="${esc(akTit(t)+' · '+akWann(t))}">${akIc(t,16)}<span>${t.datum.slice(8,10)}.${t.datum.slice(5,7)}</span></button></th>`).join('')}</tr></thead>
-    <tbody>${rows.map(r=>{const ro=akRolle(g,r.u);return `<tr><td class="akp"><span class="akpn">${av(r.u)}<span><span class="t">${r.u===S.user?'Du':esc(uid(r.u).name)}</span>${ro?`<span class="hint">${esc(ro.name)}</span>`:''}</span></span></td><td class="akq"><b>${r.j}</b> <span class="hint">(${r.p} %)</span></td>${T.map((t,i)=>`<td><button class="akc s-${r.c[i]||'o'}" data-act="akcell" data-id="${t.id}" data-u="${r.u}" title="${esc(akTit(t)+': '+(AK_ST[r.c[i]]||'keine Antwort'))}" aria-label="${esc((r.u===S.user?'Du':uid(r.u).name)+', '+akTit(t)+' '+fmt(t.datum)+': '+(AK_ST[r.c[i]]||'keine Antwort'))}">${sym(r.c[i])}</button></td>`).join('')}</tr>`}).join('')}</tbody></table></div>`;
+  const tab=`<div class="akscroll"><table class="akst"><thead><tr><th class="akp">${akSoB('n','Person')}</th><th class="akq">${akSoB('p','Teilnahme')}</th>${T.map(t=>`<th><button class="akth" data-act="akopen" data-id="${t.id}" title="${esc(akTit(t)+' · '+akWann(t))}">${akIc(t,16)}<span>${t.datum.slice(8,10)}.${t.datum.slice(5,7)}</span></button></th>`).join('')}</tr></thead>
+    <tbody>${akRowsG(g,rows,f.grp&&pl,T.length).map(r=>{if(r.hd)return r.hd;const ro=akRolle(g,r.u);return `<tr><td class="akp"><span class="akpn">${av(r.u)}<span><span class="t">${r.u===S.user?'Du':esc(uid(r.u).name)}</span>${ro?`<span class="hint">${esc(ro.name)}</span>`:''}</span></span></td><td class="akq"><b>${r.j}</b> <span class="hint">(${r.p} %)</span></td>${T.map((t,i)=>`<td><button class="akc s-${r.c[i]||'o'}" data-act="akcell" data-id="${t.id}" data-u="${r.u}" title="${esc(akTit(t)+': '+(AK_ST[r.c[i]]||'keine Antwort'))}" aria-label="${esc((r.u===S.user?'Du':uid(r.u).name)+', '+akTit(t)+' '+fmt(t.datum)+': '+(AK_ST[r.c[i]]||'keine Antwort'))}">${sym(r.c[i])}</button></td>`).join('')}</tr>`}).join('')}</tbody></table></div>`;
   return filt+sum+tab+`<p class="hint akleg"><span class="akc s-ja">${ic('tup',14)}</span> zugesagt <span class="akc s-nein">${ic('tdn',14)}</span> entschuldigt <span class="akc s-unent">${ic('x',14)}</span> unentschuldigt <span class="akc s-o">–</span> keine Antwort · Eintrag antippen zeigt die Abstimmung${pl?' mit Grund':''}.</p>`}
+// Sortier-Tasten im Tabellenkopf: Person A–Z/Z–A, Teilnahme meiste/wenigste zuerst
+function akSoB(k,l){const so=AKS().so||'p-',on=so[0]===k,dir=on?so[1]:'',ar=!on?'':k==='n'?(dir==='+'?'A–Z':'Z–A'):(dir==='-'?'▼':'▲');
+  return `<button class="aksob${on?' on':''}" data-act="akso" data-v="${k}" title="Sortieren nach ${l}" aria-label="Sortieren nach ${l}${on?', '+(k==='n'?ar:dir==='-'?'meiste zuerst':'wenigste zuerst'):''}">${l}${on?`<span class="akar">${ar}</span>`:''}</button>`}
+// Gruppierung nach Instrument: Zwischenzeile je Instrument, Reihenfolge wie in der Gruppe angelegt
+function akRowsG(g,rows,on,nT){if(!on)return rows;const out=[],R=[...akRollen(g),{id:'',name:'ohne Angabe'}];
+  R.forEach(r=>{const L=rows.filter(x=>((akRolle(g,x.u)||{}).id||'')===r.id);if(!L.length)return;const j=L.reduce((a,x)=>a+x.j,0),p=nT?Math.round(j/(nT*L.length)*100):0;
+    out.push({hd:`<tr class="akgr"><td class="akp"><b>${esc(r.name)}</b> <span class="hint">${L.length}</span></td><td class="akq"><span class="hint">Ø ${p} %</span></td><td colspan="${nT}"></td></tr>`},...L)});return out}
 VIEWS.akstat=function(){return `<div class="page akpage"><div class="page-head"><div><h1>Statistik</h1><p class="sub">Training und Auftritte</p></div><button class="btn sm" data-act="nav" data-id="${S.akback||'today'}">${ic('back',16)}Zurück</button></div><section class="card">${akStatBody()}</section></div>`};
 
 // Fenster zu einem Eintrag der Statistik
@@ -126,8 +145,9 @@ function akCellModal(){const t=akT(S.modal.akc),u=S.modal.u,p=uid(u);if(!t||!p)r
 
 /* ----- Einhängen: Neues, Meins, Konto, Gruppen, Dashboard, Reiter-Zähler ----- */
 function akHeadBtn(){return akNewOk()?`<span class="mneu tmneuw akneuw"><button class="tmbt on tmneu" data-act="aknew" title="Neuer AktivTermin" aria-label="Neuer AktivTermin">${ic('drum',24)}<span>+ AktivTermin</span></button></span>`:''}
-function akAkt(){if(!AK_ON())return '';const L=akOpenList();if(!L.length)return '';
-  return `<section class="card akakt mneu"><h2>Training und Auftritte <span class="hint">${L.length}</span></h2><div class="list">${L.slice(0,8).map(t=>`<div class="trow2 akrw"><button class="grow akopenb" data-act="akopen" data-id="${t.id}"><span class="akic ${t.typ}">${akIc(t,20)}</span><span class="grow"><span class="t">${esc(akTit(t))}</span><span class="p">${esc(akWann(t))} · ${esc(akGn(t))}</span></span></button>${akBtns(t,1)}</div>`).join('')}</div></section>`}
+const akBald=t=>!t.serie_id||t.datum<=addDays(TODAY,14);/*M236b Serie: nur die nächsten 2 Wochen*/
+function akAkt(){if(!AK_ON())return '';const A=akOpenList(),more=S.gx.has('tog:akmore'),N=A.filter(akBald),W=A.length-N.length,L=more?A:N;if(!A.length)return '';
+  return `<section class="card akakt mneu"><h2>Training und Auftritte <span class="hint">${N.length}</span></h2><div class="list">${L.map(t=>`<div class="trow2 akrw"><button class="grow akopenb" data-act="akopen" data-id="${t.id}"><span class="akic ${t.typ}">${akIc(t,20)}</span><span class="grow"><span class="t">${esc(akTit(t))}</span><span class="p">${esc(akWann(t))} · ${esc(akGn(t))}</span></span></button>${akBtns(t,1)}</div>`).join('')}</div>${W?`<button class="btn sm ghost akmore" data-act="xtog" data-id="akmore" aria-expanded="${more}">${ic(more?'minus':'plus',16)}${more?'Weniger zeigen':W+' weitere später'}</button>`:''}</section>`}
 function akInline(t){const C=akCatsV(t),op=akOffen(t);
   return `<div class="akin">${akBtns(t,1)}<button class="lnk akinl" data-act="akopen" data-id="${t.id}">${C[0][2].length} zugesagt · ${C[1][2].length} abgesagt · ${C[C.length-1][2].length} offen ›</button>${op?'':'<span class="hint">Abstimmung geschlossen</span>'}</div>`}
 function akKonto(){if(!AK_ON()||NOEXT)return '';const gs=akMyGrps();if(!gs.length)return '';
@@ -142,7 +162,7 @@ if(typeof mlItems==='function'){const M0=mlItems;mlItems=function(){const L=M0()
   akMine().forEach(t=>{const a=akAns(t);L.push({k:'ak'+t.id,d:t.datum,tm:t.beginn?hm(t.beginn)+(t.ende?'–'+hm(t.ende):''):'',ty:AK_TY[t.typ]||'Training',t:akTit(t),p:t.ort||'',tmid:'ak:'+t.id,akid:t.id,an:a?(a.status==='ja'?'Zugesagt':'Abgesagt'):'',st:a&&a.status!=='ja'?'nein':''})});
   return L.sort((a,b)=>(a.d+(a.tm||'99')).localeCompare(b.d+(b.tm||'99')))}}
 if(typeof mlBody==='function'){const B0=mlBody;mlBody=function(i){if(i.akid){const t=akT(i.akid);return t?akInline(t):''}return B0(i)}}
-{const N0=navItems;navItems=function(){const a=N0();const t=a.find(i=>i.id==='today');if(t&&AK_ON()&&!NOEXT)t.b=(t.b||0)+akOpenList().length;return a}}
+{const N0=navItems;navItems=function(){const a=N0();const t=a.find(i=>i.id==='today');if(t&&AK_ON()&&!NOEXT)t.b=(t.b||0)+akOpenList().filter(akBald).length;return a}}
 
 /* ----- Aktionen ----- */
 async function akAct(a,e,id,v){const act=a.dataset.act;if(!act||!act.startsWith('ak'))return false;const u=a.dataset.u;
@@ -156,8 +176,16 @@ async function akAct(a,e,id,v){const act=a.dataset.act;if(!act||!act.startsWith(
       const row={typ:S.draft['ak-ty']||'training',group_id:S.draft['ak-g']||(akMyGrps().length===1?akMyGrps()[0].id:''),titel:gv('ti')||null,datum:gv('d'),beginn:gv('z1')||null,ende:gv('z2')||null,ort:gv('o')||null,hinweis:gv('h')||null};
       if(!row.group_id){toast('Bitte eine Gruppe wählen.');return true}
       if(!row.datum||!row.beginn){toast('Bitte Datum und Beginn angeben.');return true}
+      if(!t&&row.typ==='training'&&S.draft['ak-rp']){const L=tmRepDates(row.datum,S.draft['ak-bis']||'',S.draft['ak-wd']||[]);if(typeof L==='string'){toast(L);return true}
+        const sid=(crypto.randomUUID?crypto.randomUUID():'s'+Date.now());await DB.run(sb.from('aktiv_termine').insert(L.map(d=>({...row,datum:d,serie_id:sid,created_by:S.user}))));
+        S.modal=null;await sync();toast(L.length+' Trainings angelegt. Helau!');return true}
       if(t)await DB.run(sb.from('aktiv_termine').update(row).eq('id',t.id));else await DB.run(sb.from('aktiv_termine').insert({...row,created_by:S.user}));
       S.modal=null;await sync();toast(t?'Gespeichert':(AK_TY[row.typ]||'Termin')+' angelegt. Helau!');return true}
+    case 'akrp':S.draft['ak-rp']=!S.draft['ak-rp'];return true;
+    case 'akwd':{const w=new Set(S.draft['ak-wd']||[]),n=+id;w.has(n)?w.delete(n):w.add(n);S.draft['ak-wd']=[...w];return true}
+    case 'akdelser':{const t=akT(id);if(!t)return true;const L=akSer(t).filter(x=>x.datum>=t.datum);
+      if(!confirm(`${L.length} ${L.length===1?'Training':'Trainings'} der Serie ab ${fmt(t.datum)} löschen? Frühere bleiben für die Statistik erhalten.`))return true;
+      await DB.run(sb.from('aktiv_termine').delete().in('id',L.map(x=>x.id)));S.modal=null;await sync();toast('Serie gelöscht');return true}
     case 'akdel':{const t=akT(id);if(!t||!confirm(`„${akTit(t)}“ am ${fmt(t.datum)} löschen? Alle Antworten gehen verloren.`))return true;
       await DB.run(sb.from('aktiv_termine').delete().eq('id',id));S.modal=null;await sync();toast('Gelöscht');return true}
     case 'akopen':S.modal={ak:id};return true;
@@ -186,6 +214,8 @@ async function akAct(a,e,id,v){const act=a.dataset.act;if(!act||!act.startsWith(
     case 'akstat':{if(S.view!=='akstat')S.akback=S.view;if(v)AKS().g=v;S.modal=null;S.view='akstat';setTimeout(()=>window.scrollTo(0,0),0);return true}
     case 'akfty':{const f=AKS();f.ty[v]=f.ty[v]?0:1;if(!f.ty.training&&!f.ty.auftritt)f.ty[v]=1;return true}
     case 'akfg':AKS().g=id;return true;
+    case 'akso':{const f=AKS(),so=f.so||'p-';f.so=so[0]===v?v+(so[1]==='+'?'-':'+'):(v==='n'?'n+':'p-');return true}
+    case 'akfgrp':AKS().grp=!AKS().grp;return true;
     case 'akradd':{const el=$('#akr-n-'+id),n=(el?el.value:'').trim().slice(0,40);if(!n){toast('Bitte einen Namen eingeben.');return false}
       if(akRollen(id).some(r=>r.name.toLowerCase()===n.toLowerCase())){toast('Gibt es schon.');return false}
       await DB.run(sb.from('aktiv_rollen').insert({group_id:id,name:n,sort:akRollen(id).length}));delete S.draft['akr-n-'+id];await sync();return true}
@@ -197,6 +227,7 @@ async function akAct(a,e,id,v){const act=a.dataset.act;if(!act||!act.startsWith(
 
 document.addEventListener('change',async e=>{const t=e.target,k=t.dataset&&t.dataset.akc;if(!k)return;
   try{
+    if(k==='bisrp'){S.draft['ak-bis']=t.value;render();return}
     if(k==='von'||k==='bis'){if(t.value){AKS()[k]=t.value;render()}return}
     if(k==='gakt'){await DB.run(sb.from('groups').update({aktiv:t.checked}).eq('id',t.dataset.id));await sync();render();toast(t.checked?'AktivTermin für diese Gruppe an':'AktivTermin aus');return}
     if(k==='mrolle'){const g=t.dataset.id;if(t.value)await DB.run(sb.from('aktiv_mitrolle').upsert({group_id:g,user_id:S.user,rolle_id:t.value}));else await DB.run(sb.from('aktiv_mitrolle').delete().eq('group_id',g).eq('user_id',S.user));await sync();render();toast('Gespeichert');return}

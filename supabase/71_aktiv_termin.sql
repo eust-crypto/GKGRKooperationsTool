@@ -54,6 +54,9 @@ create table if not exists public.aktiv_termine (
   created_at timestamptz not null default now()
 );
 create index if not exists aktiv_termine_datum on public.aktiv_termine (datum);
+-- M236b Serie (nur Training): gleiche serie_id, jeder Termin einzeln löschbar
+alter table public.aktiv_termine add column if not exists serie_id uuid;
+create index if not exists aktiv_termine_serie on public.aktiv_termine (serie_id);
 create table if not exists public.aktiv_antworten (
   termin_id  uuid not null references public.aktiv_termine(id) on delete cascade,
   user_id    uuid not null references public.profiles(id) on delete cascade,
