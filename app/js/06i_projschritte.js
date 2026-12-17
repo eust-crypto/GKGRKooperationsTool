@@ -12,7 +12,7 @@ const npD=k=>S.draft['np-'+k];
 const npMods=par=>MODS.filter(m=>(m[0]!=='feedback'||!par)&&(m[0]!=='ttasks'||typeof TT_ON!=='function'||TT_ON())).map(m=>m[0]);
 function npOpen(par,pre){Object.keys(S.draft).filter(k=>k.startsWith('np-')).forEach(k=>delete S.draft[k]);
   S.draft['np-par']=par||'';S.draft['np-u']=[];S.draft['np-g']=[];S.draft['np-m']=[];S.draft['np-omode']='abst';
-  if(pre){S.draft['np-start']=pre.start||'';S.draft['np-due']=pre.due||''}
+  if(pre){S.draft['np-start']=pre.start||'';S.draft['np-due']=pre.due||''}else if(MOD_ON('start_heute'))S.draft['np-start']=TODAY;/*M234*/
   if(par&&MOD_ON('termin_erben')&&inhOff(par)!=null){S.draft['np-offn']=String(Math.abs(inhOff(par)));S.draft['np-offd']=inhOff(par)>=0?'nach':'vor'}
   S.modal={np:1,par:par||'',fix:!!par,st:0};S.err=''}
 function npEdit(id){const x=node(id);if(!x)return;Object.keys(S.draft).filter(k=>k.startsWith('np-')).forEach(k=>delete S.draft[k]);

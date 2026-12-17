@@ -1563,3 +1563,4 @@ body::before{background:#e4e6ea}
 .tmv2pw{display:flex;align-items:center;gap:8px;margin-right:50px}
 .tmv2pw .tmv2p{flex:1;margin-right:0}
 .npplus{flex:none;min-width:28px;text-align:center;font-size:12px;font-weight:700;line-height:18px;padding:0 6px;border-radius:9px;background:var(--blau);color:#fff}
+.modal.tmv2.still{animation:none}
