@@ -1822,5 +1822,13 @@
   233,
   "2026-12-17",
   null
+ ],
+ "start_heute": [
+  "Startdatum heute",
+  "Beim Anlegen ist das heutige Datum als Start vorgegeben (Rückfrage: Projekt/Termin, Bis)",
+  false,
+  234,
+  "2026-12-17",
+  null
  ]
 }
