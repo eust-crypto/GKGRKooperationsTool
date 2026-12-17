@@ -1622,3 +1622,7 @@ body::before{background:#e4e6ea}
 .aksob.on{color:var(--blau)}.akar{font-size:11px}
 .akst tr.akgr td{background:var(--blau-hell);color:var(--blau);text-align:left;border-bottom:1px solid var(--linie)}
 .akst tr.akgr td.akp{background:var(--blau-hell)}
+/*M236c*/
+.akpz{font-size:10px;font-weight:700;color:var(--gut)}
+.akexp{justify-content:flex-end;margin:0 0 8px}
+.akrw.akdone{opacity:.85}
