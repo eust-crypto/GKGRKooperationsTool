@@ -1,0 +1,204 @@
+/* ---------- M236 AktivTermin: Training/Auftritt mit Zu-/Absage, Instrumenten und Statistik (Schalter aktiv_termin, SQL 71) ----------
+   Eigene Tabellen: aktiv_termine, aktiv_antworten (ja/nein/unent), aktiv_gruende (Grund einer Absage, nur PL/Admin/die Person selbst),
+   aktiv_rollen (Instrumente je Gruppe), aktiv_mitrolle (Instrument je Mitglied). Gruppen-Eigenschaft groups.aktiv.
+   Normale Termine (M126/M203) bleiben unberührt. Abstimmen bis 2 Std. vor Beginn, Erinnerung 4 Std. vorher (pg_cron, SQL 71). */
+ICON.drum='<ellipse cx="12" cy="9" rx="8" ry="3"/><path d="M4 9v7c0 1.7 3.6 3 8 3s8-1.3 8-3V9"/><path d="M4 12.5l3 5M20 12.5l-3 5M12 12v7"/><path d="M8 6L4 2M16 6l4-4"/>';
+ICON.star='<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>';
+ICON.tup='<path d="M7 11v9H4v-9z"/><path d="M7 11l4-7c1.5 0 2.5 1 2.5 2.5V10h5a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.3 20H7"/>';
+ICON.tdn='<g transform="rotate(180 12 12)"><path d="M7 11v9H4v-9z"/><path d="M7 11l4-7c1.5 0 2.5 1 2.5 2.5V10h5a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.3 20H7"/></g>';
+ICON.stat='<path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/>';
+let AKT=[],AKA=[],AKG=[],AKR=[],AKM=[];
+const AK_ON=()=>MOD_ON('aktiv_termin');
+const AK_TY={training:'Training',auftritt:'Auftritt'};
+const AK_ST={ja:'Zugesagt',nein:'Abgesagt (entschuldigt)',unent:'Unentschuldigt'};
+const akIn=(g,u=S.user)=>GMEM.some(m=>m.group_id===g&&m.user_id===u);
+const akGrps=()=>GROUPS.filter(g=>g.aktiv&&!g.is_all);
+const akMyGrps=()=>akGrps().filter(g=>akIn(g.id));
+// Projektleitung einer Aktiv-Gruppe: Admin oder Projektleiter, der Mitglied der Gruppe ist
+const akPL=g=>isAdm()||(role()==='projektleiter'&&akIn(g));
+const akNewOk=()=>AK_ON()&&!NOEXT&&['admin','projektleiter'].includes(role())&&akMyGrps().length>0;
+const akT=id=>AKT.find(t=>t.id===id);
+const akEd=t=>!!t&&!NOEXT&&(t.created_by===S.user||akPL(t.group_id));
+const akMem=g=>[...new Set(GMEM.filter(m=>m.group_id===g).map(m=>m.user_id))].filter(u=>{const p=uid(u);return p&&p.status==='active'});
+const akStart=t=>new Date(t.datum+'T'+(hm(t.beginn)||'00:00')+':00');
+const akFrist=t=>new Date(akStart(t).getTime()-2*36e5);
+const akOffen=t=>Date.now()<akFrist(t).getTime();
+const akAns=(t,u=S.user)=>AKA.find(a=>a.termin_id===t.id&&a.user_id===u);
+const akGr=(t,u)=>(AKG.find(a=>a.termin_id===t.id&&a.user_id===u)||{}).grund||'';
+const akRollen=g=>AKR.filter(r=>r.group_id===g).sort((a,b)=>(a.sort||0)-(b.sort||0)||String(a.name).localeCompare(b.name,'de'));
+const akRolle=(g,u)=>{const m=AKM.find(x=>x.group_id===g&&x.user_id===u);return m?AKR.find(r=>r.id===m.rolle_id)||null:null};
+const akTit=t=>t.titel||AK_TY[t.typ]||'Termin';
+const akIc=(t,z=20)=>ic(t&&t.typ==='auftritt'?'star':'drum',z);
+const akZeit=t=>t.beginn?hm(t.beginn)+(t.ende?'–'+hm(t.ende):'')+' Uhr':'';
+const akWann=t=>[tmWd(t.datum),akZeit(t)].filter(Boolean).join(' · ');
+const akFr=d=>d.toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'})+', '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr';
+const akGn=t=>(GROUPS.find(g=>g.id===t.group_id)||{}).name||'';
+const akSrt=(a,b)=>(a.datum+(a.beginn||'')).localeCompare(b.datum+(b.beginn||''));
+const akMine=()=>AK_ON()&&!NOEXT?AKT.filter(t=>akIn(t.group_id)).sort(akSrt):[];
+const akOpenList=()=>akMine().filter(t=>akOffen(t)&&!akAns(t));
+const akNow=()=>new Date().toISOString();
+
+{const L0=DB.load;DB.load=async function(){const d=await L0.call(DB);
+  if(AK_ON()){const r=await Promise.all(['aktiv_termine','aktiv_antworten','aktiv_gruende','aktiv_rollen','aktiv_mitrolle'].map(n=>sb.from(n).select('*').then(x=>x,()=>({error:1}))));d.ak=r.map(x=>x.error||!x.data?[]:x.data)}
+  return d}}
+{const A0=apply;apply=function(d){A0(d);const a=d.ak||[[],[],[],[],[]];AKT=a[0];AKA=a[1];AKG=a[2];AKR=a[3];AKM=a[4]}}
+
+// Zählung je Instrument, z. B. „3 Trompete · 2 Snare · 1 ohne Angabe“
+function akZahl(g,ids){const c=new Map();let o=0;ids.forEach(u=>{const r=akRolle(g,u);if(r)c.set(r.id,(c.get(r.id)||0)+1);else o++});
+  const L=akRollen(g).filter(r=>c.has(r.id)).map(r=>c.get(r.id)+' '+r.name);if(o)L.push(o+' ohne Angabe');return L.join(' · ')}
+// Gruppen der Abstimmung: Zugesagt, Abgesagt, Unentschuldigt, Noch offen (nur aktuelle Gruppenmitglieder)
+function akCats(t){const ms=akMem(t.group_id),A=AKA.filter(a=>a.termin_id===t.id&&ms.includes(a.user_id)),by=s=>A.filter(a=>a.status===s).map(a=>a.user_id),ans=new Set(A.map(a=>a.user_id));
+  return [['ja','Zugesagt',by('ja')],['nein','Abgesagt',by('nein')],['unent','Unentschuldigt',by('unent')],['offen','Noch offen',ms.filter(u=>!ans.has(u))]]}
+// Für Mitglieder ohne Leitung: Unentschuldigt erscheint als „Abgesagt“, kein Grund
+const akCatsV=t=>{const C=akCats(t);return akPL(t.group_id)?C:[C[0],['nein','Abgesagt',[...C[1][2],...C[2][2]]],C[3]]};
+
+function akBtns(t,sm){const my=akAns(t),op=akOffen(t)&&!NOEXT,ab=!!(S.modal&&S.modal.ak===t.id&&S.modal.abs);
+  return `<div class="akbtns${sm?' sm':''}" role="group" aria-label="Deine Antwort: ${esc(akTit(t))}"><button class="akb ja" data-act="akans" data-id="${t.id}" data-v="ja" aria-pressed="${!!my&&my.status==='ja'&&!ab}" ${op?'':'disabled'}>${ic('tup',sm?18:22)}Zusage</button><button class="akb nein" data-act="akans" data-id="${t.id}" data-v="nein" aria-pressed="${(!!my&&my.status!=='ja')||ab}" ${op?'':'disabled'}>${ic('tdn',sm?18:22)}Absage</button></div>`}
+
+// PL überschreibt die Antwort einer Person
+function akOvHTML(t,u){const a=akAns(t,u),s=a?a.status:'',nn=S.draft['ak-ovn']===u;
+  return `<div class="akov"><div class="tmg">${[['ja','Zusage'],['nein','Entschuldigt'],['unent','Unentschuldigt'],['','Offen']].map(([k,l])=>`<button class="tmchip${(nn?k==='nein':s===k)?' on':''}" data-act="akset" data-id="${t.id}" data-u="${u}" data-v="${k}" aria-pressed="${(nn?k==='nein':s===k)}">${l}</button>`).join('')}</div>
+  ${nn?`<div class="addrow"><input type="text" id="ak-ovg" data-in="gen" maxlength="200" value="${dv('ak-ovg')}" placeholder="Grund, z. B. Anruf: krank" aria-label="Grund" autocomplete="off"><button class="btn sm pri" data-act="aksetn" data-id="${t.id}" data-u="${u}">Speichern</button></div>`:''}</div>`}
+
+/* ----- Abstimmungs-Fenster ----- */
+function akModal(){const t=akT(S.modal.ak);if(!t)return '';const m=S.modal,pl=akPL(t.group_id),mem=akIn(t.group_id),my=akAns(t),op=akOffen(t);
+  const srt=ids=>ids.filter(uid).sort((a,b)=>(b===S.user)-(a===S.user)||uid(a).name.localeCompare(uid(b).name,'de'));
+  const by=my&&my.set_by&&my.set_by!==S.user?' · eingetragen von '+esc((uid(my.set_by)||{}).name||'der Projektleitung'):'';
+  const mine=mem?`<div class="akme">${akBtns(t)}
+    ${m.abs?`<div class="field akgr"><label for="ak-gr">Grund der Absage</label><input type="text" id="ak-gr" data-in="gen" maxlength="200" value="${dv('ak-gr')}" placeholder="z. B. Arbeit, Urlaub, krank" autocomplete="off"><span class="hint">Pflicht. Den Grund sehen nur die Projektleiter.</span><div class="addrow"><button class="btn sm" data-act="akabsx">Abbrechen</button><button class="btn sm pri" data-act="akabs" data-id="${t.id}">Absage senden</button></div></div>`
+    :my&&my.status==='nein'?`<p class="hint akmy">Dein Grund: ${esc(akGr(t,S.user)||'–')}${by}</p>`
+    :my&&my.status==='unent'?`<p class="hint akmy">Als unentschuldigt eingetragen${by}.</p>`:my&&by?`<p class="hint akmy">Zusage${by}.</p>`:''}
+    <p class="hint akfrist">${op?'Antworten bis '+esc(akFr(akFrist(t))):'Abstimmung geschlossen (2 Stunden vor Beginn).'}</p></div>`:'';
+  const per=(u,k)=>{const p=uid(u),r=akRolle(t.group_id,u),a=akAns(t,u),gr=pl&&(k==='nein'||k==='unent')?akGr(t,u):'',ov=pl&&m.ov===u&&!NOEXT,vp=pl&&a&&a.set_by&&a.set_by!==u;
+    return `<div class="trow2 akrow${ov?' ov':''}">${av(u)}<div class="grow"><div class="t">${u===S.user?'Du':esc(p.name)}</div>${r||gr||vp?`<div class="p">${esc([r?r.name:'',gr].filter(Boolean).join(' · '))}${vp?`<span class="akvp">von PL</span>`:''}</div>`:''}${ov?akOvHTML(t,u):''}</div>${pl&&!NOEXT?`<button class="rbtn sm" data-act="akov" data-id="${t.id}" data-u="${u}" aria-expanded="${ov}" title="Antwort ändern" aria-label="Antwort von ${esc(p.name)} ändern">${ic('pencil',16)}</button>`:''}</div>`};
+  const grp=akCatsV(t).map(([k,l,ids])=>{const cl=S.gx.has('tog:akz:'+t.id+':'+k);
+    return `<div class="akg k-${k}"><button class="akgh" data-act="xtog" data-id="akz:${t.id}:${k}" aria-expanded="${!cl}"><b class="grow">${l}</b><span class="akn">${ids.length}</span><span class="car ${cl?'':'open'}">${ic('caret',14)}</span></button>${ids.length?`<div class="akzl">${esc(akZahl(t.group_id,ids))}</div>`:''}${cl||!ids.length?'':`<div class="list">${srt(ids).map(u=>per(u,k)).join('')}</div>`}</div>`}).join('');
+  return `<div class="scrim" data-act="closemodal"><div class="modal akm" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
+  <div class="akhd"><span class="akic ${t.typ}">${akIc(t,26)}</span><div class="grow"><h2 id="mt">${esc(akTit(t))}</h2><p class="hint">${esc([t.titel?AK_TY[t.typ]:'',akWann(t)].filter(Boolean).join(' · '))}</p>${t.ort?`<p class="hint">${ic('pin',14)} ${esc(t.ort)}</p>`:''}<p class="hint">Für: ${esc(akGn(t))}</p></div></div>
+  ${t.hinweis?`<p class="qnote">${ic('note',16)}<span>${esc(t.hinweis)}</span></p>`:''}${mine}<div class="akgs">${grp}</div>
+  ${pl||akEd(t)?`<div class="addrow akfoot">${pl?`<button class="btn sm" data-act="akstat" data-v="${t.group_id}">${ic('stat',16)}Statistik</button>`:''}${akEd(t)?`<button class="btn sm" data-act="akedit" data-id="${t.id}">${ic('pencil',16)}Bearbeiten</button>`:''}</div>`:''}</div></div>`}
+
+/* ----- Anlegen und Bearbeiten ----- */
+function akFill(t){Object.keys(S.draft).filter(k=>k.startsWith('ak-')).forEach(k=>delete S.draft[k]);const my=akMyGrps();
+  if(t)Object.assign(S.draft,{'ak-ty':t.typ,'ak-g':t.group_id,'ak-ti':t.titel||'','ak-d':t.datum,'ak-z1':hm(t.beginn),'ak-z2':hm(t.ende),'ak-o':t.ort||'','ak-h':t.hinweis||''});
+  else Object.assign(S.draft,{'ak-ty':'training','ak-g':my.length===1?my[0].id:'','ak-d':TODAY})}
+function akForm(){const m=S.modal,t=m.akf==='new'?null:akT(m.akf),v=f=>S.draft['ak-'+f]!==undefined?S.draft['ak-'+f]:'';
+  const gs=akGrps().filter(g=>akIn(g.id)||(t&&g.id===t.group_id)),gsel=v('g'),ty=v('ty')||'training';
+  return `<div class="scrim" data-act="closemodal"><div class="modal tmform akform" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
+  <h2 id="mt">${t?'AktivTermin bearbeiten':'Neuer AktivTermin'}</h2>
+  <div class="field"><span class="lbl">Was?</span><div class="tmbig akty" role="group" aria-label="Art">${Object.entries(AK_TY).map(([k,l])=>`<button class="tmbt${ty===k?' on':''}" data-act="akty" data-v="${k}" aria-pressed="${ty===k}">${ic(k==='auftritt'?'star':'drum',26)}<span>${l}</span></button>`).join('')}</div></div>
+  <div class="field"><span class="lbl">Für welche Gruppe?</span>${gs.length===1?`<div class="akg1">${ic('users',18)}${esc(gs[0].name)}</div>`:`<div class="tmg" role="group" aria-label="Gruppe">${gs.map(g=>`<button class="tmchip${gsel===g.id?' on':''}" data-act="akgrp" data-id="${g.id}" aria-pressed="${gsel===g.id}">${esc(g.name)}</button>`).join('')}</div>`}<span class="hint">Nur Gruppen mit „AktivTermin“, in denen du Mitglied bist.</span></div>
+  <div class="field"><label for="ak-ti">Titel (optional)</label><input type="text" id="ak-ti" data-in="gen" maxlength="120" value="${esc(v('ti'))}" placeholder="${ty==='auftritt'?'z. B. Weihnachtsmarkt':'leer = „Training“'}" autocomplete="off"></div>
+  <div class="pkrow">${pkBtn('ak-d','date',ic('cal',24),'Datum',v('d'))}${pkBtn('ak-z1','time',ic('clock',24)+PKARR('r'),'Beginn',v('z1'))}${pkBtn('ak-z2','time',PKARR('l')+ic('clock',24),'Ende',v('z2'))}</div>
+  <div class="field"><label for="ak-o">Ort (optional)</label><input type="text" id="ak-o" data-in="gen" maxlength="120" value="${esc(v('o'))}" autocomplete="off"></div>
+  <div class="field"><label for="ak-h">Hinweis (optional)</label><textarea id="ak-h" data-in="gen" rows="2" maxlength="500">${esc(v('h'))}</textarea></div>
+  <p class="hint">Abstimmen geht bis 2 Stunden vor Beginn. 4 Stunden vorher bekommt jeder, der noch nicht geantwortet hat, eine Erinnerung.</p>
+  <div class="addrow akfoot">${t?`<button class="btn sm ghost edel" data-act="akdel" data-id="${t.id}">${ic('trash',16)}Löschen</button>`:''}<button class="btn pri" data-act="aksave">${t?'Speichern':'Anlegen'}</button></div></div></div>`}
+
+/* ----- Statistik ----- */
+const AKS=()=>S.aks||(S.aks={von:addDays(TODAY,-56),bis:TODAY,ty:{training:1,auftritt:1},g:''});
+const akStatGrps=()=>akGrps().filter(g=>akPL(g.id)||akIn(g.id));
+const akStatOk=()=>AK_ON()&&akGrps().some(g=>akPL(g.id));
+function akStatBody(){const f=AKS(),gs=akStatGrps();if(!gs.length)return '<p class="empty">Du bist in keiner Gruppe mit AktivTermin.</p>';
+  if(!gs.some(g=>g.id===f.g))f.g=(gs.find(g=>akPL(g.id))||gs[0]).id;const g=f.g,pl=akPL(g);
+  const T=AKT.filter(t=>t.group_id===g&&f.ty[t.typ]&&t.datum>=f.von&&t.datum<=f.bis).sort((a,b)=>akSrt(b,a)),nT=T.filter(t=>t.typ==='training').length,nA=T.length-nT;
+  const rows=(pl?akMem(g):[S.user]).filter(uid).map(u=>{const c=T.map(t=>{const a=akAns(t,u);return a?a.status:''}),j=c.filter(x=>x==='ja').length;return {u,c,j,p:T.length?Math.round(j/T.length*100):0}})
+    .sort((a,b)=>b.p-a.p||uid(a.u).name.localeCompare(uid(b.u).name,'de'));
+  const sym=s=>s==='ja'?ic('tup',18):s==='nein'?ic('tdn',18):s==='unent'?ic('x',18):'–';
+  const filt=`<div class="akflt"><label class="akdt">Von<input type="date" data-akc="von" value="${f.von}"></label><label class="akdt">bis<input type="date" data-akc="bis" value="${f.bis}"></label>
+    <div class="tmg" role="group" aria-label="Art">${Object.entries(AK_TY).map(([k,l])=>`<button class="tmchip${f.ty[k]?' on':''}" data-act="akfty" data-v="${k}" aria-pressed="${!!f.ty[k]}">${l}</button>`).join('')}</div>
+    ${gs.length>1?`<div class="tmg" role="group" aria-label="Gruppe">${gs.map(x=>`<button class="tmchip${x.id===g?' on':''}" data-act="akfg" data-id="${x.id}" aria-pressed="${x.id===g}">${esc(x.name)}</button>`).join('')}</div>`:''}</div>`;
+  const sum=`<div class="aksum">${T.length} ${T.length===1?'Termin':'Termine'}: ${nT} ${nT===1?'Training':'Trainings'} | ${nA} ${nA===1?'Auftritt':'Auftritte'}${pl?'':' · nur deine eigene Teilnahme'}</div>`;
+  if(!T.length)return filt+sum+'<p class="empty">Keine Termine in diesem Zeitraum.</p>';
+  const tab=`<div class="akscroll"><table class="akst"><thead><tr><th class="akp">Person</th><th class="akq">Teilnahme</th>${T.map(t=>`<th><button class="akth" data-act="akopen" data-id="${t.id}" title="${esc(akTit(t)+' · '+akWann(t))}">${akIc(t,16)}<span>${t.datum.slice(8,10)}.${t.datum.slice(5,7)}</span></button></th>`).join('')}</tr></thead>
+    <tbody>${rows.map(r=>{const ro=akRolle(g,r.u);return `<tr><td class="akp"><span class="akpn">${av(r.u)}<span><span class="t">${r.u===S.user?'Du':esc(uid(r.u).name)}</span>${ro?`<span class="hint">${esc(ro.name)}</span>`:''}</span></span></td><td class="akq"><b>${r.j}</b> <span class="hint">(${r.p} %)</span></td>${T.map((t,i)=>`<td><button class="akc s-${r.c[i]||'o'}" data-act="akcell" data-id="${t.id}" data-u="${r.u}" title="${esc(akTit(t)+': '+(AK_ST[r.c[i]]||'keine Antwort'))}" aria-label="${esc((r.u===S.user?'Du':uid(r.u).name)+', '+akTit(t)+' '+fmt(t.datum)+': '+(AK_ST[r.c[i]]||'keine Antwort'))}">${sym(r.c[i])}</button></td>`).join('')}</tr>`}).join('')}</tbody></table></div>`;
+  return filt+sum+tab+`<p class="hint akleg"><span class="akc s-ja">${ic('tup',14)}</span> zugesagt <span class="akc s-nein">${ic('tdn',14)}</span> entschuldigt <span class="akc s-unent">${ic('x',14)}</span> unentschuldigt <span class="akc s-o">–</span> keine Antwort · Eintrag antippen zeigt die Abstimmung${pl?' mit Grund':''}.</p>`}
+VIEWS.akstat=function(){return `<div class="page akpage"><div class="page-head"><div><h1>Statistik</h1><p class="sub">Training und Auftritte</p></div><button class="btn sm" data-act="nav" data-id="${S.akback||'today'}">${ic('back',16)}Zurück</button></div><section class="card">${akStatBody()}</section></div>`};
+
+// Fenster zu einem Eintrag der Statistik
+function akCellModal(){const t=akT(S.modal.akc),u=S.modal.u,p=uid(u);if(!t||!p)return '';const pl=akPL(t.group_id),a=akAns(t,u),gr=(pl||u===S.user)?akGr(t,u):'',by=a&&a.set_by?uid(a.set_by):null;
+  return `<div class="scrim" data-act="closemodal"><div class="modal akm" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
+  <div class="akhd"><span class="akic ${t.typ}">${akIc(t,26)}</span><div class="grow"><h2 id="mt">${esc(akTit(t))}</h2><p class="hint">${esc(akWann(t))}</p></div></div>
+  <div class="trow2 akrow">${av(u)}<div class="grow"><div class="t">${u===S.user?'Du':esc(p.name)}</div><div class="p">${esc((akRolle(t.group_id,u)||{}).name||'')}</div></div><span class="akst1 s-${a?a.status:'o'}">${a?AK_ST[a.status]:'Keine Antwort'}</span></div>
+  ${gr?`<p class="qnote">${ic('note',16)}<span><b>Grund:</b> ${esc(gr)}</span></p>`:''}${a?`<p class="hint">${by&&by.id!==u?'Eingetragen von '+esc(by.name):'Selbst geantwortet'} · ${esc(fmtTs(new Date(a.updated_at)))}</p>`:''}
+  ${pl&&!NOEXT?`<div class="field"><span class="lbl">Antwort ändern</span>${akOvHTML(t,u)}</div>`:''}
+  <div class="addrow akfoot"><button class="btn sm" data-act="akopen" data-id="${t.id}">Ganze Abstimmung</button></div></div></div>`}
+
+/* ----- Einhängen: Neues, Meins, Konto, Gruppen, Dashboard, Reiter-Zähler ----- */
+function akHeadBtn(){return akNewOk()?`<span class="mneu tmneuw akneuw"><button class="tmbt on tmneu" data-act="aknew" title="Neuer AktivTermin" aria-label="Neuer AktivTermin">${ic('drum',24)}<span>+ AktivTermin</span></button></span>`:''}
+function akAkt(){if(!AK_ON())return '';const L=akOpenList();if(!L.length)return '';
+  return `<section class="card akakt mneu"><h2>Training und Auftritte <span class="hint">${L.length}</span></h2><div class="list">${L.slice(0,8).map(t=>`<div class="trow2 akrw"><button class="grow akopenb" data-act="akopen" data-id="${t.id}"><span class="akic ${t.typ}">${akIc(t,20)}</span><span class="grow"><span class="t">${esc(akTit(t))}</span><span class="p">${esc(akWann(t))} · ${esc(akGn(t))}</span></span></button>${akBtns(t,1)}</div>`).join('')}</div></section>`}
+function akInline(t){const C=akCatsV(t),op=akOffen(t);
+  return `<div class="akin">${akBtns(t,1)}<button class="lnk akinl" data-act="akopen" data-id="${t.id}">${C[0][2].length} zugesagt · ${C[1][2].length} abgesagt · ${C[C.length-1][2].length} offen ›</button>${op?'':'<span class="hint">Abstimmung geschlossen</span>'}</div>`}
+function akKonto(){if(!AK_ON()||NOEXT)return '';const gs=akMyGrps();if(!gs.length)return '';
+  return `<section class="card akk mneu"><h2>Training und Auftritte</h2>${gs.map(g=>{const R=akRollen(g.id),r=akRolle(g.id,S.user);return `<div class="field"><label for="akr-${g.id}">Instrument im ${esc(g.name)}</label>${R.length?`<select id="akr-${g.id}" data-akc="mrolle" data-id="${g.id}"><option value="">Bitte wählen …</option>${R.map(x=>`<option value="${x.id}" ${r&&r.id===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`:'<span class="hint">Die Projektleitung hat noch keine Instrumente angelegt.</span>'}</div>`}).join('')}
+  <button class="btn sm" data-act="akstat">${ic('stat',16)}${gs.some(g=>akPL(g.id))?'Statistik':'Meine Teilnahme'}</button></section>`}
+function akGrpTag(g){return AK_ON()&&g.aktiv&&!g.is_all?`<span class="akpill">${ic('drum',14)}AktivTermin</span>`:''}
+function akGrpEd(g){if(!AK_ON()||g.is_all)return '';const R=akRollen(g.id);
+  return `<div class="akge mneu"><label class="hint" style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" data-akc="gakt" data-id="${g.id}" ${g.aktiv?'checked':''}> AktivTermin (Training und Auftritt)</label>${g.aktiv?`<div class="akrl"><span class="lbl">Instrumente / Rollen</span><div class="chips">${R.map(r=>`<span class="chip">${esc(r.name)}<button data-act="akrdel" data-id="${r.id}" aria-label="${esc(r.name)} löschen">${ic('x',14)}</button></span>`).join('')||'<span class="hint">noch keine</span>'}</div><div class="addrow"><input type="text" id="akr-n-${g.id}" data-in="gen" value="${dv('akr-n-'+g.id)}" maxlength="40" placeholder="z. B. Trompete" autocomplete="off" aria-label="Neues Instrument"><button class="btn sm" data-act="akradd" data-id="${g.id}">${ic('plus',16)}Hinzufügen</button></div><span class="hint">Die Mitglieder wählen ihr Instrument selbst im Konto.</span></div>`:''}</div>`}
+
+if(typeof ML_TY==='object'){ML_TY.Training='Training';ML_TY.Auftritt='Auftritt'}
+if(typeof mlItems==='function'){const M0=mlItems;mlItems=function(){const L=M0();if(!AK_ON()||NOEXT)return L;
+  akMine().forEach(t=>{const a=akAns(t);L.push({k:'ak'+t.id,d:t.datum,tm:t.beginn?hm(t.beginn)+(t.ende?'–'+hm(t.ende):''):'',ty:AK_TY[t.typ]||'Training',t:akTit(t),p:t.ort||'',tmid:'ak:'+t.id,akid:t.id,an:a?(a.status==='ja'?'Zugesagt':'Abgesagt'):'',st:a&&a.status!=='ja'?'nein':''})});
+  return L.sort((a,b)=>(a.d+(a.tm||'99')).localeCompare(b.d+(b.tm||'99')))}}
+if(typeof mlBody==='function'){const B0=mlBody;mlBody=function(i){if(i.akid){const t=akT(i.akid);return t?akInline(t):''}return B0(i)}}
+{const N0=navItems;navItems=function(){const a=N0();const t=a.find(i=>i.id==='today');if(t&&AK_ON()&&!NOEXT)t.b=(t.b||0)+akOpenList().length;return a}}
+
+/* ----- Aktionen ----- */
+async function akAct(a,e,id,v){const act=a.dataset.act;if(!act||!act.startsWith('ak'))return false;const u=a.dataset.u;
+  const gv=k=>{const el=$('#ak-'+k);return (el?el.value:String(S.draft['ak-'+k]||'')).trim()};
+  switch(act){
+    case 'aknew':akFill(null);S.modal={akf:'new'};return true;
+    case 'akedit':akFill(akT(id));S.modal={akf:id};return true;
+    case 'akty':['ti','o','h'].forEach(k=>{const el=$('#ak-'+k);if(el)S.draft['ak-'+k]=el.value});S.draft['ak-ty']=v;return true;
+    case 'akgrp':S.draft['ak-g']=id;return true;
+    case 'aksave':{const m=S.modal,t=m.akf==='new'?null:akT(m.akf);
+      const row={typ:S.draft['ak-ty']||'training',group_id:S.draft['ak-g']||(akMyGrps().length===1?akMyGrps()[0].id:''),titel:gv('ti')||null,datum:gv('d'),beginn:gv('z1')||null,ende:gv('z2')||null,ort:gv('o')||null,hinweis:gv('h')||null};
+      if(!row.group_id){toast('Bitte eine Gruppe wählen.');return true}
+      if(!row.datum||!row.beginn){toast('Bitte Datum und Beginn angeben.');return true}
+      if(t)await DB.run(sb.from('aktiv_termine').update(row).eq('id',t.id));else await DB.run(sb.from('aktiv_termine').insert({...row,created_by:S.user}));
+      S.modal=null;await sync();toast(t?'Gespeichert':(AK_TY[row.typ]||'Termin')+' angelegt. Helau!');return true}
+    case 'akdel':{const t=akT(id);if(!t||!confirm(`„${akTit(t)}“ am ${fmt(t.datum)} löschen? Alle Antworten gehen verloren.`))return true;
+      await DB.run(sb.from('aktiv_termine').delete().eq('id',id));S.modal=null;await sync();toast('Gelöscht');return true}
+    case 'akopen':S.modal={ak:id};return true;
+    case 'akcell':S.modal={akc:id,u};delete S.draft['ak-ovn'];return true;
+    case 'akans':{const t=akT(id);if(!t)return true;if(!akOffen(t)){toast('Die Abstimmung ist geschlossen (2 Stunden vor Beginn).');return true}
+      if(v==='ja'){await DB.run(sb.from('aktiv_antworten').upsert({termin_id:id,user_id:S.user,status:'ja',set_by:S.user,updated_at:akNow()}));await DB.run(sb.from('aktiv_gruende').delete().eq('termin_id',id).eq('user_id',S.user));
+        if(S.modal&&S.modal.ak===id)S.modal.abs=0;await sync();toast('Zugesagt. Helau!');return true}
+      S.draft['ak-gr']=akGr(t,S.user);if(!S.modal||S.modal.ak!==id)S.modal={ak:id};S.modal.abs=1;setTimeout(()=>{const el=$('#ak-gr');if(el)el.focus()},60);return true}
+    case 'akabsx':if(S.modal)S.modal.abs=0;return true;
+    case 'akabs':{const t=akT(id),el=$('#ak-gr'),gr=(el?el.value:String(S.draft['ak-gr']||'')).trim().slice(0,200);if(!t)return true;
+      if(!gr){toast('Bitte einen Grund angeben.');if(el)el.focus();return false}
+      if(!akOffen(t)){toast('Die Abstimmung ist geschlossen (2 Stunden vor Beginn).');return true}
+      await DB.run(sb.from('aktiv_antworten').upsert({termin_id:id,user_id:S.user,status:'nein',set_by:S.user,updated_at:akNow()}));await DB.run(sb.from('aktiv_gruende').upsert({termin_id:id,user_id:S.user,grund:gr}));
+      S.modal.abs=0;await sync();toast('Abgesagt. Danke für die Rückmeldung.');return true}
+    case 'akov':S.modal.ov=S.modal.ov===u?null:u;delete S.draft['ak-ovn'];return true;
+    case 'akset':{const t=akT(id);if(!t||!akPL(t.group_id))return true;
+      if(v==='nein'){S.draft['ak-ovn']=u;S.draft['ak-ovg']=akGr(t,u);setTimeout(()=>{const el=$('#ak-ovg');if(el)el.focus()},60);return true}
+      delete S.draft['ak-ovn'];
+      if(!v)await DB.run(sb.from('aktiv_antworten').delete().eq('termin_id',id).eq('user_id',u));
+      else await DB.run(sb.from('aktiv_antworten').upsert({termin_id:id,user_id:u,status:v,set_by:S.user,updated_at:akNow()}));
+      await DB.run(sb.from('aktiv_gruende').delete().eq('termin_id',id).eq('user_id',u));if(S.modal.ak)S.modal.ov=null;await sync();toast('Geändert');return true}
+    case 'aksetn':{const t=akT(id),el=$('#ak-ovg'),gr=(el?el.value:String(S.draft['ak-ovg']||'')).trim().slice(0,200);if(!t||!akPL(t.group_id))return true;
+      if(!gr){toast('Bitte einen Grund angeben.');if(el)el.focus();return false}
+      await DB.run(sb.from('aktiv_antworten').upsert({termin_id:id,user_id:u,status:'nein',set_by:S.user,updated_at:akNow()}));await DB.run(sb.from('aktiv_gruende').upsert({termin_id:id,user_id:u,grund:gr}));
+      delete S.draft['ak-ovn'];if(S.modal.ak)S.modal.ov=null;await sync();toast('Entschuldigt eingetragen');return true}
+    case 'akstat':{if(S.view!=='akstat')S.akback=S.view;if(v)AKS().g=v;S.modal=null;S.view='akstat';setTimeout(()=>window.scrollTo(0,0),0);return true}
+    case 'akfty':{const f=AKS();f.ty[v]=f.ty[v]?0:1;if(!f.ty.training&&!f.ty.auftritt)f.ty[v]=1;return true}
+    case 'akfg':AKS().g=id;return true;
+    case 'akradd':{const el=$('#akr-n-'+id),n=(el?el.value:'').trim().slice(0,40);if(!n){toast('Bitte einen Namen eingeben.');return false}
+      if(akRollen(id).some(r=>r.name.toLowerCase()===n.toLowerCase())){toast('Gibt es schon.');return false}
+      await DB.run(sb.from('aktiv_rollen').insert({group_id:id,name:n,sort:akRollen(id).length}));delete S.draft['akr-n-'+id];await sync();return true}
+    case 'akrdel':{const r=AKR.find(x=>x.id===id);if(!r)return true;const n=AKM.filter(m=>m.rolle_id===id).length;
+      if(n&&!confirm(`„${r.name}“ löschen? ${n} ${n===1?'Mitglied hat':'Mitglieder haben'} es gewählt.`))return true;
+      await DB.run(sb.from('aktiv_rollen').delete().eq('id',id));await sync();return true}
+  }
+  return false}
+
+document.addEventListener('change',async e=>{const t=e.target,k=t.dataset&&t.dataset.akc;if(!k)return;
+  try{
+    if(k==='von'||k==='bis'){if(t.value){AKS()[k]=t.value;render()}return}
+    if(k==='gakt'){await DB.run(sb.from('groups').update({aktiv:t.checked}).eq('id',t.dataset.id));await sync();render();toast(t.checked?'AktivTermin für diese Gruppe an':'AktivTermin aus');return}
+    if(k==='mrolle'){const g=t.dataset.id;if(t.value)await DB.run(sb.from('aktiv_mitrolle').upsert({group_id:g,user_id:S.user,rolle_id:t.value}));else await DB.run(sb.from('aktiv_mitrolle').delete().eq('group_id',g).eq('user_id',S.user));await sync();render();toast('Gespeichert');return}
+  }catch(err){fail(err);render()}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.id||'';const b=id==='ak-gr'?document.querySelector('[data-act="akabs"]'):id==='ak-ovg'?document.querySelector('[data-act="aksetn"]'):id.startsWith('akr-n-')?document.querySelector(`[data-act="akradd"][data-id="${id.slice(6)}"]`):null;if(b){e.preventDefault();b.click()}});

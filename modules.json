@@ -1830,5 +1830,13 @@
   234,
   "2026-12-17",
   "2.97.0"
+ ],
+ "aktiv_termin": [
+  "AktivTermin",
+  "Training/Auftritt je Aktiv-Gruppe: Zu-/Absage mit Grund (nur PL sieht Grund), PL überschreibt (entschuldigt/unentschuldigt), Instrumente je Gruppe (Mitglied wählt im Konto), Zählung je Instrument, Frist 2 Std., Erinnerung 4 Std. vorher, Statistik (Dashboard-Reiter, eigene Teilnahme im Konto); SQL 71",
+  false,
+  236,
+  "2026-12-17",
+  null
  ]
 }
