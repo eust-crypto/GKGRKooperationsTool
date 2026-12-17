@@ -1814,5 +1814,13 @@
   232,
   "2026-12-16",
   "2.96.1"
+ ],
+ "balken_fest": [
+  "Schrittbalken fest",
+  "M224: Fortschrittsbalken im Schritt-Blatt wächst nicht mehr mit gewählten Modulen (flackert), feste Segmente, zusätzliche Modul-Schritte als +n",
+  false,
+  233,
+  "2026-12-17",
+  null
  ]
 }
