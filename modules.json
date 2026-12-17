@@ -1814,5 +1814,21 @@
   232,
   "2026-12-16",
   "2.96.1"
+ ],
+ "balken_fest": [
+  "Schrittbalken fest",
+  "M224: Fortschrittsbalken im Schritt-Blatt wächst nicht mehr mit gewählten Modulen (flackert), feste Segmente, zusätzliche Modul-Schritte als +n",
+  true,
+  233,
+  "2026-12-17",
+  "2.97.0"
+ ],
+ "start_heute": [
+  "Startdatum heute",
+  "Beim Anlegen ist das heutige Datum als Start vorgegeben (Rückfrage: Projekt/Termin, Bis)",
+  true,
+  234,
+  "2026-12-17",
+  "2.97.0"
  ]
 }

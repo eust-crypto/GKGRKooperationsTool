@@ -12,7 +12,7 @@ const npD=k=>S.draft['np-'+k];
 const npMods=par=>MODS.filter(m=>(m[0]!=='feedback'||!par)&&(m[0]!=='ttasks'||typeof TT_ON!=='function'||TT_ON())).map(m=>m[0]);
 function npOpen(par,pre){Object.keys(S.draft).filter(k=>k.startsWith('np-')).forEach(k=>delete S.draft[k]);
   S.draft['np-par']=par||'';S.draft['np-u']=[];S.draft['np-g']=[];S.draft['np-m']=[];S.draft['np-omode']='abst';
-  if(pre){S.draft['np-start']=pre.start||'';S.draft['np-due']=pre.due||''}
+  if(pre){S.draft['np-start']=pre.start||'';S.draft['np-due']=pre.due||''}else if(MOD_ON('start_heute'))S.draft['np-start']=TODAY;/*M234*/
   if(par&&MOD_ON('termin_erben')&&inhOff(par)!=null){S.draft['np-offn']=String(Math.abs(inhOff(par)));S.draft['np-offd']=inhOff(par)>=0?'nach':'vor'}
   S.modal={np:1,par:par||'',fix:!!par,st:0};S.err=''}
 function npEdit(id){const x=node(id);if(!x)return;Object.keys(S.draft).filter(k=>k.startsWith('np-')).forEach(k=>delete S.draft[k]);
@@ -25,7 +25,8 @@ function npSteps(){const m=S.modal;
 const NP_Q=(s,m)=>({was:'Was ist es?',wann:'Wann?',wer:m.ed?(node(m.ed)&&!node(m.ed).parent?'Wer ist dabei?':'Wer ist verantwortlich?'):(npD('par')?'Wer ist verantwortlich?':'Wer ist dabei?'),mod:'Was brauchst du?',mehr:'Mehr'}[s]||NP_MQ[s]||'');
 function npBar(L,st,m){const head=m.ed?npKind(node(m.ed)&&node(m.ed).parent)+' bearbeiten':'Neue '+npKind(npD('par'));
   const can=i=>m.ed||(!m.pid?i<4:i>=4);
-  return `<div class="tmv2h"><div class="tmv2p" style="grid-template-columns:repeat(${L.length},1fr)" role="progressbar" aria-valuemin="1" aria-valuemax="${L.length}" aria-valuenow="${st+1}">${L.map((s,i)=>`<button class="${i<=st?'on':''}" ${can(i)?`data-act="npst" data-v="${i}"`:'disabled'} aria-label="Schritt ${i+1}"></button>`).join('')}</div><span class="tmv2k">${esc(head)} · Schritt ${st+1} von ${L.length}</span><h3 class="tmv2q">${st>=4&&!m.ed&&NP_ML[L[st]]?`<span class="npqi" style="color:${MC[L[st]]?MC[L[st]][L[st]==='shifts'?1:2]:'var(--blau)'}">${ic(NP_MI[L[st]],26)}</span>`:''}${esc(NP_Q(L[st],m))}</h3></div>`}
+  /*M233*/const fest=MOD_ON('balken_fest')&&!m.ed&&!m.pid,extra=fest?L.length-4:0;if(fest)L=L.slice(0,4);
+  return `<div class="tmv2h${fest?' npfest':''}"><div class="tmv2pw"><div class="tmv2p" style="grid-template-columns:repeat(${L.length},1fr)" role="progressbar" aria-valuemin="1" aria-valuemax="${L.length}" aria-valuenow="${st+1}">${L.map((s,i)=>`<button class="${i<=st?'on':''}" ${can(i)?`data-act="npst" data-v="${i}"`:'disabled'} aria-label="Schritt ${i+1}"></button>`).join('')}</div>${fest?`<span class="npplus"${extra?'':' style="visibility:hidden"'} title="Danach ${extra} Modul-Schritte">+${extra}</span>`:''}</div><span class="tmv2k">${esc(head)} · Schritt ${st+1} von ${L.length}</span><h3 class="tmv2q">${st>=4&&!m.ed&&NP_ML[L[st]]?`<span class="npqi" style="color:${MC[L[st]]?MC[L[st]][L[st]==='shifts'?1:2]:'var(--blau)'}">${ic(NP_MI[L[st]],26)}</span>`:''}${esc(NP_Q(L[st],m))}</h3></div>`}
 /* Bausteine */
 const npChip=(act,id,lbl,on)=>`<button class="tmchip${on?' on':''}" data-act="${act}" data-id="${id}" aria-pressed="${!!on}">${esc(lbl)}</button>`;
 const npTag=(act,id,lbl,icn,ex)=>`<span class="nptag">${icn||''}${esc(lbl)}<button data-act="${act}" data-id="${id}"${ex||''} aria-label="${esc(lbl)} entfernen">${ic('x',14)}</button></span>`;

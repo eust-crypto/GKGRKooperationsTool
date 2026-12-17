@@ -139,7 +139,7 @@ document.addEventListener('change',e=>{if(e.target.id==='tm-imp'&&e.target.files
 
 /* ----- Aktionen ----- */
 function tmFill(t,d){Object.keys(S.draft).filter(k=>k.startsWith('tm-')).forEach(k=>delete S.draft[k]);
-  if(t)Object.assign(S.draft,{'tm-t':t.title,'tm-d':t.datum,'tm-z1':hm(t.beginn),'tm-z2':hm(t.ende),'tm-o':t.ort||'','tm-b':t.beschreibung||'','tm-g':tmGrp(t)});else S.draft['tm-d']=d||(MOD_ON('termin_statt')?'':TODAY);
+  if(t)Object.assign(S.draft,{'tm-t':t.title,'tm-d':t.datum,'tm-z1':hm(t.beginn),'tm-z2':hm(t.ende),'tm-o':t.ort||'','tm-b':t.beschreibung||'','tm-g':tmGrp(t)});else S.draft['tm-d']=d||(MOD_ON('termin_statt')&&!MOD_ON('start_heute')?'':TODAY);/*M234*/
   if(typeof tmElfFill==='function')tmElfFill(t);/*M206*/
   if(t&&MOD_ON('termin_teilnahme')){const q=TMT.find(x=>x.termin_id===t.id);if(q)Object.assign(S.draft,{'tm-tn':1,'tm-tn-m':q.min_ja||'','tm-tn-j':q.max_ja||'','tm-tn-h':q.note||''})}}
 async function tmAct(a,e,id,v){

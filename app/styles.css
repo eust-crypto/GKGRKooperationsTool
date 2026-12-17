@@ -1558,3 +1558,9 @@ body::before{background:#e4e6ea}
 /*M231 Erklärtexte weg, Anlegen-Tasten blau*/
 .m231 .xh{display:none!important}
 .m231 :is([data-act=rqadd],[data-act=polladd],[data-act=cladd],[data-act=ttsave],[data-act=shiftadd]):is(.btn),.m231 :is([data-act=rqadd],[data-act=polladd],[data-act=cladd],[data-act=ttsave],[data-act=shiftadd]):is(.btn):hover{background:var(--blau)!important;color:#fff!important;border-color:var(--blau)!important}
+
+/*M233 Schrittbalken fest, Zusatzschritte als +n*/
+.tmv2pw{display:flex;align-items:center;gap:8px;margin-right:50px}
+.tmv2pw .tmv2p{flex:1;margin-right:0}
+.npplus{flex:none;min-width:28px;text-align:center;font-size:12px;font-weight:700;line-height:18px;padding:0 6px;border-radius:9px;background:var(--blau);color:#fff}
+.modal.tmv2.still{animation:none}

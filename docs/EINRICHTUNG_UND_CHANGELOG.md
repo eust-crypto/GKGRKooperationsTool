@@ -835,3 +835,9 @@ M224 (Neues Projekt in Schritten wie + Termin: Was, Wann, Wer mit Gruppen, Modul
 M232 (Fix zu M224: Neues Projekt ohne Beschreibung schlug live fehl, weil `description` leer als null gesendet wurde; jetzt leerer Text). Service-Worker-Cache `kt-v182`.
 
 **SQL:** keins.
+
+
+## 2.97.0
+M233 (Schritt-Blätter: Balken beim neuen Projekt fest mit 4 Teilen, Modul-Schritte als „+n“; Blatt fährt nur beim ersten Öffnen ein, Scrollstelle bleibt beim Neuzeichnen, gilt auch für + Termin), M234 (heutiges Datum als Start bei Neues Projekt „Von“ und bei + Termin). Service-Worker-Cache `kt-v183`.
+
+**SQL:** keins.
