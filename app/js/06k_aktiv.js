@@ -88,8 +88,9 @@ function akFill(t){Object.keys(S.draft).filter(k=>k.startsWith('ak-')).forEach(k
   else Object.assign(S.draft,{'ak-ty':'training','ak-g':my.length===1?my[0].id:'','ak-d':TODAY})}
 function akForm(){const m=S.modal,t=m.akf==='new'?null:akT(m.akf),v=f=>S.draft['ak-'+f]!==undefined?S.draft['ak-'+f]:'';
   const gs=akGrps().filter(g=>akIn(g.id)||(t&&g.id===t.group_id)),gsel=v('g'),ty=v('ty')||'training';
-  return `<div class="scrim" data-act="closemodal"><div class="modal tmform akform" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
-  <h2 id="mt">${t?(ty==='auftritt'?'Auftritt bearbeiten':'Training bearbeiten'):AK3()?'Neuer Termin':'Neuer AktivTermin'}</h2>
+  const V2=!t&&AK3()&&MOD_ON('termin_schritte_v2');/*M238 gleiches Blatt wie + Termin, kein Flackern*/
+  return `<div class="scrim" data-act="closemodal"><div class="modal tmform akform${V2?' tmv2':''}" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
+  <h2 id="mt">${t?(ty==='auftritt'?'Auftritt bearbeiten':'Training bearbeiten'):AK3()?'Neuer Termin':'Neuer AktivTermin'}</h2>${V2?`${MOD_ON('termintaste')&&typeof tmListOk==='function'&&tmListOk()?`<button class="btn sm ghost tmalle" data-act="tmlist">${ic('list',16)}Alle Termine, Export und Import</button>`:''}<div class="tmv2h"><div class="tmv2p akv2p"><button class="on" tabindex="-1" aria-hidden="true"></button></div><span class="tmv2k">Neuer Termin · ${ty==='auftritt'?'Auftritt':'Training'}</span><h3 class="tmv2q">Was steht an?</h3></div>`:''}
  ${!t&&AK3()?akTyp3(ty):`<div class="field"><span class="lbl">Was?</span><div class="tmbig akty" role="group" aria-label="Art">${Object.entries(AK_TY).map(([k,l])=>`<button class="tmbt${ty===k?' on':''}" data-act="akty" data-v="${k}" aria-pressed="${ty===k}">${ic(k==='auftritt'?'buehne':'drum',26)}<span>${l}</span></button>`).join('')}</div></div>`}
   <div class="field"><span class="lbl">Für welche Gruppe?</span>${gs.length===1?`<div class="akg1">${ic('users',18)}${esc(gs[0].name)}</div>`:`<div class="tmg" role="group" aria-label="Gruppe">${gs.map(g=>`<button class="tmchip${gsel===g.id?' on':''}" data-act="akgrp" data-id="${g.id}" aria-pressed="${gsel===g.id}">${esc(g.name)}</button>`).join('')}</div>`}<span class="hint">Nur Gruppen mit „AktivTermin“, in denen du Mitglied bist.</span></div>
   <div class="field"><label for="ak-ti">Titel (optional)</label><input type="text" id="ak-ti" data-in="gen" maxlength="120" value="${esc(v('ti'))}" placeholder="${ty==='auftritt'?'z. B. Weihnachtsmarkt':'leer = „Training“'}" autocomplete="off"></div>
@@ -98,7 +99,7 @@ function akForm(){const m=S.modal,t=m.akf==='new'?null:akT(m.akf),v=f=>S.draft['
   <div class="field"><label for="ak-o">Ort (optional)</label><input type="text" id="ak-o" data-in="gen" maxlength="120" value="${esc(v('o'))}" autocomplete="off"></div>
   <div class="field"><label for="ak-h">Hinweis (optional)</label><textarea id="ak-h" data-in="gen" rows="2" maxlength="500">${esc(v('h'))}</textarea></div>
   <p class="hint">Abstimmen geht bis 2 Stunden vor Beginn. 4 Stunden vorher bekommt jeder, der noch nicht geantwortet hat, eine Erinnerung.</p>
-  <div class="addrow akfoot">${t?(t.serie_id&&akSer(t).length>1?`<span class="akdelw"><button class="btn sm ghost edel" data-act="akdel" data-id="${t.id}">${ic('trash',16)}Nur diesen löschen</button><button class="btn sm ghost edel" data-act="akdelser" data-id="${t.id}">${ic('trash',16)}Serie ab hier löschen</button></span>`:`<button class="btn sm ghost edel" data-act="akdel" data-id="${t.id}">${ic('trash',16)}Löschen</button>`):''}<button class="btn pri" data-act="aksave">${t?'Speichern':'Anlegen'}</button></div></div></div>`}
+  <div class="addrow akfoot${V2?' tmstf tmv2f':''}">${t?(t.serie_id&&akSer(t).length>1?`<span class="akdelw"><button class="btn sm ghost edel" data-act="akdel" data-id="${t.id}">${ic('trash',16)}Nur diesen löschen</button><button class="btn sm ghost edel" data-act="akdelser" data-id="${t.id}">${ic('trash',16)}Serie ab hier löschen</button></span>`:`<button class="btn sm ghost edel" data-act="akdel" data-id="${t.id}">${ic('trash',16)}Löschen</button>`):''}<button class="btn pri${V2?' tmv2go':''}" data-act="aksave">${V2?ic('check',18):''}${t?'Speichern':V2?(ty==='auftritt'?'Auftritt anlegen':'Training anlegen'):'Anlegen'}</button></div></div></div>`}
 // M236b Serie (nur Training): Wochentage + Bis, höchstens 60 Termine
 const akSer=t=>t&&t.serie_id?AKT.filter(x=>x.serie_id===t.serie_id).sort(akSrt):[];
 function akRepHTML(){const on=!!S.draft['ak-rp'],wd=new Set(S.draft['ak-wd']||[]),d=S.draft['ak-d'];
@@ -121,7 +122,7 @@ function akStatBody(){const f=AKS(),gs=akStatGrps();if(!gs.length)return '<p cla
   const sym=s=>s==='ja'?ic('tup',18):s==='nein'?ic('tdn',18):s==='unent'?ic('x',18):'–';
   const filt=`<div class="akflt"><label class="akdt">Von<input type="date" data-akc="von" value="${f.von}"></label><label class="akdt">bis<input type="date" data-akc="bis" value="${f.bis}"></label>
     <div class="tmg" role="group" aria-label="Art">${Object.entries(AK_TY).map(([k,l])=>`<button class="tmchip${f.ty[k]?' on':''}" data-act="akfty" data-v="${k}" aria-pressed="${!!f.ty[k]}">${l}</button>`).join('')}</div>
-    ${pl?`<button class="tmchip${f.grp?' on':''}" data-act="akfgrp" aria-pressed="${!!f.grp}">${ic('list',16)} Nach Instrument</button>`:''}
+    ${pl?`<button class="tmchip${f.grp?' on':''}" data-act="akfgrp" aria-pressed="${!!f.grp}">${ic('list',16)} Nach Rolle</button>`:''}
     ${gs.length>1?`<div class="tmg" role="group" aria-label="Gruppe">${gs.map(x=>`<button class="tmchip${x.id===g?' on':''}" data-act="akfg" data-id="${x.id}" aria-pressed="${x.id===g}">${esc(x.name)}</button>`).join('')}</div>`:''}</div>`;
   const sum='';/*M236e Zusammenfassung weg*/
   if(!T.length)return filt+sum+'<p class="empty">Keine Termine in diesem Zeitraum.</p>';
@@ -133,7 +134,7 @@ function akStatBody(){const f=AKS(),gs=akStatGrps();if(!gs.length)return '<p cla
 function akQuote(t){const n=akMem(t.group_id).length;return n?Math.round(AKA.filter(a=>a.termin_id===t.id&&a.status==='ja').length/n*100):0}
 // M236c CSV für Excel (Semikolon, UTF-8 mit BOM), nur Projektleitung
 function akCsv(g,T,rows){const st=(t,u)=>{const a=akAns(t,u);if(!a)return 'keine Antwort';if(a.status==='ja')return 'zugesagt';if(a.status==='unent')return 'unentschuldigt';const gr=akGr(t,u);return 'entschuldigt'+(gr?': '+gr:'')};
-  const H=['Person','Instrument','Zusagen','Teilnahme %'].concat(T.map(t=>`${fmt(t.datum)} ${akTit(t)}`));
+  const H=['Person','Rolle','Zusagen','Teilnahme %'].concat(T.map(t=>`${fmt(t.datum)} ${akTit(t)}`));
   const L=rows.map(r=>[uid(r.u).name,(akRolle(g,r.u)||{}).name||'',r.j,r.p].concat(T.map(t=>st(t,r.u))));
   const Q=['Quote je Termin','','',''].concat(T.map(t=>akQuote(t)+' %'));
   return '\ufeff'+[H].concat(L,[Q]).map(x=>x.map(csvQ).join(';')).join('\r\n')+'\r\n'}
@@ -165,9 +166,9 @@ if(typeof tmForm==='function'){const F0=tmForm;tmForm=function(){let h=F0();cons
 // M236e: Training/Auftritt als Einträge in „Offen für dich“, Antippen öffnet das Abstimm-Fenster; Serie nur 2 Wochen, Rest als (+N weitere)
 if(typeof tmAktItems==='function'){const TA0=tmAktItems;tmAktItems=function(){const L=TA0();if(!AK_ON()||NOEXT)return L;
   const A=akNeuList(),N=A.filter(akBald),W={};A.filter(t=>!akBald(t)).forEach(t=>{W[t.serie_id]=(W[t.serie_id]||0)+1});
-  const last={};N.forEach(t=>{if(t.serie_id)last[t.serie_id]=t.id});
-  N.forEach(t=>{const a=akAns(t),more=t.serie_id&&last[t.serie_id]===t.id&&W[t.serie_id]?` (+${W[t.serie_id]} weitere)`:'';
-    L.push({d:t.datum,h:`<div class="trow2 akrw2${a?' akdone':''}"><span class="tpill akic ${t.typ}" title="${esc(AK_TY[t.typ]||'Training')}">${akIc(t,18)}</span><button class="grow" data-act="akopen" data-id="${t.id}" style="background:none;border:0;padding:0;text-align:left"><div class="t">${esc(akTit(t))}${t.beginn?' · '+esc(hm(t.beginn)):''}${more}</div><div class="p">${esc(akGn(t))}${a?' · '+(a.status==='ja'?'Zugesagt':'Abgesagt'):''}</div></button></div>`})});
+  const OP=sid=>S.gx.has('tog:akser:'+sid),L2=A.filter(t=>akBald(t)||OP(t.serie_id)),last={};L2.forEach(t=>{if(t.serie_id)last[t.serie_id]=t.id});
+  L2.forEach(t=>{const a=akAns(t),op=t.serie_id&&OP(t.serie_id),more=t.serie_id&&last[t.serie_id]===t.id&&W[t.serie_id]?`<button class="btn sm ghost akmorew mneu" data-act="xtog" data-id="akser:${t.serie_id}" aria-expanded="${!!op}">${ic(op?'minus':'plus',14)}${op?'weniger':W[t.serie_id]+' weitere'}</button>`:'';
+    L.push({d:t.datum,h:`<div class="trow2 akrw2${a?' akdone':''}"><span class="tpill akic ${t.typ}" title="${esc(AK_TY[t.typ]||'Training')}">${akIc(t,18)}</span><button class="grow" data-act="akopen" data-id="${t.id}" style="background:none;border:0;padding:0;text-align:left"><div class="t">${esc(akTit(t))}${t.beginn?' · '+esc(hm(t.beginn)):''}</div><div class="p">${esc(akGn(t))}${a?' · '+(a.status==='ja'?'Zugesagt':'Abgesagt'):''}</div></button>${more}</div>`})});
   return L}}
 
 function akHeadBtn(){return ''}/*M236d: Einstieg jetzt über „+ Termin“*/
@@ -177,11 +178,11 @@ function akAkt(){if(!AK_ON()||(MOD_ON('eine_liste')&&typeof tmAktItems==='functi
 function akInline(t){const C=akCatsV(t),op=akOffen(t);
   return `<div class="akin">${akBtns(t,1)}<button class="lnk akinl" data-act="akopen" data-id="${t.id}">${C[0][2].length} zugesagt · ${C[1][2].length} abgesagt · ${C[C.length-1][2].length} offen ›</button>${op?'':'<span class="hint">Abstimmung geschlossen</span>'}</div>`}
 function akKonto(){if(!AK_ON()||NOEXT)return '';const gs=akMyGrps();if(!gs.length)return '';
-  return `<section class="card akk mneu"><h2>Training und Auftritte</h2>${gs.map(g=>{const R=akRollen(g.id),r=akRolle(g.id,S.user);return `<div class="field"><label for="akr-${g.id}">Instrument im ${esc(g.name)}</label>${R.length?`<select id="akr-${g.id}" data-akc="mrolle" data-id="${g.id}"><option value="">Bitte wählen …</option>${R.map(x=>`<option value="${x.id}" ${r&&r.id===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`:'<span class="hint">Die Projektleitung hat noch keine Instrumente angelegt.</span>'}</div>`}).join('')}
+  return `<section class="card akk mneu"><h2>Training und Auftritte</h2>${gs.map(g=>{const R=akRollen(g.id),r=akRolle(g.id,S.user);return `<div class="field"><label for="akr-${g.id}">Rolle im ${esc(g.name)}</label>${R.length?`<select id="akr-${g.id}" data-akc="mrolle" data-id="${g.id}"><option value="">Bitte wählen …</option>${R.map(x=>`<option value="${x.id}" ${r&&r.id===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`:'<span class="hint">Die Projektleitung hat noch keine Rollen angelegt.</span>'}</div>`}).join('')}
   <button class="btn sm" data-act="akstat">${ic('stat',16)}${gs.some(g=>akPL(g.id))?'Statistik':'Meine Teilnahme'}</button></section>`}
 function akGrpTag(g){return AK_ON()&&g.aktiv&&!g.is_all?`<span class="akpill">${ic('drum',14)}AktivTermin</span>`:''}
 function akGrpEd(g){if(!AK_ON()||g.is_all)return '';const R=akRollen(g.id);
-  return `<div class="akge mneu"><label class="hint" style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" data-akc="gakt" data-id="${g.id}" ${g.aktiv?'checked':''}> AktivTermin (Training und Auftritt)</label>${g.aktiv?`<div class="akrl"><span class="lbl">Instrumente / Rollen</span><div class="chips">${R.map(r=>`<span class="chip">${esc(r.name)}<button data-act="akrdel" data-id="${r.id}" aria-label="${esc(r.name)} löschen">${ic('x',14)}</button></span>`).join('')||'<span class="hint">noch keine</span>'}</div><div class="addrow"><input type="text" id="akr-n-${g.id}" data-in="gen" value="${dv('akr-n-'+g.id)}" maxlength="40" placeholder="z. B. Trompete" autocomplete="off" aria-label="Neues Instrument"><button class="btn sm" data-act="akradd" data-id="${g.id}">${ic('plus',16)}Hinzufügen</button></div><span class="hint">Die Mitglieder wählen ihr Instrument selbst im Konto.</span></div>`:''}</div>`}
+  return `<div class="akge mneu"><label class="hint" style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" data-akc="gakt" data-id="${g.id}" ${g.aktiv?'checked':''}> AktivTermin (Training und Auftritt)</label>${g.aktiv?`<div class="akrl"><span class="lbl">Rollen</span><div class="chips">${R.map(r=>`<span class="chip">${esc(r.name)}<button data-act="akrdel" data-id="${r.id}" aria-label="${esc(r.name)} löschen">${ic('x',14)}</button></span>`).join('')||'<span class="hint">noch keine</span>'}</div><div class="addrow"><input type="text" id="akr-n-${g.id}" data-in="gen" value="${dv('akr-n-'+g.id)}" maxlength="40" placeholder="z. B. Trompete" autocomplete="off" aria-label="Neue Rolle"><button class="btn sm" data-act="akradd" data-id="${g.id}">${ic('plus',16)}Hinzufügen</button></div><span class="hint">Die Mitglieder wählen ihre Rolle selbst im Konto.</span></div>`:''}</div>`}
 
 if(typeof ML_TY==='object'){ML_TY.Training='Training';ML_TY.Auftritt='Auftritt'}
 if(typeof mlItems==='function'){const M0=mlItems;mlItems=function(){const L=M0();if(!AK_ON()||NOEXT)return L;

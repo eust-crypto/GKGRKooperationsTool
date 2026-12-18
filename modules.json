@@ -1838,5 +1838,13 @@
   236,
   "2026-12-17",
   "2.98.0"
+ ],
+ "aktiv_feinschliff": [
+  "AktivTermin Feinschliff",
+  "+Termin: Training/Auftritt im gleichen Blatt ohne Flackern; „+N weitere“ bei Training-Serien in Neues antippbar; Instrument heißt jetzt Rolle; Statistik-Chip „Nach Rolle“ in einer Zeile",
+  true,
+  238,
+  "2026-12-18",
+  "2.98.1"
  ]
 }
