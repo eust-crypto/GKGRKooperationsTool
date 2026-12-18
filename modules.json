@@ -1894,5 +1894,53 @@
   244,
   "2026-12-18",
   "2.99.0"
+ ],
+ "schriften_lokal": [
+  "Schriften lokal",
+  "Schriften liegen in der App, keine Verbindung zu Google Fonts",
+  false,
+  251,
+  "2026-12-18",
+  null
+ ],
+ "rechtliches": [
+  "Rechtliches",
+  "Impressum (Link zur Vereinsseite) und Datenschutzerklärung der App, Links auf Anmeldeseite und im Konto",
+  false,
+  252,
+  "2026-12-18",
+  null
+ ],
+ "datenschutz_ok": [
+  "Datenschutz bestätigen",
+  "Pflicht-Haken bei Registrierung (Datenschutz + 16 Jahre/Eltern), Einmal-Fenster „Verstanden“ für bisherige Mitglieder (SQL 72)",
+  false,
+  253,
+  "2026-12-18",
+  null
+ ],
+ "wa_aus": [
+  "WhatsApp-Haken aus",
+  "„Über WhatsApp erreichbar“ ist nicht mehr vorangekreuzt",
+  false,
+  254,
+  "2026-12-18",
+  null
+ ],
+ "meine_daten": [
+  "Meine Daten herunterladen",
+  "Konto: eigene Daten als Datei (Auskunft Art. 15/20 DSGVO)",
+  false,
+  255,
+  "2026-12-18",
+  null
+ ],
+ "loeschfrist": [
+  "Löschfrist 1 Jahr",
+  "Chats, Projekte und Termine werden 1 Jahr nach Ende automatisch gelöscht (SQL 73, täglicher Job)",
+  false,
+  256,
+  "2026-12-18",
+  null
  ]
 }

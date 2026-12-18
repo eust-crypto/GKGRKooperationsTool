@@ -3,6 +3,8 @@ R=os.path.dirname(os.path.abspath(__file__)); O=R+'/_build/demo'; os.makedirs(O,
 import glob
 app=open(R+'/app/index.html',encoding='utf-8').read()
 css=open(R+'/app/styles.css',encoding='utf-8').read()
+import base64
+css=re.sub(r'url\(fonts/([^)]+)\)',lambda m:'url(data:font/woff2;base64,'+base64.b64encode(open(R+'/app/fonts/'+m.group(1),'rb').read()).decode()+')',css)  # M251 Schriften eingebettet
 js=''.join(open(f,encoding='utf-8').read() for f in sorted(glob.glob(R+'/app/js/*.js')))
 app=app.replace('<link rel="stylesheet" href="styles.css">','<style>'+css+'</style>')
 app=re.sub(r'(<script src="js/[^"]+"></script>\n)+',lambda m:'<script>'+js+'</script>\n',app,count=1)

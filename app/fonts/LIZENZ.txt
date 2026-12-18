@@ -1,0 +1,3 @@
+Schriften: Barlow Condensed, Big Shoulders Display, Source Sans 3
+Lizenz: SIL Open Font License 1.1 (https://openfontlicense.org)
+Lokal eingebunden (M251), damit beim Öffnen der App keine Verbindung zu Google entsteht.
