@@ -192,8 +192,11 @@ function akMlRow(i){const t=akT(i.akid);if(!t)return '';const C=akCats(t),my=akA
   const bd=n=>`<span class="akbd">${n}</span>`;
   return `<div class="mlrow akml mneu"><div class="mlr"><div class="mkit mlit akmli${my&&my.status!=='ja'?' mlnein':''}"><span class="mkic">${akIc(t,20)}</span><span class="grow"><span class="mkt">${esc(i.t)}</span>${sub?`<span class="mkd">${esc(sub)}</span>`:''}<span class="mkp">${esc(AK_TY[t.typ]||'Training')}${i.p?' · '+esc(i.p):''}</span></span></div>
   <div class="akmz" role="group" aria-label="Abstimmung ${esc(akTit(t))}"><span class="akmb ja${my&&my.status==='ja'?' on':''}${op?'':' zu'}" title="Zugesagt" aria-label="${nj} zugesagt${my&&my.status==='ja'?', du auch':''}">${ic('tup',20)}${bd(nj)}</span><span class="akmb nein${my&&my.status!=='ja'?' on':''}${op?'':' zu'}" title="Abgesagt" aria-label="${nn} abgesagt${my&&my.status!=='ja'?', du auch':''}">${ic('tdn',20)}${bd(nn)}</span><span class="akmb fr" title="Ohne Antwort" aria-label="${no} ohne Antwort"><b>?</b>${bd(no)}</span><button class="akmb inf" data-act="akopen" data-id="${t.id}" title="Abstimmung ansehen" aria-label="Abstimmung ansehen"><b>i</b></button></div></div></div>`}
-if(typeof mlRow==='function'){const W0=mlRow;mlRow=function(i){return i.akid?akMlRow(i):W0(i)}}
-if(typeof mlBody==='function'){const B0=mlBody;mlBody=function(i){if(i.akid){const t=akT(i.akid);return t?akInline(t):''}return B0(i)}}
+if(typeof mlRow==='function'){const W0=mlRow;mlRow=function(i){return i.akid&&!MOD_ON('ak_meins_auf')?akMlRow(i):W0(i)}}
+if(typeof mlBody==='function'){const B0=mlBody;mlBody=function(i){if(i.akid){const t=akT(i.akid);return t?(MOD_ON('ak_meins_auf')?akMlBody(t):akInline(t)):''}return B0(i)}}
+/* M239: Meins-Zeile wie andere Termine aufklappbar, ohne Daumen-Zähler und i-Taste; aufgeklappt Details + Taste zur Abstimmung */
+function akMlBody(t){const op=akOffen(t)&&!NOEXT,f=akFrist(t),fs=f.toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'})+', '+f.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr';
+  return `<div class="mltask akmlb mneu"><p class="hint" style="margin:0 0 4px">Für: ${esc(akGn(t))}</p>${t.hinweis?`<p class="mldesc">${esc(t.hinweis)}</p>`:''}<p class="hint" style="margin:6px 0">${op?'Antworten bis '+esc(fs):'Abstimmung geschlossen'}</p><button class="btn sm" data-act="akopen" data-id="${t.id}">${op&&!akAns(t)?'Jetzt abstimmen':'Abstimmung ansehen'}</button></div>`}
 {const N0=navItems;navItems=function(){const a=N0();const t=a.find(i=>i.id==='today');if(t&&AK_ON()&&!NOEXT)t.b=(t.b||0)+akOpenList().filter(akBald).length;return a}}
 
 /* ----- Aktionen ----- */

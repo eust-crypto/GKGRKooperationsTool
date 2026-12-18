@@ -1846,5 +1846,13 @@
   238,
   "2026-12-18",
   "2.98.1"
+ ],
+ "ak_meins_auf": [
+  "AktivTermin in Meins aufklappen",
+  "Meins: Training/Auftritt wie andere Termine mit › aufklappbar, keine Daumen-Zähler und keine i-Taste; aufgeklappt Details, Antwortfrist und Taste Abstimmung",
+  false,
+  239,
+  "2026-12-18",
+  null
  ]
 }
