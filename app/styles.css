@@ -1626,3 +1626,22 @@ body::before{background:#e4e6ea}
 .akpz{font-size:10px;font-weight:700;color:var(--gut)}
 .akexp{justify-content:flex-end;margin:0 0 8px}
 .akrw.akdone{opacity:.85}
+
+/*M236d AktivTermin unter +Termin, Meins-Zeile mit Zahl-Kreisen, Statistik bündig*/
+.ak3{margin:0 0 14px}
+.akml .mlr{display:flex;align-items:center;gap:6px}.akml .akmli{flex:1;min-width:0;cursor:default}
+.akmz{display:flex;align-items:center;gap:8px;flex:none;padding-right:4px}
+.akmb{position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:12px;border:1.5px solid var(--linie);background:var(--karte);color:var(--text);cursor:pointer;padding:0;font:700 16px var(--body)}
+.akmb.fr{cursor:default;color:var(--text2)}.akmb.inf{border-radius:999px;color:var(--blau);border-color:var(--blau);font-family:Georgia,serif;font-style:italic}
+.akmb.ja[aria-pressed=true]{background:var(--gut);border-color:var(--gut);color:#fff}.akmb.nein[aria-pressed=true]{background:var(--rot);border-color:var(--rot);color:#fff}
+.akmb:disabled{opacity:.45;cursor:default}
+.akbd{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--rot);color:#fff;font:700 11px/18px var(--body);text-align:center;font-style:normal;box-shadow:0 0 0 2px var(--karte)}
+.akmb:disabled .akbd{opacity:1}
+.akst th:not(.akp):not(.akq),.akst td:not(.akp):not(.akq){width:58px;min-width:58px;max-width:58px;padding-left:0;padding-right:0;text-align:center}
+.akst tr.akgr td:not(.akp):not(.akq){width:auto;max-width:none}
+.akth{width:100%;padding:0}.akst td .akc{margin:0 auto}
+.akflt .akdt input,.akflt .akdt .pkb,.akflt .akdt button,.akflt .tmchip{height:40px;min-height:40px;box-sizing:border-box;padding-top:0;padding-bottom:0;font-size:15px}
+.ak3.tmbig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ak3 .tmbt{min-width:0;padding-left:4px;padding-right:4px}
+.akml .mlr{flex-wrap:wrap;row-gap:6px}.akml .akmli{flex:1 1 150px}.akmz{margin-left:auto}
+.akmb{width:34px;height:34px}
+.akflt .akdt input{height:40px!important;min-height:40px!important}
