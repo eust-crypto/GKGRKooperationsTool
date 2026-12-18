@@ -1662,3 +1662,6 @@ body::before{background:#e4e6ea}
 .akflt .tmg{flex-wrap:nowrap}.akflt .tmg,.akflt>.tmchip{order:2}.akflt .tmchip{white-space:nowrap;padding-left:10px;padding-right:10px;font-size:14px}
 .akflt>.tmchip svg{width:14px;height:14px}
 .trow2 .btn.sm.ghost.akmorew{width:auto;padding:0 10px;height:32px;min-height:32px;border:1px solid var(--linie);font-size:13px;gap:4px}
+/*M239 Meins: Symbol mittig neben dem Text; helle Monatskachel nur im hellen Modus (System-Dunkelmodus ohne Theme-Wahl war hell mit heller Schrift)*/
+.mllist .mlit{align-items:center}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mkach.alt{background:var(--blau-hell,rgba(37,74,165,.08))}}

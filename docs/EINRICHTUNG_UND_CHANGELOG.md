@@ -853,3 +853,9 @@ M236 (AktivTermin: Training und Auftritt für Gruppen mit der Eigenschaft „Akt
 M238 (AktivTermin Feinschliff: Training und Auftritt öffnen im gleichen Blatt wie „+ Termin“, kein Flackern beim Wechsel der Art; „+N weitere“ bei Training-Serien in Neues ist eine Taste und klappt die späteren Termine auf; „Instrument“ heißt überall „Rolle“; Statistik-Chip „Nach Rolle“ in einer Zeile mit Training und Auftritt). Service-Worker-Cache `kt-v185`.
 
 **SQL:** keins.
+
+
+## 2.99.0
+M239 (Meins: Training und Auftritt wie andere Termine mit „›“ aufklappbar, ohne Daumen-Zähler und „i“; aufgeklappt Gruppe, Hinweis, Antwortfrist und Taste zur Abstimmung; Symbol mittig neben dem Text; Monatskachel im System-Dunkelmodus nicht mehr hell), M240 (Formular ruhiger: „Für welche Gruppe?“, Gruppen-Hinweis, Abstimm-Erklärung und „(optional)“ weg; neue Termine, Trainings und Auftritte nicht in der Vergangenheit), M241 (Meins vor Projekte), M242 (Start in Meins, wenn Neues leer ist), M243 (Reiter Projekte nur für Admin/Projektleiter oder Mitglieder mit Projekt), M244 (Reiter Gruppen weg). Neue Datei `js/06l_leiste.js`. Service-Worker-Cache `kt-v186`.
+
+**SQL:** keins.
