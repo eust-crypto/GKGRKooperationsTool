@@ -1655,3 +1655,10 @@ body::before{background:#e4e6ea}
 .akscroll{max-height:calc(100vh - 230px);max-height:calc(100dvh - 230px);overflow:auto;-webkit-overflow-scrolling:touch}
 .akst thead th{position:sticky;top:0;z-index:2}.akst thead th.akp{z-index:3;left:0}
 .akgnew{display:flex;gap:6px;align-items:center;white-space:nowrap;cursor:pointer;flex:none}
+
+/*M238 AktivTermin: gleiches Blatt wie + Termin, „+N weitere“ als Taste, Filter in einer Zeile*/
+.akv2p{grid-template-columns:1fr}
+.akmorew{flex:none;align-self:center;white-space:nowrap;gap:4px;padding:0 10px;min-height:32px;font-size:13px}
+.akflt .tmg{flex-wrap:nowrap}.akflt .tmg,.akflt>.tmchip{order:2}.akflt .tmchip{white-space:nowrap;padding-left:10px;padding-right:10px;font-size:14px}
+.akflt>.tmchip svg{width:14px;height:14px}
+.trow2 .btn.sm.ghost.akmorew{width:auto;padding:0 10px;height:32px;min-height:32px;border:1px solid var(--linie);font-size:13px;gap:4px}
