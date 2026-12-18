@@ -1645,3 +1645,13 @@ body::before{background:#e4e6ea}
 .akml .mlr{flex-wrap:wrap;row-gap:6px}.akml .akmli{flex:1 1 150px}.akmz{margin-left:auto}
 .akmb{width:34px;height:34px}
 .akflt .akdt input{height:40px!important;min-height:40px!important}
+
+/*M236e Meins nur Anzeige, Filter nebeneinander, feste Kopfzeile, Gruppe anlegen*/
+.akmb.ja,.akmb.nein{cursor:default}.akmb.ja.on{background:var(--gut);border-color:var(--gut);color:#fff}.akmb.nein.on{background:var(--rot);border-color:var(--rot);color:#fff}.akmb.zu{opacity:.55}
+.akrw2.akdone{opacity:.8}.akrw2 .tpill.akic{background:none}
+.akflt{gap:8px}.akflt .akdt{flex:1 1 0;min-width:0}.akflt .akdt input{flex:1;min-width:0;width:100%}
+.akflt .tmg,.akflt>.tmchip{flex:0 0 auto}.akflt .tmchip{font-size:14px;padding-left:12px;padding-right:12px}
+.akflt::after{content:'';flex-basis:100%;order:1}.akflt .akdt{order:0}.akflt .tmg,.akflt>.tmchip{order:2}
+.akscroll{max-height:calc(100vh - 230px);max-height:calc(100dvh - 230px);overflow:auto;-webkit-overflow-scrolling:touch}
+.akst thead th{position:sticky;top:0;z-index:2}.akst thead th.akp{z-index:3;left:0}
+.akgnew{display:flex;gap:6px;align-items:center;white-space:nowrap;cursor:pointer;flex:none}

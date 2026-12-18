@@ -1833,10 +1833,10 @@
  ],
  "aktiv_termin": [
   "AktivTermin",
-  "Training/Auftritt je Aktiv-Gruppe: Zu-/Absage mit Grund (nur PL sieht Grund), PL überschreibt (entschuldigt/unentschuldigt), Instrumente je Gruppe (Mitglied wählt im Konto), Zählung je Instrument, Frist 2 Std., Erinnerung 4 Std. vorher, Statistik (Dashboard-Reiter, eigene Teilnahme im Konto); SQL 71",
-  false,
+  "Training/Auftritt je Aktiv-Gruppe über + Termin (Termin/Training/Auftritt): Zu-/Absage mit Grund (nur PL sieht Grund), PL überschreibt (entschuldigt/unentschuldigt), Instrumente je Gruppe (Mitglied wählt im Konto), Serie für Training, Frist 2 Std., Erinnerung 4 Std. vorher, Einträge in Offen für dich, Meins mit Zählern, Statistik (Dashboard-Reiter, Prozent je Termin, Sortierung, Gruppierung, Excel-Export für PL); SQL 71",
+  true,
   236,
   "2026-12-17",
-  null
+  "2.98.0"
  ]
 }

@@ -1,5 +1,5 @@
 // Minimaler Service Worker: macht die App installierbar. Netzwerk zuerst, damit Updates sofort ankommen.
-const CACHE = 'kt-v183';
+const CACHE = 'kt-v184';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
