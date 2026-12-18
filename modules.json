@@ -1854,5 +1854,45 @@
   239,
   "2026-12-18",
   null
+ ],
+ "ak_texte_kurz": [
+  "Termin-Formular ruhiger",
+  "Training/Auftritt-Formular: Gruppen-Überschrift, Gruppen-Hinweis, (optional) und Abstimm-Erklärung weg; neue Termine (Termin, Training, Auftritt) nicht in der Vergangenheit",
+  false,
+  240,
+  "2026-12-18",
+  null
+ ],
+ "meins_vor": [
+  "Meins vor Projekte",
+  "Untere Leiste und Seitenleiste: Meins steht vor Projekte",
+  false,
+  241,
+  "2026-12-18",
+  null
+ ],
+ "start_meins": [
+  "Start in Meins",
+  "Steht unter Neues nichts (Zähler 0), öffnet die App mit Meins",
+  false,
+  242,
+  "2026-12-18",
+  null
+ ],
+ "projekte_pl": [
+  "Projekte nur mit Zuordnung",
+  "Reiter Projekte nur für Projektleiter/Admin oder Mitglieder mit mindestens einem Projekt",
+  false,
+  243,
+  "2026-12-18",
+  null
+ ],
+ "gruppen_weg": [
+  "Reiter Gruppen weg",
+  "Reiter Gruppen (Projektleiter) in der Leiste entfällt; Admin findet Gruppen unter Mitglieder, PL im Dashboard",
+  false,
+  244,
+  "2026-12-18",
+  null
  ]
 }
