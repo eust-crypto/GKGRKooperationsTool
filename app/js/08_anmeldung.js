@@ -16,7 +16,7 @@ document.addEventListener('submit',async e=>{
     }else if(f==='register'){
       if(fd.get('password')!==fd.get('password2')){say('Die beiden Passwörter stimmen nicht überein.');btn.disabled=false;return}
       const ph=String(fd.get('phone')||'').trim();/*M180, M220: nur Warnung am Feld, kein Abbruch*/
-      const r=await sb.auth.signUp({email:fd.get('email').trim(),password:fd.get('password'),options:{data:{name:fd.get('name').trim(),groups:fd.getAll('grp'),...(ph?{phone:ph,phone_wa:!!fd.get('phone_wa')}:{})}}});
+      const r=await sb.auth.signUp({email:fd.get('email').trim(),password:fd.get('password'),options:{data:{name:fd.get('name').trim(),groups:fd.getAll('grp'),...(MOD_ON('datenschutz_ok')&&fd.get('dsok')?{ds_ok:DS_VERSION}:{}),...(ph?{phone:ph,phone_wa:!!fd.get('phone_wa')}:{})}}});
       if(r.error)throw r.error;
       if(r.data.session){S.auth='loading';render();await enter()}else{S.auth='mail';render()}
     }else if(f==='forgot'){
