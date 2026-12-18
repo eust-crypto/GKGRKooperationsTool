@@ -841,3 +841,9 @@ M232 (Fix zu M224: Neues Projekt ohne Beschreibung schlug live fehl, weil `descr
 M233 (Schritt-Blätter: Balken beim neuen Projekt fest mit 4 Teilen, Modul-Schritte als „+n“; Blatt fährt nur beim ersten Öffnen ein, Scrollstelle bleibt beim Neuzeichnen, gilt auch für + Termin), M234 (heutiges Datum als Start bei Neues Projekt „Von“ und bei + Termin). Service-Worker-Cache `kt-v183`.
 
 **SQL:** keins.
+
+
+## 2.98.0
+M236 (AktivTermin: Training und Auftritt für Gruppen mit der Eigenschaft „AktivTermin“; Einstieg über „+ Termin“ mit Kacheln Termin/Training/Auftritt, nur für Admin und Projektleiter einer solchen Gruppe; Haken „AktivTermin“ beim Anlegen der Gruppe und unter dem Stift, dort auch Instrumente/Rollen; Mitglieder wählen ihr Instrument im Konto; Zusage oder Absage mit Pflicht-Grund bis 2 Stunden vor Beginn, Gründe sehen nur Admin und Projektleiter der Gruppe; Projektleitung trägt für andere ein, auch entschuldigt oder unentschuldigt; Training als Serie mit Wochentagen und Bis, einzelne Termine oder „Serie ab hier“ löschbar; Einträge in Neues unter „Offen für dich“, Serien nur 2 Wochen; Meins mit Zählern und „i“; Statistik als Dashboard-Reiter und über das Konto, Prozent je Termin, sortierbar, nach Instrument gruppierbar, Excel-Export nur für die Projektleitung; Erinnerung per Push 4 Stunden vorher an alle ohne Antwort, Nachtruhe 21–8 Uhr verschiebt auf 20 Uhr am Vorabend). Neue Datei `js/06k_aktiv.js`. Service-Worker-Cache `kt-v184`.
+
+**SQL:** `supabase/71_aktiv_termin.sql` (Spalte `groups.aktiv`, Tabellen `aktiv_rollen`, `aktiv_mitrolle`, `aktiv_termine`, `aktiv_antworten`, `aktiv_gruende`, RLS, Funktion `aktiv_erinnern()`, pg_cron-Job `aktiv-erinnerung` alle 15 Minuten).
