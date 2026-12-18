@@ -1850,49 +1850,49 @@
  "ak_meins_auf": [
   "AktivTermin in Meins aufklappen",
   "Meins: Training/Auftritt wie andere Termine mit › aufklappbar, keine Daumen-Zähler und keine i-Taste; aufgeklappt Details, Antwortfrist und Taste Abstimmung",
-  false,
+  true,
   239,
   "2026-12-18",
-  null
+  "2.99.0"
  ],
  "ak_texte_kurz": [
   "Termin-Formular ruhiger",
   "Training/Auftritt-Formular: Gruppen-Überschrift, Gruppen-Hinweis, (optional) und Abstimm-Erklärung weg; neue Termine (Termin, Training, Auftritt) nicht in der Vergangenheit",
-  false,
+  true,
   240,
   "2026-12-18",
-  null
+  "2.99.0"
  ],
  "meins_vor": [
   "Meins vor Projekte",
   "Untere Leiste und Seitenleiste: Meins steht vor Projekte",
-  false,
+  true,
   241,
   "2026-12-18",
-  null
+  "2.99.0"
  ],
  "start_meins": [
   "Start in Meins",
   "Steht unter Neues nichts (Zähler 0), öffnet die App mit Meins",
-  false,
+  true,
   242,
   "2026-12-18",
-  null
+  "2.99.0"
  ],
  "projekte_pl": [
   "Projekte nur mit Zuordnung",
   "Reiter Projekte nur für Projektleiter/Admin oder Mitglieder mit mindestens einem Projekt",
-  false,
+  true,
   243,
   "2026-12-18",
-  null
+  "2.99.0"
  ],
  "gruppen_weg": [
   "Reiter Gruppen weg",
   "Reiter Gruppen (Projektleiter) in der Leiste entfällt; Admin findet Gruppen unter Mitglieder, PL im Dashboard",
-  false,
+  true,
   244,
   "2026-12-18",
-  null
+  "2.99.0"
  ]
 }
