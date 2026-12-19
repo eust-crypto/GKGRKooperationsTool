@@ -1758,3 +1758,5 @@ button.afrow{width:100%;background:none;border:0;text-align:left;cursor:pointer;
 .mllist .mlit>.car{grid-column:1;grid-row:2;justify-self:center;align-self:start;margin-top:4px}
 .mllist .mlit>.grow{grid-column:2;grid-row:1/span 2}
 .mllist .mlit>.mlx0,.mllist .mlit>.mlvl,.mllist .mlit>.mlok{grid-column:3;grid-row:1/span 2;align-self:center}
+/*M267 Datum, Symbol und Titel oben auf einer Linie*/
+.mllist .mlit>.grow{margin-top:-5px}
