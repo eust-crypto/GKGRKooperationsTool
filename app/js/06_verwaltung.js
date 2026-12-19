@@ -126,7 +126,7 @@ function authView(){
    case 'schema':return wrap(`<p><b>Die Datenbank ist noch nicht auf dem Stand der App (Version ${SCHEMA_NEEDED}).</b></p><p class="hint">Gefunden: ${esc(SCHEMA||'keine Versionsangabe')}. Ein Admin muss im Supabase SQL Editor ${schemaHint()} ausführen. Danach hier erneut prüfen.</p><div class="crow">${ib('recheck','Noch einmal prüfen','refresh',{cls:'pri'})}<button class="btn" data-act="logout">Abmelden</button></div>`);
    case 'expired':return wrap(`<p><b>Dein Gastzugang ist abgelaufen.</b> Bitte wende dich an einen Admin, wenn du weiter Zugriff brauchst.</p><button class="btn" data-act="logout">Abmelden</button>`);
    case 'noprofile':return wrap(`<p><b>Zu diesem Konto gibt es kein Profil.</b> Wurde das Datenbank-Skript ausgeführt?</p><button class="btn" data-act="logout">Abmelden</button>`);
-   case 'error':return wrap(`<p><b>Die Verbindung zur Datenbank klappt nicht.</b></p><p class="hint">${esc(S.err)}</p>${ib('recheck','Noch einmal versuchen','refresh',{cls:'pri'})}`);
+   case 'error':return wrap(`<p><b>Die Verbindung zur Datenbank klappt nicht.</b></p><p class="hint">${esc(MOD_ON('klare_fehler')&&typeof klar==='function'?klar(S.err):S.err)}</p>${ib('recheck','Noch einmal versuchen','refresh',{cls:'pri'})}`);
    default:return wrap('<p>Lade …</p>');
   }
 }

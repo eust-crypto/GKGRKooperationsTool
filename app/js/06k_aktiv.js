@@ -42,8 +42,8 @@ const akFrisch=t=>{const a=akAns(t);return !!a&&Date.now()-new Date(a.updated_at
 const akNeuList=()=>akMine().filter(t=>akOffen(t)&&(!akAns(t)||akFrisch(t)));
 const akNow=()=>new Date().toISOString();
 
-{const L0=DB.load;DB.load=async function(){const d=await L0.call(DB);
-  if(AK_ON()){const r=await Promise.all(['aktiv_termine','aktiv_antworten','aktiv_gruende','aktiv_rollen','aktiv_mitrolle'].map(n=>sb.from(n).select('*').then(x=>x,()=>({error:1}))));d.ak=r.map(x=>x.error||!x.data?[]:x.data)}
+{const L0=DB.load;DB.load=async function(){const p=AK_ON()?Promise.all(['aktiv_termine','aktiv_antworten','aktiv_gruende','aktiv_rollen','aktiv_mitrolle'].map(n=>sb.from(n).select('*').then(x=>x,()=>({error:1})))):null;/*M259*/const d=await L0.call(DB);
+  if(p){const r=await p;d.ak=r.map(x=>x.error||!x.data?[]:x.data)}
   return d}}
 {const A0=apply;apply=function(d){A0(d);const a=d.ak||[[],[],[],[],[]];AKT=a[0];AKA=a[1];AKG=a[2];AKR=a[3];AKM=a[4]}}
 

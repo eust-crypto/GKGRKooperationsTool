@@ -1894,5 +1894,53 @@
   244,
   "2026-12-18",
   "2.99.0"
+ ],
+ "admin_chat": [
+  "Frage an den Admin",
+  "Konto: Taste „Frage an den Admin“, Chat Mitglied ↔ Bernd; Bernd sieht alle Fäden unter Mitglieder und neue Fragen in Neues; Push in beide Richtungen (Nachtruhe 21–8), Löschung nach 1 Jahr (SQL 74)",
+  false,
+  257,
+  "2026-12-19",
+  null
+ ],
+ "einfuehrung": [
+  "Einführung beim ersten Start",
+  "3 kurze Seiten beim ersten Öffnen, einmal je Konto, auch für bestehende Mitglieder (profiles.einfuehrung_at, SQL 75)",
+  false,
+  258,
+  "2026-12-19",
+  null
+ ],
+ "ladezeit": [
+  "Schneller laden",
+  "Alle Daten werden gleichzeitig statt nacheinander geladen (vorher etwa 13 Runden nacheinander, jetzt 2–3); App-Dateien kommen nach 4 s ohne Antwort aus dem Speicher",
+  false,
+  259,
+  "2026-12-19",
+  null
+ ],
+ "klare_fehler": [
+  "Klare Fehlermeldungen",
+  "Technische Fehlertexte werden zu kurzen deutschen Sätzen, z. B. „Das hat nicht geklappt, bitte nochmal versuchen.“ oder „Keine Verbindung …“",
+  false,
+  260,
+  "2026-12-19",
+  null
+ ],
+ "offline": [
+  "Offline",
+  "Letzter Stand bleibt auf dem Gerät, Meins ist ohne Netz lesbar; Zu-/Absagen (Projekt, Termin, Training/Auftritt) ohne Netz merken und später automatisch senden; gelbes Band „Ohne Netz“",
+  false,
+  261,
+  "2026-12-19",
+  null
+ ],
+ "tasten_dunkel": [
+  "Tasten dunkeln beim Antippen",
+  "Tasten dunkeln beim Antippen kurz ab, kein Vibrieren, kein Gespeichert-Hinweis",
+  false,
+  262,
+  "2026-12-19",
+  null
  ]
 }

@@ -123,30 +123,28 @@ const av=id=>{const u=uid(id);return u?`<span class="av c${u.c}" title="${esc(u.
 const byName=(a,b)=>a.name.localeCompare(b.name,'de');
 
 const DB={
-  async load(){
-    const q=await Promise.all([
-      sb.from('profiles').select('*'),
+  async load(){/*M259 alle Abfragen gleichzeitig starten (vorher 9 Runden nacheinander)*/
+    const T=n=>sb.from(n).select('*');
+    const coreP=Promise.all([
+      T('profiles'),
       sb.from('projects').select('*').order('sort').order('created_at'),
-      sb.from('project_members').select('*'),
+      T('project_members'),
       sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(200)]);
+    const g2P=Promise.all([T('app_meta'),T('groups'),T('group_members'),T('project_groups'),T('join_requests'),T('project_stubs')]);
+    const exP=Promise.all(['rsvps','shifts','shift_signups','checklist_items','polls','poll_options','poll_votes','project_notes','checklists','rsvp_queries','shift_nos','free_hidden'].map(n=>T(n).then(r=>r)));
+    const xP=Promise.all([sb.rpc('feedback_load'),T('push_prefs'),T('owner_suggestions'),T('group_requests'),
+      MOD_ON('ttasks')?T('termin_aufgaben'):Promise.resolve(null)/*M156*/,
+      MOD_ON('rechte_steuern')?T('rechte'):Promise.resolve(null)/*M170*/].map(x=>Promise.resolve(x).then(r=>r,e=>({error:e}))));
+    const q=await coreP;
     q.forEach(r=>{if(r.error)throw r.error});
     const myp=q[0].data.find(p=>p.id===S.user);
-    const g2=await Promise.all([
-      sb.from('app_meta').select('*'),
-      sb.from('groups').select('*'),sb.from('group_members').select('*'),sb.from('project_groups').select('*'),
-      sb.from('join_requests').select('*'),sb.from('project_stubs').select('*'),
-      (myp&&myp.role==='admin')?sb.from('profile_emails').select('*'):Promise.resolve({data:[]})]);
+    const g2=[...(await g2P),(myp&&myp.role==='admin')?await T('profile_emails'):{data:[]}];
     const gd=i=>g2[i].error||!g2[i].data?[]:g2[i].data;
     const meta=gd(0).find(m=>m.key==='schema_version');
     const emails={};gd(6).forEach(r=>{emails[r.id]=r.email});
-    const ex=await Promise.all(['rsvps','shifts','shift_signups','checklist_items','polls','poll_options','poll_votes','project_notes','checklists','rsvp_queries','shift_nos','free_hidden'].map(n=>sb.from(n).select('*').then(r=>r)));
+    const ex=await exP;
     const g=i=>ex[i].error?[]:ex[i].data;
-    const fbr=await sb.rpc('feedback_load');
-    const ppr=await sb.from('push_prefs').select('*');
-    const sgr=await sb.from('owner_suggestions').select('*');
-    const grr=await sb.from('group_requests').select('*');
-    const ttr=MOD_ON('ttasks')?await sb.from('termin_aufgaben').select('*'):null;/*M156*/
-    const rcr=MOD_ON('rechte_steuern')?await sb.from('rechte').select('*'):null;/*M170*/
+    const [fbr,ppr,sgr,grr,ttr,rcr]=await xP;
     return {profiles:q[0].data,projects:q[1].data,members:q[2].data,notes:q[3].data,
       schema:meta?meta.value:null,emails,groups:gd(1),gmem:gd(2),pgrp:gd(3),jreq:gd(4),stubs:gd(5),
       extra:{no:ex.some(r=>r.error),rsvps:g(0),shifts:g(1),signups:g(2),checks:g(3),polls:g(4),opts:g(5),votes:g(6),pnotes:g(7),lists:g(8),rqs:g(9),nos:g(10),hid:g(11),pp:ppr.error?null:ppr.data,sg:sgr.error?[]:sgr.data,gr:grr&&!grr.error&&grr.data?grr.data:[],tt:ttr&&!ttr.error&&ttr.data?ttr.data:[],rechte:rcr&&!rcr.error&&rcr.data?rcr.data:null,fb:fbr&&!fbr.error?fbr.data:null}};

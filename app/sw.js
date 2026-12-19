@@ -5,13 +5,18 @@ self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
-  e.respondWith(
-    fetch(r).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(r, copy));
-      return res;
-    }).catch(() => caches.match(r))
-  );
+  // M259/M261: Netz zuerst; antwortet das Netz nicht in 4 s (oder gar nicht), kommt die App aus dem Speicher
+  const net = fetch(r).then(res => {
+    if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(r, copy)); }
+    return res;
+  });
+  e.respondWith(new Promise(done => {
+    let fertig = false;
+    const ende = x => { if (!fertig && x) { fertig = true; done(x); } };
+    const t = setTimeout(() => caches.match(r).then(ende), 4000);
+    net.then(res => { clearTimeout(t); ende(res); })
+       .catch(() => { clearTimeout(t); caches.match(r).then(c => ende(c || Response.error())); });
+  }));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
