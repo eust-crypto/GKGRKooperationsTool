@@ -1760,3 +1760,11 @@ button.afrow{width:100%;background:none;border:0;text-align:left;cursor:pointer;
 .mllist .mlit>.mlx0,.mllist .mlit>.mlvl,.mllist .mlit>.mlok{grid-column:3;grid-row:1/span 2;align-self:center}
 /*M267 Datum, Symbol und Titel oben auf einer Linie*/
 .mllist .mlit>.grow{margin-top:-5px}
+/*M267 Neues wie Meins: Symbol groß im Kreis, Datum/Symbol/Titel oben bündig*/
+.zwr .list.akl>.trow2{display:grid!important;grid-template-columns:48px minmax(0,1fr) auto;column-gap:12px;row-gap:6px;align-items:start}
+.zwr .list.akl>.trow2>.tpill{grid-column:1;grid-row:1/span 2;width:48px;height:48px;min-width:48px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--blau-hell,rgba(37,74,165,.1))!important;color:#254aa5;align-self:start;margin-top:-1px}
+.zwr .list.akl>.trow2>.tpill svg{width:28px;height:28px}
+.zwr .list.akl>.trow2>.grow{grid-column:2;grid-row:1;min-width:0;margin-top:-6px}
+.zwr .list.akl>.trow2>.akmorew{grid-column:2;grid-row:2;justify-self:start}
+.zwr .list.akl>.trow2>.mlok,.zwr .list.akl>.trow2>.mlx0{grid-column:3;grid-row:1;align-self:center}
+.zwr .list.akl>.trow2 .t{word-break:normal;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
