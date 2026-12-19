@@ -13,9 +13,10 @@ app=app.replace('<link rel="manifest" href="manifest.webmanifest">','')
 app=re.sub(r"if\('serviceWorker' in navigator\)navigator\.serviceWorker\.register\('sw\.js'\)\.catch\(\(\)=>\{\}\);",'',app)
 app=app.replace('<title>','<title>Demo · ',1) if '<title>' in app else app
 sw='''<style>#demobar{position:fixed;bottom:8px;left:8px;z-index:9999;background:#231f20;color:#fff;border:2px solid #fee41b;border-radius:10px;padding:4px 8px;font:13px system-ui,sans-serif;display:flex;gap:6px;align-items:center;opacity:.95}#demobar select{font:inherit;border-radius:6px;padding:2px 4px;width:auto;min-width:0;color:#231f20;background:#fff;height:auto}@media(max-width:700px){#demobar{bottom:72px}}</style>
-<div id="demobar">Demo mit Beispieldaten · Rolle: <select id="demorole" aria-label="Rolle wechseln"></select></div>
+<div id="demobar">Demo mit Beispieldaten · Rolle: <select id="demorole" aria-label="Rolle wechseln"></select><label style="display:flex;gap:3px;align-items:center;white-space:nowrap"><input type="checkbox" id="demooff" style="width:auto;height:auto;margin:0">Ohne Netz</label></div>
 <script>(function(){var s=document.getElementById('demorole');window.__DEMO.users.forEach(function(u){var o=document.createElement('option');o.value=u[1];o.textContent=u[0]+' ('+u[2].split(' ')[0]+')';if(u[1]===window.__DEMO.start)o.selected=true;s.appendChild(o)});
-s.onchange=function(){window.__U=s.value;S.sel=null;S.view='today';S.hk=undefined;S.modal=null;enter()}})();</script>'''
+s.onchange=function(){window.__U=s.value;S.sel=null;S.view='today';S.hk=undefined;S.modal=null;S.introShown=0;enter()};
+var o=document.getElementById('demooff');if(o)o.onchange=function(){window.__DEMO_OFF=o.checked;window.dispatchEvent(new Event(o.checked?'offline':'online'))}})();</script>'''
 import sys
 NEU='<style>/*Demo: Neues hellblau*/.mneu{background:#cfe8ff!important;box-shadow:inset 0 0 0 1.5px #7cc0ff!important;border-radius:10px;color:#123}.tl.mneu{padding:0 4px;border-radius:6px}</style>' if '--neu' in sys.argv else ''
 app=app.replace('</body>',sw+NEU+'</body>')

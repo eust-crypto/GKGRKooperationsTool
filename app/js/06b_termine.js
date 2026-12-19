@@ -5,8 +5,10 @@ ICON.belloff='<path d="M6 8a6 6 0 0 1 9.3-5M18 8c0 7 3 9 3 9H9M13.7 21a2 2 0 0 1
 let TMS=[],TMG=[],TMP=[],TMO=[],TMV=[],TMU=[],TMT=[],TMZ=[];/*M184 Teilnahme*/
 const TM_ON=()=>MOD_ON('vereinskalender');
 const TMC=['#FCE4E5','#7a1015','#ed1c24'];
-{const L0=DB.load;DB.load=async function(){const d=await L0.call(DB);
-  if(TM_ON()){const r=await Promise.all(['termine','termin_groups','termin_polls','termin_options','termin_votes','termin_unfollow',...(MOD_ON('termin_teilnahme')?['termin_teilnahme','termin_zusagen']:[])].map(n=>sb.from(n).select('*').then(x=>x,()=>({error:1}))));d.tm=r.map(x=>x.error||!x.data?[]:x.data)}
+{const L0=DB.load;DB.load=async function(){/*M259 gleichzeitig mit den anderen Abfragen*/
+  const p=TM_ON()?Promise.all(['termine','termin_groups','termin_polls','termin_options','termin_votes','termin_unfollow',...(MOD_ON('termin_teilnahme')?['termin_teilnahme','termin_zusagen']:[])].map(n=>sb.from(n).select('*').then(x=>x,()=>({error:1})))):null;
+  const d=await L0.call(DB);
+  if(p){const r=await p;d.tm=r.map(x=>x.error||!x.data?[]:x.data)}
   return d}}
 {const A0=apply;apply=function(d){A0(d);const t=d.tm||[[],[],[],[],[],[]];TMS=t[0];TMG=t[1];TMP=t[2];TMO=t[3];TMV=t[4];TMU=(t[5]||[]).filter(x=>x.user_id===S.user);TMT=t[6]||[];TMZ=t[7]||[]}}
 

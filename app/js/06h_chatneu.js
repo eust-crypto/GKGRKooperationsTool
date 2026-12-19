@@ -8,8 +8,8 @@ const CHN_ON=()=>MOD_ON('chat_neues')&&MOD_ON('chat');
 const CHN_KEY='kt-chatseen',CHN_TAGE=7;
 const chnSeen=()=>{try{return JSON.parse(localStorage.getItem(CHN_KEY)||'{}')}catch(e){return {}}};
 function chnMark(pids){const s=chnSeen(),t=new Date().toISOString();[].concat(pids).forEach(p=>{s[p]=t});try{localStorage.setItem(CHN_KEY,JSON.stringify(s))}catch(e){}}
-{const L0=DB.load;DB.load=async function(){const d=await L0.call(DB);
-  if(CHN_ON()){const r=await sb.from('messages').select('*').gte('created_at',new Date(Date.now()-CHN_TAGE*864e5).toISOString()).order('created_at',{ascending:false}).limit(300).then(x=>x,()=>({error:1}));d.chn=r.error||!r.data?[]:r.data}
+{const L0=DB.load;DB.load=async function(){const p=CHN_ON()?sb.from('messages').select('*').gte('created_at',new Date(Date.now()-CHN_TAGE*864e5).toISOString()).order('created_at',{ascending:false}).limit(300).then(x=>x,()=>({error:1})):null;/*M259*/const d=await L0.call(DB);
+  if(p){const r=await p;d.chn=r.error||!r.data?[]:r.data}
   return d}}
 {const A0=apply;apply=function(d){A0(d);CHN=d.chn||[]}}
 // Neue Nachrichten je Projekt, neueste zuerst

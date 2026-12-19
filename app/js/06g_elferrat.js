@@ -10,8 +10,8 @@ const isElf=()=>{const g=elfGrp();return !!g&&GMEM.some(m=>m.group_id===g.id&&m.
 const tmElf=t=>TME.find(x=>x.termin_id===t.id);
 // M210: Elferrat gewählt ODER „Alle“ (keine Gruppe, Elferrat mitgemeint)
 const elfSel=()=>{const g=elfGrp();if(!g)return false;const s=S.draft['tm-g']||[];return s.includes(g.id)||(MOD_ON('elferrat_alle')&&!s.length)};
-{const L0=DB.load;DB.load=async function(){const d=await L0.call(DB);
-  if(ELF_ON()){const r=await sb.from('termin_elferrat').select('*').then(x=>x,()=>({error:1}));d.tme=r.error||!r.data?[]:r.data}
+{const L0=DB.load;DB.load=async function(){const p=ELF_ON()?sb.from('termin_elferrat').select('*').then(x=>x,()=>({error:1})):null;/*M259*/const d=await L0.call(DB);
+  if(p){const r=await p;d.tme=r.error||!r.data?[]:r.data}
   return d}}
 {const A0=apply;apply=function(d){A0(d);TME=d.tme||[]}}
 

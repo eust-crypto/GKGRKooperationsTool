@@ -5,6 +5,7 @@ const OUT=path.resolve(__dirname,'../app/hilfe/img'),DEMO='file://'+path.resolve
 const ANNA='00000000-0000-4000-8000-000000000004',PETRA='00000000-0000-4000-8000-000000000003';
 (async()=>{const b=await chromium.launch(),only=process.argv[2]?process.argv[2].split(','):null;
  const page=async(theme='light',who=ANNA)=>{const p=await b.newPage({viewport:{width:390,height:780},deviceScaleFactor:2});p.on('pageerror',e=>console.log('JS-Fehler',e.message));
+  await p.addInitScript(()=>{try{for(let i=1;i<8;i++)localStorage.setItem('kt-intro:00000000-0000-4000-8000-00000000000'+i,'1')}catch(e){}});/*M258 Einführung überspringen*/
   await p.goto(DEMO);await p.waitForTimeout(600);await p.selectOption('#demorole',who);await p.waitForTimeout(400);
   await p.evaluate(()=>{S.phAsked=1;S.modal=null;render()});await p.addStyleTag({content:'#demobar{display:none!important}'});await p.evaluate(t=>{document.documentElement.dataset.theme=t},theme);return p};
  const go=async(p,v,sel=null,extra)=>{await p.evaluate(([v,sel])=>{S.view=v;S.sel=sel;S.ed=null;S.modal=null;S.modp=null;S.tbm=null;window.scrollTo(0,0);render()},[v,sel]);await p.waitForTimeout(250);if(extra)await extra(p);await p.waitForTimeout(200)};
