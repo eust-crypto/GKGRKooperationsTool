@@ -871,3 +871,9 @@ M257 (Frage an den Admin: Konto → „Frage stellen“, Chat Mitglied ↔ Bernd
 M251 (Schriften lokal in `app/fonts/`, keine Verbindung zu Google Fonts), M252 (Datenschutzerklärung der App und Link zum Impressum der Vereinsseite auf Anmeldeseite und im Konto), M253 (Pflicht-Haken bei der Registrierung: Datenschutz gelesen, 16 Jahre oder Eltern einverstanden; bisherige Mitglieder sehen einmal das Fenster „Verstanden“, Datum gespeichert), M254 (WhatsApp-Haken nicht mehr vorangekreuzt), M255 (Konto → Meine Daten als JSON-Datei, Art. 15/20 DSGVO), M256 (Löschfrist 1 Jahr: Chats, vergangene Projekte und Termine werden täglich 1 Jahr nach Ende gelöscht), M264 (Frage an den Admin und Einführung nennen für Mitglieder nur „Admin“, keinen Namen). Neue Datei `js/06m_recht.js`. Service-Worker-Cache `kt-v188`.
 
 **SQL:** `supabase/72_datenschutz_ok.sql` (Tabelle `datenschutz_ok`, Trigger auf `auth.users` übernimmt den Registrierungs-Haken) und `supabase/73_loeschfrist.sql` (Funktion `loeschfrist_1jahr()`, pg_cron 'loeschfrist' täglich 03:30 UTC). Ohne SQL 72 erscheint kein „Verstanden“-Fenster; ohne SQL 73 wird nichts automatisch gelöscht.
+
+
+## 3.2.0
+M265 (Training/Auftritt-Fenster: nur die eigene Abstimmung mit Grund und „Antworten bis“ ist offen; Zugesagt, Abgesagt, Unentschuldigt und Noch offen sind immer eingeklappt, ohne Rollen-Zeile darunter, einheitlicher Pfeil, leere Abschnitte ohne Pfeil; Namen und Rollen erst beim Aufklappen), M266 (Statistik Training/Auftritt: Excel-Export als Symbol in der Zeile mit Von und Bis). Service-Worker-Cache `kt-v189`.
+
+**SQL:** keins.

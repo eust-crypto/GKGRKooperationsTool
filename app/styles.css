@@ -1718,3 +1718,8 @@ button.afrow{width:100%;background:none;border:0;text-align:left;cursor:pointer;
 .m227 .dsreg input[type=checkbox]{-webkit-appearance:checkbox!important;appearance:auto!important;width:22px!important;height:22px!important;border-radius:4px!important;background:none!important;accent-color:var(--blau)}
 .m227 .dsreg input[type=checkbox]::before{content:none!important;display:none!important}
 #recht a.btn{text-decoration:none;color:inherit}
+/*M265 AktivTermin-Fenster: Abschnitte eingeklappt, leere ohne Pfeil*/
+.akgh:disabled{cursor:default;opacity:1}
+/*M266 Statistik: Excel-Export als Symbol in der Filterzeile*/
+.akflt .akxls{order:0;flex:none;width:40px;height:40px;min-height:40px;padding:0;display:grid;place-items:center}
+.akflt .akdt .pkb{min-width:0;flex:1 1 auto;gap:4px;padding:0 6px;justify-content:center}.akflt .akdt .pkb svg{width:18px;height:18px;flex:none}.akflt .akdt .pkb .pkv{font-size:15px;white-space:nowrap}

@@ -2006,5 +2006,21 @@
   264,
   "2026-12-19",
   "3.1.0"
+ ],
+ "ak_eingeklappt": [
+  "AktivTermin-Fenster eingeklappt",
+  "Training/Auftritt-Fenster: nur Abstimmung offen, Zugesagt/Abgesagt/Unentschuldigt/Noch offen immer eingeklappt, keine Rollen-Zeile, einheitlicher Pfeil",
+  true,
+  265,
+  "2026-12-19",
+  "3.2.0"
+ ],
+ "ak_export_symbol": [
+  "Excel-Export als Symbol",
+  "Statistik Training/Auftritt: Excel-Export nur als Symbol in der Filterzeile",
+  true,
+  266,
+  "2026-12-19",
+  "3.2.0"
  ]
 }

@@ -75,7 +75,9 @@ function akModal(){const t=akT(S.modal.ak);if(!t)return '';const m=S.modal,pl=ak
     <p class="hint akfrist">${op?'Antworten bis '+esc(akFr(akFrist(t))):'Abstimmung geschlossen (2 Stunden vor Beginn).'}</p></div>`:'';
   const per=(u,k)=>{const p=uid(u),r=akRolle(t.group_id,u),a=akAns(t,u),gr=pl&&(k==='nein'||k==='unent')?akGr(t,u):'',ov=pl&&m.ov===u&&!NOEXT,vp=pl&&a&&a.set_by&&a.set_by!==u;
     return `<div class="trow2 akrow${ov?' ov':''}">${av(u)}<div class="grow"><div class="t">${u===S.user?'Du':esc(p.name)}</div>${r||gr||vp?`<div class="p">${esc([r?r.name:'',gr].filter(Boolean).join(' · '))}${vp?`<span class="akvp">von PL</span>`:''}</div>`:''}${ov?akOvHTML(t,u):''}</div>${pl&&!NOEXT?`<button class="rbtn sm" data-act="akov" data-id="${t.id}" data-u="${u}" aria-expanded="${ov}" title="Antwort ändern" aria-label="Antwort von ${esc(p.name)} ändern">${ic('pencil',16)}</button>`:''}</div>`};
-  const grp=akCatsV(t).map(([k,l,ids])=>{const cl=S.gx.has('tog:akz:'+t.id+':'+k);
+  const zu=MOD_ON('ak_eingeklappt');/*M265 Abschnitte immer eingeklappt, keine Rollen-Zeile, einheitlicher Pfeil*/
+  const grp=akCatsV(t).map(([k,l,ids])=>{const cl=zu?!S.gx.has('tog:akzo:'+t.id+':'+k):S.gx.has('tog:akz:'+t.id+':'+k);
+    if(zu)return `<div class="akg k-${k}"><button class="akgh" data-act="xtog" data-id="akzo:${t.id}:${k}" aria-expanded="${!cl&&!!ids.length}"${ids.length?'':' disabled'}><b class="grow">${l}</b><span class="akn">${ids.length}</span><span class="car${ids.length?'':' none'}${cl?'':' open'}">${ic('caret',16)}</span></button>${cl||!ids.length?'':`<div class="list">${srt(ids).map(u=>per(u,k)).join('')}</div>`}</div>`;
     return `<div class="akg k-${k}"><button class="akgh" data-act="xtog" data-id="akz:${t.id}:${k}" aria-expanded="${!cl}"><b class="grow">${l}</b><span class="akn">${ids.length}</span><span class="car ${cl?'':'open'}">${ic('caret',14)}</span></button>${ids.length?`<div class="akzl">${esc(akZahl(t.group_id,ids))}</div>`:''}${cl||!ids.length?'':`<div class="list">${srt(ids).map(u=>per(u,k)).join('')}</div>`}</div>`}).join('');
   return `<div class="scrim" data-act="closemodal"><div class="modal akm" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
   <div class="akhd"><span class="akic ${t.typ}">${akIc(t,26)}</span><div class="grow"><h2 id="mt">${esc(akTit(t))}</h2><p class="hint">${esc([t.titel?AK_TY[t.typ]:'',akWann(t)].filter(Boolean).join(' · '))}</p>${t.ort?`<p class="hint">${ic('pin',14)} ${esc(t.ort)}</p>`:''}<p class="hint">Für: ${esc(akGn(t))}</p></div></div>
@@ -111,6 +113,7 @@ function akRepHTML(){const on=!!S.draft['ak-rp'],wd=new Set(S.draft['ak-wd']||[]
   <span class="hint">${typeof cnt==='string'?esc(cnt):cnt.length+' Trainings mit gleicher Uhrzeit und gleichem Ort. Einzelne kannst du später löschen.'}</span>`:''}</div>`}
 
 /* ----- Statistik ----- */
+ICON.dlx='<path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/>';/*M266 Download-Symbol*/
 const AKS=()=>S.aks||(S.aks={von:addDays(TODAY,-56),bis:TODAY,ty:{training:1,auftritt:1},g:'',so:'p-',grp:false});
 const akStatGrps=()=>akGrps().filter(g=>akPL(g.id)||akIn(g.id));
 const akStatOk=()=>AK_ON()&&akGrps().some(g=>akPL(g.id));
@@ -123,13 +126,14 @@ function akStatBody(){const f=AKS(),gs=akStatGrps();if(!gs.length)return '<p cla
   const filt=`<div class="akflt"><label class="akdt">Von<input type="date" data-akc="von" value="${f.von}"></label><label class="akdt">bis<input type="date" data-akc="bis" value="${f.bis}"></label>
     <div class="tmg" role="group" aria-label="Art">${Object.entries(AK_TY).map(([k,l])=>`<button class="tmchip${f.ty[k]?' on':''}" data-act="akfty" data-v="${k}" aria-pressed="${!!f.ty[k]}">${l}</button>`).join('')}</div>
     ${pl?`<button class="tmchip${f.grp?' on':''}" data-act="akfgrp" aria-pressed="${!!f.grp}">${ic('list',16)} Nach Rolle</button>`:''}
+    ${pl&&MOD_ON('ak_export_symbol')?`<button class="rbtn akxls" data-act="akexp" title="Excel-Export" aria-label="Excel-Export">${ic('dlx',20)}</button>`:''}
     ${gs.length>1?`<div class="tmg" role="group" aria-label="Gruppe">${gs.map(x=>`<button class="tmchip${x.id===g?' on':''}" data-act="akfg" data-id="${x.id}" aria-pressed="${x.id===g}">${esc(x.name)}</button>`).join('')}</div>`:''}</div>`;
   const sum='';/*M236e Zusammenfassung weg*/
   if(!T.length)return filt+sum+'<p class="empty">Keine Termine in diesem Zeitraum.</p>';
   const tab=`<div class="akscroll"><table class="akst"><thead><tr><th class="akp">${akSoB('n','Person')}</th><th class="akq">${akSoB('p','Teilnahme')}</th>${T.map(t=>`<th><button class="akth" data-act="akopen" data-id="${t.id}" title="${esc(akTit(t)+' · '+akWann(t))}">${akIc(t,16)}<span>${t.datum.slice(8,10)}.${t.datum.slice(5,7)}</span><span class="akpz">${akQuote(t)} %</span></button></th>`).join('')}</tr></thead>
     <tbody>${akRowsG(g,rows,f.grp&&pl,T.length).map(r=>{if(r.hd)return r.hd;const ro=akRolle(g,r.u);return `<tr><td class="akp"><span class="akpn">${av(r.u)}<span><span class="t">${r.u===S.user?'Du':esc(uid(r.u).name)}</span>${ro?`<span class="hint">${esc(ro.name)}</span>`:''}</span></span></td><td class="akq"><b>${r.j}</b> <span class="hint">(${r.p} %)</span></td>${T.map((t,i)=>`<td><button class="akc s-${r.c[i]||'o'}" data-act="akcell" data-id="${t.id}" data-u="${r.u}" title="${esc(akTit(t)+': '+(AK_ST[r.c[i]]||'keine Antwort'))}" aria-label="${esc((r.u===S.user?'Du':uid(r.u).name)+', '+akTit(t)+' '+fmt(t.datum)+': '+(AK_ST[r.c[i]]||'keine Antwort'))}">${sym(r.c[i])}</button></td>`).join('')}</tr>`}).join('')}</tbody></table></div>`;
   S.akx={g,T,rows:akRowsG(g,rows,false,T.length)};
-  return filt+sum+(pl?`<div class="addrow akexp"><button class="btn sm" data-act="akexp">${ic('down',16)}Excel-Export</button></div>`:'')+tab+`<p class="hint akleg"><span class="akc s-ja">${ic('tup',14)}</span> zugesagt <span class="akc s-nein">${ic('tdn',14)}</span> entschuldigt <span class="akc s-unent">${ic('x',14)}</span> unentschuldigt <span class="akc s-o">–</span> keine Antwort · Eintrag antippen zeigt die Abstimmung${pl?' mit Grund':''}.</p>`}
+  return filt+sum+(pl&&!MOD_ON('ak_export_symbol')?`<div class="addrow akexp"><button class="btn sm" data-act="akexp">${ic('down',16)}Excel-Export</button></div>`:'')+tab+`<p class="hint akleg"><span class="akc s-ja">${ic('tup',14)}</span> zugesagt <span class="akc s-nein">${ic('tdn',14)}</span> entschuldigt <span class="akc s-unent">${ic('x',14)}</span> unentschuldigt <span class="akc s-o">–</span> keine Antwort · Eintrag antippen zeigt die Abstimmung${pl?' mit Grund':''}.</p>`}
 // M236c Anteil Zusagen je Termin (Zusagen ÷ Gruppenmitglieder)
 function akQuote(t){const n=akMem(t.group_id).length;return n?Math.round(AKA.filter(a=>a.termin_id===t.id&&a.status==='ja').length/n*100):0}
 // M236c CSV für Excel (Semikolon, UTF-8 mit BOM), nur Projektleitung
