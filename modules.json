@@ -1950,5 +1950,61 @@
   263,
   "2026-12-19",
   "3.0.0"
+ ],
+ "schriften_lokal": [
+  "Schriften lokal",
+  "Schriften liegen in der App, keine Verbindung zu Google Fonts",
+  true,
+  251,
+  "2026-12-18",
+  "3.1.0"
+ ],
+ "rechtliches": [
+  "Rechtliches",
+  "Impressum (Link zur Vereinsseite) und Datenschutzerklärung der App, Links auf Anmeldeseite und im Konto",
+  true,
+  252,
+  "2026-12-18",
+  "3.1.0"
+ ],
+ "datenschutz_ok": [
+  "Datenschutz bestätigen",
+  "Pflicht-Haken bei Registrierung (Datenschutz + 16 Jahre/Eltern), Einmal-Fenster „Verstanden“ für bisherige Mitglieder (SQL 72)",
+  true,
+  253,
+  "2026-12-18",
+  "3.1.0"
+ ],
+ "wa_aus": [
+  "WhatsApp-Haken aus",
+  "„Über WhatsApp erreichbar“ ist nicht mehr vorangekreuzt",
+  true,
+  254,
+  "2026-12-18",
+  "3.1.0"
+ ],
+ "meine_daten": [
+  "Meine Daten herunterladen",
+  "Konto: eigene Daten als Datei (Auskunft Art. 15/20 DSGVO)",
+  true,
+  255,
+  "2026-12-18",
+  "3.1.0"
+ ],
+ "loeschfrist": [
+  "Löschfrist 1 Jahr",
+  "Chats, Projekte und Termine werden 1 Jahr nach Ende automatisch gelöscht (SQL 73, täglicher Job)",
+  true,
+  256,
+  "2026-12-18",
+  "3.1.0"
+ ],
+ "admin_name_weg": [
+  "Nur „Admin“ statt Name",
+  "Frage an den Admin und Einführung: für Mitglieder steht „Admin“ statt Bernds Name",
+  true,
+  264,
+  "2026-12-19",
+  "3.1.0"
  ]
 }

@@ -37,7 +37,7 @@ function phAskModal(){
   <h2 id="mt">${ic('phone',20)} Deine Telefonnummer</h2>
   <p style="margin:0 0 10px">Damit dich andere bei Diensten und Absprachen schnell erreichen.</p>
   <div class="field"><label for="ph-ask">Telefon (Handy)</label><input type="text" id="ph-ask" data-in="gen" value="${esc(S.draft['ph-ask']||'')}" maxlength="25" inputmode="tel" autocomplete="tel" placeholder="0171 1234567">${phW('ph-ask',S.draft['ph-ask'])}</div>
-  <label class="phwa"><input type="checkbox" id="ph-ask-wa" ${S.draft['ph-ask-wa']!==false?'checked':''}> Über WhatsApp erreichbar</label>
+  <label class="phwa"><input type="checkbox" id="ph-ask-wa" ${(MOD_ON('wa_aus')?S.draft['ph-ask-wa']===true:S.draft['ph-ask-wa']!==false)?'checked':''}> Über WhatsApp erreichbar</label>
   <p class="hint" style="margin:8px 0 12px">${PH_HINT}</p>
   <div class="crow" style="gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="phsave" data-v="ask">${ic('check',16)}Speichern</button><button class="btn" data-act="phlater">Später</button><button class="btn ghost" data-act="phnever">Nein danke</button></div></div></div>`}
 function phNeedAsk(){const p=me();if(!PH_ON()||!p||p.phone||S.modal||S.auth!=='ok'&&S.auth!==undefined&&S.auth!==null)return false;
@@ -46,7 +46,7 @@ function phNeedAsk(){const p=me();if(!PH_ON()||!p||p.phone||S.modal||S.auth!=='o
 function telSec(){if(!PH_ON())return '';const p=me(),ed=S.gx.has('tog:phed')||!p.phone;
   return `<section class="card" id="telefon"><h2>Telefon</h2>
   ${ed?`<div class="field"><label for="ph-k">Telefon (Handy)</label><input type="text" id="ph-k" data-in="gen" value="${esc(S.draft['ph-k']!==undefined?S.draft['ph-k']:(p.phone||''))}" maxlength="25" inputmode="tel" autocomplete="tel" placeholder="0171 1234567">${phW('ph-k',S.draft['ph-k']!==undefined?S.draft['ph-k']:(p.phone||''))}</div>
-  <label class="phwa"><input type="checkbox" id="ph-k-wa" ${p.phone?(p.phone_wa?'checked':''):'checked'}> Über WhatsApp erreichbar</label>
+  <label class="phwa"><input type="checkbox" id="ph-k-wa" ${p.phone?(p.phone_wa?'checked':''):(MOD_ON('wa_aus')?'':'checked')}> Über WhatsApp erreichbar</label>
   <p class="hint" style="margin:8px 0 10px">${PH_HINT}</p>
   <div class="crow" style="gap:8px">${p.phone?`<button class="btn sm" data-act="xtog" data-id="phed">Abbrechen</button>`:''}<button class="btn sm pri" data-act="phsave" data-v="k">${ic('check',16)}Speichern</button></div>`
   :`<div class="trow2"><div class="grow"><div class="t">${esc(p.phone)}</div><div class="p">${p.phone_wa?'Über WhatsApp erreichbar':'Nur Anrufe'}</div></div><button class="btn sm" data-act="xtog" data-id="phed">Ändern</button><button class="btn sm ghost" data-act="phdel" aria-label="Nummer löschen" title="Nummer löschen">${ic('trash',16)}</button></div>

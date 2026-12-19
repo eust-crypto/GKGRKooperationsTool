@@ -6,6 +6,7 @@
    M261 offline: letzter Stand bleibt auf dem Gerät (Meins lesbar ohne Netz); Zu-/Absagen (Projekt, Termin,
         Training/Auftritt) ohne Netz merken und automatisch senden, sobald wieder Netz da ist.
    M262 tasten_dunkel: Tasten dunkeln beim Antippen kurz ab.
+   M264 nur „Admin“ in Texten für Mitglieder, kein Name.
    M263 anmeldung_neues: wartende Anmeldungen stehen bei Bernd in Neues und zählen im roten Kreis. */
 
 /* ===== M260 Klare Fehlermeldungen ===== */
@@ -95,12 +96,12 @@ const INTRO_ON=()=>MOD_ON('einfuehrung');
 const INTRO=[
   {ic:'bell',t:'Helau und willkommen!',p:'Hier läuft alles zusammen, was im Verein ansteht.',l:[['bell','Neues','Was auf deine Antwort wartet: Zu-/Absagen, Dienste, Umfragen.'],['check','Meins','Deine Termine und Dienste auf einen Blick.']]},
   {ic:'check',t:'Ein Tipp genügt',p:'Antworten geht schnell, du musst nichts suchen.',l:[['check','Ja oder Nein','Tippe in Neues einfach auf Ja oder Nein.'],['cal','Aufklappen','In Meins zeigt ein Tipp auf einen Termin alle Details.']]},
-  {ic:'msg',t:'Fragen? Einfach melden.',p:'Du bist nicht allein, wenn etwas unklar ist.',l:[['msg','Frage an den Admin','Unter Konto schreibst du Bernd direkt.'],['bell','Mitteilungen','Schalte unter Konto die Mitteilungen ein, dann verpasst du nichts.']]}];
+  {ic:'msg',t:'Fragen? Einfach melden.',p:'Du bist nicht allein, wenn etwas unklar ist.',l:[['msg','Frage an den Admin','Unter Konto schreibst du dem Admin direkt.'],['bell','Mitteilungen','Schalte unter Konto die Mitteilungen ein, dann verpasst du nichts.']]}];
 const introSeen=()=>{const m=me();if(m.einfuehrung_at)return true;try{return !!localStorage.getItem('kt-intro:'+S.user)}catch(e){return false}};
 function introModal(){const i=S.modal.intro-1,P=INTRO[i],last=i===INTRO.length-1;
-  return `<div class="scrim"><div class="modal intro mneu" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('introende','Überspringen','x',{sm:1,cls:'mclose'})}
+  return `<div class="scrim"><div class="modal intro" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('introende','Überspringen','x',{sm:1,cls:'mclose'})}
   <div class="introic">${ic(P.ic,40)}</div><h2 id="mt">${esc(P.t)}</h2><p class="intp">${esc(P.p)}</p>
-  <div class="introl">${P.l.map(([k,t,x])=>`<div class="introz"><span class="tpill">${ic(k,18)}</span><div><b>${esc(t)}</b><span>${esc(x.replace('Bernd',AFA?afName(AFA).split(' ')[0]:'dem Admin'))}</span></div></div>`).join('')}</div>
+  <div class="introl">${P.l.map(([k,t,x])=>`<div class="introz"><span class="tpill">${ic(k,18)}</span><div><b>${esc(t)}</b><span>${esc(x)}</span></div></div>`).join('')}</div>
   <div class="introdots" aria-label="Seite ${i+1} von ${INTRO.length}">${INTRO.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>
   <div class="introbar">${i?`<button class="btn" data-act="introzur">Zurück</button>`:`<button class="btn ghost" data-act="introende">Überspringen</button>`}<button class="btn pri" data-act="${last?'introende':'introweiter'}">${last?'Los geht’s':'Weiter'}</button></div></div></div>`}
 function introDone(){const m=me();m.einfuehrung_at=new Date().toISOString();try{localStorage.setItem('kt-intro:'+S.user,'1')}catch(e){}
@@ -111,7 +112,7 @@ function introDone(){const m=me();m.einfuehrung_at=new Date().toISOString();try{
 const ANM_ON=()=>MOD_ON('anmeldung_neues');
 const anmIch=()=>ANM_ON()&&(AFA?S.user===AFA:isAdm());
 function anmAkt(){if(!anmIch()||!PENDING.length)return '';
-  return `<section class="card anmsec mneu"><h2>Wartet auf Freigabe <span class="hint">${PENDING.length}</span></h2><div class="list">${PENDING.map(p=>`<button class="trow2 afrow neu" data-act="anmopen"><span class="tpill">${ic('user',18)}</span><span class="grow"><span class="t">${esc(p.name)}</span><span class="p">registriert ${esc(fmtTs(new Date(p.created_at)))}</span></span></button>`).join('')}</div></section>`}
+  return `<section class="card anmsec"><h2>Wartet auf Freigabe <span class="hint">${PENDING.length}</span></h2><div class="list">${PENDING.map(p=>`<button class="trow2 afrow neu" data-act="anmopen"><span class="tpill">${ic('user',18)}</span><span class="grow"><span class="t">${esc(p.name)}</span><span class="p">registriert ${esc(fmtTs(new Date(p.created_at)))}</span></span></button>`).join('')}</div></section>`}
 {const N0=navItems;navItems=function(){const a=N0();if(anmIch()&&PENDING.length){const t=a.find(i=>i.id==='today');if(t)t.b=(t.b||0)+PENDING.length}return a}}
 
 /* ===== M257 Frage an den Admin ===== */
@@ -132,21 +133,21 @@ const afUnread=()=>!AF_ON()||!AFA?0:afIsAdm()?afThreads().filter(t=>t.n).length:
 const afName=u=>((uid(u)||{}).name||'Unbekannt');
 // Konto: Taste für Mitglieder
 function afKonto(){if(!AF_ON()||!AFA||afIsAdm())return '';const n=afUnread(),L=AF.filter(r=>r.user_id===S.user);
-  return `<section class="card afk mneu"><h2>Frage an den Admin</h2><div class="afhint">Frage, Idee oder Fehler? Schreib ${esc(afName(AFA).split(' ')[0])} direkt. Nur er liest mit.</div>
+  return `<section class="card afk"><h2>Frage an den Admin</h2><div class="afhint">Frage, Idee oder Fehler? Schreib dem Admin direkt. Nur der Admin liest mit.</div>
   <button class="btn pri afbtn" data-act="afopen" data-id="${S.user}">${ic('msg',16)}${L.length?'Zum Chat':'Frage stellen'}${n?` <span class="badge">${n}</span>`:''}</button></section>`}
 // Mitglieder: Liste aller Fäden (nur Bernd)
 function afAdminSec(){if(!AF_ON()||!afIsAdm())return '';const T=afThreads(),n=T.filter(t=>t.n).length;
-  return `<section class="card afadm mneu"><h2>Fragen an den Admin <span class="hint">${T.length}</span>${n?` <span class="pill rot">${n} neu</span>`:''}</h2>${T.length?`<div class="list">${T.map(afRow).join('')}</div>`:'<p class="empty">Noch keine Fragen.</p>'}<p class="hint" style="margin:8px 0 0">Nachrichten werden nach einem Jahr gelöscht.</p></section>`}
+  return `<section class="card afadm"><h2>Fragen an den Admin <span class="hint">${T.length}</span>${n?` <span class="pill rot">${n} neu</span>`:''}</h2>${T.length?`<div class="list">${T.map(afRow).join('')}</div>`:'<p class="empty">Noch keine Fragen.</p>'}<p class="hint" style="margin:8px 0 0">Nachrichten werden nach einem Jahr gelöscht.</p></section>`}
 const afRow=t=>`<button class="trow2 afrow${t.n?' neu':''}" data-act="afopen" data-id="${t.u}">${av(t.u)}<span class="grow"><span class="t">${esc(afName(t.u))}${t.n?` <span class="pill rot">${t.n}</span>`:''}</span><span class="p">${t.last.sender_id===S.user?'Du: ':''}${esc(String(t.last.body).slice(0,80))}</span><span class="p">${esc(fmtTs(new Date(t.last.created_at)))}</span></span></button>`;
 // Neues: neue Fragen (Bernd) bzw. neue Antwort (Mitglied)
 function afAkt(){if(!AF_ON()||!AFA)return '';
-  if(afIsAdm()){const T=afThreads().filter(t=>t.n);return T.length?`<section class="card afadm mneu"><h2>Neue Fragen <span class="hint">${T.length}</span></h2><div class="list">${T.map(afRow).join('')}</div></section>`:''}
+  if(afIsAdm()){const T=afThreads().filter(t=>t.n);return T.length?`<section class="card afadm"><h2>Neue Fragen <span class="hint">${T.length}</span></h2><div class="list">${T.map(afRow).join('')}</div></section>`:''}
   const L=AF.filter(r=>r.user_id===S.user&&afNeu(r));if(!L.length)return '';const m=L[L.length-1];
-  return `<section class="card mneu"><h2>Antwort vom Admin <span class="hint">${L.length}</span></h2><div class="list"><button class="trow2 afrow neu" data-act="afopen" data-id="${S.user}"><span class="tpill">${ic('msg',18)}</span><span class="grow"><span class="t">${esc(afName(AFA))}</span><span class="p">${esc(String(m.body).slice(0,90))}</span><span class="p">${esc(fmtTs(new Date(m.created_at)))}</span></span></button></div></section>`}
+  return `<section class="card"><h2>Antwort vom Admin <span class="hint">${L.length}</span></h2><div class="list"><button class="trow2 afrow neu" data-act="afopen" data-id="${S.user}"><span class="tpill">${ic('msg',18)}</span><span class="grow"><span class="t">Admin</span><span class="p">${esc(String(m.body).slice(0,90))}</span><span class="p">${esc(fmtTs(new Date(m.created_at)))}</span></span></button></div></section>`}
 function afModal(){const u=S.modal.af,L=AF.filter(r=>r.user_id===u),A=afIsAdm();
-  return `<div class="scrim" data-act="closemodal"><div class="modal afm mneu" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
-  <h2 id="mt">${A?esc(afName(u)):'Frage an den Admin'}</h2><p class="hint" style="margin:0 0 8px">${A?'Nur du siehst diesen Chat.':'Nur '+esc(afName(AFA))+' liest mit.'} Nachrichten werden nach einem Jahr gelöscht.</p>
-  <div class="chat-log aflog" id="aflog">${L.length?L.map(m=>{const mine=m.sender_id===S.user;return `<div class="msg ${mine?'me':''}">${av(m.sender_id)}<div class="bub"><div class="h">${mine?'':`<b>${esc(afName(m.sender_id))}</b> · `}${fmtTs(new Date(m.created_at))}</div><p>${esc(m.body)}</p></div></div>`}).join(''):`<p class="empty">${A?'Noch keine Nachrichten.':'Schreib deine Frage. Du bekommst eine Mitteilung, wenn die Antwort da ist.'}</p>`}</div>
+  return `<div class="scrim" data-act="closemodal"><div class="modal afm" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
+  <h2 id="mt">${A?esc(afName(u)):'Frage an den Admin'}</h2><p class="hint" style="margin:0 0 8px">${A?'Nur du siehst diesen Chat.':'Nur der Admin liest mit.'} Nachrichten werden nach einem Jahr gelöscht.</p>
+  <div class="chat-log aflog" id="aflog">${L.length?L.map(m=>{const mine=m.sender_id===S.user;return `<div class="msg ${mine?'me':''}">${av(m.sender_id)}<div class="bub"><div class="h">${mine?'':`<b>${A?esc(afName(m.sender_id)):'Admin'}</b> · `}${fmtTs(new Date(m.created_at))}</div><p>${esc(m.body)}</p></div></div>`}).join(''):`<p class="empty">${A?'Noch keine Nachrichten.':'Schreib deine Frage. Du bekommst eine Mitteilung, wenn die Antwort da ist.'}</p>`}</div>
   <div class="compose"><label for="af-msg" class="lbl" style="margin:0">${A?'Antwort':'Nachricht'}</label><textarea id="af-msg" data-in="gen" rows="2" maxlength="2000" placeholder="${A?'Antwort schreiben …':'Was möchtest du wissen?'}">${esc(S.draft['af-msg']||'')}</textarea>
   <div class="chatbar"><span class="grow"></span><button class="btn pri" data-act="afsend" data-id="${u}" ${S.busy?'disabled':''}>${ic('send',16)}Senden</button></div></div></div></div>`}
 {const M0=modal;modal=function(){if(S.modal&&S.modal.intro&&INTRO_ON())return introModal();if(S.modal&&S.modal.af&&AF_ON())return afModal();return M0.apply(this,arguments)}}
