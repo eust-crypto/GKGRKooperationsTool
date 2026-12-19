@@ -49,8 +49,8 @@ const DS_TEXT=`
 const DS_ON=()=>MOD_ON('datenschutz_ok');
 const RECHT_ON=()=>MOD_ON('rechtliches');
 /* Links unter Anmeldung/Registrierung */
-function rechtLinks(){return RECHT_ON()?`<p class="rlinks mneu"><a href="${IMPRESSUM_URL}" target="_blank" rel="noopener">Impressum</a> · <button type="button" class="lnk" data-act="dsopen">Datenschutz</button></p>`:''}
-function dsRegBox(){return DS_ON()?`<details class="dsmore"><summary>Datenschutzerklärung lesen</summary><div class="dstext">${DS_TEXT}</div></details><label class="dsreg mneu"><input type="checkbox" name="dsok" required> <span>Ich habe die Datenschutzerklärung gelesen. Ich bin mindestens 16 Jahre alt oder meine Eltern sind einverstanden.</span></label>`:''}
+function rechtLinks(){return RECHT_ON()?`<p class="rlinks"><a href="${IMPRESSUM_URL}" target="_blank" rel="noopener">Impressum</a> · <button type="button" class="lnk" data-act="dsopen">Datenschutz</button></p>`:''}
+function dsRegBox(){return DS_ON()?`<details class="dsmore"><summary>Datenschutzerklärung lesen</summary><div class="dstext">${DS_TEXT}</div></details><label class="dsreg"><input type="checkbox" name="dsok" required> <span>Ich habe die Datenschutzerklärung gelesen. Ich bin mindestens 16 Jahre alt oder meine Eltern sind einverstanden.</span></label>`:''}
 if(typeof authView==='function'){const _av=authView;authView=function(){
   if(S.auth==='ds')return `<div class="authwrap"><div class="card authcard dscard"><h1>Datenschutz</h1><div class="dstext">${DS_TEXT}</div><button class="btn pri" data-act="dsback">Zurück</button></div></div>`;
   let h=_av();if(!h)return h;
@@ -77,7 +77,7 @@ if(typeof modal==='function'){const _md=modal;modal=function(){
   return _md()}}
 /* Konto-Abschnitt */
 function rechtSec(){if(!RECHT_ON()&&!MOD_ON('meine_daten'))return '';
-  return `<section class="card mneu" id="recht"><h2>Datenschutz</h2><div class="list">
+  return `<section class="card" id="recht"><h2>Datenschutz</h2><div class="list">
   ${RECHT_ON()?`<div class="trow2"><div class="grow"><div class="t">Datenschutzerklärung</div><div class="p">${DS_ON()&&S.dsAm?'Bestätigt am '+esc(String(S.dsAm).slice(0,10).split('-').reverse().join('.')):'Was wir speichern und warum'}</div></div><button class="btn sm" data-act="dsopen">Lesen</button></div>
   <div class="trow2"><div class="grow"><div class="t">Impressum</div><div class="p">Auf der Vereinsseite</div></div><a class="btn sm" href="${IMPRESSUM_URL}" target="_blank" rel="noopener">Öffnen</a></div>`:''}
   ${MOD_ON('meine_daten')?`<div class="trow2"><div class="grow"><div class="t">Meine Daten</div><div class="p">Alles über dich als Datei</div></div><button class="btn sm" data-act="mydata">${ic('download',16)}Laden</button></div>`:''}
