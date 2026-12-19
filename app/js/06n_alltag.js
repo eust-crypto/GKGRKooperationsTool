@@ -5,7 +5,8 @@
    M260 klare_fehler: technische Meldungen werden zu kurzen deutschen Sätzen.
    M261 offline: letzter Stand bleibt auf dem Gerät (Meins lesbar ohne Netz); Zu-/Absagen (Projekt, Termin,
         Training/Auftritt) ohne Netz merken und automatisch senden, sobald wieder Netz da ist.
-   M262 tasten_dunkel: Tasten dunkeln beim Antippen kurz ab. */
+   M262 tasten_dunkel: Tasten dunkeln beim Antippen kurz ab.
+   M263 anmeldung_neues: wartende Anmeldungen stehen bei Bernd in Neues und zählen im roten Kreis. */
 
 /* ===== M260 Klare Fehlermeldungen ===== */
 const offNow=()=>!navigator.onLine||!!window.__DEMO_OFF;
@@ -106,6 +107,13 @@ function introDone(){const m=me();m.einfuehrung_at=new Date().toISOString();try{
   try{sb.from('profiles').update({einfuehrung_at:m.einfuehrung_at}).eq('id',S.user).then(()=>{},()=>{})}catch(e){}}
 {const R0=render;render=function(){if(INTRO_ON()&&!S.auth&&S.user&&!S.modal&&uid(S.user)&&!introSeen()&&!S.introShown){S.introShown=1;S.modal={intro:1}}return R0.apply(this,arguments)}}
 
+/* ===== M263 Wartende Anmeldungen in Neues (nur Bernd: fragen_admin; solange SQL 74 fehlt: Admins) ===== */
+const ANM_ON=()=>MOD_ON('anmeldung_neues');
+const anmIch=()=>ANM_ON()&&(AFA?S.user===AFA:isAdm());
+function anmAkt(){if(!anmIch()||!PENDING.length)return '';
+  return `<section class="card anmsec mneu"><h2>Wartet auf Freigabe <span class="hint">${PENDING.length}</span></h2><div class="list">${PENDING.map(p=>`<button class="trow2 afrow neu" data-act="anmopen"><span class="tpill">${ic('user',18)}</span><span class="grow"><span class="t">${esc(p.name)}</span><span class="p">registriert ${esc(fmtTs(new Date(p.created_at)))}</span></span></button>`).join('')}</div></section>`}
+{const N0=navItems;navItems=function(){const a=N0();if(anmIch()&&PENDING.length){const t=a.find(i=>i.id==='today');if(t)t.b=(t.b||0)+PENDING.length}return a}}
+
 /* ===== M257 Frage an den Admin ===== */
 let AF=[],AFA=null;
 const AF_ON=()=>MOD_ON('admin_chat');
@@ -154,6 +162,7 @@ async function alAct(a,e,id){
     case 'introweiter':S.modal={intro:Math.min(INTRO.length,S.modal.intro+1)};return true;
     case 'introzur':S.modal={intro:Math.max(1,S.modal.intro-1)};return true;
     case 'introende':introDone();S.modal=null;return true;
+    case 'anmopen':S.view='admin';S.sel=null;setTimeout(()=>{const w=document.getElementById('wfrei');if(w)w.scrollIntoView({block:'start'})},0);return true;/*M263*/
     case 'afopen':if(!AF_ON())return false;S.modal={af:id};await afRead(id);render();afScroll();return true;
     case 'afsend':{const el=$('#af-msg'),t=(el?el.value:S.draft['af-msg']||'').trim();if(!t){toast('Bitte schreib zuerst etwas.');return true}
       S.busy=true;render();
