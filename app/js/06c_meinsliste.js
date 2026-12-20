@@ -13,9 +13,10 @@ function mlItems(){
       L.push({k:'sn'+s.id,sid:s.id,d:s.datum||pD(s.project_id),tm:s.zeit?String(s.zeit).replace(/ Uhr$/,''):'',ty:'Schicht',an:'Nein',st:'nein',t:s.title,p:pth(s.project_id,1),id:s.project_id,jump:'shift'})});
     RSVPS.filter(r=>r.user_id===u&&(MOD_ON('abgesagt_grau')||r.answer!=='nein')&&ok(r.project_id)).forEach(r=>{const q=RQS.find(z=>z.id===r.query_id),tt=q?q.title.replace(/ · [A-Z][a-z]\., .*$/,''):'Anwesenheit';
       L.push({k:'r'+r.query_id,d:rqD(q)||pD(r.project_id),tm:RQT()&&q&&q.zeit||'',ty:'Zu-/Absage',an:r.answer==='ja'?'Ja':r.answer==='nein'?'Nein':'Vielleicht',ok:r.answer==='ja',st:MOD_ON('abgesagt_grau')&&r.answer!=='ja'?r.answer:'',t:tt,p:pth(r.project_id,1),id:r.project_id,jump:'rsvp'})});
-    const pv=new Set();VOTES.filter(v=>v.user_id===u).forEach(v=>{if(pv.has(v.poll_id))return;pv.add(v.poll_id);const q=POLLS.find(z=>z.id===v.poll_id);if(!q||!ok(q.project_id))return;
+    const pv=new Set();VOTES.filter(v=>v.user_id===u).forEach(v=>{if(pv.has(v.poll_id))return;pv.add(v.poll_id);const q=POLLS.find(z=>z.id===v.poll_id);if(!q||q.art==='besetzung'||!ok(q.project_id))return;
       const an=OPTS.filter(o=>o.poll_id===q.id&&VOTES.some(z=>z.user_id===u&&z.option_id===o.id)).sort((a,b)=>(a.sort||0)-(b.sort||0)).map(o=>o.text).join(', ');
       L.push({k:'p'+q.id,d:pD(q.project_id),tm:'',ty:'Umfrage',an,ok:1,st:MOD_ON('abgesagt_grau')?(/^nein\b/i.test(an.trim())?'nein':/^vielleicht\b/i.test(an.trim())?'vielleicht':''):'',t:q.question,p:pth(q.project_id,1),id:q.project_id,jump:'poll',done:!!q.closed})});
+    if(typeof besMeins==='function')besMeins(L,ok,pth,pD);/*M268*/
     CHECKS.filter(c=>c.done&&c.done_by===u&&ok(c.project_id)).forEach(c=>L.push({k:'c'+c.id,lid:c.list_id,d:pD(c.project_id),tm:'',ty:'Checkliste',t:c.text,p:pth(c.project_id,1),id:c.project_id,jump:'check',done:1}));
   }
   /*M156*/if(TT_ON()&&!NOEXT)TTASKS.filter(t=>ok(t.project_id)&&node(t.project_id).mods.has('ttasks')&&node(t.project_id).owners.includes(u)).forEach(t=>L.push({k:'ta'+t.id,ttid:t.id,d:t.datum||'',tm:'',ty:'Termin-Aufgabe',t:t.title,p:pth(t.project_id,1),id:t.project_id,jump:'tt',done:!!t.done,over:ttOver(t)}));
@@ -31,6 +32,7 @@ function mlBody(i){
   const only=(get,set,f,fn)=>{const a=get();set(a.filter(f));try{return fn()}finally{set(a)}};
   if(i.ty==='Schicht'&&x.mods.has('shifts'))return only(()=>SHIFTS,v=>{SHIFTS=v},z=>z.id===i.sid,()=>shiftBody(i.id));
   if(i.ty==='Zu-/Absage'&&x.mods.has('rsvp'))return rsvpBody(i.id,x);
+  if(i.ty==='Besetzung'&&typeof besBody==='function')return besBody(i.id,new Set([i.bid]));/*M268*/
   if(i.ty==='Umfrage'&&x.mods.has('polls'))return pollBody(i.id);
   if(i.ttid){const t=TTASKS.find(z=>z.id===i.ttid);return t?`<div class="mltask">${ttRow(t,1)}</div>`:''}
   if(i.ty==='Checkliste')return only(()=>CKL,v=>{CKL=v},z=>z.id===i.lid,()=>checkBody(i.id));

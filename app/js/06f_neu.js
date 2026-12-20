@@ -130,8 +130,8 @@ function enhanceLater(root){const sp=root&&root.querySelector('#spaet');if(!sp)r
 /* M186 Eine Liste in Neues: Termin-Umfragen als kurze Zeile, Abstimmen im Fenster */
 function tmAktItems(){const L=tmOpen();let ts=[...new Set(L.map(x=>x.t))];
   /*M202 Serie in Neues als eine Zeile mit +N weitere*/const SN={};if(MOD_ON('termin_serie'))ts=ts.filter(t=>{if(!t.serie_id)return true;if(SN[t.serie_id]!==undefined){SN[t.serie_id]++;return false}SN[t.serie_id]=0;return true});
-  return ts.map(t=>{const more=t.serie_id&&SN[t.serie_id]?` (+${SN[t.serie_id]} weitere)`:'';const my=L.filter(x=>x.t===t),np=my.filter(x=>x.p).length,tz=my.some(x=>x.z);
-    const what=[tz?'Teilnahme':'',np?(np===1?'Umfrage: '+my.find(x=>x.p).p.question:np+' Umfragen'):''].filter(Boolean).join(' · ');
+  return ts.map(t=>{const more=t.serie_id&&SN[t.serie_id]?` (+${SN[t.serie_id]} weitere)`:'';const my=L.filter(x=>x.t===t),np=my.filter(x=>x.p&&x.p.art!=='besetzung').length,nb=my.filter(x=>x.p&&x.p.art==='besetzung'),tz=my.some(x=>x.z);
+    const what=[tz?'Teilnahme':'',np?(np===1?'Umfrage: '+my.find(x=>x.p&&x.p.art!=='besetzung').p.question:np+' Umfragen'):'',nb.length?(nb.length===1?'Besetzung: '+nb[0].p.question:nb.length+' Besetzungen'):''/*M268*/].filter(Boolean).join(' · ');
     return {d:t.datum,h:`<div class="trow2"><span class="tpill tmic" title="Vereinstermin">${ic('tm',18)}</span><button class="grow" data-act="tmak" data-id="${t.id}" style="background:none;border:0;padding:0;text-align:left"><div class="t">${esc(t.title)}${t.beginn?' · '+esc(String(t.beginn).slice(0,5)):''}${more}</div><div class="p">${esc(what)}</div></button></div>`}})}
 function tmAkModal(){const t=TMS.find(x=>x.id===S.modal.tmak);if(!t)return '';const L=tmOpen().filter(x=>x.t===t),done=!L.length;
   return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}

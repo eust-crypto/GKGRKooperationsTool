@@ -11,6 +11,7 @@ function anfModal(){
   let b='',t=x.title;
   if(m.k==='shift')b=only(()=>SHIFTS,v=>{SHIFTS=v},keep,()=>shiftBody(x.id));
   else if(m.k==='rsvp')b=only(()=>RQS,v=>{RQS=v},keep,()=>rsvpBody(x.id,x));
+  else if(m.k==='bes'&&typeof besBody==='function')b=besBody(x.id,ids.size?ids:null);/*M268*/
   else if(m.k==='poll')b=only(()=>POLLS,v=>{POLLS=v},keep,()=>pollBody(x.id));
   else if(m.k==='sug')b=sugCard(x.id)||'<p class="hint">Der Vorschlag ist erledigt.</p>';
   else if(m.k==='frei'){const own=x.owners.includes(S.user);
