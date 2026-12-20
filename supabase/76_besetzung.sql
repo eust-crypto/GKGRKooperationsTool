@@ -5,7 +5,7 @@
 -- Erinnerung: fehlt bei einem Platz die Mindestzahl, bekommt die Projektleitung (role 'leitung' am Hauptprojekt)
 -- um 18 Uhr eine Mitteilung (kind 'erinnerung' -> Push über send-push, Nachtruhe 21-8 gilt dort ohnehin).
 -- Zeitraum: ab 7 Tage vor dem Datum (Eintrag, sonst Hauptprojekt) täglich; ohne Datum einmal pro Woche (montags).
--- Termine haben keine Projektleitung -> keine Erinnerung. Idempotent.
+-- Termine haben keine Projektleitung -> Erinnerung an die Person, die den Termin angelegt hat (Bernd 20.12.). Idempotent.
 
 alter table public.polls         add column if not exists art text not null default 'umfrage';
 alter table public.termin_polls  add column if not exists art text not null default 'umfrage';
@@ -42,7 +42,7 @@ create trigger besetzung_einzeln before insert or update on public.termin_polls 
 -- Täglich 18 Uhr (Berlin): fehlende Mindestzahl an die Projektleitung melden
 create or replace function public.besetzung_erinnern() returns integer
 language plpgsql security definer set search_path = public as $$
-declare n integer; heute date := (now() at time zone 'Europe/Berlin')::date;
+declare n integer; n2 integer; heute date := (now() at time zone 'Europe/Berlin')::date;
 begin
   with offen as (
     select q.id as poll_id, q.question, q.project_id, coalesce(pr.root_id, pr.id) as root_id,
@@ -68,7 +68,26 @@ begin
   join public.project_members m on m.project_id = f.root_id and m.role = 'leitung'
   join public.profiles p on p.id = m.user_id and p.status = 'active';
   get diagnostics n = row_count;
-  return n;
+
+  -- Termine: an den Ersteller, ab 7 Tage vor dem Termin
+  with offen as (
+    select q.id as poll_id, q.question, t.title, t.created_by,
+           string_agg(o.text || ' (' || coalesce(c.n,0) || ' von ' || o.min_n || ')', ', ' order by o.sort) as fehlt
+    from public.termin_polls q
+    join public.termine t on t.id = q.termin_id
+    join public.termin_options o on o.poll_id = q.id and o.min_n is not null
+    left join lateral (select count(*)::int as n from public.termin_votes v where v.option_id = o.id) c on true
+    where q.art = 'besetzung' and not q.closed and t.datum >= heute and t.datum <= heute + 7
+      and coalesce(c.n,0) < o.min_n
+    group by q.id, q.question, t.title, t.created_by
+  )
+  insert into public.notifications (user_id, project_id, kind, text)
+  select f.created_by, null, 'erinnerung',
+         'Besetzung „' || f.question || '“ (' || f.title || '): Mindestzahl fehlt bei ' || f.fehlt || '.'
+  from offen f
+  join public.profiles p on p.id = f.created_by and p.status = 'active';
+  get diagnostics n2 = row_count;
+  return n + coalesce(n2,0);
 end $$;
 revoke all on function public.besetzung_erinnern() from public, anon, authenticated;
 

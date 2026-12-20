@@ -2,7 +2,7 @@
    Daten: polls/termin_polls mit art='besetzung', Einträge = poll_options/termin_options mit min_n/max_n.
    Jede Person meldet sich nur einmal (ein Eintrag je Besetzung), kein Nein.
    Über der Höchstzahl geht es trotzdem, wer zu viel ist, steht rot.
-   Mindestzahl nicht erreicht: Erinnerung an die Projektleitung (SQL 76, 18 Uhr, Nachtruhe gilt). */
+   Mindestzahl nicht erreicht: Erinnerung an die Projektleitung, bei Terminen an den Ersteller (SQL 76, 18 Uhr, Nachtruhe gilt). */
 const BES_ON=()=>MOD_ON('besetzung');
 const isBes=q=>!!q&&q.art==='besetzung';
 ICON.seat='<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18"/><circle cx="7" cy="12.2" r="1.1" fill="currentColor" stroke="none"/><circle cx="7" cy="17.6" r="1.1" fill="currentColor" stroke="none"/><path d="M10.5 12.2h6.5M10.5 17.6h4"/>';
@@ -28,7 +28,7 @@ function besCard(q,t,o={}){
   const mine=vs.find(v=>v.user_id===S.user);
   const head=`<div class="crow"><span class="tpill bstp" title="Besetzung">${ic('seat',16)}</span><b class="grow">${esc(q.question)}</b><span class="pill plain" title="Gemeldet">${n}${q.closed?' · zu':''}</span></div>`;
   const tip=can?`<p class="hint bsh">${mine?'Antippen wechselt den Platz, nochmal antippen meldet dich ab.':'Tippe auf den Platz, den du übernimmst. Du kannst dich nur einmal melden.'}</p>`:'';
-  const warn=o.lead&&low.length&&!q.closed?`<div class="bsw">${ic('bell',16)}<span>Mindestzahl fehlt: ${esc(low.join(', '))}. ${t?'Termine haben keine Projektleitung, es geht keine Erinnerung raus.':'Die Projektleitung bekommt täglich um 18 Uhr eine Erinnerung, ab 7 Tage vorher.'}</span></div>`:'';
+  const warn=o.lead&&low.length&&!q.closed?`<div class="bsw">${ic('bell',16)}<span>Mindestzahl fehlt: ${esc(low.join(', '))}. ${t?'Wer den Termin angelegt hat, bekommt täglich um 18 Uhr eine Erinnerung, ab 7 Tage vorher.':'Die Projektleitung bekommt täglich um 18 Uhr eine Erinnerung, ab 7 Tage vorher.'}</span></div>`:'';
   return `<div class="poll bes${t?' tmpoll':''}">${o.mv||''}${head}${tip}${rows}${warn}${o.foot||''}</div>`;
 }
 /* Projekt-Abschnitt Besetzung */
