@@ -877,3 +877,9 @@ M251 (Schriften lokal in `app/fonts/`, keine Verbindung zu Google Fonts), M252 (
 M265 (Training/Auftritt-Fenster: nur die eigene Abstimmung mit Grund und „Antworten bis“ ist offen; Zugesagt, Abgesagt, Unentschuldigt und Noch offen sind immer eingeklappt, ohne Rollen-Zeile darunter, einheitlicher Pfeil, leere Abschnitte ohne Pfeil; Namen und Rollen erst beim Aufklappen), M266 (Statistik Training/Auftritt: Excel-Export als Symbol in der Zeile mit Von und Bis). Service-Worker-Cache `kt-v189`.
 
 **SQL:** keins.
+
+
+## 3.3.0
+M268 (Besetzung: neuer Abfragetyp in Projekten (Modul „Besetzung“) und im „+ Termin“-Fenster (dritte Kachel neben Umfrage und Teilnahme). Plätze stehen untereinander, je Platz Min und Max; jede Person meldet sich nur für einen Platz, kein Nein; über Max geht es trotzdem, die Überschreiter stehen rot; fehlende Mindestzahl als „noch N fehlen“, Leitung sieht einen Hinweis. Besetzungen erscheinen in Neues und Meins. Ersatz für `crypto.randomUUID` ohne sichere Verbindung/alte Browser). Neue Datei `js/06o_besetzung.js`. Service-Worker-Cache `kt-v190`.
+
+**SQL:** `supabase/76_besetzung.sql` (Spalten `art` an `polls`/`termin_polls`, `min_n`/`max_n` an `poll_options`/`termin_options`, Besetzung immer Einzelauswahl, `besetzung_erinnern()` + pg_cron 'besetzung-erinnerung': am Vortag 18 Uhr an die Projektleitung bzw. den Termin-Ersteller). Ohne SQL 76 lässt sich keine Besetzung anlegen.
