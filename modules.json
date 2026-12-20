@@ -2022,5 +2022,13 @@
   266,
   "2026-12-19",
   "3.2.0"
+ ],
+ "besetzung": [
+  "Besetzung",
+  "Neuer Abfragetyp in Projekt und +Termin: Plätze untereinander mit Min/Max, jede Person meldet sich einmal, kein Nein, über Max rot, Erinnerung an Projektleitung bei fehlender Mindestzahl (SQL 76)",
+  true,
+  268,
+  "2026-12-20",
+  "3.3.0"
  ]
 }

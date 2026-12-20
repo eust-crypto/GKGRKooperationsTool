@@ -166,11 +166,12 @@ function extrasHTML(id){
   if(NOEXT)return `<section class="card"><p class="hint" style="margin:0">Zusagen, Dienste, Checkliste und Umfragen sind noch nicht freigeschaltet. Bitte das Skript <b>05_erweiterungen.sql</b> im Supabase SQL Editor ausführen.</p></section>`;
   const l=RSVPS.filter(r=>r.project_id===id),ja=l.filter(r=>r.answer==='ja').length,nq=RQS.filter(r=>r.project_id===id).length;
   const sh=SHIFTS.filter(s=>s.project_id===id),fill=sh.reduce((a,s)=>a+SIGNUPS.filter(z=>z.shift_id===s.id).length,0),tot=sh.reduce((a,s)=>a+s.slots,0);
-  const ck=CHECKS.filter(c=>c.project_id===id),nl=CKL.filter(c=>c.project_id===id).length,pl=POLLS.filter(q=>q.project_id===id).length;
+  const ck=CHECKS.filter(c=>c.project_id===id),nl=CKL.filter(c=>c.project_id===id).length,pl=POLLS.filter(q=>q.project_id===id&&q.art!=='besetzung').length,bl=POLLS.filter(q=>q.project_id===id&&q.art==='besetzung').length;
   return (x.mods.has('rsvp')?xsec(id,'rsvp',RSN(),nq>1?`${nq} Abfragen`:`${ja} ja`,true,rsvpBody(id,x)):'')
    +(x.mods.has('shifts')?xsec(id,'shift','Schichtplan',sh.length?`${fill}/${tot}`:'',sh.length>0,shiftBody(id)):'')
    +(x.mods.has('checks')?xsec(id,'check','Checklisten',nl>1?`${nl} Listen · ${ck.filter(c=>c.done).length}/${ck.length}`:ck.length?`${ck.filter(c=>c.done).length}/${ck.length}`:'',nl>0,checkBody(id)):'')
    +(x.mods.has('polls')?xsec(id,'poll','Umfragen',pl||'',pl>0,pollBody(id)):'')
+   +(typeof BES_ON==='function'&&BES_ON()&&x.mods.has('besetzung')?xsec(id,'bes','Besetzung',bl||'',bl>0,besBody(id)):'')/*M268*/
    +(!x.parent&&x.mods.has('feedback')?feedbackSec(id,x):'');
 }
 function fbEditor(id,x){
@@ -288,16 +289,17 @@ function projSecs(id,x,rt0,ro,k,d){
   if(NOEXT){L.push({k:'ext',j:'',n:1,html:extrasHTML(id)});return L}
   const l=RSVPS.filter(r=>r.project_id===id),ja=l.filter(r=>r.answer==='ja').length,nq=RQS.filter(r=>r.project_id===id).length;
   const sh=SHIFTS.filter(s=>s.project_id===id),fill=sh.reduce((a,s)=>a+SIGNUPS.filter(z=>z.shift_id===s.id).length,0),tot=sh.reduce((a,s)=>a+s.slots,0);
-  const ck=CHECKS.filter(c=>c.project_id===id),nl=CKL.filter(c=>c.project_id===id).length,pl=POLLS.filter(q=>q.project_id===id).length;
+  const ck=CHECKS.filter(c=>c.project_id===id),nl=CKL.filter(c=>c.project_id===id).length,pl=POLLS.filter(q=>q.project_id===id&&q.art!=='besetzung').length,bl=POLLS.filter(q=>q.project_id===id&&q.art==='besetzung').length;
   const ex=[];
   if(x.mods.has('rsvp'))ex.push({k:'rsvp',j:MOD_ON('symbole')?'Anwesenheit':'Zu-/Absagen',n:nq,add:MOD_ON('symbole')?'Anwesenheit':'Zu-/Absage',html:w(xsec(id,'rsvp',RSN(),nq>1?`${nq} Abfragen`:`${ja} ja`,true,rsvpBody(id,x)))});
   if(x.mods.has('shifts'))ex.push({k:'shift',j:'Dienste',n:sh.length,jb:sh.length?`${fill}/${tot}`:'',add:'Dienst',html:w(xsec(id,'shift','Schichtplan',sh.length?`${fill}/${tot}`:'',sh.length>0,shiftBody(id)))});
   const exPoll=x.mods.has('polls')?{k:'poll',j:'Umfragen',n:pl,add:'Umfrage',html:w(xsec(id,'poll','Umfragen',pl||'',pl>0,pollBody(id)))}:null;
+  /*M268*/const exBes=typeof BES_ON==='function'&&BES_ON()&&x.mods.has('besetzung')?{k:'bes',j:'Besetzung',n:bl,add:'Besetzung',html:w(xsec(id,'bes','Besetzung',bl||'',bl>0,besBody(id)))}:null;
   const exChk=x.mods.has('checks')?{k:'check',j:'Checklisten',n:ck.length||nl,add:'Checkliste',html:w(xsec(id,'check','Checklisten',nl>1?`${nl} Listen · ${ck.filter(c=>c.done).length}/${ck.length}`:ck.length?`${ck.filter(c=>c.done).length}/${ck.length}`:'',nl>0,checkBody(id)))}:null;
   /*M156*/const exTt=TT_ON()&&x.mods.has('ttasks')?(()=>{const n=TTASKS.filter(t=>t.project_id===id).length;return {k:'tt',j:'Aufgaben mit Termin',n,add:'Aufgabe mit Termin',html:w(xsec(id,'tt','Aufgaben mit Termin',ttBadge(id),n>0,ttBody(id)))}})():null;
   const exFb=!x.parent&&x.mods.has('feedback')?{k:'fb',j:'Rückmeldung',n:0,always:1,html:w(feedbackSec(id,x))}:null;
-  if(MOD_ON('secorder')){[exPoll,exChk,exTt,exFb].forEach(e=>e&&ex.push(e));const [no,ch,ki]=[L.find(s=>s.k==='notes'),L.find(s=>s.k==='chat'),L.find(s=>s.k==='kids')];return [...ex,ch,no,ki].filter(Boolean)}
-  [exChk,exPoll,exTt,exFb].forEach(e=>e&&ex.push(e));return [...L,...ex];
+  if(MOD_ON('secorder')){[exPoll,exBes,exChk,exTt,exFb].forEach(e=>e&&ex.push(e));const [no,ch,ki]=[L.find(s=>s.k==='notes'),L.find(s=>s.k==='chat'),L.find(s=>s.k==='kids')];return [...ex,ch,no,ki].filter(Boolean)}
+  [exChk,exPoll,exBes,exTt,exFb].forEach(e=>e&&ex.push(e));return [...L,...ex];
 }
 const kidBadge=k=>k.length?['offen','arbeit','erledigt'].map(t=>`<span class="sc" title="${SL[t]}" aria-label="${SL[t]}: ${k.filter(c=>c.status===t).length}"><span class="dot ${t}">${k.filter(c=>c.status===t).length}</span></span>`).join(''):'';
 function kidRow(c){
@@ -376,7 +378,7 @@ function pushSet(){
 const sDate=q=>q&&q.datum?new Date(q.datum+'T12:00').toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'}):'';
 const sWhen=q=>[sDate(q),q&&q.zeit?String(q.zeit).replace(/ Uhr$/,''):''].filter(Boolean).join(' · ');
 const TYORD=['Schicht','Umfrage','Checkliste','Zu-/Absage'],TYN={'Schicht':'Schichten','Umfrage':'Umfragen','Checkliste':'Checklisten','Zu-/Absage':RSN(),'Folgen':'Folgen'};
-const tIc=(k,z=18)=>k==='Termin-Aufgabe'?ic('calclock',z):k==='Schicht'?ic('clock',z):k==='Umfrage'?ic('list',z):k==='Checkliste'?ic('checks',z):k==='Folgen'?ic('bell',z):ic('users',z);
+const tIc=(k,z=18)=>k==='Besetzung'?ic('seat',z):k==='Termin-Aufgabe'?ic('calclock',z):k==='Schicht'?ic('clock',z):k==='Umfrage'?ic('list',z):k==='Checkliste'?ic('checks',z):k==='Folgen'?ic('bell',z):ic('users',z);
 function notesSec(){
   if(MOD_ON('aktuell_ruhig'))return '';/*M152 Mitteilungen nicht mehr in Aktuell*/
   const l=NOTES.filter(x=>x.to===S.user);if(!l.length&&(MOD_ON('weniger')||!(MOD_ON('mitteilung_taste')&&canRoot()&&!isGuest())))return '';
@@ -529,7 +531,8 @@ function openItems(withFree){
     if(!part)return;
     if(x.mods.has('rsvp'))rqOne(RQS.filter(q=>q.project_id===x.id&&!q.closed&&!(MOD_ON('vergangen_weg')&&rqD(q)&&rqD(q)<TODAY)/*M187*/&&!RSVPS.some(r=>r.query_id===q.id&&r.user_id===u))).forEach(q=>L.push({n:x.id,k:'Zu-/Absage',i:q._ser?q._ser.join(','):q.id,tx:'Noch keine Antwort: '+q.title}));
     if(MOD_ON('serie_aktuell')&&x.mods.has('shifts'))shOpen(x,u).forEach(q=>L.push({n:x.id,k:'Schicht',_sh:1,i:q._ser?q._ser.join(','):q.id,tx:'Noch offen: '+q.title+(q._ser?' ('+q._ser.length+' Termine)':'')}));
-    if(x.mods.has('polls'))POLLS.filter(q=>q.project_id===x.id&&!q.closed&&!VOTES.some(v=>v.poll_id===q.id&&v.user_id===u&&!anfRecent(v.created_at))).forEach(q=>L.push({n:x.id,k:'Umfrage',i:q.id,tx:q.question}));
+    if(typeof BES_ON==='function'&&BES_ON()&&x.mods.has('besetzung'))POLLS.filter(q=>q.project_id===x.id&&q.art==='besetzung'&&!q.closed&&!VOTES.some(v=>v.poll_id===q.id&&v.user_id===u&&!anfRecent(v.created_at))).forEach(q=>L.push({n:x.id,k:'Besetzung',i:q.id,tx:q.question}));/*M268*/
+    if(x.mods.has('polls'))POLLS.filter(q=>q.project_id===x.id&&q.art!=='besetzung'&&!q.closed&&!VOTES.some(v=>v.poll_id===q.id&&v.user_id===u&&!anfRecent(v.created_at))).forEach(q=>L.push({n:x.id,k:'Umfrage',i:q.id,tx:q.question}));
   });
   return L;
 }

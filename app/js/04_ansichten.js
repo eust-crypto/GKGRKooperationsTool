@@ -59,7 +59,7 @@ function escList(){
 function todoMap(){
   const m=new Map();if(NOEXT||isGuest())return m;const u=S.user;
   escList().forEach(x=>{const r=rootOf(x.id),d=diff(x.due||x.start);if((x.owners.includes(u)&&d<=0)||(r&&(r.leads.includes(u)||r.created_by===u)))m.set(x.id,'')});
-  openItems(false).forEach(o=>{if(o.k==='Umfrage')m.set(o.n,'poll');else if(o.k==='Zu-/Absage')m.set(o.n,m.get(o.n)||'rsvp');else if(o.k==='Vorschlag'&&!m.has(o.n))m.set(o.n,'')});
+  openItems(false).forEach(o=>{if(o.k==='Umfrage')m.set(o.n,'poll');else if(o.k==='Besetzung')m.set(o.n,m.get(o.n)||'bes');else if(o.k==='Zu-/Absage')m.set(o.n,m.get(o.n)||'rsvp');else if(o.k==='Vorschlag'&&!m.has(o.n))m.set(o.n,'')});
   if(typeof ttTodo==='function')ttTodo(m);/*M156*/
   return m}
 function escMap(){if(MOD_ON('weniger')){const m=new Map();todoMap().forEach((j,id)=>{m.set(id,'self');let p=node(id)&&node(id).parent?node(node(id).parent):null;while(p){if(!m.has(p.id))m.set(p.id,'sub');p=p.parent?node(p.parent):null}});return m}
