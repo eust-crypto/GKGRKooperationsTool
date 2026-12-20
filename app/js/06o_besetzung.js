@@ -28,7 +28,7 @@ function besCard(q,t,o={}){
   const mine=vs.find(v=>v.user_id===S.user);
   const head=`<div class="crow"><span class="tpill bstp" title="Besetzung">${ic('seat',16)}</span><b class="grow">${esc(q.question)}</b><span class="pill plain" title="Gemeldet">${n}${q.closed?' · zu':''}</span></div>`;
   const tip=can?`<p class="hint bsh">${mine?'Antippen wechselt den Platz, nochmal antippen meldet dich ab.':'Tippe auf den Platz, den du übernimmst. Du kannst dich nur einmal melden.'}</p>`:'';
-  const warn=o.lead&&low.length&&!q.closed?`<div class="bsw">${ic('bell',16)}<span>Mindestzahl fehlt: ${esc(low.join(', '))}. ${t?'Wer den Termin angelegt hat, bekommt täglich um 18 Uhr eine Erinnerung, ab 7 Tage vorher.':'Die Projektleitung bekommt täglich um 18 Uhr eine Erinnerung, ab 7 Tage vorher.'}</span></div>`:'';
+  const warn=o.lead&&low.length&&!q.closed?`<div class="bsw">${ic('bell',16)}<span>Mindestzahl fehlt: ${esc(low.join(', '))}. ${t?'Wer den Termin angelegt hat, bekommt am Tag vorher um 18 Uhr eine Erinnerung.':'Die Projektleitung bekommt am Tag vorher um 18 Uhr eine Erinnerung.'}</span></div>`:'';
   return `<div class="poll bes${t?' tmpoll':''}">${o.mv||''}${head}${tip}${rows}${warn}${o.foot||''}</div>`;
 }
 /* Projekt-Abschnitt Besetzung */

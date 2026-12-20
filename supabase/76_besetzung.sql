@@ -4,7 +4,7 @@
 -- termin_vote_guard) ersetzen dann die alte Meldung durch die neue. Über max_n geht es trotzdem (kein Limit in der DB).
 -- Erinnerung: fehlt bei einem Platz die Mindestzahl, bekommt die Projektleitung (role 'leitung' am Hauptprojekt)
 -- um 18 Uhr eine Mitteilung (kind 'erinnerung' -> Push über send-push, Nachtruhe 21-8 gilt dort ohnehin).
--- Zeitraum: ab 7 Tage vor dem Datum (Eintrag, sonst Hauptprojekt) täglich; ohne Datum einmal pro Woche (montags).
+-- Zeitpunkt: einmal, am Tag vor dem Datum (Eintrag, sonst Hauptprojekt) um 18 Uhr (Bernd 20.12. „1 Tag vorher reicht“). Ohne Datum keine Erinnerung.
 -- Termine haben keine Projektleitung -> Erinnerung an die Person, die den Termin angelegt hat (Bernd 20.12.). Idempotent.
 
 alter table public.polls         add column if not exists art text not null default 'umfrage';
@@ -39,7 +39,7 @@ create trigger besetzung_einzeln before insert or update on public.polls for eac
 drop trigger if exists besetzung_einzeln on public.termin_polls;
 create trigger besetzung_einzeln before insert or update on public.termin_polls for each row execute function public.besetzung_einzeln();
 
--- Täglich 18 Uhr (Berlin): fehlende Mindestzahl an die Projektleitung melden
+-- 18 Uhr (Berlin) am Vortag: fehlende Mindestzahl an Projektleitung bzw. Termin-Ersteller melden
 create or replace function public.besetzung_erinnern() returns integer
 language plpgsql security definer set search_path = public as $$
 declare n integer; n2 integer; heute date := (now() at time zone 'Europe/Berlin')::date;
@@ -58,8 +58,7 @@ begin
     group by q.id, q.question, q.project_id, pr.root_id, pr.id, pr.start_date, pr.due_date, r.start_date, r.due_date
   ), faellig as (
     select * from offen
-    where (datum is not null and datum >= heute and datum <= heute + 7)
-       or (datum is null and extract(isodow from heute) = 1)
+    where datum = heute + 1
   )
   insert into public.notifications (user_id, project_id, kind, text)
   select distinct m.user_id, f.project_id, 'erinnerung',
@@ -69,7 +68,7 @@ begin
   join public.profiles p on p.id = m.user_id and p.status = 'active';
   get diagnostics n = row_count;
 
-  -- Termine: an den Ersteller, ab 7 Tage vor dem Termin
+  -- Termine: an den Ersteller, am Tag vor dem Termin
   with offen as (
     select q.id as poll_id, q.question, t.title, t.created_by,
            string_agg(o.text || ' (' || coalesce(c.n,0) || ' von ' || o.min_n || ')', ', ' order by o.sort) as fehlt
@@ -77,7 +76,7 @@ begin
     join public.termine t on t.id = q.termin_id
     join public.termin_options o on o.poll_id = q.id and o.min_n is not null
     left join lateral (select count(*)::int as n from public.termin_votes v where v.option_id = o.id) c on true
-    where q.art = 'besetzung' and not q.closed and t.datum >= heute and t.datum <= heute + 7
+    where q.art = 'besetzung' and not q.closed and t.datum = heute + 1
       and coalesce(c.n,0) < o.min_n
     group by q.id, q.question, t.title, t.created_by
   )
