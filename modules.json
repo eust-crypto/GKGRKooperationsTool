@@ -2038,5 +2038,13 @@
   267,
   "2026-12-19",
   "3.4.0"
+ ],
+ "besetzung_schritt": [
+  "Besetzung-Schritt",
+  "Fix: „Neue Veranstaltung“ Schritt „Welche Plätze sind zu besetzen?“ war leer (npModStep kannte besetzung nicht) → Formular „Neue Besetzung“ offen; „Anlegen, weiter“ gegen Doppeltipp gesperrt",
+  false,
+  270,
+  "2026-12-21",
+  ""
  ]
 }
