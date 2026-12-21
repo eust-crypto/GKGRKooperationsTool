@@ -1,4 +1,4 @@
--- 78_direkt_zuordnen.sql  (M269 Direkt zuordnen, Entwurf 21.12.2026, NICHT live)
+-- 78_direkt_zuordnen.sql  (M269 Direkt zuordnen, Version 3.5.0, live 21.12.2026)
 -- Projektleitung (bei Terminen: Ersteller) teilt Personen direkt in Dienste und Besetzungs-Plätze ein.
 -- Die Person bekommt eine Mitteilung (Push über send-push, Nachtruhe und push_gate gelten) und bestätigt in Neues.
 -- Bis zur Bestätigung: Zeile mit bestaetigt=false, hält den Platz (Max/Plätze), zählt nicht für Min.
@@ -29,12 +29,21 @@ create table if not exists public.zuordnung_absagen (
 );
 create index if not exists zuordnung_absagen_an on public.zuordnung_absagen (an_user, gesehen);
 alter table public.zuordnung_absagen enable row level security;
-drop policy if exists zabs_select on public.zuordnung_absagen;
-create policy zabs_select on public.zuordnung_absagen for select to authenticated using (an_user = auth.uid());
-drop policy if exists zabs_update on public.zuordnung_absagen;
-create policy zabs_update on public.zuordnung_absagen for update to authenticated using (an_user = auth.uid()) with check (an_user = auth.uid());
-drop policy if exists zabs_delete on public.zuordnung_absagen;
-create policy zabs_delete on public.zuordnung_absagen for delete to authenticated using (an_user = auth.uid());
+do $$ begin
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'zuordnung_absagen' and policyname = 'zabs_select') then
+    create policy zabs_select on public.zuordnung_absagen for select to authenticated using (an_user = auth.uid());
+  end if;
+end $$;
+do $$ begin
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'zuordnung_absagen' and policyname = 'zabs_update') then
+    create policy zabs_update on public.zuordnung_absagen for update to authenticated using (an_user = auth.uid()) with check (an_user = auth.uid());
+  end if;
+end $$;
+do $$ begin
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'zuordnung_absagen' and policyname = 'zabs_delete') then
+    create policy zabs_delete on public.zuordnung_absagen for delete to authenticated using (an_user = auth.uid());
+  end if;
+end $$;
 -- Insert nur über die Funktionen unten (security definer)
 
 -- Hauptprojekt eines Eintrags
@@ -171,12 +180,9 @@ begin
   return old;
 exception when foreign_key_violation then return old;  -- Eintrag wird gerade ganz gelöscht
 end $$;
-drop trigger if exists dz_abgesagt on public.shift_signups;
-create trigger dz_abgesagt after delete on public.shift_signups for each row execute function public.dz_abgesagt();
-drop trigger if exists dz_abgesagt on public.poll_votes;
-create trigger dz_abgesagt after delete on public.poll_votes for each row execute function public.dz_abgesagt();
-drop trigger if exists dz_abgesagt on public.termin_votes;
-create trigger dz_abgesagt after delete on public.termin_votes for each row execute function public.dz_abgesagt();
+create or replace trigger dz_abgesagt after delete on public.shift_signups for each row execute function public.dz_abgesagt();
+create or replace trigger dz_abgesagt after delete on public.poll_votes for each row execute function public.dz_abgesagt();
+create or replace trigger dz_abgesagt after delete on public.termin_votes for each row execute function public.dz_abgesagt();
 
 revoke all on function public.zuordnen(text, uuid, uuid[]) from public, anon;
 revoke all on function public.zuordnung_entfernen(text, uuid, uuid) from public, anon;
