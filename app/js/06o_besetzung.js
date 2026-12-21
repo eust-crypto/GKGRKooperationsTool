@@ -20,11 +20,12 @@ function besCard(q,t,o={}){
   const os=(t?TMO:OPTS).filter(x=>x.poll_id===q.id).sort((a,b)=>(a.sort||0)-(b.sort||0)),vs=(t?TMV:VOTES).filter(v=>v.poll_id===q.id);
   const n=new Set(vs.map(v=>v.user_id)).size,can=o.can&&!q.closed&&!NOEXT,low=[];
   const rows=os.map(x=>{const ov=vs.filter(v=>v.option_id===x.id).sort((a,b)=>String(a.created_at||'').localeCompare(String(b.created_at||''))),c=ov.length,mine=ov.some(v=>v.user_id===S.user);
-    const mn=x.min_n||0,mx=x.max_n||0,ziel=mx||mn,pc=ziel?Math.min(100,Math.round(c/ziel*100)):0,st=mx&&c>mx?'over':mn&&c<mn?'low':c?'ok':'';
-    if(mn&&c<mn)low.push(`${x.text} (${c}/${mn})`);
-    const nm=ov.map((v,i)=>{const p=uid(v.user_id),ov2=mx&&i>=mx;return `<span class="bsp${ov2?' over':''}${v.user_id===S.user?' me':''}"${ov2?' title="Über der Höchstzahl"':''}>${v.user_id===S.user?'Du':esc(p?p.name:'?')}</span>`}).join('');
+    /*M269 Eingeteilte ohne Bestätigung halten den Platz (Max), zählen nicht für Min*/const DZ=typeof DZ_ON==='function'&&DZ_ON(),cOk=DZ?ov.filter(v=>v.bestaetigt!==false).length:c;
+    const mn=x.min_n||0,mx=x.max_n||0,ziel=mx||mn,pc=ziel?Math.min(100,Math.round(c/ziel*100)):0,st=mx&&c>mx?'over':mn&&cOk<mn?'low':c?'ok':'';
+    if(mn&&cOk<mn)low.push(`${x.text} (${cOk}/${mn})`);
+    const nm=ov.map((v,i)=>{if(DZ&&v.bestaetigt===false)return '';const p=uid(v.user_id),ov2=mx&&i>=mx;return `<span class="bsp${ov2?' over':''}${v.user_id===S.user?' me':''}"${ov2?' title="Über der Höchstzahl"':''}>${v.user_id===S.user?'Du':esc(p?p.name:'?')}</span>`}).join('');
     return `<div class="bsr ${st}"><button class="opt bso" data-act="besvote" data-id="${x.id}" data-v="${t?'t':'p'}" aria-pressed="${mine}" ${can?'':'disabled'} aria-label="${esc(x.text)}, ${c} gemeldet${mine?', du bist gemeldet':''}"><i style="width:${pc}%"></i><span class="ol">${esc(x.text)}${besLbl(mn,mx)?`<small class="bsl">${besLbl(mn,mx)}</small>`:''}</span><span class="on">${c}${mx?`<small>/${mx}</small>`:''}</span></button>`
-      +(c||(mn&&c<mn)?`<div class="bsn">${nm}${mn&&c<mn?`<span class="bsf">noch ${mn-c} ${mn-c===1?'fehlt':'fehlen'}</span>`:''}</div>`:'')+`</div>`}).join('');
+      +(cOk||(mn&&cOk<mn)?`<div class="bsn">${nm}${mn&&cOk<mn?`<span class="bsf">noch ${mn-cOk} ${mn-cOk===1?'fehlt':'fehlen'}</span>`:''}</div>`:'')+(DZ?dzBes(t?'tbes':'bes',x.id,q):'')/*M269*/+`</div>`}).join('');
   const mine=vs.find(v=>v.user_id===S.user);
   const head=`<div class="crow"><span class="tpill bstp" title="Besetzung">${ic('seat',16)}</span><b class="grow">${esc(q.question)}</b><span class="pill plain" title="Gemeldet">${n}${q.closed?' · zu':''}</span></div>`;
   const tip=can?`<p class="hint bsh">${mine?'Antippen wechselt den Platz, nochmal antippen meldet dich ab.':'Tippe auf den Platz, den du übernimmst. Du kannst dich nur einmal melden.'}</p>`:'';

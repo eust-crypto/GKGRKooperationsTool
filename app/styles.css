@@ -1768,3 +1768,22 @@ button.afrow{width:100%;background:none;border:0;text-align:left;cursor:pointer;
 .zwr .list.akl>.trow2>.akmorew{grid-column:2;grid-row:2;justify-self:start}
 .zwr .list.akl>.trow2>.mlok,.zwr .list.akl>.trow2>.mlx0{grid-column:3;grid-row:1;align-self:center}
 .zwr .list.akl>.trow2 .t{word-break:normal;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+/*M269 Direkt zuordnen: Wartende grau mit „?“, eigene Bestätigung am Eintrag, „+ Person“, Fenster mit Personenliste*/
+.dzrow{display:flex;justify-content:flex-start;margin-top:6px}.dzrow:empty{display:none}
+.dzadd{padding:4px 10px;min-height:32px;font-size:13px;gap:4px}
+.dzw{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:6px;font-size:13px}
+.dzw .hint{margin:0}
+.dzn{display:inline-flex;align-items:center;gap:3px;padding:1px 4px 1px 8px;border-radius:10px;border:1px dashed var(--linie);color:var(--text2);background:transparent}
+.dzx{border:0;background:none;padding:2px;margin:0;color:inherit;display:inline-flex;cursor:pointer;min-height:0;min-width:0}
+.dzme{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--blau-hell);font-size:13px}
+.dzme .frbtn{display:inline-flex;gap:6px}
+.dzr .frbtn{display:inline-flex;gap:6px;flex:0 0 auto}
+.dzr{flex-wrap:wrap}
+.dzab{color:var(--rot)}
+.dzm .dzl{display:flex;flex-direction:column;gap:2px;max-height:50vh;overflow:auto}
+.dzm .dzl label{display:flex;align-items:center;gap:8px;padding:6px 4px;border-radius:8px}
+.dzm .dzl label.dzschon{opacity:.55}
+.dzm .dzl .grow{flex:1 1 auto;min-width:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dzme{background:#1f2a40}}
+:root[data-theme=dark] .dzme{background:#1f2a40}
+.dzme .btn.pri,.dzr .btn.pri{background:var(--blau)!important;color:#fff!important;border-color:var(--blau)!important}
