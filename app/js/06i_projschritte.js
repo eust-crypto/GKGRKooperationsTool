@@ -71,7 +71,7 @@ function npMehr(m){const x=node(m.ed);if(!x)return '';const isRoot=!x.parent;
   const ar=isRoot&&isLead(x)?`<div class="field"><span class="lbl">Archiv</span><div class="addrow">${x.arch?`<button class="btn sm pri" data-act="unarchive" data-id="${x.id}">Aus dem Archiv holen</button>`:`<button class="btn sm" data-act="archive" data-id="${x.id}">${ic('box',16)}Ins Archiv verschieben</button>`}</div></div>`:'';
   return `<div class="field"><span class="lbl">Mitteilungen</span><div class="addrow">${followBtn(x.id,x)}</div></div>${mv}${isRoot&&x.mods.has('feedback')?fbEditor(x.id,x):''}${ar}`}
 function npModStep(k,pid){const x=node(pid);if(!x)return '';
-  const b=k==='rsvp'?rsvpBody(pid,x):k==='shifts'?shiftBody(pid):k==='checks'?checkBody(pid):k==='polls'?pollBody(pid):k==='ttasks'&&typeof ttBody==='function'?ttBody(pid):k==='feedback'?fbEditor(pid,x):'';
+  const b=k==='rsvp'?rsvpBody(pid,x):k==='shifts'?shiftBody(pid):k==='checks'?checkBody(pid):k==='polls'?pollBody(pid):k==='ttasks'&&typeof ttBody==='function'?ttBody(pid):k==='feedback'?fbEditor(pid,x):k==='besetzung'&&MOD_ON('besetzung_schritt')&&typeof besBody==='function'?besBody(pid)/*M270*/:'';
   return `<div class="npms">${b}</div><p class="hint xh" style="margin:0">Du kannst das auch später im Projekt einrichten. „Weiter“ überspringt.</p>`}
 function npSum(){const par=npD('par')||'',su=(npD('u')||[]).filter(uid),sg=(npD('g')||[]).map(id=>(GROUPS.find(g=>g.id===id)||{}).name).filter(Boolean);
   let w='';if(!par){const a=npD('start'),b=npD('due');w=a?fmt(a)+(b&&b!==a?' – '+fmt(b):''):b?fmt(b):'ohne Datum'}
@@ -127,7 +127,7 @@ async function npAct(a,e,id,v){const m=S.modal;
       if(!m.ed&&n>cur&&cur<4){const er=npErr(Math.min(n,3));if(er){toast(er);return true}}
       if(m.ed&&cur===0&&n!==0&&!(await npSaveText()))return true;
       m.st=n;m.anim=1;S.draft['gx-q']='';setTimeout(()=>{const md=$('.npform');if(md)md.scrollTop=0;if(S.modal)S.modal.anim=0},0);return true}
-    case 'npcreate':await npCreate();return true;
+    case 'npcreate':if(MOD_ON('besetzung_schritt')){/*M270 Doppeltipp-Sperre*/if(S.npBusy)return true;S.npBusy=1;a.disabled=true;try{await npCreate()}finally{S.npBusy=0}return true}await npCreate();return true;
     case 'npdone':{if(m&&m.ed){if(!(await npSaveText()))return true}const pid=m&&(m.pid||m.ed);S.modal=null;if(pid&&node(pid)&&!m.ed)openNode(pid);if(m&&m.pid&&!m.ed)toast('Fertig. '+(MOD_ON('entwurf')&&!node(m.pid).parent?'Noch als Entwurf, veröffentliche es, wenn es passt.':''));return true}
     case 'npu':{const s=new Set(npD('u')||[]);s.has(id)?s.delete(id):s.add(id);S.draft['np-u']=[...s];return true}
     case 'npg':{const s=new Set(npD('g')||[]);s.has(id)?s.delete(id):s.add(id);S.draft['np-g']=[...s];return true}

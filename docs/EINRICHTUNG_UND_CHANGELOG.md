@@ -892,3 +892,9 @@ M268 (Besetzung: neuer Abfragetyp in Projekten (Modul „Besetzung“) und im �
 M267 (Meins und Neues: Symbol größer im Kreis (48 px, Symbol 28 px), Datum, Symbol und Titel oben bündig; in Meins der Aufklapp-Pfeil mittig unter dem Symbol; lange Titel in Neues mit Silbentrennung). Nur CSS. Service-Worker-Cache `kt-v191`.
 
 **SQL:** keins.
+
+
+## 3.4.1
+M270 (Besetzung-Schritt: „Neue Veranstaltung“ zeigt im Schritt „Welche Plätze sind zu besetzen?“ das Formular „Neue Besetzung“ (war leer); „Anlegen, weiter“ gegen Doppeltipp gesperrt, vorher entstanden Kopien). Service-Worker-Cache `kt-v192`.
+
+**SQL:** keins (SQL 77 ist seit 21.12. live und muss in neuen Installationen nach SQL 76 laufen).

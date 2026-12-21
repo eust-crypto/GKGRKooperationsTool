@@ -10,7 +10,7 @@ if(BES_ON()){
   MC.besetzung=['#FDE8EF','#7A1846','#C2185B'];MODKEY.bes='besetzung';SECIC.bes='seat';SECIC.besetzung='seat';SECMC.bes='besetzung';SECMC.besetzung='besetzung';
   if(!MODS.some(m=>m[0]==='besetzung')){const i=MODS.findIndex(m=>m[0]==='polls');MODS.splice(i<0?MODS.length:i+1,0,['besetzung','Besetzung'])}
   if(typeof DKMOD==='object')DKMOD.besetzung='Besetzung';
-  if(typeof NP_MI==='object'){NP_MI.besetzung='seat';NP_ML.besetzung='Besetzung';NP_MQ.besetzung='Welche Plätze sind zu besetzen?'}
+  if(typeof NP_MI==='object'){NP_MI.besetzung='seat';NP_ML.besetzung='Besetzung';NP_MQ.besetzung='Welche Plätze sind zu besetzen?';if(MOD_ON('besetzung_schritt')&&typeof NP_TOG==='object')NP_TOG.besetzung='nb'/*M270*/}
   if(typeof ANF_J==='object'){ANF_J.Besetzung='bes';ANF_K.bes=['Besetzung','seat']}
   if(typeof ML_TY==='object')ML_TY.Besetzung='Besetzung';
 }
