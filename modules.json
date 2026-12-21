@@ -2046,5 +2046,13 @@
   270,
   "2026-12-21",
   "3.4.1"
+ ],
+ "direkt_zuordnen": [
+  "Direkt zuordnen",
+  "Projektleitung teilt Personen aus den Gruppen direkt in Dienste und Besetzungen (Projekt und Termin) ein; Bestätigung in Neues (Passt/Kann nicht, Grund freiwillig), bis dahin grau mit ?, hält Max, zählt nicht für Min; Absage an die Projektleitung in Neues; Push; Erinnerung Vortag 18 Uhr (SQL 78)",
+  true,
+  269,
+  "2026-12-21",
+  "3.5.0"
  ]
 }
