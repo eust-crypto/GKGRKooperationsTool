@@ -2030,5 +2030,13 @@
   268,
   "2026-12-20",
   "3.3.0"
+ ],
+ "meins_symbol_gross": [
+  "Symbole in Meins größer",
+  "Meins-Liste: Symbol größer, oben neben der Überschrift, Aufklapp-Pfeil mittig darunter",
+  true,
+  267,
+  "2026-12-19",
+  "3.4.0"
  ]
 }
