@@ -2034,9 +2034,9 @@
  "meins_symbol_gross": [
   "Symbole in Meins größer",
   "Meins-Liste: Symbol größer, oben neben der Überschrift, Aufklapp-Pfeil mittig darunter",
-  false,
+  true,
   267,
   "2026-12-19",
-  null
+  "3.4.0"
  ]
 }

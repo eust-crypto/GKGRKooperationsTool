@@ -886,3 +886,9 @@ M268 (Besetzung: neuer Abfragetyp in Projekten (Modul „Besetzung“) und im �
 
 ### Nachtrag 21.12.2026: SQL 77
 `supabase/77_besetzung_modul.sql` erlaubt das Projekt-Modul „besetzung“ (fehlte in SQL 76, „Neue Veranstaltung“ mit Besetzung scheiterte). Live ausgeführt 21.12. Keine App-Änderung.
+
+
+## 3.4.0
+M267 (Meins und Neues: Symbol größer im Kreis (48 px, Symbol 28 px), Datum, Symbol und Titel oben bündig; in Meins der Aufklapp-Pfeil mittig unter dem Symbol; lange Titel in Neues mit Silbentrennung). Nur CSS. Service-Worker-Cache `kt-v191`.
+
+**SQL:** keins.
