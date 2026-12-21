@@ -883,3 +883,6 @@ M265 (Training/Auftritt-Fenster: nur die eigene Abstimmung mit Grund und „Antw
 M268 (Besetzung: neuer Abfragetyp in Projekten (Modul „Besetzung“) und im „+ Termin“-Fenster (dritte Kachel neben Umfrage und Teilnahme). Plätze stehen untereinander, je Platz Min und Max; jede Person meldet sich nur für einen Platz, kein Nein; über Max geht es trotzdem, die Überschreiter stehen rot; fehlende Mindestzahl als „noch N fehlen“, Leitung sieht einen Hinweis. Besetzungen erscheinen in Neues und Meins. Ersatz für `crypto.randomUUID` ohne sichere Verbindung/alte Browser). Neue Datei `js/06o_besetzung.js`. Service-Worker-Cache `kt-v190`.
 
 **SQL:** `supabase/76_besetzung.sql` (Spalten `art` an `polls`/`termin_polls`, `min_n`/`max_n` an `poll_options`/`termin_options`, Besetzung immer Einzelauswahl, `besetzung_erinnern()` + pg_cron 'besetzung-erinnerung': am Vortag 18 Uhr an die Projektleitung bzw. den Termin-Ersteller). Ohne SQL 76 lässt sich keine Besetzung anlegen.
+
+### Nachtrag 21.12.2026: SQL 77
+`supabase/77_besetzung_modul.sql` erlaubt das Projekt-Modul „besetzung“ (fehlte in SQL 76, „Neue Veranstaltung“ mit Besetzung scheiterte). Live ausgeführt 21.12. Keine App-Änderung.
