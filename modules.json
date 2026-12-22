@@ -2058,9 +2058,9 @@
  "termin_ersteller": [
   "Ersteller im Termin-Fenster",
   "Kreis mit Initialen im geöffneten Termin (Neues, Meins, Training/Auftritt); Antippen zeigt Name und Telefon ohne E-Mail, für alle, die den Termin sehen; nicht in der Meins-Zeile (kein SQL)",
-  false,
+  true,
   273,
   "2026-12-22",
-  null
+  "3.6.0"
  ]
 }

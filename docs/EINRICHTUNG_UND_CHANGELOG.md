@@ -902,3 +902,8 @@ M270 (Besetzung-Schritt: „Neue Veranstaltung“ zeigt im Schritt „Welche Pl�
 M269 (Direkt zuordnen: Projektleitung (bei Terminen: wer den Termin angelegt hat, oder Admin) teilt bei Diensten und Besetzungs-Plätzen (Projekt und „+ Termin“) über „+ Person“ Mitglieder aus den Gruppen des Eintrags direkt ein. Die Person bekommt eine Mitteilung (Push, Nachtruhe und 1-Stunden-Regel gelten) und bestätigt in Neues mit „Passt“ oder „Kann nicht“ (Grund freiwillig, sieht nur die einteilende Person). Bis dahin steht sie unter „Wartet auf Bestätigung“, hält den Platz frei und zählt nicht für die Mindestzahl. Absagen und späteres Austragen stehen bei der einteilenden Person in Neues bis „Gesehen“. Beides zählt im roten Kreis. Unbestätigte Einteilungen werden am Vortag um 18 Uhr erinnert). Neue Datei `js/06p_zuordnen.js`. Service-Worker-Cache `kt-v193`.
 
 **SQL:** `supabase/78_direkt_zuordnen.sql` (Spalten `bestaetigt`/`eingeteilt_von` an `shift_signups`, `poll_votes`, `termin_votes`; Tabelle `zuordnung_absagen`; Funktionen `zuordnen()`, `zuordnung_entfernen()`, `zuordnung_antwort()`; Trigger `dz_abgesagt`; `zuordnung_erinnern()` + pg_cron 'zuordnung-erinnerung'; `besetzung_erinnern()` zählt nur bestätigte). Ohne SQL 78 fehlt das Einteilen.
+
+## 3.6.0
+M273 (Ersteller im Termin-Fenster: „Von“ mit Initialen-Kreis im geöffneten Termin unter Neues, in Meins und bei Training/Auftritt; Antippen zeigt Name und Telefon ohne E-Mail, Schließen führt zurück zum Termin). Neue Datei `js/06q_ersteller.js`. Service-Worker-Cache `kt-v194`.
+
+**SQL:** keins.
