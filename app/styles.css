@@ -1793,3 +1793,12 @@ button.afrow{width:100%;background:none;border:0;text-align:left;cursor:pointer;
 .erb{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:40px;padding:2px 4px;border:0;background:none;color:var(--text2);font-size:13px;cursor:pointer;border-radius:10px}
 .erb .av{cursor:pointer}
 .akhd .erz{margin:0}
+/*M274 Projektzeile im Fenster*/
+.pbz{display:flex;align-items:center;gap:6px;margin:8px 0 4px;border-radius:12px;background:var(--blau-hell)}
+.pbp{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 8px 6px 10px;border:0;background:none;color:inherit;font-size:14.5px;font-weight:600;line-height:1.3;text-align:left;cursor:pointer}
+.pbp .grow{min-width:0;overflow-wrap:break-word}.pbp small{display:block;font-size:12px;font-weight:500;color:var(--text2)}.pbp svg{flex:none}
+.pbz .erb{padding-right:8px}
+.anf1 .anfb>.poll>.crow>b,.anf1 .rqwhen,.anf1 .pjsh>.zwd{display:none}.anf1 .poll>.crow{justify-content:flex-end}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pbz{background:#1f2a40}}
+:root[data-theme=dark] .pbz{background:#1f2a40}
+.anf1 .pjsh{display:block}
