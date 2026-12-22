@@ -27,7 +27,7 @@ function phBtns(u){if(!u||!u.phone||u.id===S.user)return '';
 /* Liste beim Tippen auf Mitglieder-Kreise */
 function phModal(){const L=S.modal.ph.map(uid).filter(Boolean);
   return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
-  <h2 id="mt">${L.length===1&&!MOD_ON('eine_person')?esc(L[0].name):L.length===1?'1 Person':`${L.length} Personen`}</h2>
+  <h2 id="mt">${S.modal.er?'Erstellt von':L.length===1&&!MOD_ON('eine_person')?esc(L[0].name):L.length===1?'1 Person':`${L.length} Personen`}</h2>
   <div class="list">${L.map(u=>`<div class="trow2 phrow">${av(u.id)}<div class="grow"><div class="t">${esc(u.name)}${u.id===S.user?' <span class="hint">(du)</span>':''}</div><div class="p">${u.phone?esc(u.phone):'keine Nummer'}</div></div>${phBtns(u)}</div>`).join('')}</div>
   <p class="hint" style="margin:8px 0 0">Nummern nur für Vereinsabsprachen nutzen.</p></div></div>`}
 /* Einmaliges Fenster für Bestehende */
@@ -135,7 +135,7 @@ function tmAktItems(){const L=tmOpen();let ts=[...new Set(L.map(x=>x.t))];
     return {d:t.datum,h:`<div class="trow2"><span class="tpill tmic" title="Vereinstermin">${ic('tm',18)}</span><button class="grow" data-act="tmak" data-id="${t.id}" style="background:none;border:0;padding:0;text-align:left"><div class="t">${esc(t.title)}${t.beginn?' · '+esc(String(t.beginn).slice(0,5)):''}${more}</div><div class="p">${esc(what)}</div></button></div>`}})}
 function tmAkModal(){const t=TMS.find(x=>x.id===S.modal.tmak);if(!t)return '';const L=tmOpen().filter(x=>x.t===t),done=!L.length;
   return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
-  <h2 id="mt">${esc(t.title)}</h2><p class="hint" style="margin:0 0 10px">${esc([tmWd(t.datum),tmZeit(t),t.ort||''].filter(Boolean).join(' · '))}</p>
+  <h2 id="mt">${esc(t.title)}</h2><div class="erz"><p class="hint">${esc([tmWd(t.datum),tmZeit(t),t.ort||''].filter(Boolean).join(' · '))}</p>${typeof erBtn==='function'?erBtn(t):''}</div>
   ${typeof tmTeil==='function'?tmTeil(t):''}${tmPolls(t).map(q=>tmPoll(t,q)).join('')}
   ${done?'<p class="hint" style="margin:8px 0 0">Alles beantwortet. Danke!</p>':''}</div></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act=tmak]');if(!b)return;e.preventDefault();e.stopPropagation();S.modal={tmak:b.dataset.id};render()},true);
