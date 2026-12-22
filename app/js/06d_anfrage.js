@@ -8,7 +8,7 @@ function anfModal(){
   const ids=new Set(String(m.v||'').split(',').filter(Boolean));
   const only=(get,set,f,fn)=>{const a=get();set(a.filter(f));try{return fn()}finally{set(a)}};
   const keep=z=>z.project_id!==x.id||!ids.size||ids.has(z.id);
-  let b='',t=x.title;
+  const PK=typeof pbKopf==='function'?pbKopf(m,ids):{t:x.title,one:null};/*M274*/let b='',t=PK.t;
   if(m.k==='shift')b=only(()=>SHIFTS,v=>{SHIFTS=v},keep,()=>shiftBody(x.id));
   else if(m.k==='rsvp')b=only(()=>RQS,v=>{RQS=v},keep,()=>rsvpBody(x.id,x));
   else if(m.k==='bes'&&typeof besBody==='function')b=besBody(x.id,ids.size?ids:null);/*M268*/
@@ -17,10 +17,11 @@ function anfModal(){
   else if(m.k==='frei'){const own=x.owners.includes(S.user);
     b=`${x.desc?`<p class="mldesc">${esc(x.desc)}</p>`:''}${x.wish?`<p class="hint" style="margin:0 0 8px">${esc(x.wish)}</p>`:''}<div class="crow">${duePill(x)}</div>`+
       (own?'<p class="hint">Du bist jetzt verantwortlich.</p>':x.owners.length?'<p class="hint">Die Aufgabe ist schon besetzt.</p>':hidSet().has(x.id)?'<p class="hint">Ausgeblendet.</p>':`<div class="crow" style="margin-top:8px"><button class="btn sm pri" data-act="own" data-id="${x.id}">Ich übernehme</button><button class="btn sm" data-act="nohide" data-id="${x.id}">Nichts für mich</button></div>`)}
-  const path=anc(x.id).slice(0,-1).map(a=>a.title).join(' › ');
+  if(PK.one&&m.k==='shift')b=pbShift(b,PK.one);const pz=typeof pbZeile==='function'?pbZeile(m):'';
+  const path=PB_ON()?'':anc(x.id).slice(0,-1).map(a=>a.title).join(' › ');
   const dl=MOD_ON('anfrage_1h')?anfDate(m,x):'';
   if(MOD_ON('fenster_einheit')){const K=ANF_K[m.k]||['Eintrag','users'];/*M171 einheitlich: Kopf und Fuß fest, Inhalt scrollt*/
-    return `<div class="scrim anfs"><div class="modal anfm anfe" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="anfh">${MOD_ON('fenster_ruhig')?'':ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}<p class="anfk">${ic(K[1],15)}<span>${K[0]}</span></p><h2 id="mt">${esc(t)}</h2>${path?`<p class="hint anfp">${esc(path)}</p>`:''}${dl?`<p class="anfd">${ic('cal',16)}<span>${esc(dl)}</span></p>`:''}</div><div class="anfb">${b}</div><div class="anff"><button class="btn pri" data-act="closemodal">Schließen</button></div></div></div>`}
+    return `<div class="scrim anfs"><div class="modal anfm anfe${PK.one?' anf1':''}" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="anfh">${MOD_ON('fenster_ruhig')?'':ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}${pz}<p class="anfk">${ic(K[1],15)}<span>${K[0]}</span></p><h2 id="mt">${esc(t)}</h2>${path?`<p class="hint anfp">${esc(path)}</p>`:''}${dl?`<p class="anfd">${ic('cal',16)}<span>${esc(dl)}</span></p>`:''}</div><div class="anfb">${b}</div><div class="anff"><button class="btn pri" data-act="closemodal">Schließen</button></div></div></div>`}
   return `<div class="scrim anfs"><div class="modal anfm" role="dialog" aria-modal="true" aria-labelledby="mt">${MOD_ON('fenster_ruhig')?'':ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}<h2 id="mt">${esc(t)}</h2>${path?`<p class="hint anfp">${esc(path)}</p>`:''}${dl?`<p class="anfd">${ic('cal',16)}<span>${esc(dl)}</span></p>`:''}<div class="anfb">${b}</div><div class="crow" style="justify-content:flex-end;margin-top:12px"><button class="btn pri" data-act="closemodal">Schließen</button></div></div></div>`;
 }
 

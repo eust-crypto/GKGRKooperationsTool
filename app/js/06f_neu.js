@@ -27,7 +27,7 @@ function phBtns(u){if(!u||!u.phone||u.id===S.user)return '';
 /* Liste beim Tippen auf Mitglieder-Kreise */
 function phModal(){const L=S.modal.ph.map(uid).filter(Boolean);
   return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
-  <h2 id="mt">${S.modal.er?'Erstellt von':L.length===1&&!MOD_ON('eine_person')?esc(L[0].name):L.length===1?'1 Person':`${L.length} Personen`}</h2>
+  <h2 id="mt">${S.modal.er?(S.modal.er===1?'Erstellt von':esc(S.modal.er)):L.length===1&&!MOD_ON('eine_person')?esc(L[0].name):L.length===1?'1 Person':`${L.length} Personen`}</h2>
   <div class="list">${L.map(u=>`<div class="trow2 phrow">${av(u.id)}<div class="grow"><div class="t">${esc(u.name)}${u.id===S.user?' <span class="hint">(du)</span>':''}</div><div class="p">${u.phone?esc(u.phone):'keine Nummer'}</div></div>${phBtns(u)}</div>`).join('')}</div>
   <p class="hint" style="margin:8px 0 0">Nummern nur für Vereinsabsprachen nutzen.</p></div></div>`}
 /* Einmaliges Fenster für Bestehende */
