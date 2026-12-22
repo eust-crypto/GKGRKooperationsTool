@@ -1787,3 +1787,9 @@ button.afrow{width:100%;background:none;border:0;text-align:left;cursor:pointer;
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dzme{background:#1f2a40}}
 :root[data-theme=dark] .dzme{background:#1f2a40}
 .dzme .btn.pri,.dzr .btn.pri{background:var(--blau)!important;color:#fff!important;border-color:var(--blau)!important}
+
+/*M273 Ersteller im Termin-Fenster*/
+.erz{display:flex;align-items:center;gap:10px;margin:0 0 8px}.erz>.hint{flex:1 1 auto;min-width:0;margin:0}
+.erb{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:40px;padding:2px 4px;border:0;background:none;color:var(--text2);font-size:13px;cursor:pointer;border-radius:10px}
+.erb .av{cursor:pointer}
+.akhd .erz{margin:0}
