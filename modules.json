@@ -2065,10 +2065,10 @@
  ],
  "projektbezug": [
   "Projektbezug im Fenster",
-  "Fenster zu Dienst, Zu-/Absage, Umfrage und Besetzung: Überschrift ist der Eintrag, darunter antippbare Projektzeile (Veranstaltung › Unterprojekt) mit Kreis der Projektleitung (Name, Telefon); Datum nur einmal (kein SQL)",
-  false,
+  "Fenster zu Dienst, Zu-/Absage, Umfrage und Besetzung: ganz oben einzeilige, antippbare Projektzeile (Veranstaltung › Unterprojekt) mit Kreis der Projektleitung (Name, Telefon), Überschrift ist der Eintrag, Datum nur einmal (kein SQL)",
+  true,
   274,
   "2026-12-22",
-  null
+  "3.7.0"
  ]
 }

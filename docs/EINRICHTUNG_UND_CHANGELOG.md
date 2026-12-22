@@ -907,3 +907,8 @@ M269 (Direkt zuordnen: Projektleitung (bei Terminen: wer den Termin angelegt hat
 M273 (Ersteller im Termin-Fenster: „Von“ mit Initialen-Kreis im geöffneten Termin unter Neues, in Meins und bei Training/Auftritt; Antippen zeigt Name und Telefon ohne E-Mail, Schließen führt zurück zum Termin). Neue Datei `js/06q_ersteller.js`. Service-Worker-Cache `kt-v194`.
 
 **SQL:** keins.
+
+## 3.7.0
+M274 (Projektbezug im Fenster: bei Dienst, Zu-/Absage, Umfrage und Besetzung steht ganz oben die Projektzeile „Veranstaltung › Unterprojekt“, einzeilig, lange Namen mit „…“; Antippen öffnet das Projekt, der Kreis zeigt Name und Telefon der Projektleitung. Überschrift ist der Eintrag, Name und Datum stehen bei einem einzelnen Eintrag nur einmal). Neue Datei `js/06r_projektbezug.js`. Service-Worker-Cache `kt-v195`.
+
+**SQL:** keins.
