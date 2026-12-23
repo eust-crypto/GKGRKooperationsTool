@@ -1,4 +1,6 @@
 (function(){
+/*M277: Erlaubnis nur nachgestellt, fragt nie das echte Gerät*/
+try{const N={permission:'default',requestPermission:async()=>N.permission='granted'};Object.defineProperty(window,'Notification',{value:N,configurable:true})}catch(e){}
 const TODAY=new Date();const iso=n=>{const d=new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const ts=(n,h)=>new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate()+n,h||9,0).toISOString();
 const U={bernd:'00000000-0000-4000-8000-000000000001',vera:'00000000-0000-4000-8000-000000000002',petra:'00000000-0000-4000-8000-000000000003',anna:'00000000-0000-4000-8000-000000000004',max:'00000000-0000-4000-8000-000000000005',gerd:'00000000-0000-4000-8000-000000000006'};

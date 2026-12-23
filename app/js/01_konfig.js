@@ -15,6 +15,7 @@ const fmt=s=>{if(!s)return 'ohne Termin';const [y,m,d]=s.split('-');return (+d)+
 const fmtTs=t=>{const d0=iso(t),n=iso(now());const hm=pad(t.getHours())+':'+pad(t.getMinutes());if(d0===n)return 'heute '+hm;if(d0===addDays(n,-1))return 'gestern '+hm;return pad(t.getDate())+'.'+pad(t.getMonth()+1)+'. '+hm};
 
 const ICON={
+ balken:'<path d="M5 20v-7M12 20V4M19 20v-11"/>',
  home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',
  folder:'<path d="M3 6h6l2 2h10v11H3z"/>',
  check:'<path d="M4 12l5 5L20 6"/>',
