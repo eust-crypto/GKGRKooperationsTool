@@ -97,7 +97,7 @@ function akFill(t){Object.keys(S.draft).filter(k=>k.startsWith('ak-')).forEach(k
 // M280 Feld „Antwort bis“: S.draft['ak-fm'] = Minuten vor Beginn, Datum und Uhrzeit daraus berechnet
 function akFrSet(){if(!AKF_ON())return;const d=S.draft['ak-d'],z=hm(S.draft['ak-z1']),f=d&&z?akFrAt(d,z,S.draft['ak-fm']??AK_FMIN):['',''];S.draft['ak-fd']=f[0];S.draft['ak-fz']=f[1]}
 function akFrHTML(){if(!AKF_ON())return '';const ser=S.draft['ak-rp']&&S.modal.akf==='new'&&(S.draft['ak-ty']||'training')==='training';
-  return `<div class="field akfr mneu"><span class="lbl">Antwort bis</span><div class="pkrow">${pkBtn('ak-fd','date',ic('cal',24),'Antwort bis, Datum',S.draft['ak-fd'])}${pkBtn('ak-fz','time',ic('clock',24),'Antwort bis, Uhrzeit',S.draft['ak-fz'])}</div>${ser?'<span class="hint">Bei jedem Training der Serie gleich lange vor Beginn.</span>':''}</div>`}
+  return `<div class="field akfr"><span class="lbl">Antwort bis</span><div class="pkrow">${pkBtn('ak-fd','date',ic('cal',24),'Antwort bis, Datum',S.draft['ak-fd'])}${pkBtn('ak-fz','time',ic('clock',24),'Antwort bis, Uhrzeit',S.draft['ak-fz'])}</div>${ser?'<span class="hint">Bei jedem Training der Serie gleich lange vor Beginn.</span>':''}</div>`}
 // Termin geändert: Frist läuft mit. Frist geändert: neuer Abstand zum Beginn. Leer: wieder 2 Stunden vorher
 document.addEventListener('input',e=>{const id=e.target.id;if(!AKF_ON()||!S.modal||!S.modal.akf||!['ak-d','ak-z1','ak-fd','ak-fz'].includes(id))return;
   S.draft[id]=e.target.value;const d=S.draft['ak-d'],z=hm(S.draft['ak-z1']);

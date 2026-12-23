@@ -919,3 +919,8 @@ M275 (alle mehrzeiligen Textfelder wachsen mit dem Text; Chat bis 40 % der Bilds
 **Edge Function:** zuerst `supabase/functions/send-push` neu veröffentlichen (JWT-Prüfung aus), sonst kommt der Hinweis mit Ton.
 
 **SQL:** `supabase/79_push_abfragen.sql` (`offene_abfragen()`, `abfragen_melden()` + pg_cron 'abfragen-melden', `push_test()`). Ohne SQL 79 fehlt der 18-Uhr-Hinweis, der Test zeigt sich nur auf dem Gerät.
+
+## 3.9.0
+M280 (Antwort-Frist bei Training und Auftritt: Feld „Antwort bis“ mit Datum und Uhrzeit beim Anlegen und Bearbeiten, vorbelegt 2 Stunden vor Beginn; bei Serien und beim Verschieben bleibt der Abstand zum Beginn gleich. Erinnerung 2 Stunden vor Fristende an alle ohne Antwort, in der Nachtruhe um 20 Uhr am Vorabend). Service-Worker-Cache `kt-v197`.
+
+**SQL:** `supabase/80_antwort_frist.sql` (`aktiv_termine.frist_min`, `aktiv_frist()`, Erinnerung und Rechte) **vor** der neuen App-Version ausführen, sonst lassen sich Training und Auftritt nicht speichern.

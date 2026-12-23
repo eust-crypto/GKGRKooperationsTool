@@ -2106,9 +2106,9 @@
  "ak_frist": [
   "Antwort-Frist bei Training und Auftritt",
   "Feld „Antwort bis“ (Datum und Uhrzeit, vorbelegt 2 Stunden vor Beginn) beim Anlegen und Bearbeiten, läuft bei Serien und beim Verschieben mit; Erinnerung 2 Stunden vor Fristende an alle ohne Antwort, nachts am Vorabend um 20 Uhr (SQL 80)",
-  false,
+  true,
   280,
   "2026-12-23",
-  null
+  "3.9.0"
  ]
 }
