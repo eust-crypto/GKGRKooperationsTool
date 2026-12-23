@@ -1,7 +1,7 @@
 /* ---------- M236 AktivTermin: Training/Auftritt mit Zu-/Absage, Instrumenten und Statistik (Schalter aktiv_termin, SQL 71) ----------
    Eigene Tabellen: aktiv_termine, aktiv_antworten (ja/nein/unent), aktiv_gruende (Grund einer Absage, nur PL/Admin/die Person selbst),
    aktiv_rollen (Instrumente je Gruppe), aktiv_mitrolle (Instrument je Mitglied). Gruppen-Eigenschaft groups.aktiv.
-   Normale Termine (M126/M203) bleiben unberührt. Abstimmen bis 2 Std. vor Beginn, Erinnerung 4 Std. vorher (pg_cron, SQL 71). */
+   Normale Termine (M126/M203) bleiben unberührt. Abstimmen bis zur Antwort-Frist (frist_min Minuten vor Beginn, Standard 120), Erinnerung 2 Std. vor Fristende (pg_cron, SQL 71/80). */
 ICON.drum='<path d="M2 10v4M5 8v8M19 8v8M22 10v4M5 12h3.5M16 12h3"/><path d="M12.9 17V4.5c0 2 3 3 3 6"/><ellipse cx="10.8" cy="17" rx="2.2" ry="1.8" transform="rotate(-20 10.8 17)"/>';/*M236c Hantel mit Note*/
 ICON.buehne='<path d="M2.5 3h19"/><path d="M3 3v2.2c1.5 1.4 3 1.4 4.5 0 1.5 1.4 3 1.4 4.5 0 1.5 1.4 3 1.4 4.5 0 1.5 1.4 3 1.4 4.5 0V3"/><path d="M3 6v8.5M5 6.5c0 3 .8 5.5 2.5 8M21 6v8.5M19 6.5c0 3-.8 5.5-2.5 8"/><circle cx="6" cy="18" r="1.5"/><circle cx="12" cy="18" r="1.5"/><circle cx="18" cy="18" r="1.5"/><path d="M3.5 22a2.5 2.5 0 0 1 5 0M9.5 22a2.5 2.5 0 0 1 5 0M15.5 22a2.5 2.5 0 0 1 5 0"/>';/*M236c offene Bühne*/
 ICON.star='<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>';
@@ -23,7 +23,13 @@ const akT=id=>AKT.find(t=>t.id===id);
 const akEd=t=>!!t&&!NOEXT&&(t.created_by===S.user||akPL(t.group_id));
 const akMem=g=>[...new Set(GMEM.filter(m=>m.group_id===g).map(m=>m.user_id))].filter(u=>{const p=uid(u);return p&&p.status==='active'});
 const akStart=t=>new Date(t.datum+'T'+(hm(t.beginn)||'00:00')+':00');
-const akFrist=t=>new Date(akStart(t).getTime()-2*36e5);
+// M280 Antwort-Frist: gespeichert als Minuten vor Beginn, damit sie bei Serien und beim Verschieben mitläuft
+const AK_FMIN=120,AKF_ON=()=>MOD_ON('ak_frist');
+const akFMin=t=>AKF_ON()&&t.frist_min!=null?+t.frist_min:AK_FMIN;
+const akUtc=(d,z)=>Date.parse(d+'T'+z+':00Z')/6e4;/*Wandzeit in Minuten, unabhängig von der Sommerzeit*/
+const akFrAt=(d,z,min)=>{const s=new Date((akUtc(d,z)-min)*6e4).toISOString();return [s.slice(0,10),s.slice(11,16)]};
+const akFrist=t=>{const [d,z]=akFrAt(t.datum,hm(t.beginn)||'00:00',akFMin(t));return new Date(d+'T'+z+':00')};
+const akZu=t=>'Die Abstimmung ist seit '+akFr(akFrist(t))+' geschlossen.';
 const akOffen=t=>Date.now()<akFrist(t).getTime();
 const akAns=(t,u=S.user)=>AKA.find(a=>a.termin_id===t.id&&a.user_id===u);
 const akGr=(t,u)=>(AKG.find(a=>a.termin_id===t.id&&a.user_id===u)||{}).grund||'';
@@ -72,7 +78,7 @@ function akModal(){const t=akT(S.modal.ak);if(!t)return '';const m=S.modal,pl=ak
     ${m.abs?`<div class="field akgr"><label for="ak-gr">Grund der Absage</label><input type="text" id="ak-gr" data-in="gen" maxlength="200" value="${dv('ak-gr')}" placeholder="z. B. Arbeit, Urlaub, krank" autocomplete="off"><span class="hint">Pflicht. Den Grund sehen nur die Projektleiter.</span><div class="addrow"><button class="btn sm" data-act="akabsx">Abbrechen</button><button class="btn sm pri" data-act="akabs" data-id="${t.id}">Absage senden</button></div></div>`
     :my&&my.status==='nein'?`<p class="hint akmy">Dein Grund: ${esc(akGr(t,S.user)||'–')}${by}</p>`
     :my&&my.status==='unent'?`<p class="hint akmy">Als unentschuldigt eingetragen${by}.</p>`:my&&by?`<p class="hint akmy">Zusage${by}.</p>`:''}
-    <p class="hint akfrist">${op?'Antworten bis '+esc(akFr(akFrist(t))):'Abstimmung geschlossen (2 Stunden vor Beginn).'}</p></div>`:'';
+    <p class="hint akfrist">${op?'Antworten bis '+esc(akFr(akFrist(t))):'Abstimmung geschlossen seit '+esc(akFr(akFrist(t)))}</p></div>`:'';
   const per=(u,k)=>{const p=uid(u),r=akRolle(t.group_id,u),a=akAns(t,u),gr=pl&&(k==='nein'||k==='unent')?akGr(t,u):'',ov=pl&&m.ov===u&&!NOEXT,vp=pl&&a&&a.set_by&&a.set_by!==u;
     return `<div class="trow2 akrow${ov?' ov':''}">${av(u)}<div class="grow"><div class="t">${u===S.user?'Du':esc(p.name)}</div>${r||gr||vp?`<div class="p">${esc([r?r.name:'',gr].filter(Boolean).join(' · '))}${vp?`<span class="akvp">von PL</span>`:''}</div>`:''}${ov?akOvHTML(t,u):''}</div>${pl&&!NOEXT?`<button class="rbtn sm" data-act="akov" data-id="${t.id}" data-u="${u}" aria-expanded="${ov}" title="Antwort ändern" aria-label="Antwort von ${esc(p.name)} ändern">${ic('pencil',16)}</button>`:''}</div>`};
   const zu=MOD_ON('ak_eingeklappt');/*M265 Abschnitte immer eingeklappt, keine Rollen-Zeile, einheitlicher Pfeil*/
@@ -86,8 +92,19 @@ function akModal(){const t=akT(S.modal.ak);if(!t)return '';const m=S.modal,pl=ak
 
 /* ----- Anlegen und Bearbeiten ----- */
 function akFill(t){Object.keys(S.draft).filter(k=>k.startsWith('ak-')).forEach(k=>delete S.draft[k]);const my=akMyGrps();
-  if(t)Object.assign(S.draft,{'ak-ty':t.typ,'ak-g':t.group_id,'ak-ti':t.titel||'','ak-d':t.datum,'ak-z1':hm(t.beginn),'ak-z2':hm(t.ende),'ak-o':t.ort||'','ak-h':t.hinweis||''});
-  else Object.assign(S.draft,{'ak-ty':'training','ak-g':my.length===1?my[0].id:'','ak-d':TODAY})}
+  if(t)Object.assign(S.draft,{'ak-ty':t.typ,'ak-g':t.group_id,'ak-ti':t.titel||'','ak-d':t.datum,'ak-z1':hm(t.beginn),'ak-z2':hm(t.ende),'ak-o':t.ort||'','ak-h':t.hinweis||'','ak-fm':akFMin(t)});
+  else Object.assign(S.draft,{'ak-ty':'training','ak-g':my.length===1?my[0].id:'','ak-d':TODAY,'ak-fm':AK_FMIN,...(AKF_ON()&&MOD_ON('uhrzeit')&&MOD_ON('uhrzeit_15')?{'ak-z1':'15:00'}:{})});akFrSet()}
+// M280 Feld „Antwort bis“: S.draft['ak-fm'] = Minuten vor Beginn, Datum und Uhrzeit daraus berechnet
+function akFrSet(){if(!AKF_ON())return;const d=S.draft['ak-d'],z=hm(S.draft['ak-z1']),f=d&&z?akFrAt(d,z,S.draft['ak-fm']??AK_FMIN):['',''];S.draft['ak-fd']=f[0];S.draft['ak-fz']=f[1]}
+function akFrHTML(){if(!AKF_ON())return '';const ser=S.draft['ak-rp']&&S.modal.akf==='new'&&(S.draft['ak-ty']||'training')==='training';
+  return `<div class="field akfr mneu"><span class="lbl">Antwort bis</span><div class="pkrow">${pkBtn('ak-fd','date',ic('cal',24),'Antwort bis, Datum',S.draft['ak-fd'])}${pkBtn('ak-fz','time',ic('clock',24),'Antwort bis, Uhrzeit',S.draft['ak-fz'])}</div>${ser?'<span class="hint">Bei jedem Training der Serie gleich lange vor Beginn.</span>':''}</div>`}
+// Termin geändert: Frist läuft mit. Frist geändert: neuer Abstand zum Beginn. Leer: wieder 2 Stunden vorher
+document.addEventListener('input',e=>{const id=e.target.id;if(!AKF_ON()||!S.modal||!S.modal.akf||!['ak-d','ak-z1','ak-fd','ak-fz'].includes(id))return;
+  S.draft[id]=e.target.value;const d=S.draft['ak-d'],z=hm(S.draft['ak-z1']);
+  if(id==='ak-fd'||id==='ak-fz'){const fd=S.draft['ak-fd'],fz=S.draft['ak-fz'];if(d&&z&&fd&&fz)S.draft['ak-fm']=akUtc(d,z)-akUtc(fd,fz);else if(!e.target.value)S.draft['ak-fm']=AK_FMIN;else return;if(e.target.value)return}
+  akFrSet();['ak-fd','ak-fz'].forEach(k=>{const el=$('#'+k);if(!el)return;const v=S.draft[k]||'';el.value=v;const b=el.closest('.pkb'),s=b.querySelector('.uzsel'),t=pkFmt(el.type,v);
+    b.querySelector('.pkv').textContent=t;b.classList.toggle('has',!!v);b.classList.toggle('yr',el.type==='date'&&/\d{4}$/.test(t));
+    if(s){if(v&&![...s.options].some(o=>o.value===v))s.add(new Option(v,v));s.value=v}})});
 function akForm(){const m=S.modal,t=m.akf==='new'?null:akT(m.akf),v=f=>S.draft['ak-'+f]!==undefined?S.draft['ak-'+f]:'';
   const gs=akGrps().filter(g=>akIn(g.id)||(t&&g.id===t.group_id)),gsel=v('g'),ty=v('ty')||'training';
   const V2=!t&&AK3()&&MOD_ON('termin_schritte_v2');/*M238 gleiches Blatt wie + Termin, kein Flackern*/
@@ -97,6 +114,7 @@ function akForm(){const m=S.modal,t=m.akf==='new'?null:akT(m.akf),v=f=>S.draft['
   <div class="field">${MOD_ON('ak_texte_kurz')?'':'<span class="lbl">Für welche Gruppe?</span>'}${gs.length===1?`<div class="akg1">${ic('users',18)}${esc(gs[0].name)}</div>`:`<div class="tmg" role="group" aria-label="Gruppe">${gs.map(g=>`<button class="tmchip${gsel===g.id?' on':''}" data-act="akgrp" data-id="${g.id}" aria-pressed="${gsel===g.id}">${esc(g.name)}</button>`).join('')}</div>`}${MOD_ON('ak_texte_kurz')?'':'<span class="hint">Nur Gruppen mit „AktivTermin“, in denen du Mitglied bist.</span>'}</div>
   <div class="field"><label for="ak-ti">Titel (optional)</label><input type="text" id="ak-ti" data-in="gen" maxlength="120" value="${esc(v('ti'))}" placeholder="${ty==='auftritt'?'z. B. Weihnachtsmarkt':'leer = „Training“'}" autocomplete="off"></div>
   <div class="pkrow">${pkBtn('ak-d','date',ic('cal',24),'Datum',v('d'))}${pkBtn('ak-z1','time',ic('clock',24)+PKARR('r'),'Beginn',v('z1'))}${pkBtn('ak-z2','time',PKARR('l')+ic('clock',24),'Ende',v('z2'))}</div>
+  ${akFrHTML()}
   ${!t&&ty==='training'?akRepHTML():''}${t&&t.serie_id?`<p class="hint akser">${ic('repeat',14)} Teil einer Serie (${akSer(t).length} Termine). Änderungen gelten nur für diesen Termin.</p>`:''}
   <div class="field"><label for="ak-o">Ort${MOD_ON('ak_texte_kurz')?'':' (optional)'}</label><input type="text" id="ak-o" data-in="gen" maxlength="120" value="${esc(v('o'))}" autocomplete="off"></div>
   <div class="field"><label for="ak-h">Hinweis${MOD_ON('ak_texte_kurz')?'':' (optional)'}</label><textarea id="ak-h" data-in="gen" rows="2" maxlength="500">${esc(v('h'))}</textarea></div>
@@ -218,6 +236,10 @@ async function akAct(a,e,id,v){const act=a.dataset.act;if(!act||!act.startsWith(
       const row={typ:S.draft['ak-ty']||'training',group_id:S.draft['ak-g']||(akMyGrps().length===1?akMyGrps()[0].id:''),titel:gv('ti')||null,datum:gv('d'),beginn:gv('z1')||null,ende:gv('z2')||null,ort:gv('o')||null,hinweis:gv('h')||null};
       if(!row.group_id){toast('Bitte eine Gruppe wählen.');return true}
       if(!row.datum||!row.beginn){toast('Bitte Datum und Beginn angeben.');return true}
+      if(AKF_ON()){row.frist_min=+(S.draft['ak-fm']??AK_FMIN);const st=akStart(row).getTime(),fr=akFrist(row).getTime();
+        if(row.frist_min<0){toast('„Antwort bis“ liegt nach dem Beginn. Bitte früher wählen.');return true}
+        if(row.frist_min>86400){toast('„Antwort bis“ darf höchstens 60 Tage vor dem Beginn liegen.');return true}
+        if(!t&&fr<=Date.now()&&st>Date.now()){toast('„Antwort bis“ ist schon vorbei. Bitte später wählen.');return true}}
       if(!t&&row.typ==='training'&&S.draft['ak-rp']){const L=tmRepDates(row.datum,S.draft['ak-bis']||'',S.draft['ak-wd']||[]);if(typeof L==='string'){toast(L);return true}
         const sid=(crypto.randomUUID?crypto.randomUUID():'s'+Date.now());await DB.run(sb.from('aktiv_termine').insert(L.map(d=>({...row,datum:d,serie_id:sid,created_by:S.user}))));
         S.modal=null;await sync();toast(L.length+' Trainings angelegt. Helau!');return true}
@@ -232,14 +254,14 @@ async function akAct(a,e,id,v){const act=a.dataset.act;if(!act||!act.startsWith(
       await DB.run(sb.from('aktiv_termine').delete().eq('id',id));S.modal=null;await sync();toast('Gelöscht');return true}
     case 'akopen':S.modal={ak:id};return true;
     case 'akcell':S.modal={akc:id,u};delete S.draft['ak-ovn'];return true;
-    case 'akans':{const t=akT(id);if(!t)return true;if(!akOffen(t)){toast('Die Abstimmung ist geschlossen (2 Stunden vor Beginn).');return true}
+    case 'akans':{const t=akT(id);if(!t)return true;if(!akOffen(t)){toast(akZu(t));return true}
       if(v==='ja'){await DB.run(sb.from('aktiv_antworten').upsert({termin_id:id,user_id:S.user,status:'ja',set_by:S.user,updated_at:akNow()}));await DB.run(sb.from('aktiv_gruende').delete().eq('termin_id',id).eq('user_id',S.user));
         if(S.modal&&S.modal.ak===id)S.modal.abs=0;await sync();toast('Zugesagt. Helau!');return true}
       S.draft['ak-gr']=akGr(t,S.user);if(!S.modal||S.modal.ak!==id)S.modal={ak:id};S.modal.abs=1;setTimeout(()=>{const el=$('#ak-gr');if(el)el.focus()},60);return true}
     case 'akabsx':if(S.modal)S.modal.abs=0;return true;
     case 'akabs':{const t=akT(id),el=$('#ak-gr'),gr=(el?el.value:String(S.draft['ak-gr']||'')).trim().slice(0,200);if(!t)return true;
       if(!gr){toast('Bitte einen Grund angeben.');if(el)el.focus();return false}
-      if(!akOffen(t)){toast('Die Abstimmung ist geschlossen (2 Stunden vor Beginn).');return true}
+      if(!akOffen(t)){toast(akZu(t));return true}
       await DB.run(sb.from('aktiv_antworten').upsert({termin_id:id,user_id:S.user,status:'nein',set_by:S.user,updated_at:akNow()}));await DB.run(sb.from('aktiv_gruende').upsert({termin_id:id,user_id:S.user,grund:gr}));
       S.modal.abs=0;await sync();toast('Abgesagt. Danke für die Rückmeldung.');return true}
     case 'akov':S.modal.ov=S.modal.ov===u?null:u;delete S.draft['ak-ovn'];return true;
