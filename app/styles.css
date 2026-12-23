@@ -1412,7 +1412,8 @@ body::before{background:#e4e6ea}
 .poll .crow button.reshd,.poll .crow span.reshd{display:inline-flex!important;align-items:center;justify-content:center;border:0;font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--blau);background:var(--blau-hell)!important;width:auto!important;min-width:34px;height:30px;padding:0 12px!important;border-radius:999px;box-shadow:none!important}
 .poll .crow button.reshd::before,.poll .crow button.reshd::after{display:none!important}
 .poll .crow span.reshd{cursor:default;color:var(--text2);background:var(--grund)!important}
-:root:not([data-theme=light]) .poll .crow button.reshd{color:#8fb0ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .poll .crow button.reshd{color:#8fb0ff}}
+:root[data-theme=dark] .poll .crow button.reshd{color:#8fb0ff}
 .reshd.z{opacity:.6}
 .poll .crow .reshd{margin-left:auto;flex:0 0 auto}
 /*M206 Elferratsinfo*/
@@ -1803,3 +1804,11 @@ button.afrow{width:100%;background:none;border:0;text-align:left;cursor:pointer;
 :root[data-theme=dark] .pbz{background:#1f2a40}
 .anf1 .pjsh{display:block}
 .scrim.anfs:has(.anfe){z-index:35}/*lange Fenster: Projektzeile nicht unter der Kopfleiste*/
+/*M275 Textfelder wachsen mit*/
+textarea.tfg{resize:none!important;overflow:hidden}
+.chat textarea.tfg,.modal.afm textarea.tfg{max-height:40vh;overflow:auto}
+/*M277 Mitteilungen einschalten*/
+.pam h2{padding:0!important;text-align:center}.pam p{margin:0 0 8px}.pam .btn.pri{background:var(--blau)!important;color:#fff!important}
+.pasteps{text-align:left;margin:0 0 16px;padding-left:22px;line-height:1.5}.pasteps li{margin:4px 0}
+/*M278 Zähler mit Balken-Symbol*/
+.poll .crow .reshd{gap:5px}.poll.bes>.crow:has(>.pill.plain){flex-wrap:nowrap}.poll.bes>.crow>b.grow{flex:1 1 0;min-width:0}.poll.bes .crow>.pill.plain{display:inline-flex;align-items:center;gap:5px;flex:none;padding:3px 10px!important}

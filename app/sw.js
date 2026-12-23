@@ -1,5 +1,5 @@
 // Minimaler Service Worker: macht die App installierbar. Netzwerk zuerst, damit Updates sofort ankommen.
-const CACHE = 'kt-v195';
+const CACHE = 'kt-v196';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
@@ -25,7 +25,12 @@ self.addEventListener('notificationclick', e => {
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data ? e.data.text() : '' }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'KooperationsTool', {
-    body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || undefined, data: { url: './' }
-  }));
+  // M276: Sammel-Hinweis kommt leise und setzt (iPhone, PC) die Zahl am App-Symbol
+  const n = Number(d.count) || 0;
+  e.waitUntil(Promise.all([
+    self.registration.showNotification(d.title || 'KooperationsTool', {
+      body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || undefined, silent: d.silent === true, data: { url: './' }
+    }),
+    n && self.navigator.setAppBadge ? self.navigator.setAppBadge(n).catch(() => {}) : null
+  ]));
 });

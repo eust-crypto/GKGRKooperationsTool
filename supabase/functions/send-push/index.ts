@@ -26,7 +26,7 @@ Deno.serve(async (req) => {
   // Einstellungen der Person: abgewählte Gruppen von Hinweisen werden nicht gepusht
   const GROUP: Record<string, string> = {
     nachricht: "chat", zuordnung: "zuord", status: "zuord", beitritt: "zuord",
-    faellig: "faellig", eskalation: "faellig", umfrage: "info", erinnerung: "info", mitteilung: "info",
+    faellig: "faellig", eskalation: "faellig", umfrage: "abfr", erinnerung: "info", mitteilung: "info",
   };
   const { data: pref } = await sb.from("push_prefs").select("off").eq("user_id", n.user_id).maybeSingle();
   if (pref?.off?.includes(GROUP[n.kind] ?? "info")) return new Response("muted");
@@ -37,7 +37,10 @@ Deno.serve(async (req) => {
   const payload = JSON.stringify({
     title: n.title || "KooperationsTool",
     body: String(n.text ?? "").slice(0, 180),
-    tag: "kt-" + n.id,
+    // M276 Sammel-Hinweis „neue Abfragen“ (SQL 79): leise, ersetzt den vom Vortag, Zahl fürs App-Symbol
+    ...(n.kind === "umfrage"
+      ? { tag: "kt-abfragen", silent: true, count: Number(String(n.text ?? "").match(/\d+/)?.[0] ?? 0) }
+      : { tag: "kt-" + n.id }),
   });
   let sent = 0;
   for (const s of subs ?? []) {

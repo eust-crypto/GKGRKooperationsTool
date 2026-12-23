@@ -2070,5 +2070,37 @@
   274,
   "2026-12-22",
   "3.7.0"
+ ],
+ "textfeld_waechst": [
+  "Textfelder wachsen mit",
+  "Alle mehrzeiligen Felder (Hinweis, Beschreibung, Notiz, Chat …) werden mit dem Text höher (kein SQL)",
+  true,
+  275,
+  "2026-12-23",
+  "3.8.0"
+ ],
+ "push_abfragen": [
+  "Leiser Push für neue Abfragen",
+  "Um 18 Uhr ein gebündelter, leiser Push an Personen mit neuen offenen Abfragen; Zahl am App-Symbol auf iPhone und PC (SQL 79, send-push neu)",
+  true,
+  276,
+  "2026-12-23",
+  "3.8.0"
+ ],
+ "push_fragen": [
+  "Mitteilungen einschalten?",
+  "Fenster beim Öffnen für alle ohne Push, nach „Später“ alle 4 Wochen, zuletzt am 10.02.2027 (kein SQL)",
+  true,
+  277,
+  "2026-12-23",
+  "3.8.0"
+ ],
+ "zaehler_symbol": [
+  "Zähler mit Balken-Symbol",
+  "Antwort-Zähler im Kopf jeder Abfrage mit Balken-Symbol vor der Zahl (kein SQL)",
+  true,
+  278,
+  "2026-12-23",
+  "3.8.0"
  ]
 }
