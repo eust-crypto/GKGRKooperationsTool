@@ -912,3 +912,10 @@ M273 (Ersteller im Termin-Fenster: „Von“ mit Initialen-Kreis im geöffneten 
 M274 (Projektbezug im Fenster: bei Dienst, Zu-/Absage, Umfrage und Besetzung steht ganz oben die Projektzeile „Veranstaltung › Unterprojekt“, einzeilig, lange Namen mit „…“; Antippen öffnet das Projekt, der Kreis zeigt Name und Telefon der Projektleitung. Überschrift ist der Eintrag, Name und Datum stehen bei einem einzelnen Eintrag nur einmal). Neue Datei `js/06r_projektbezug.js`. Service-Worker-Cache `kt-v195`.
 
 **SQL:** keins.
+
+## 3.8.0
+M275 (alle mehrzeiligen Textfelder wachsen mit dem Text; Chat bis 40 % der Bildschirmhöhe), M276 (täglich 18 Uhr ein gebündelter, leiser Push „Du hast N offene Abfragen“, nur an Personen mit Push und neuer offener Abfrage seit gestern 18 Uhr; Zahl am App-Symbol auf iPhone und PC wie im roten Kreis an Neues; eigener Schalter „Neue Abfragen“ in den Push-Einstellungen), M277 (Fenster „Mitteilungen einschalten?“ für alle ohne Push, nach „Später“ alle 4 Wochen, zuletzt am 10.02.2027; „Test senden“ dort und in den Push-Einstellungen), M278 (Antwort-Zähler mit Balken-Symbol). Neue Datei `js/06s_hinweise.js`. Service-Worker-Cache `kt-v196`.
+
+**Edge Function:** zuerst `supabase/functions/send-push` neu veröffentlichen (JWT-Prüfung aus), sonst kommt der Hinweis mit Ton.
+
+**SQL:** `supabase/79_push_abfragen.sql` (`offene_abfragen()`, `abfragen_melden()` + pg_cron 'abfragen-melden', `push_test()`). Ohne SQL 79 fehlt der 18-Uhr-Hinweis, der Test zeigt sich nur auf dem Gerät.
