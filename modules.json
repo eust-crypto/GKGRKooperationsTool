@@ -2121,9 +2121,17 @@
  ],
  "meins_lauf": [
   "Meins als durchlaufende Liste",
-  "Liste läuft durch alle Monate, Start beim gewählten Tag, Vergangenes grau, Kalender bleibt oben und läuft mit, Tag/Monat antippen scrollt sanft (kein SQL)",
+  "Liste läuft durch alle Monate, Start beim gewählten Tag, Vergangenes grau, Kalender bleibt oben und läuft mit, Tag/Monat antippen scrollt sanft, Wischen über den Kalender wechselt den Monat (kein SQL)",
   false,
   283,
+  "2026-12-24",
+  null
+ ],
+ "bewegung": [
+  "Sanfte Bewegungen",
+  "Antwort-Tasten, Neues mit Zähler, Expander, Schritt-Fenster, Reiterwechsel, Löschen und Meins-Kalender bewegen sich weich; aus bei „Bewegung reduzieren“ (kein SQL)",
+  false,
+  284,
   "2026-12-24",
   null
  ]

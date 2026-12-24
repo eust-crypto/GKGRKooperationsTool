@@ -1850,3 +1850,10 @@ body:has(.mlf){overflow-x:clip}/*sonst haftet der Kopf nicht*/
 .stan{margin:0;font-size:13px;color:var(--text2)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .stag i{background:#7f9cf0}:root:not([data-theme=light]) .stab.on{color:#9db4ff}}
 :root[data-theme=dark] .stag i{background:#7f9cf0}:root[data-theme=dark] .stab.on{color:#9db4ff}
+
+/*M283 Wischen im Kalender*/
+#mlfcal{touch-action:pan-y;overflow-x:clip}
+/*M284 Sanfte Bewegungen*/
+.bwg{overflow:hidden!important;min-height:0!important;box-sizing:border-box!important;pointer-events:none}
+.tmv2p .bwbar{position:relative;background:var(--linie)!important;overflow:hidden}
+.bwfill{position:absolute;inset:0;background:var(--blau);transform-origin:0 50%}
