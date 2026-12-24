@@ -9,7 +9,7 @@ function staLoad(){if(STAL||(STAT&&Date.now()-STAT<3e5))return;STAL=true;const u
   sb.rpc('mitglieder_statistik').then(r=>end(r.error||!r.data?{err:1}:r.data),()=>end({err:1}))}
 const staPush=u=>STA&&!STA.err&&Array.isArray(STA.push)?STA.push.includes(u):null;
 function staBell(u){if(!STA_ON())return '';staLoad();const p=staPush(u.id);if(p===null)return '';
-  const t=p?'Push an':'Push aus';return `<span class="stab${p?' on':''} mneu" role="img" title="${t}" aria-label="${t}">${ic(p?'bell':'bellno',18)}</span>`}
+  const t=p?'Push an':'Push aus';return `<span class="stab${p?' on':''}" role="img" title="${t}" aria-label="${t}">${ic(p?'bell':'bellno',18)}</span>`}
 function staChart(k,title,rows,lbl,axis,now){
   const mx=Math.max(1,...rows.map(r=>r.n||0)),sel=rows.find(r=>r.k===STAP[k])||rows[rows.length-1];
   return `<div class="stac"><div class="stah"><b>${title}</b><span aria-live="polite">${esc(lbl(sel.k))}: <b>${sel.n===null?'nicht gezählt':sel.n}</b></span></div>
@@ -27,5 +27,5 @@ function staSec(){if(!STA_ON())return '';
     body=`<div class="stak"><div><b>${tg[29].n||0}</b><span>heute</span></div><div><b>${mo[11].n||0}</b><span>diesen Monat</span></div><div><b>${pn}<small> von ${USERS.length}</small></b><span>mit Push</span></div></div>
     ${staChart('t','Pro Tag',tg,dl,[ds(tg[0].k),ds(tg[15].k),'heute'])}${staChart('m','Pro Monat',mo,k=>MON[+k.slice(5,7)-1]+' '+k.slice(0,4),mo.map(r=>ms(r.k).slice(0,1)))}
     <p class="stan">Verschiedene Mitglieder, die die App geöffnet haben. Gezählt seit ${esc(fmt(ab))}.</p>`}
-  return `<div class="stasec">${xsec('adm','stat','<span class="mneu tl">Statistik</span>','',false,body)}</div>`}
+  return `<div class="stasec">${xsec('adm','stat','Statistik','',false,body)}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sta]');if(!b)return;STAP[b.dataset.sta]=b.dataset.v;render()});
