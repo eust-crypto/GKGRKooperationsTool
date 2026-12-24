@@ -200,10 +200,10 @@ async function act(a,e){
    case 'unhide1':await DB.run(sb.from('free_hidden').delete().eq('user_id',S.user).eq('project_id',id));await sync();toast('Wieder eingeblendet.');break
    case 'unhide':await DB.run(sb.from('free_hidden').delete().eq('user_id',S.user));await sync();break
    case 'mineflt':S.mineAll=v==='1';break;
-   case 'mcnav':{let {y,m}=S.mcal;m+=+v;if(m<0){m=11;y--}if(m>11){m=0;y++}S.mcal={y,m};break}
-   case 'mctoday':{const d=new Date();S.mcal={y:d.getFullYear(),m:d.getMonth()};S.mday=TODAY;break}
-   case 'mlmode':S.mmode=v==='kal'?'kal':'liste';S._mlIn=0;try{localStorage.setItem('kt-mmode',S.mmode)}catch(e){}if(S.mmode==='kal'){const d=new Date();S.mcal={y:d.getFullYear(),m:d.getMonth()};S.mday=null}break;
-   case 'mday':S.mday=S.mday===v?null:v;break
+   case 'mcnav':{let {y,m}=S.mcal;m+=+v;if(m<0){m=11;y--}if(m>11){m=0;y++}S.mcal={y,m};if(MLF()&&S.view==='meins'){S.mday=null;ML.go=mlfYm(y,m)}/*M283*/break}
+   case 'mctoday':{const d=new Date();S.mcal={y:d.getFullYear(),m:d.getMonth()};S.mday=TODAY;if(MLF())ML.go=TODAY;/*M283*/break}
+   case 'mlmode':S.mmode=v==='kal'?'kal':'liste';S._mlIn=0;try{localStorage.setItem('kt-mmode',S.mmode)}catch(e){}if(MLF())ML.on=0;/*M283*/else if(S.mmode==='kal'){const d=new Date();S.mcal={y:d.getFullYear(),m:d.getMonth()};S.mday=null}break;
+   case 'mday':if(MLF()&&S.view==='meins'){S.mday=ML.go=v;break}/*M283*/S.mday=S.mday===v?null:v;break
    case 'calnav':{let {y,m}=S.cal;m+=+v;if(m<0){m=11;y--}if(m>11){m=0;y++}S.cal={y,m};break}
    case 'caltoday':{const d=new Date();S.cal={y:d.getFullYear(),m:d.getMonth()};S.day=TODAY;break}
    case 'day':{if(S.rs&&!S.re&&v===S.rs){S.rs=null;S.re=null}else if(!S.rs||S.re){S.rs=v;S.re=null}else{S.re=S.rs<v?v:S.rs;S.rs=S.rs<v?S.rs:v}S.day=S.rs;break}
