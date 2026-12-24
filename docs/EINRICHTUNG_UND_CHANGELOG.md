@@ -924,3 +924,8 @@ M275 (alle mehrzeiligen Textfelder wachsen mit dem Text; Chat bis 40 % der Bilds
 M280 (Antwort-Frist bei Training und Auftritt: Feld „Antwort bis“ mit Datum und Uhrzeit beim Anlegen und Bearbeiten, vorbelegt 2 Stunden vor Beginn; bei Serien und beim Verschieben bleibt der Abstand zum Beginn gleich. Erinnerung 2 Stunden vor Fristende an alle ohne Antwort, in der Nachtruhe um 20 Uhr am Vorabend). Service-Worker-Cache `kt-v197`.
 
 **SQL:** `supabase/80_antwort_frist.sql` (`aktiv_termine.frist_min`, `aktiv_frist()`, Erinnerung und Rechte) **vor** der neuen App-Version ausführen, sonst lassen sich Training und Auftritt nicht speichern.
+
+## 3.10.0
+M282 (Statistik unter Mitglieder, nur Admin: Zugriffe pro Tag und Monat als verschiedene Mitglieder, gespeichert werden nur Summen; Glocke für Push an/aus an jeder Mitgliederkarte; „Verlauf und Sicherung“ aufklappbar; Datenschutzerklärung nennt den Push-Status). M283 mit M279 (Meins als durchlaufende Liste über alle Monate, Start beim gewählten Tag, Vergangenes grau; Kopf mit Umschalter und Kalender bleiben oben, Kalender läuft mit; Tag, Monat, „Heute“ oder Wischen lassen die Liste sanft dorthin laufen). M284 (sanfte Bewegungen bei Antworten, Neues und Zähler, Expandern, Schritt-Fenstern, Reiterwechsel, Löschen und Kalender; aus bei „Bewegung reduzieren“). Neue Dateien `js/06t_meinslauf.js`, `js/06u_statistik.js`, `js/06v_bewegung.js`. Service-Worker-Cache `kt-v198`.
+
+**SQL:** `supabase/81_statistik.sql` (Tabelle `app_zugriffe`, Trigger `zugriff_zaehlen`, Funktion `mitglieder_statistik()`). Ohne SQL 81 bleibt die Statistik leer und die Glocken fehlen, sonst läuft alles.

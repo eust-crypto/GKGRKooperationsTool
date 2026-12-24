@@ -1815,3 +1815,45 @@ textarea.tfg{resize:none!important;overflow:hidden}
 
 /*M280 Antwort-Frist*/
 .akform .akfr .pkrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/*M283 Meins als durchlaufende Liste*/
+body:has(.mlf){overflow-x:clip}/*sonst haftet der Kopf nicht*/
+.mlf{overflow-anchor:none;gap:8px!important}
+.mlftop{position:sticky;top:0;z-index:15;background:#e4e6ea;padding:calc(6px + env(safe-area-inset-top)) 0 8px;box-shadow:0 8px 10px -8px rgba(20,22,40,.25)}
+.mlftop .page-head{flex-wrap:nowrap!important;justify-content:space-between;margin:0}
+.mlftop .mlseg button{min-height:40px}
+.mlftop .mkal{padding:0;margin:8px 0 0}.mlftop .mkhead{gap:8px;flex-wrap:nowrap;margin:0 0 6px}
+.mlftop .mkhead b{font:700 19px/1.2 var(--display);text-align:center;min-width:0}
+.mlftop .calgrid{margin:0;padding:6px 6px 4px;gap:0 2px}
+.mlftop .calgrid .wd{padding:0 0 2px;font-size:11px}
+.mlftop .day{min-height:39px;height:39px;padding:1px 0;gap:0;overflow:visible}
+.mlftop .day .dn{width:25px;height:25px;font-size:14px}
+.mlftop .day .dot{height:13px;min-width:16px;line-height:13px;font-size:9.5px;margin:0 auto}
+@media (max-height:700px){.mlftop .day{min-height:34px;height:34px}.mlftop .day .dn{width:22px;height:22px;font-size:13px}.mlftop .day .dot{height:11px;line-height:11px}}
+.mlf .mlfleer{border:0}.mlf .mlfleer .zwnix{margin:2px 2px 6px}
+.mlf .zwday.vorbei .mlrow:not(.op):not(:has(.mlover)){opacity:.5;filter:grayscale(1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mlftop{background:#141518}}
+:root[data-theme=dark] .mlftop{background:#141518}
+
+/*M282 Statistik unter Mitglieder*/
+.stab{flex:none;display:inline-grid;place-items:center;width:32px;height:40px;color:var(--text2);opacity:.75}.stab.on{color:var(--blau);opacity:1}
+.stasec{border-radius:16px}
+.stak{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.stak b{display:block;font:700 26px/1.1 var(--display)}.stak small{font-size:15px;font-weight:600;color:var(--text2)}.stak span{font-size:13px;color:var(--text2)}
+.stac{margin:0 0 16px}.stah{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin:0 0 6px}
+.stap{position:relative;border-top:1px dashed var(--linie)}.stam{position:absolute;top:2px;left:0;font-size:11px;line-height:1;color:var(--text2);background:var(--karte);padding:1px 3px 1px 0;z-index:1;pointer-events:none}
+.stag{display:flex;height:96px;border-bottom:1px solid var(--text2)}
+.stag button{flex:1 1 0;min-width:0;min-height:0;height:100%;padding:0 1px;border:0;border-radius:0;background:none;display:flex;align-items:flex-end;justify-content:center;cursor:pointer}
+.stag i{display:block;width:100%;max-width:22px;min-height:2px;border-radius:4px 4px 0 0;background:#254aa5;opacity:.55}
+.stag button.on i,.stag button:hover i{opacity:1}
+.stax{display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-top:4px}.stac:nth-of-type(3) .stax span{flex:1;text-align:center}
+.stan{margin:0;font-size:13px;color:var(--text2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .stag i{background:#7f9cf0}:root:not([data-theme=light]) .stab.on{color:#9db4ff}}
+:root[data-theme=dark] .stag i{background:#7f9cf0}:root[data-theme=dark] .stab.on{color:#9db4ff}
+
+/*M283 Wischen im Kalender*/
+#mlfcal{touch-action:pan-y;overflow-x:clip}
+/*M284 Sanfte Bewegungen*/
+.bwg{overflow:hidden!important;min-height:0!important;box-sizing:border-box!important;pointer-events:none}
+.tmv2p .bwbar{position:relative;background:var(--linie)!important;overflow:hidden}
+.bwfill{position:absolute;inset:0;background:var(--blau);transform-origin:0 50%}

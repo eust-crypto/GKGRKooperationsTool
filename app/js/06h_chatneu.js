@@ -20,7 +20,7 @@ function chnList(){
 }
 function chnSec(){
   const L=chnList();if(!L.length)return '';
-  return `<section class="card chnsec mneu"><div class="crow" style="margin-bottom:8px"><h2 class="grow" style="margin:0">Neue Nachrichten <span class="hint">${L.length}</span></h2>${ib('chnall','Alle als gelesen markieren','checks',{sm:1})}</div><div class="list">${L.map(({pid,L:ms})=>{
+  return `<section class="card chnsec"><div class="crow" style="margin-bottom:8px"><h2 class="grow" style="margin:0">Neue Nachrichten <span class="hint">${L.length}</span></h2>${ib('chnall','Alle als gelesen markieren','checks',{sm:1})}</div><div class="list">${L.map(({pid,L:ms})=>{
     const m=ms[0],u=uid(m.user_id),wer=((u||{}).name||'Jemand').split(' ')[0],txt=m.body||(m.file_name?'Datei: '+m.file_name:''),pt=pathText(pid);
     return `<div class="trow2"><span class="tpill" title="Chat">${ic('msg',18)}</span><button class="grow" data-act="open" data-jump="chat" data-id="${pid}" style="background:none;border:0;padding:0;text-align:left;min-width:0"><div class="t">${esc(node(pid).title)}${ms.length>1?` <span class="hint">· ${ms.length} neue</span>`:''}</div><div class="p">${esc(wer)}: ${esc(txt.slice(0,90))}</div><div class="p">${esc(fmtTs(new Date(m.created_at)))}${pt?' · '+esc(pt):''}</div></button></div>`}).join('')}</div></section>`;
 }

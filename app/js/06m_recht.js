@@ -23,7 +23,7 @@ const DS_TEXT=`
 <li>Sicherer Betrieb (Server-Protokolle, Schutz vor Missbrauch): berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO.</li>
 </ul>
 <h3>5. Wer sieht deine Daten?</h3>
-<p>Freigegebene Mitglieder sehen deinen Namen und, falls eingetragen, deine Telefonnummer. Veranstaltungen, Termine und Antworten sehen nur die Personen, die dort beteiligt sind. Absagegründe sehen nur du und die Projektleitung. E-Mail-Adressen sehen nur Admins. Admins sehen außerdem, wann du zuletzt aktiv warst.</p>
+<p>Freigegebene Mitglieder sehen deinen Namen und, falls eingetragen, deine Telefonnummer. Veranstaltungen, Termine und Antworten sehen nur die Personen, die dort beteiligt sind. Absagegründe sehen nur du und die Projektleitung. E-Mail-Adressen sehen nur Admins. Admins sehen außerdem, wann du zuletzt aktiv warst${MOD_ON('mitglied_statistik')?' und ob du Push-Hinweise eingeschaltet hast':''}.</p>
 <h3>6. Dienstleister</h3>
 <p>Wir nutzen Dienstleister, die deine Daten nur in unserem Auftrag verarbeiten (Auftragsverarbeitung, Art. 28 DSGVO):</p>
 <ul>

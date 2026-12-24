@@ -77,8 +77,9 @@ enter();
   const u=DB.updateProject&&DB.updateProject.bind(DB);if(u)DB.updateProject=async function(){SYNC.n++;SYNC.err=false;syncChip();try{const v=await u.apply(null,arguments);SYNC.ok=Date.now();return v}catch(e){SYNC.err=true;throw e}finally{SYNC.n--;syncChip()}};
   addEventListener('online',syncChip);addEventListener('offline',syncChip)})();
 
-/*M66*/function touchActive(){try{if(S.user&&!NOEXT)sb.from('profiles').update({last_active:new Date().toISOString()}).eq('id',S.user).then(()=>{},()=>{})}catch(e){}}
+/*M66*/function touchActive(){try{if(MOD_ON('mitglied_statistik')&&document.hidden)return;/*M282: nur geöffnet zählt*/if(S.user&&!NOEXT)sb.from('profiles').update({last_active:new Date().toISOString()}).eq('id',S.user).then(()=>{},()=>{})}catch(e){}}
 setInterval(touchActive,600000);setTimeout(touchActive,4000);
+/*M282: auch zählen, wenn die App aus dem Hintergrund wieder geöffnet wird*/document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!S.auth&&MOD_ON('mitglied_statistik'))touchActive()});
 
 /*M83 Zoom sperren*/
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
