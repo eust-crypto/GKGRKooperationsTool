@@ -939,3 +939,8 @@ M286 (Ein Formular: Dienste und Schichten gehören zur Besetzung, je Platz mit U
 Nachtrag zu M286: In Schritt 3 von „+ Termin“ steht auch das Umfrage-Formular direkt unter den Kacheln. Von jeder Art (Umfrage, Teilnahme, Besetzung, Aufgaben) gibt es höchstens ein leeres Formular, die Kachel springt sonst zum offenen; ebenso „+ Platz“ und „+ Punkt“, auch im Projekt. Die Kachel „Umfrage“ ist beim Bearbeiten nur noch blau, wenn es eine Umfrage gibt. Demo-Markierung für Neues im Dunkelmodus dunkelblau. Service-Worker-Cache `kt-v200`.
 
 **SQL:** keins (3.11.0 braucht `supabase/82_einheit.sql`).
+
+## 3.12.0
+M288 (Kachel „Aufgaben“ unter „+ Termin“ entfällt; vorhandene Aufgaben an Terminen bleiben in Meins und beim Bearbeiten des Termins änderbar, im Projekt bleibt das Modul Aufgaben). M271 (Schritt-Fenster für Termin, Training, Auftritt und Projekt ab 1000 px Breite mittig und 40 % breit, 480 bis 720 px, Höhe nach Inhalt). Service-Worker-Cache `kt-v201`.
+
+**SQL:** keins.
