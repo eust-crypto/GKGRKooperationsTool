@@ -2137,10 +2137,10 @@
  ],
  "einheit": [
   "Ein Formular: Besetzung, Teilnahme, Aufgaben",
-  "Dienste und Schichten gehören zur Besetzung (Uhrzeit je Platz, Aufteilen in Schichten, Tag und Wiederholen im Projekt), Anwesenheit heißt überall Teilnahme, gleiche Formulare unter + Termin und im Projekt; Aufgaben mit Datum unter + Termin (SQL 82)",
-  false,
+  "Dienste und Schichten gehören zur Besetzung (Uhrzeit je Platz, Aufteilen in Schichten, Tag und Wiederholen im Projekt), Anwesenheit heißt überall Teilnahme, gleiche Formulare unter + Termin und im Projekt; Aufgaben mit Datum und Punkten zum Abhaken unter + Termin (SQL 82)",
+  true,
   286,
   "2026-12-25",
-  null
+  "3.11.0"
  ]
 }

@@ -1,7 +1,7 @@
--- 82_einheit.sql  (M286 Ein Formular: Besetzung, Teilnahme, Aufgaben) – ENTWURF 25.12.2026, NICHT live
+-- 82_einheit.sql  (M286 Ein Formular: Besetzung, Teilnahme, Aufgaben)
 -- Vor der App-Version ausführen. Idempotent. Voraussetzung: SQL 55, 76, 78, 80.
 -- 1) Besetzung mit Uhrzeit je Platz, Tag (Projekt), Hinweis und „Mehrere Plätze pro Person“ (multi)
--- 2) Aufgaben am Termin (termin_todos): sieht, ändert und hakt ab, wer den Termin angelegt hat oder ändern darf
+-- 2) Aufgaben am Termin (termin_todos): mit Punkten zum Abhaken; sieht, ändert und hakt ab, wer den Termin angelegt hat oder ändern darf
 -- 3) Vorhandene Dienste (shifts) werden zu Besetzungen, die alten Zeilen danach gelöscht; „Nein“-Antworten auf Dienste entfallen
 
 -- ---------- 1) Besetzung ----------
