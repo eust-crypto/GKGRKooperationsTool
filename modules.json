@@ -2150,5 +2150,13 @@
   288,
   "2026-12-25",
   null
+ ],
+ "fenster_schmal": [
+  "Schritt-Fenster am Desktop schmal",
+  "Neuer Termin/Training/Auftritt/Projekt am Desktop 40 % breit (480–720 px), mittig, Höhe nach Inhalt",
+  false,
+  271,
+  "2026-12-21",
+  null
  ]
 }
