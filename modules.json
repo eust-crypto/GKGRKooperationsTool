@@ -2142,5 +2142,13 @@
   286,
   "2026-12-25",
   "3.11.0"
+ ],
+ "termin_ohne_aufgaben": [
+  "Keine Aufgaben unter + Termin",
+  "Kachel „Aufgaben“ unter + Termin entfällt; vorhandene Aufgaben bleiben in Meins und beim Bearbeiten des Termins, im Projekt bleibt das Modul Aufgaben (kein SQL)",
+  false,
+  288,
+  "2026-12-25",
+  null
  ]
 }
