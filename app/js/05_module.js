@@ -292,7 +292,7 @@ function projSecs(id,x,rt0,ro,k,d){
   const sh=SHIFTS.filter(s=>s.project_id===id),fill=sh.reduce((a,s)=>a+SIGNUPS.filter(z=>z.shift_id===s.id).length,0),tot=sh.reduce((a,s)=>a+s.slots,0);
   const ck=CHECKS.filter(c=>c.project_id===id),nl=CKL.filter(c=>c.project_id===id).length,pl=POLLS.filter(q=>q.project_id===id&&q.art!=='besetzung').length,bl=POLLS.filter(q=>q.project_id===id&&q.art==='besetzung').length;
   const ex=[];
-  if(x.mods.has('rsvp'))ex.push({k:'rsvp',j:MOD_ON('symbole')?'Anwesenheit':'Zu-/Absagen',n:nq,add:MOD_ON('symbole')?'Anwesenheit':'Zu-/Absage',html:w(xsec(id,'rsvp',RSN(),nq>1?`${nq} Abfragen`:`${ja} ja`,true,rsvpBody(id,x)))});
+  if(x.mods.has('rsvp'))ex.push({k:'rsvp',j:RSN(),n:nq,add:RSN(),html:w(xsec(id,'rsvp',RSN(),nq>1?`${nq} Abfragen`:`${ja} ja`,true,rsvpBody(id,x)))});
   if(x.mods.has('shifts'))ex.push({k:'shift',j:'Dienste',n:sh.length,jb:sh.length?`${fill}/${tot}`:'',add:'Dienst',html:w(xsec(id,'shift','Schichtplan',sh.length?`${fill}/${tot}`:'',sh.length>0,shiftBody(id)))});
   const exPoll=x.mods.has('polls')?{k:'poll',j:'Umfragen',n:pl,add:'Umfrage',html:w(xsec(id,'poll','Umfragen',pl||'',pl>0,pollBody(id)))}:null;
   /*M268*/const exBes=typeof BES_ON==='function'&&BES_ON()&&x.mods.has('besetzung')?{k:'bes',j:'Besetzung',n:bl,add:'Besetzung',html:w(xsec(id,'bes','Besetzung',bl||'',bl>0,besBody(id)))}:null;

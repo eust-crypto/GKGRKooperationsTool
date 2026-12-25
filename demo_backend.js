@@ -77,6 +77,18 @@ const DATA={
  zuordnung_absagen:[/*M269*/{id:'za1',an_user:U.petra,user_id:U.gerd,art:'dienst',ref_id:'s1',titel:'Dienst „Aufbau Theke“ am '+iso(4).slice(8,10)+'.'+iso(4).slice(5,7)+'.',project_id:'p5',termin_id:null,grund:'Bin an dem Tag auf der Arbeit.',spaeter:false,gesehen:false,created_at:ts(0,8)}],
  admin_fragen:[/*M257*/{id:'af1',user_id:U.max,sender_id:U.max,body:'Wo finde ich die Liste für die Getränkedienste?',created_at:ts(-2,18),read_at:ts(-2,19)},{id:'af2',user_id:U.max,sender_id:U.bernd,body:'Unter Projekte → 11.11. Session → Getränke und Theke. Helau!',created_at:ts(-2,19),read_at:ts(-1,8)},{id:'af3',user_id:U.gerd,sender_id:U.gerd,body:'Ich komme nicht in die Gruppe Garde. Kannst du mich freischalten?',created_at:ts(0,7),read_at:null}],
  notifications:[{id:9001,user_id:U.petra,project_id:'p5',kind:'erinnerung',text:'Besetzung „Wer steht wann an der Theke?“: Mindestzahl fehlt bei 22–24 Uhr (0 von 2).',read:false,created_at:ts(-1,18)}],audit_log:[],project_notes:[{id:'n1',project_id:'p2',user_id:U.anna,body:'Bäckerei bestellt bis Donnerstag, Tel. 0123 456',created_at:ts(-2)},{id:'n2',project_id:'p2',user_id:U.max,body:'Kaffeemaschine steht im Keller.',created_at:ts(-1)}]};
+/*M286 wie SQL 82: Dienste sind Besetzungen mit Uhrzeit, je Dienst ein Platz*/
+DATA.shifts.forEach(s=>{const z=/(\d\d:\d\d)–(\d\d:\d\d)/.exec(s.zeit||'')||[];DATA.polls.push({id:'pd'+s.id,project_id:s.project_id,question:s.title,art:'besetzung',multi:false,closed:false,datum:s.datum,note:s.note||null,sort:-10,created_by:s.created_by||U.petra,created_at:s.created_at});
+ DATA.poll_options.push({id:'od'+s.id,poll_id:'pd'+s.id,text:s.title,min_n:null,max_n:s.slots,von:z[1]||null,bis:z[2]||null,sort:0});
+ DATA.shift_signups.filter(x=>x.shift_id===s.id).forEach(x=>{const {shift_id,...r}=x;DATA.poll_votes.push({...r,option_id:'od'+s.id,poll_id:'pd'+s.id})})});
+DATA.zuordnung_absagen.forEach(z=>{if(z.art==='dienst'){z.art='bes';z.ref_id='od'+z.ref_id}});
+DATA.shifts=[];DATA.shift_signups=[];DATA.shift_nos=[];
+DATA.poll_options.filter(o=>o.poll_id==='q2').forEach(o=>{const z=/(\d\d)–(\d\d)/.exec(o.text);o.von=z[1]+':00';o.bis=z[2]==='24'?'00:00':z[2]+':00';o.text='Theke'});
+DATA.polls.find(q=>q.id==='q2').datum=iso(3);
+DATA.termin_polls.push({id:'tb2',termin_id:'t5',question:'Wer hilft bei der Kostümbörse?',art:'besetzung',multi:true,closed:false,note:'Bitte 10 Minuten früher da sein.',sort:50,created_by:U.petra,created_at:ts(-1)});
+[['Kasse','15:00','16:30',1,1],['Kasse','16:30','18:00',1,1],['Theke','15:00','18:00',2,3],['Aufbau','13:30','15:00',2,4]].forEach((r,i)=>DATA.termin_options.push({id:'tbk'+i,poll_id:'tb2',termin_id:'t5',text:r[0],von:r[1],bis:r[2],min_n:r[3],max_n:r[4],sort:i}));
+DATA.termin_votes.push({option_id:'tbk0',poll_id:'tb2',termin_id:'t5',user_id:U.max,created_at:ts(-1,10)},{option_id:'tbk3',poll_id:'tb2',termin_id:'t5',user_id:U.max,created_at:ts(-1,10)},{option_id:'tbk2',poll_id:'tb2',termin_id:'t5',user_id:U.vera,created_at:ts(-1,12)});
+DATA.termin_todos=[{id:'td1',termin_id:'t5',title:'Kleiderstangen ausleihen',datum:iso(30),done:false,sort:0,created_by:U.petra,created_at:ts(-1)},{id:'td2',termin_id:'t5',title:'Aushang im Vereinsheim',datum:iso(10),done:true,done_by:U.petra,sort:1,created_by:U.petra,created_at:ts(-1)}];
 DATA.profiles.filter(p=>p.role!=='gast'&&p.status==='active').forEach(p=>DATA.group_members.push({group_id:'g0',user_id:p.id}));
 DATA.group_members.push({group_id:'g1',user_id:U.anna},{group_id:'g1',user_id:U.max});
 /*M172 wie SQL 63: alles nur mit Zugriff, Gruppen nur für Beteiligte*/
@@ -134,6 +146,7 @@ function visible(table,r){
  if(table==='aktiv_antworten'){const t=DATA.aktiv_termine.find(x=>x.id===r.termin_id);return !!t&&visible('aktiv_termine',t)}
  if(table==='aktiv_gruende'){const t=DATA.aktiv_termine.find(x=>x.id===r.termin_id),p=me();return !!t&&(r.user_id===p.id||p.role==='admin'||(p.role==='projektleiter'&&DATA.group_members.some(m=>m.group_id===t.group_id&&m.user_id===p.id)))}
  if(table==='termin_groups'||table==='termin_polls'||table==='termin_options'||table==='termin_votes'||table==='termin_teilnahme'||table==='termin_zusagen'){const t=DATA.termine.find(x=>x.id===r.termin_id);return t&&tmVis(t)}
+ if(table==='termin_todos'){const t=DATA.termine.find(x=>x.id===r.termin_id);return !!t&&(t.created_by===cur()||me().role==='admin')}/*M286 wie SQL 82*/
  if(table==='zuordnung_absagen')return r.an_user===cur();/*M269 wie SQL 78*/
  if(table==='admin_fragen'){const a=(DATA.app_meta.find(m=>m.key==='fragen_admin')||{}).value;return r.user_id===cur()||cur()===a}/*M257 wie SQL 74*/
  if(table==='notifications'||table==='free_hidden'||table==='push_prefs'||table==='termin_unfollow')return r.user_id===cur();
@@ -151,6 +164,7 @@ function B(table){DATA[table]=DATA[table]||[];const f=[];const b={_op:'select',_
   if(table==='projects'){Object.assign(base,{description:'',notes:'',status:'offen',wish:'',created_by:cur(),sort:0,visibility:'offen',archived_at:null,deleted_at:null,modules:[],start_date:null,due_date:null});if(!r.parent_id)base.published_at=null}
   if(table==='messages')base.user_id=cur();if(table==='termine')base.created_by=cur();if(table==='termin_polls'){base.created_by=cur();base.closed=false;base.multi=false}if(table==='polls'){base.created_by=cur();base.closed=false;base.multi=false}
   if(table==='checklist_items'){base.done=false}if(table==='termin_aufgaben'){Object.assign(base,{created_by:cur(),done:false,note:'',sort:0})}if(table==='join_requests'){base.user_id=cur();base.status='offen'}
+  if(table==='termin_todos'){base.created_by=cur();base.done=false}/*M286*/
   if(table==='project_members')base.added_at=new Date().toISOString();
   return Object.assign(base,r,table==='projects'?{visibility:'geheim'}:{})};/*M172*/
  function sel(){let T=DATA[table].filter(r=>visible(table,r)&&m(r));
@@ -192,7 +206,7 @@ function dzRpc(n,a){const ok=d=>({data:d,error:null}),err=m=>({data:null,error:{
     for(const u of a.p_users){if(u===cur())continue;
       if(a.p_art==='dienst'){if(T.some(z=>z.shift_id===a.p_ref&&z.user_id===u))continue;const s=DATA.shifts.find(x=>x.id===a.p_ref);if(T.filter(z=>z.shift_id===s.id).length>=s.slots)return err('Diese Schicht ist schon voll besetzt.');
         T.push({shift_id:a.p_ref,user_id:u,bestaetigt:false,eingeteilt_von:cur(),created_at:new Date().toISOString()});DATA.shift_nos=DATA.shift_nos.filter(z=>!(z.shift_id===a.p_ref&&z.user_id===u))}
-      else{if(T.some(z=>z.poll_id===i.poll&&z.user_id===u))continue;T.push({option_id:a.p_ref,poll_id:i.poll,...(i.tid?{termin_id:i.tid}:{}),user_id:u,bestaetigt:false,eingeteilt_von:cur(),created_at:new Date().toISOString()})}
+      else{if(T.some(z=>z.poll_id===i.poll&&z.user_id===u&&(z.option_id===a.p_ref||!((a.p_art==='bes'?DATA.polls:DATA.termin_polls).find(q=>q.id===i.poll)||{}).multi)))continue;T.push({option_id:a.p_ref,poll_id:i.poll,...(i.tid?{termin_id:i.tid}:{}),user_id:u,bestaetigt:false,eingeteilt_von:cur(),created_at:new Date().toISOString()})}
       dzNote(u,i.pid,dzNm(cur())+' hat dich eingeteilt: '+i.titel+', bitte in Neues bestätigen.');c++}
     return ok(c)}
   if(n==='zuordnung_entfernen'){if(!dzDarfB(a.p_art,a.p_ref))return err('Nur die Projektleitung kann Einteilungen zurücknehmen.');const k=dzKey(a.p_art),t=dzTab(a.p_art);DATA[t]=DATA[t].filter(z=>!(z[k]===a.p_ref&&z.user_id===a.p_user&&z.bestaetigt===false));return ok(null)}

@@ -11,7 +11,7 @@ function mlItems(){
       L.push({k:'s'+s.id,sid:s.id,d:s.datum||pD(s.project_id),tm:s.zeit?String(s.zeit).replace(/ Uhr$/,''):'',ty:'Schicht',an:'Eingetragen',ok:1,t:s.title,p:pth(s.project_id,1),id:s.project_id,jump:'shift'})});
     /*M193*/if(MOD_ON('abgesagt_grau'))NOS.filter(z=>z.user_id===u&&!SIGNUPS.some(y=>y.shift_id===z.shift_id&&y.user_id===u)).forEach(z=>{const s=SHIFTS.find(q=>q.id===z.shift_id);if(!s||!ok(s.project_id))return;
       L.push({k:'sn'+s.id,sid:s.id,d:s.datum||pD(s.project_id),tm:s.zeit?String(s.zeit).replace(/ Uhr$/,''):'',ty:'Schicht',an:'Nein',st:'nein',t:s.title,p:pth(s.project_id,1),id:s.project_id,jump:'shift'})});
-    RSVPS.filter(r=>r.user_id===u&&(MOD_ON('abgesagt_grau')||r.answer!=='nein')&&ok(r.project_id)).forEach(r=>{const q=RQS.find(z=>z.id===r.query_id),tt=q?q.title.replace(/ · [A-Z][a-z]\., .*$/,''):'Anwesenheit';
+    RSVPS.filter(r=>r.user_id===u&&(MOD_ON('abgesagt_grau')||r.answer!=='nein')&&ok(r.project_id)).forEach(r=>{const q=RQS.find(z=>z.id===r.query_id),tt=q?q.title.replace(/ · [A-Z][a-z]\., .*$/,''):RSN();
       L.push({k:'r'+r.query_id,d:rqD(q)||pD(r.project_id),tm:RQT()&&q&&q.zeit||'',ty:'Zu-/Absage',an:r.answer==='ja'?'Ja':r.answer==='nein'?'Nein':'Vielleicht',ok:r.answer==='ja',st:MOD_ON('abgesagt_grau')&&r.answer!=='ja'?r.answer:'',t:tt,p:pth(r.project_id,1),id:r.project_id,jump:'rsvp'})});
     const pv=new Set();VOTES.filter(v=>v.user_id===u).forEach(v=>{if(pv.has(v.poll_id))return;pv.add(v.poll_id);const q=POLLS.find(z=>z.id===v.poll_id);if(!q||q.art==='besetzung'||!ok(q.project_id))return;
       const an=OPTS.filter(o=>o.poll_id===q.id&&VOTES.some(z=>z.user_id===u&&z.option_id===o.id)).sort((a,b)=>(a.sort||0)-(b.sort||0)).map(o=>o.text).join(', ');

@@ -1857,3 +1857,17 @@ body:has(.mlf){overflow-x:clip}/*sonst haftet der Kopf nicht*/
 .bwg{overflow:hidden!important;min-height:0!important;box-sizing:border-box!important;pointer-events:none}
 .tmv2p .bwbar{position:relative;background:var(--linie)!important;overflow:hidden}
 .bwfill{position:absolute;inset:0;background:var(--blau);transform-origin:0 50%}
+/*M286 Ein Formular: Plätze mit Uhrzeit und Schichten, Aufgaben am Termin*/
+.bsplz{display:flex;flex-direction:column;gap:6px;padding-bottom:10px;border-bottom:1px solid var(--linie)}
+.bsplz .bszb{align-self:flex-start;color:var(--blau);padding-left:4px}
+.bszt{display:flex;gap:8px;align-items:center;flex-wrap:nowrap}.bszt .pkb{flex:1 1 0;min-width:0}
+.bstl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}.bstl label{margin:0}
+.bsed .field{margin:0}.bspv{line-height:1.4}
+.bes .bsg{font-weight:700;margin:10px 0 4px}
+.tmbig:has(>.tmbt:nth-child(4)):not(.npmods):not(.ak3){grid-template-columns:1fr 1fr;gap:10px}
+.tdr{display:grid;grid-template-columns:auto minmax(0,1fr) 34px;gap:6px 8px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--linie)}
+.tdr>input[type=text]{grid-column:1/3;min-width:0}.tdr .rbtn{width:34px;height:34px;min-width:0;min-height:0;padding:0}
+.tdtp{color:#14897A}
+.tdc .ttrow{padding:6px 0}
+.tmform .tdnew>.crow,.tmform .bsnew>.crow,.tmform .tmpnew>.crow{justify-content:flex-start}.tmform .tmpnew>.crow>.grow{flex:1 1 auto;text-align:left}
+.bsed label.chk,.tmform .tmpnew label.chk{display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0}
