@@ -84,7 +84,7 @@ function rechtSec(){if(!RECHT_ON()&&!MOD_ON('meine_daten'))return '';
   </div></section>`}
 /* M255 Meine Daten: alle eigenen Zeilen als JSON */
 const MD_USER=['profile_emails','group_members','group_requests','join_requests','project_members','rsvps','shift_signups','shift_nos','poll_votes','termin_votes','termin_zusagen','aktiv_antworten','aktiv_gruende','aktiv_mitrolle','messages','project_notes','feedback_done','notifications','push_prefs','push_subscriptions','termin_unfollow','free_hidden','owner_suggestions'];
-const MD_OWN=['projects','termine','aktiv_termine','shifts','polls','rsvp_queries','checklists','checklist_items','termin_polls','termin_teilnahme','termin_aufgaben','groups'];
+const MD_OWN=['projects','termine','aktiv_termine','shifts','polls','rsvp_queries','checklists','checklist_items','termin_polls','termin_teilnahme','termin_aufgaben',...(MOD_ON('einheit')?['termin_todos']:[]),'groups'];
 async function myDataExport(){const u=S.user,out={app:'GKGR KooperationsTool',version:APP_VERSION,erstellt:new Date().toISOString(),hinweis:'Alle Daten, die in der App zu deinem Konto gespeichert sind (Art. 15 und 20 DSGVO). Passwort wird nicht gespeichert, nur verschlüsselt.',konto:{},meine_eintraege:{},von_mir_angelegt:{}};
   const get=async(t,c)=>{try{const r=await sb.from(t).select('*').eq(c,u);return r.error?null:(r.data||[])}catch(e){return null}};
   const p=await get('profiles','id');out.konto=Object.assign({},(p&&p[0])||{},{email:S.email||null});

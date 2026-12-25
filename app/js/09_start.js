@@ -37,6 +37,7 @@ function subscribe(){
    .on('postgres_changes',{event:'*',schema:'public',table:'termin_polls'},()=>{if(MOD_ON('termine_live'))softRefresh()})
    .on('postgres_changes',{event:'*',schema:'public',table:'termin_options'},()=>{if(MOD_ON('termine_live'))softRefresh()})
    .on('postgres_changes',{event:'*',schema:'public',table:'termin_votes'},()=>{if(MOD_ON('termine_live'))softRefresh()})
+   .on('postgres_changes',{event:'*',schema:'public',table:'termin_todos'},()=>{if(MOD_ON('termine_live'))softRefresh()})/*M286*/
    .on('postgres_changes',{event:'*',schema:'public',table:'termin_unfollow'},()=>{if(MOD_ON('termine_live'))softRefresh()})
    .on('postgres_changes',{event:'INSERT',schema:'public',table:'admin_fragen'},p=>{if(typeof afRt==='function')afRt(p.new)})/*M257*/
    .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},p=>{const pid=p.new.project_id;if(MSGS[pid]!==undefined)ensureMsgs(pid,true);if(typeof chnRt==='function')chnRt(p.new)/*M214*/})
