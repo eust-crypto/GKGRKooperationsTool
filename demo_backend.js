@@ -88,7 +88,7 @@ DATA.polls.find(q=>q.id==='q2').datum=iso(3);
 DATA.termin_polls.push({id:'tb2',termin_id:'t5',question:'Wer hilft bei der Kostümbörse?',art:'besetzung',multi:true,closed:false,note:'Bitte 10 Minuten früher da sein.',sort:50,created_by:U.petra,created_at:ts(-1)});
 [['Kasse','15:00','16:30',1,1],['Kasse','16:30','18:00',1,1],['Theke','15:00','18:00',2,3],['Aufbau','13:30','15:00',2,4]].forEach((r,i)=>DATA.termin_options.push({id:'tbk'+i,poll_id:'tb2',termin_id:'t5',text:r[0],von:r[1],bis:r[2],min_n:r[3],max_n:r[4],sort:i}));
 DATA.termin_votes.push({option_id:'tbk0',poll_id:'tb2',termin_id:'t5',user_id:U.max,created_at:ts(-1,10)},{option_id:'tbk3',poll_id:'tb2',termin_id:'t5',user_id:U.max,created_at:ts(-1,10)},{option_id:'tbk2',poll_id:'tb2',termin_id:'t5',user_id:U.vera,created_at:ts(-1,12)});
-DATA.termin_todos=[{id:'td1',termin_id:'t5',title:'Kleiderstangen ausleihen',datum:iso(30),done:false,sort:0,created_by:U.petra,created_at:ts(-1)},{id:'td2',termin_id:'t5',title:'Aushang im Vereinsheim',datum:iso(10),done:true,done_by:U.petra,sort:1,created_by:U.petra,created_at:ts(-1)}];
+DATA.termin_todos=[{id:'td1',termin_id:'t5',title:'Einkauf',datum:iso(30),done:false,punkte:[{t:'Getränke',d:true},{t:'Becher',d:false},{t:'Servietten',d:false}],sort:0,created_by:U.petra,created_at:ts(-1)},{id:'td2',termin_id:'t5',title:'Aushang im Vereinsheim',datum:iso(10),done:true,done_by:U.petra,sort:1,created_by:U.petra,created_at:ts(-1)}];
 DATA.profiles.filter(p=>p.role!=='gast'&&p.status==='active').forEach(p=>DATA.group_members.push({group_id:'g0',user_id:p.id}));
 DATA.group_members.push({group_id:'g1',user_id:U.anna},{group_id:'g1',user_id:U.max});
 /*M172 wie SQL 63: alles nur mit Zugriff, Gruppen nur für Beteiligte*/
@@ -164,7 +164,7 @@ function B(table){DATA[table]=DATA[table]||[];const f=[];const b={_op:'select',_
   if(table==='projects'){Object.assign(base,{description:'',notes:'',status:'offen',wish:'',created_by:cur(),sort:0,visibility:'offen',archived_at:null,deleted_at:null,modules:[],start_date:null,due_date:null});if(!r.parent_id)base.published_at=null}
   if(table==='messages')base.user_id=cur();if(table==='termine')base.created_by=cur();if(table==='termin_polls'){base.created_by=cur();base.closed=false;base.multi=false}if(table==='polls'){base.created_by=cur();base.closed=false;base.multi=false}
   if(table==='checklist_items'){base.done=false}if(table==='termin_aufgaben'){Object.assign(base,{created_by:cur(),done:false,note:'',sort:0})}if(table==='join_requests'){base.user_id=cur();base.status='offen'}
-  if(table==='termin_todos'){base.created_by=cur();base.done=false}/*M286*/
+  if(table==='termin_todos'){base.created_by=cur();base.done=false;base.punkte=base.punkte||[]}/*M286*/
   if(table==='project_members')base.added_at=new Date().toISOString();
   return Object.assign(base,r,table==='projects'?{visibility:'geheim'}:{})};/*M172*/
  function sel(){let T=DATA[table].filter(r=>visible(table,r)&&m(r));

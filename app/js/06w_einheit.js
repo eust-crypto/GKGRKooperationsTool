@@ -154,28 +154,48 @@ function tnFelder(mi,ma,hi){const v=k=>esc(S.draft[k]!==undefined?S.draft[k]:'')
 const tmTdSee=t=>!!t&&!NOEXT&&(t.created_by===S.user||tmEdit(t));
 const tmTdOf=t=>TMTD.filter(z=>z.termin_id===t.id).sort((a,b)=>String(a.datum).localeCompare(String(b.datum))||(a.sort||0)-(b.sort||0));
 const tmTdKeys=()=>Array.from({length:S.draft['tm-an']||0},(_,i)=>i).filter(i=>!S.draft['tm-ax-'+i]);
-function tmTdForm(t){if(!EIN_ON())return '';const old=t?tmTdOf(t):[],K=tmTdKeys();if(!old.length&&!K.length)return '';
-  return `<div class="tmpnew tdnew stack"><div class="crow"><span class="tpill tdtp">${ic('calclock',16)}</span><b class="grow">Aufgaben</b></div>${old.map(z=>`<div class="tmpold"><span class="grow">${esc(z.title)}<span class="hint"> · ${esc(fmt(z.datum))}</span></span>${ib('tmtddel','Aufgabe löschen','trash',{id:z.id,sm:1})}</div>`).join('')}
-  ${K.map(i=>`<div class="tdr"><input type="text" id="tm-at-${i}" data-in="gen" maxlength="200" value="${esc(S.draft['tm-at-'+i]||'')}" placeholder="z. B. Getränke bestellen" aria-label="Aufgabe">${ib('tmtdrm','Aufgabe entfernen','x',{id:String(i),sm:1})}<label class="hint" for="tm-ad-${i}">Fällig am</label><input type="date" id="tm-ad-${i}" data-in="gen" value="${esc(S.draft['tm-ad-'+i]||'')}" aria-label="Fällig am"></div>`).join('')}
+/* Punkte je Aufgabe: termin_todos.punkte = [{t:Text,d:erledigt}]; Entwurf: tm-ap-<Aufgabe>-<Punkt> */
+const tdPkt=z=>Array.isArray(z&&z.punkte)?z.punkte:[];
+const tdPktN=z=>{const P=tdPkt(z);return P.length?P.filter(x=>x.d).length+'/'+P.length:''};
+const tmTdPk=i=>Array.from({length:S.draft['tm-apn-'+i]||0},(_,j)=>j).filter(j=>!S.draft[`tm-apx-${i}-${j}`]);
+const tmTdVal=i=>({id:S.draft['tm-aid-'+i]||'',title:String(S.draft['tm-at-'+i]||'').trim().slice(0,200),P:tmTdPk(i).map(j=>({t:String(S.draft[`tm-ap-${i}-${j}`]||'').trim().slice(0,200),o:S.draft[`tm-apo-${i}-${j}`]})).filter(x=>x.t)});
+{const F0=tmFill;tmFill=function(t,d){F0(t,d);if(!t||!EIN_ON()||!tmTdSee(t))return;const L=tmTdOf(t);S.draft['tm-an']=L.length;
+  L.forEach((z,i)=>{const P=tdPkt(z);Object.assign(S.draft,{['tm-aid-'+i]:z.id,['tm-at-'+i]:z.title,['tm-ad-'+i]:z.datum,['tm-apn-'+i]:P.length});P.forEach((x,j)=>{S.draft[`tm-ap-${i}-${j}`]=x.t;S.draft[`tm-apo-${i}-${j}`]=j})})}}
+function tmTdForm(t){if(!EIN_ON())return '';const K=tmTdKeys();if(!K.length)return '';
+  return `<div class="tmpnew tdnew stack"><div class="crow"><span class="tpill tdtp">${ic('calclock',16)}</span><b class="grow">Aufgaben</b></div>
+  ${K.map(i=>`<div class="tdr"><input type="text" id="tm-at-${i}" data-in="gen" maxlength="200" value="${esc(S.draft['tm-at-'+i]||'')}" placeholder="z. B. Einkauf" aria-label="Aufgabe">${ib('tmtdrm','Aufgabe entfernen','x',{id:String(i),sm:1})}<label class="hint" for="tm-ad-${i}">Fällig am</label><input type="date" id="tm-ad-${i}" data-in="gen" value="${esc(S.draft['tm-ad-'+i]||'')}" aria-label="Fällig am">
+   <div class="tdps">${tmTdPk(i).map(j=>`<div class="tdp"><span class="tdo" aria-hidden="true"></span><input type="text" id="tm-ap-${i}-${j}" data-in="gen" maxlength="200" value="${esc(S.draft[`tm-ap-${i}-${j}`]||'')}" placeholder="z. B. Getränke" aria-label="Punkt" enterkeyhint="next">${ib('tmtdprm','Punkt entfernen','x',{id:i+'-'+j,sm:1})}</div>`).join('')}<button class="btn sm ghost tdpb" data-act="tmtdpadd" data-id="${i}">${ic('plus',16)}Punkt</button></div></div>`).join('')}
   <button class="btn sm ghost" data-act="tmtdadd" style="align-self:flex-start">${ic('plus',16)}Aufgabe</button><p class="hint" style="margin:0">Nur du und Admins sehen die Aufgaben und haken sie ab.</p></div>`}
-async function tmTdSave(tid,d0,dx,edit){if(!EIN_ON())return;const s0=edit?tmTdOf(edit).length:0,v=Math.round((new Date(dx+'T12:00')-new Date(d0+'T12:00'))/864e5);
-  const R=tmTdKeys().map((i,k)=>({termin_id:tid,title:String(S.draft['tm-at-'+i]||'').trim().slice(0,200),datum:addDays(S.draft['tm-ad-'+i]||d0,v)/*Serie: gleicher Abstand zum Termin*/,sort:s0+k})).filter(r=>r.title);
-  if(R.length)await DB.run(sb.from('termin_todos').insert(R))}
-const tmTdRow=z=>{const ov=!z.done&&z.datum<TODAY;return `<div class="trow2 ttrow"><label class="chk ttck"><input type="checkbox" data-chg="ttdone" data-tmtd="${z.id}" ${z.done?'checked':''} aria-label="${esc(z.title)} erledigt"></label><span class="grow"><span class="t" style="display:block;${z.done?'text-decoration:line-through;color:var(--text2)':''}">${esc(z.title)}</span></span><span class="pill${ov?' rot':' plain'}">${diff(z.datum)===0?'Heute':diff(z.datum)===1?'Morgen':esc(fmt(z.datum))}</span></div>`};
+const tmTdErr=()=>{if(!EIN_ON())return '';const x=tmTdKeys().map(tmTdVal).find(r=>!r.title&&(r.P.length||r.id));return x?'Bitte jeder Aufgabe einen Namen geben.':''};
+async function tmTdSave(tid,d0,dx,edit){if(!EIN_ON())return;const v=Math.round((new Date(dx+'T12:00')-new Date(d0+'T12:00'))/864e5),K=tmTdKeys(),old=edit&&tmTdSee(edit)?tmTdOf(edit):[],neu=[];
+  for(const [k,i] of K.entries()){const r=tmTdVal(i);if(!r.title)continue;const z=r.id&&old.find(x=>x.id===r.id),OP=tdPkt(z);if(r.id&&!z)continue;/*inzwischen gelöscht*/
+    const punkte=r.P.map(x=>({t:x.t,d:!!(z&&x.o!==undefined&&OP[x.o]&&OP[x.o].d)})),row={title:r.title,datum:addDays(S.draft['tm-ad-'+i]||d0,v)/*Serie: gleicher Abstand zum Termin*/,sort:k,punkte};
+    if(!z){neu.push({termin_id:tid,...row});continue}
+    row.done=punkte.length?punkte.every(x=>x.d):!!z.done;
+    if(row.title!==z.title||row.datum!==z.datum||row.sort!==(z.sort||0)||row.done!==!!z.done||JSON.stringify(punkte.map(x=>[x.t,x.d]))!==JSON.stringify(OP.map(x=>[x.t,!!x.d])))await DB.run(sb.from('termin_todos').update(row).eq('id',z.id))}
+  const weg=Array.from({length:S.draft['tm-an']||0},(_,i)=>S.draft['tm-ax-'+i]&&S.draft['tm-aid-'+i]).filter(Boolean);
+  if(edit&&weg.length)await DB.run(sb.from('termin_todos').delete().in('id',weg));
+  if(neu.length)await DB.run(sb.from('termin_todos').insert(neu))}
+const tmTdRow=z=>{const ov=!z.done&&z.datum<TODAY,P=tdPkt(z),dn='text-decoration:line-through;color:var(--text2)';return `<div class="trow2 ttrow"><label class="chk ttck"><input type="checkbox" data-chg="ttdone" data-tmtd="${z.id}" ${z.done?'checked':''} aria-label="${esc(z.title)} erledigt"></label><span class="grow"><span class="t" style="display:block;${z.done?dn:''}">${esc(z.title)}${P.length?` <span class="hint">${tdPktN(z)}</span>`:''}</span></span><span class="pill${ov?' rot':' plain'}">${diff(z.datum)===0?'Heute':diff(z.datum)===1?'Morgen':esc(fmt(z.datum))}</span></div>${P.length?`<div class="tdpl">${P.map((x,j)=>`<label class="chk ttck tdpk"><input type="checkbox" data-chg="ttdone" data-tmtd="${z.id}" data-pk="${j}" ${x.d?'checked':''}><span style="${x.d?dn:''}">${esc(x.t)}</span></label>`).join('')}</div>`:''}`};
 function tmTdCard(t){if(!EIN_ON()||!tmTdSee(t))return '';const L=tmTdOf(t);if(!L.length)return '';
   return `<div class="poll tdc"><div class="crow"><span class="tpill tdtp">${ic('calclock',16)}</span><b class="grow">Aufgaben</b><span class="pill plain">${L.filter(z=>z.done).length}/${L.length}</span></div>${L.map(tmTdRow).join('')}</div>`}
 {const C0=tmCard;tmCard=function(t,o){const h=C0(t,o),x=tmTdCard(t);if(!x)return h;const i=h.lastIndexOf('</div>');return h.slice(0,i)+x+h.slice(i)}}
 {const M0=mlItems;mlItems=function(){const L=M0();if(!EIN_ON()||NOEXT)return L;const n=L.length;
-  TMTD.forEach(z=>{const t=TMS.find(x=>x.id===z.termin_id);if(!t||t.created_by!==S.user)return;L.push({k:'td'+z.id,d:z.datum,tm:'',ty:'Termin-Aufgabe',t:z.title,p:t.title+', '+fmt(t.datum),tmid:t.id,done:!!z.done,over:!z.done&&z.datum<TODAY})});
+  TMTD.forEach(z=>{const t=TMS.find(x=>x.id===z.termin_id);if(!t||t.created_by!==S.user)return;L.push({k:'td'+z.id,d:z.datum,tm:'',ty:'Termin-Aufgabe',t:z.title,p:(tdPktN(z)?tdPktN(z)+' Punkte · ':'')+t.title+', '+fmt(t.datum),tmid:t.id,done:!!z.done,over:!z.done&&z.datum<TODAY})});
   return L.length===n?L:L.sort((a,b)=>(a.d+(a.tm||'99')).localeCompare(b.d+(b.tm||'99')))}}
-document.addEventListener('change',async e=>{const id=e.target.dataset&&e.target.dataset.tmtd;if(!id)return;e.stopPropagation();const on=e.target.checked;
-  try{await DB.run(sb.from('termin_todos').update({done:on}).eq('id',id))}catch(err){toast(String(err.message||err))}
-  await sync();if(on)toast('Erledigt. Helau!');render()},true);
-/* synchron: liefert true, wenn erledigt; Löschen gibt ein Promise zurück */
+document.addEventListener('change',async e=>{const id=e.target.dataset&&e.target.dataset.tmtd;if(!id)return;e.stopPropagation();const on=e.target.checked,z=TMTD.find(x=>x.id===id),j=e.target.dataset.pk;
+  /*Punkt: alle abgehakt = Aufgabe erledigt; Haken an der Aufgabe gilt für alle Punkte*/
+  const punkte=tdPkt(z).map((x,k)=>({t:x.t,d:j===undefined||k===+j?on:!!x.d})),done=punkte.length?punkte.every(x=>x.d):on;
+  try{await DB.run(sb.from('termin_todos').update(punkte.length?{done,punkte}:{done}).eq('id',id))}catch(err){toast(String(err.message||err))}
+  await sync();if(done)toast('Erledigt. Helau!');render()},true);
+/* Enter im Punkt legt den nächsten an */
+document.addEventListener('keydown',e=>{const m=e.key==='Enter'&&/^tm-ap-(\d+)-\d+$/.exec(e.target.id||'');if(!m)return;e.preventDefault();if(!e.target.value.trim())return;const b=document.querySelector(`[data-act="tmtdpadd"][data-id="${m[1]}"]`);if(b)b.click()});
+/* liefert true, wenn erledigt */
 function tmTdAct(a,id){
   switch(a.dataset.act){
     case 'tmtdadd':{const n=S.draft['tm-an']||0;S.draft['tm-an']=n+1;S.draft['tm-ad-'+n]=S.draft['tm-d']||TODAY;return true}
-    case 'tmtdrm':S.draft['tm-ax-'+id]=1;return true;
-    case 'tmtddel':return (async()=>{const z=TMTD.find(x=>x.id===id);if(!z||!confirm(`Aufgabe „${z.title}“ löschen?`))return true;await DB.run(sb.from('termin_todos').delete().eq('id',id));await sync();toast('Aufgabe gelöscht');return true})();
+    case 'tmtdrm':{const T=S.draft['tm-at-'+id];if(S.draft['tm-aid-'+id]&&!confirm(`Aufgabe „${T}“ entfernen? Sie wird beim Speichern gelöscht.`))return true;S.draft['tm-ax-'+id]=1;return true}
+    case 'tmtdpadd':{const n=S.draft['tm-apn-'+id]||0;S.draft['tm-apn-'+id]=n+1;setTimeout(()=>{const f=document.getElementById(`tm-ap-${id}-${n}`);if(f)f.focus()},30);return true}
+    case 'tmtdprm':S.draft['tm-apx-'+id]=1;return true;
   }
   return false}

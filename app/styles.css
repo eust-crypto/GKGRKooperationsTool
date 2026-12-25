@@ -1871,3 +1871,7 @@ body:has(.mlf){overflow-x:clip}/*sonst haftet der Kopf nicht*/
 .tdc .ttrow{padding:6px 0}
 .tmform .tdnew>.crow,.tmform .bsnew>.crow,.tmform .tmpnew>.crow{justify-content:flex-start}.tmform .tmpnew>.crow>.grow{flex:1 1 auto;text-align:left}
 .bsed label.chk,.tmform .tmpnew label.chk{display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0}
+.tdps{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;padding-left:4px}
+.tdp{display:grid;grid-template-columns:18px minmax(0,1fr) 34px;gap:8px;align-items:center}.tdo{width:16px;height:16px;border:1.5px solid var(--text2);border-radius:50%}
+.tdp input{min-width:0}.tdpb{align-self:flex-start}
+.tdpl{display:flex;flex-direction:column;padding:0 0 8px 34px}.tdpl .tdpk{display:flex;align-items:center;gap:10px;min-height:38px;margin:0;font-weight:400;text-transform:none;letter-spacing:0;color:inherit}

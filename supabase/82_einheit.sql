@@ -231,6 +231,14 @@ create table if not exists public.termin_todos (
   created_by  uuid default auth.uid() references public.profiles(id) on delete set null,
   created_at  timestamptz not null default now()
 );
+-- Punkte zum Abhaken je Aufgabe: [{"t":"Getränke","d":false}, …]
+alter table public.termin_todos add column if not exists punkte jsonb not null default '[]'::jsonb;
+do $$ begin
+  if not exists (select 1 from pg_constraint where conname = 'termin_todos_punkte_check') then
+    alter table public.termin_todos add constraint termin_todos_punkte_check
+      check (case when jsonb_typeof(punkte) = 'array' then jsonb_array_length(punkte) <= 100 and length(punkte::text) <= 30000 else false end);
+  end if;
+end $$;
 create index if not exists termin_todos_termin on public.termin_todos (termin_id);
 alter table public.termin_todos enable row level security;
 grant select, insert, update, delete on public.termin_todos to authenticated;
