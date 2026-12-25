@@ -21,7 +21,7 @@ sw='''<style>#demobar{position:fixed;bottom:8px;left:8px;z-index:9999;background
 s.onchange=function(){window.__U=s.value;S.sel=null;S.view='today';S.hk=undefined;S.modal=null;S.introShown=0;S.pushAsked=0;S.phAsked=0;enter()};
 var o=document.getElementById('demooff');if(o)o.onchange=function(){window.__DEMO_OFF=o.checked;window.dispatchEvent(new Event(o.checked?'offline':'online'))}})();</script>'''
 import sys
-NEU='<style>/*Demo: Neues hellblau*/.mneu{background:#cfe8ff!important;box-shadow:inset 0 0 0 1.5px #7cc0ff!important;border-radius:10px;color:#123!important}.tl.mneu{padding:0 4px;border-radius:6px}</style>' if '--neu' in sys.argv else ''
+NEU='<style>/*Demo: Neues hellblau*/.mneu{background:#cfe8ff!important;box-shadow:inset 0 0 0 1.5px #7cc0ff!important;border-radius:10px;color:#123!important}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mneu{background:#1d3f66!important;box-shadow:inset 0 0 0 1.5px #4f8fd0!important;color:#fff!important}}:root[data-theme=dark] .mneu{background:#1d3f66!important;box-shadow:inset 0 0 0 1.5px #4f8fd0!important;color:#fff!important}.tl.mneu{padding:0 4px;border-radius:6px}</style>' if '--neu' in sys.argv else ''
 app=app.replace('</body>',sw+NEU+'</body>')
 os.makedirs(O,exist_ok=True)
 open(O+'/index.html','w',encoding='utf-8').write(app)
