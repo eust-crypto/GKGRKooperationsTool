@@ -2142,5 +2142,21 @@
   286,
   "2026-12-25",
   "3.11.0"
+ ],
+ "termin_ohne_aufgaben": [
+  "Keine Aufgaben unter + Termin",
+  "Kachel „Aufgaben“ unter + Termin entfällt; vorhandene Aufgaben bleiben in Meins und beim Bearbeiten des Termins, im Projekt bleibt das Modul Aufgaben (kein SQL)",
+  true,
+  288,
+  "2026-12-25",
+  "3.12.0"
+ ],
+ "fenster_schmal": [
+  "Schritt-Fenster am Desktop schmal",
+  "Neuer Termin/Training/Auftritt/Projekt am Desktop 40 % breit (480–720 px), mittig, Höhe nach Inhalt",
+  true,
+  271,
+  "2026-12-21",
+  "3.12.0"
  ]
 }
