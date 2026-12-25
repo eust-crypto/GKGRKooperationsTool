@@ -934,3 +934,8 @@ M282 (Statistik unter Mitglieder, nur Admin: Zugriffe pro Tag und Monat als vers
 M286 (Ein Formular: Dienste und Schichten gehören zur Besetzung, je Platz mit Uhrzeit und Aufteilen in Schichten, „Mehrere Plätze pro Person“, im Projekt mit Tag und Wiederholen; Anwesenheit heißt überall Teilnahme; gleiche Formulare unter „+ Termin“ und im Projekt; neue Kachel „Aufgaben“ unter „+ Termin“ mit Datum und Punkten zum Abhaken, sichtbar nur für Ersteller und Admins, Erinnerung am Vortag um 18 Uhr). Neue Datei `js/06w_einheit.js`. Service-Worker-Cache `kt-v199`.
 
 **SQL:** `supabase/82_einheit.sql` direkt **vor** der neuen App-Version ausführen, sonst lassen sich Besetzung mit Uhrzeit und Aufgaben nicht speichern. Das Skript wandelt vorhandene Dienste in Besetzungen um und löscht danach die alten Zeilen; „Nein“-Antworten auf Dienste entfallen.
+
+## 3.11.1
+Nachtrag zu M286: In Schritt 3 von „+ Termin“ steht auch das Umfrage-Formular direkt unter den Kacheln. Von jeder Art (Umfrage, Teilnahme, Besetzung, Aufgaben) gibt es höchstens ein leeres Formular, die Kachel springt sonst zum offenen; ebenso „+ Platz“ und „+ Punkt“, auch im Projekt. Die Kachel „Umfrage“ ist beim Bearbeiten nur noch blau, wenn es eine Umfrage gibt. Demo-Markierung für Neues im Dunkelmodus dunkelblau. Service-Worker-Cache `kt-v200`.
+
+**SQL:** keins (3.11.0 braucht `supabase/82_einheit.sql`).

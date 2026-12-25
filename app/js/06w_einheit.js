@@ -116,7 +116,9 @@ besMeins=function(L,ok,pth,pD){const u=S.user;
 /* Aktionen */
 {const B0=besAct;besAct=async function(a,e,id,v){
   switch(a.dataset.act){
-    case 'besrow':S.draft[id+'-n']=(S.draft[id+'-n']||2)+1;return true;
+    case 'bestmadd':if(tmLeer('b'))return true;break;
+    case 'besrow':{const j=Array.from({length:S.draft[id+'-n']||2},(_,k)=>k).find(k=>!S.draft[id+'-x'+k]&&!String(S.draft[id+'-e'+k]||'').trim());if(j!==undefined){tmZeig(id+'-e'+j,1);return true}tmZeig(id+'-e'+(S.draft[id+'-n']||2),1)}
+      S.draft[id+'-n']=(S.draft[id+'-n']||2)+1;return true;
     case 'beszeit':{const [p,j]=String(id).split('|'),k=p+'-z'+j;if(S.draft[k]){['z','v','b','d'].forEach(x=>delete S.draft[p+'-'+x+j]);return true}
       const tm=p.startsWith('tm-'),a1=tm&&S.draft['tm-z1']||'15:00';let b1=tm&&S.draft['tm-z2']||'';if(!b1||b1===a1)b1=shHM(shMin(a1)+120);
       S.draft[k]=1;S.draft[p+'-v'+j]=a1;S.draft[p+'-b'+j]=b1;return true}
@@ -149,6 +151,18 @@ const ohneNeu=h=>{const i=h.lastIndexOf('<div class="newpoll">');return i<0?h:h.
 function tnFelder(mi,ma,hi){const v=k=>esc(S.draft[k]!==undefined?S.draft[k]:'');
   const f=(id,l,al)=>`<div class="field"><label for="${id}">${ic('users',16)}${l}</label><input type="number" min="1" inputmode="numeric" id="${id}" aria-label="${al}" data-in="gen" value="${v(id)}" placeholder="–"></div>`;
   return `<div class="meta tmmm">${f(mi,'Min','Zusagen mindestens')}${f(ma,'Max','Zusagen höchstens')}</div>${hinwFeld(hi,S.draft[hi])}`}
+
+/* Von jeder Art höchstens ein leeres Formular: ist noch eins offen, springt die Kachel dorthin statt ein zweites anzulegen.
+   f=1 setzt den Cursor ins Feld */
+const tmZeig=(fid,f)=>setTimeout(()=>{const el=document.getElementById(fid);if(!el)return;const b=el.closest('.tmpnew,.tmtn')||el;
+  if(f)el.focus({preventScroll:true});(f?el:b).scrollIntoView({block:f?'center':'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},40);
+function tmLeer(art){if(!EIN_ON())return false;const g=k=>String(S.draft['tm-'+k]||'').trim(),hin=(fid,neu)=>{tmZeig(fid,!neu);if(!neu)toast('Bitte erst dieses Formular ausfüllen.');return !neu};
+  if(art==='t'){const da=!!S.draft['tm-tn'];tmZeig('tm-tn-m',da);return da}
+  if(art==='p'){const n=S.draft['tm-pn']||0,i=Array.from({length:n},(_,k)=>k).find(k=>!S.draft['tm-px-'+k]&&(!g('pq-'+k)||(S.draft['tm-po-'+k]!==undefined&&!g('po-'+k))));
+    return i===undefined?hin('tm-pq-'+n,1):hin(g('pq-'+i)?'tm-po-'+i:'tm-pq-'+i)}
+  if(art==='b'){const i=besTmKeys().find(k=>{const r=besRead('tm-bs'+k);return !r||typeof r==='string'});if(i===undefined)return hin('tm-bs'+(S.draft['tm-bn']||0)+'-q',1);
+    const p='tm-bs'+i,j=Array.from({length:S.draft[p+'-n']||2},(_,k)=>k).find(k=>!S.draft[p+'-x'+k]);return hin(g('bs'+i+'-q')&&j!==undefined?p+'-e'+j:p+'-q')}
+  const i=tmTdKeys().find(k=>!g('at-'+k));return i===undefined?hin('tm-at-'+(S.draft['tm-an']||0),1):hin('tm-at-'+i)}
 
 /* ----- Aufgaben am Termin ----- */
 const tmTdSee=t=>!!t&&!NOEXT&&(t.created_by===S.user||tmEdit(t));
@@ -193,9 +207,10 @@ document.addEventListener('keydown',e=>{const m=e.key==='Enter'&&/^tm-ap-(\d+)-\
 /* liefert true, wenn erledigt */
 function tmTdAct(a,id){
   switch(a.dataset.act){
-    case 'tmtdadd':{const n=S.draft['tm-an']||0;S.draft['tm-an']=n+1;S.draft['tm-ad-'+n]=S.draft['tm-d']||TODAY;return true}
+    case 'tmtdadd':{if(tmLeer('a'))return true;const n=S.draft['tm-an']||0;S.draft['tm-an']=n+1;S.draft['tm-ad-'+n]=S.draft['tm-d']||TODAY;return true}
     case 'tmtdrm':{const T=S.draft['tm-at-'+id];if(S.draft['tm-aid-'+id]&&!confirm(`Aufgabe „${T}“ entfernen? Sie wird beim Speichern gelöscht.`))return true;S.draft['tm-ax-'+id]=1;return true}
-    case 'tmtdpadd':{const n=S.draft['tm-apn-'+id]||0;S.draft['tm-apn-'+id]=n+1;setTimeout(()=>{const f=document.getElementById(`tm-ap-${id}-${n}`);if(f)f.focus()},30);return true}
+    case 'tmtdpadd':{const l=tmTdPk(id).find(j=>!String(S.draft[`tm-ap-${id}-${j}`]||'').trim());if(l!==undefined){tmZeig(`tm-ap-${id}-${l}`,1);return true}
+      const n=S.draft['tm-apn-'+id]||0;S.draft['tm-apn-'+id]=n+1;tmZeig(`tm-ap-${id}-${n}`,1);return true}
     case 'tmtdprm':S.draft['tm-apx-'+id]=1;return true;
   }
   return false}
