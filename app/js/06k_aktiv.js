@@ -298,3 +298,6 @@ document.addEventListener('change',async e=>{const t=e.target,k=t.dataset&&t.dat
     if(k==='mrolle'){const g=t.dataset.id;if(t.value)await DB.run(sb.from('aktiv_mitrolle').upsert({group_id:g,user_id:S.user,rolle_id:t.value}));else await DB.run(sb.from('aktiv_mitrolle').delete().eq('group_id',g).eq('user_id',S.user));await sync();render();toast('Gespeichert');return}
   }catch(err){fail(err);render()}});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.id||'';const b=id==='ak-gr'?document.querySelector('[data-act="akabs"]'):id==='ak-ovg'?document.querySelector('[data-act="aksetn"]'):id.startsWith('akr-n-')?document.querySelector(`[data-act="akradd"][data-id="${id.slice(6)}"]`):null;if(b){e.preventDefault();b.click()}});
+/* M289: Statistik beim Öffnen ganz rechts (neuester Termin); erneut nur bei anderem Zeitraum, Gruppe oder Art */
+{const R0=render;let k0='';render=function(){const r=R0.apply(this,arguments);if(MOD_ON('ak_stat_reihe')){const el=document.querySelector('.akscroll'),f=S.aks;
+  const k=el&&f?[S.view,f.g,f.von,f.bis,JSON.stringify(f.ty)].join('|'):'';if(el&&k!==k0){el.scrollLeft=el.scrollWidth}k0=k}return r}}
