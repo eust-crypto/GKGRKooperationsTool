@@ -2158,5 +2158,13 @@
   271,
   "2026-12-21",
   "3.12.0"
+ ],
+ "ak_stat_reihe": [
+  "Statistik chronologisch, nur Symbole",
+  "AktivTermin-Statistik: Termine älteste zuerst, Jahr bei anderem Jahr, Training/Auftritt am Handy nur als Symbol, Filter in einer Zeile",
+  false,
+  289,
+  "2026-12-26",
+  null
  ]
 }
