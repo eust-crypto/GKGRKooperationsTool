@@ -54,7 +54,7 @@ function tmPoll(t,q){
 function tmCard(t,o={}){
   const meta=[o.d?tmWd(t.datum):'',tmZeit(t)].filter(Boolean).join(' · ');
   const mu=tmMuted(t),bell=tmFor(t)&&!NOEXT?`<button class="rbtn sm tmbell${mu?' off':''}" data-act="tmfollow" data-id="${t.id}" title="${mu?'Wieder folgen':'Nicht mehr folgen'}" aria-label="${mu?'Wieder folgen':'Nicht mehr folgen'}" aria-pressed="${!mu}">${ic(mu?'belloff':'bell',22)}</button>`:'';
-  if(o.nohead)return `<div class="tmcard tmsub${mu?' tmmute':''}"><div class="crow" style="gap:10px;align-items:center"><span class="tmp grow">Für: ${esc(tmGn(t))}${mu?' · entfolgt':''}</span>${typeof erBtn==='function'?erBtn(t):''}${bell}${tmEdit(t)?ib('tmedit','Termin bearbeiten','pencil',{id:t.id,sm:1}):''}</div>${t.beschreibung?`<p class="tmb">${esc(t.beschreibung)}</p>`:''}${typeof tmElfInfo==='function'?tmElfInfo(t):''}${typeof tmTeil==='function'?tmTeil(t):''}${tmPolls(t).map(q=>tmPoll(t,q)).join('')}</div>`;
+  if(o.nohead)return `<div class="tmcard tmsub${mu?' tmmute':''}"><div class="crow" style="gap:10px;align-items:center"><span class="tmp grow">Für: ${esc(tmGn(t))}${mu?' · entfolgt':''}</span>${o.d||typeof erBtn!=='function'?'':erBtn(t)}${bell}${tmEdit(t)?ib('tmedit','Termin bearbeiten','pencil',{id:t.id,sm:1}):''}</div>${t.beschreibung?`<p class="tmb">${esc(t.beschreibung)}</p>`:''}${typeof tmElfInfo==='function'?tmElfInfo(t):''}${typeof tmTeil==='function'?tmTeil(t):''}${tmPolls(t).map(q=>tmPoll(t,q)).join('')}</div>`;
   return `<div class="tmcard${mu?' tmmute':''}"><div class="crow" style="gap:10px;align-items:flex-start"><span class="tpill tmic">${ic('tm',18)}</span><div class="grow" style="min-width:0"><b class="tmt">${esc(t.title)}</b>${meta?`<span class="tmd">${esc(meta)}</span>`:''}${t.ort?`<span class="tmd">${ic('pin',14)} ${esc(t.ort)}</span>`:''}<span class="tmp">Für: ${esc(tmGn(t))}${mu?' · entfolgt':''}</span></div>${o.d||typeof erBtn!=='function'?'':erBtn(t)}${bell}${tmEdit(t)?ib('tmedit','Termin bearbeiten','pencil',{id:t.id,sm:1}):''}</div>${t.beschreibung?`<p class="tmb">${esc(t.beschreibung)}</p>`:''}${typeof tmElfInfo==='function'?tmElfInfo(t):''}${typeof tmTeil==='function'?tmTeil(t):''}${tmPolls(t).map(q=>tmPoll(t,q)).join('')}</div>`;
 }
 // Tageskarte im Meins-Kalender
@@ -121,13 +121,19 @@ document.addEventListener('input',e=>{if(!e.target.classList||!e.target.classLis
   b.querySelectorAll('[data-pn]').forEach(el=>{const h=!!q&&el.dataset.pn.toLowerCase().includes(q);el.hidden=!h;if(h)n++});
   const sel=(S.draft['tm-u']||[]).some(u=>uid(u)&&uid(u).name.toLowerCase().includes(q));
   b.querySelector('.tmpq').hidden=!!q;b.querySelector('.tmpz').hidden=!q||n>0||sel});
+/*M285 Zeile im Fenster „Termine“: zu = Titel, Datum, Uhrzeit; Antippen zeigt den Rest. Merker im Fenster selbst, beim nächsten Öffnen ist alles zu*/
+function tmZeile(t){
+  const op=!!(S.modal.auf&&S.modal.auf[t.id]);
+  return `<div class="tmzl${tmMuted(t)?' tmmute':''}"><button class="tmzh" data-act="tmauf" data-id="${t.id}" aria-expanded="${op}"><span class="tpill tmic">${ic('tm',18)}</span><span class="grow"><b class="tmt">${esc(t.title)}</b><span class="tmd">${esc([tmWd(t.datum),tmZeit(t)].filter(Boolean).join(' · '))}</span></span><span class="car ${op?'open':''}">${ic('caret',18)}</span></button>${op?`<div class="tmzb">${t.ort?`<span class="tmd">${ic('pin',14)} ${esc(t.ort)}</span>`:''}${tmCard(t,{nohead:1,d:1})}</div>`:''}</div>`;
+}
 function tmListModal(){
+  const zu=MOD_ON('termine_zu');
   const L=tmAll(),up=L.filter(t=>t.datum>=TODAY),old=L.length-up.length;
   return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt" style="max-width:640px">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
   <h2 id="mt">Termine <span class="hint">${up.length}</span></h2>
-  <div class="addrow"><button class="btn sm pri" data-act="tmnew" data-v="${TODAY}">${ic('plus',16)}Neu</button><button class="btn sm" data-act="tmexp">${ic('down',16)}Excel-Export</button><label class="btn sm">${ic('up',16)}Excel-Import<input type="file" id="tm-imp" accept=".csv,text/csv" hidden></label></div>
-  <div class="list" style="max-height:55vh;overflow:auto;margin-top:8px">${up.length?up.map(t=>tmCard(t,{d:1})).join(''):'<p class="empty">Keine kommenden Termine.</p>'}</div>
-  <p class="hint" style="margin:0">Excel-Datei (CSV) mit den Spalten Datum, Beginn, Ende, Titel, Ort, Beschreibung, Gruppen${PN_ON()?', Personen':''}. Mehrere ${PN_ON()?'Namen':'Gruppen'} mit Komma trennen, ${PN_ON()?'beides leer':'leer'} heißt alle. Beim Import werden Termine mit gleichem Datum und Titel übersprungen.${old?` Vergangene Termine: ${old} (im Export enthalten).`:''}</p></div></div>`;
+  <div class="addrow${zu?' tmtools':''}"><button class="btn sm pri" data-act="tmnew" data-v="${TODAY}">${ic('plus',16)}Neu</button>${zu?`<button class="rbtn" data-act="tmexp" title="Export" aria-label="Export">${ic('dlx',20)}</button><label class="rbtn tmimp" title="Import" aria-label="Import">${ic('ulx',20)}<input type="file" id="tm-imp" accept=".csv,text/csv" aria-label="Datei wählen"></label>`:`<button class="btn sm" data-act="tmexp">${ic('down',16)}Excel-Export</button><label class="btn sm">${ic('up',16)}Excel-Import<input type="file" id="tm-imp" accept=".csv,text/csv" hidden></label>`}</div>
+  <div class="list tmliste" style="max-height:${zu?"calc(100dvh - 330px)":"55vh"};overflow:auto;margin-top:8px">${up.length?up.map(t=>zu?tmZeile(t):tmCard(t,{d:1})).join(''):'<p class="empty">Keine kommenden Termine.</p>'}</div>
+  ${zu?'':`<p class="hint" style="margin:0">Excel-Datei (CSV) mit den Spalten Datum, Beginn, Ende, Titel, Ort, Beschreibung, Gruppen${PN_ON()?', Personen':''}. Mehrere ${PN_ON()?'Namen':'Gruppen'} mit Komma trennen, ${PN_ON()?'beides leer':'leer'} heißt alle. Beim Import werden Termine mit gleichem Datum und Titel übersprungen.${old?` Vergangene Termine: ${old} (im Export enthalten).`:''}</p>`}</div></div>`;
 }
 
 /* ----- CSV (Excel, deutsch: Semikolon, UTF-8 mit BOM) ----- */
@@ -179,6 +185,7 @@ async function tmAct(a,e,id,v){
     case 'tmnew':tmFill(null,v);S.modal={tm:'new',back:S.modal&&S.modal.tmlist?1:0};return true;
     case 'tmedit':tmFill(TMS.find(x=>x.id===id));S.modal={tm:id,back:S.modal&&S.modal.tmlist?1:0};return true;
     case 'tmlist':S.modal={tmlist:1};return true;
+    case 'tmauf':{const a=S.modal.auf||(S.modal.auf={});a[id]=!a[id];return true}
     case 'tmfollow':{const t=TMS.find(x=>x.id===id);if(!t)return true;
       if(tmMuted(t)){await DB.run(sb.from('termin_unfollow').delete().eq('termin_id',id).eq('user_id',S.user));await sync();toast('Du folgst dem Termin wieder')}
       else{await DB.run(sb.from('termin_unfollow').insert({termin_id:id,user_id:S.user}));await sync();toast('Entfolgt: keine Umfragen, Hinweise und Erinnerung mehr zu diesem Termin')}return true}
