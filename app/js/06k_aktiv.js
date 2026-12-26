@@ -137,6 +137,7 @@ function akRepHTML(){const on=!!S.draft['ak-rp'],wd=new Set(S.draft['ak-wd']||[]
 
 /* ----- Statistik ----- */
 ICON.dlx='<path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/>';/*M266 Download-Symbol*/
+ICON.ulx='<path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M4 20h16"/>';/*M285 Hochladen*/
 const AKS=()=>S.aks||(S.aks={von:addDays(TODAY,-56),bis:TODAY,ty:{training:1,auftritt:1},g:'',so:'p-',grp:false});
 const akStatGrps=()=>akGrps().filter(g=>akPL(g.id)||akIn(g.id));
 const akStatOk=()=>AK_ON()&&akGrps().some(g=>akPL(g.id));
