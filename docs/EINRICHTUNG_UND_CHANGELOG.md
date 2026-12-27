@@ -944,3 +944,8 @@ Nachtrag zu M286: In Schritt 3 von „+ Termin“ steht auch das Umfrage-Formula
 M288 (Kachel „Aufgaben“ unter „+ Termin“ entfällt; vorhandene Aufgaben an Terminen bleiben in Meins und beim Bearbeiten des Termins änderbar, im Projekt bleibt das Modul Aufgaben). M271 (Schritt-Fenster für Termin, Training, Auftritt und Projekt ab 1000 px Breite mittig und 40 % breit, 480 bis 720 px, Höhe nach Inhalt). Service-Worker-Cache `kt-v201`.
 
 **SQL:** keins.
+
+## 3.13.0
+M290 (Antwort-Frist je Gruppe: unter dem Haken „AktivTermin“ einer Gruppe steht die Auswahl „Antwort bis“, 1 Stunde bis 7 Tage vor Beginn, Standard 2 Stunden. Der Wert ist die Vorgabe für neue Trainings und Auftritte; schon angelegte Termine behalten ihre Frist, von Hand geänderte Fristen bleiben beim Gruppenwechsel stehen). Service-Worker-Cache `kt-v202`.
+
+**SQL:** `supabase/83_gruppe_frist.sql` (`groups.aktiv_frist_min`) **vor** der neuen App-Version ausführen, sonst lässt sich der Wert nicht speichern.

@@ -2158,5 +2158,13 @@
   271,
   "2026-12-21",
   "3.12.0"
+ ],
+ "gruppe_frist": [
+  "Antwort-Frist je Gruppe",
+  "Standard-Abstand für „Antwort bis“ je Gruppe mit AktivTermin einstellbar (1 Std. bis 7 Tage), Vorbelegung für neue Trainings und Auftritte (SQL 83)",
+  true,
+  290,
+  "2026-12-27",
+  "3.13.0"
  ]
 }

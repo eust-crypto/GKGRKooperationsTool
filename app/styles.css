@@ -1883,3 +1883,4 @@ body:has(.mlf){overflow-x:clip}/*sonst haftet der Kopf nicht*/
  .modal.tmv2::before{display:none}
  .tmv2f{padding-bottom:16px}
 }
+/*M290 Antwort-Frist je Gruppe*/.akgf{margin:8px 0 4px;padding:8px;display:flex;flex-direction:column;gap:6px}.akgf select{flex:none;width:100%;max-width:320px}
