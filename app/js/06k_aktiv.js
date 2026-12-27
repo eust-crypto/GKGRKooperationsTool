@@ -26,6 +26,11 @@ const akStart=t=>new Date(t.datum+'T'+(hm(t.beginn)||'00:00')+':00');
 // M280 Antwort-Frist: gespeichert als Minuten vor Beginn, damit sie bei Serien und beim Verschieben mitläuft
 const AK_FMIN=120,AKF_ON=()=>MOD_ON('ak_frist');
 const akFMin=t=>AKF_ON()&&t.frist_min!=null?+t.frist_min:AK_FMIN;
+// M290 Standard-Abstand je Gruppe (groups.aktiv_frist_min, SQL 83): nur Vorbelegung für neue Termine
+const AKGF_ON=()=>AKF_ON()&&MOD_ON('gruppe_frist');
+const akGFMin=gid=>{const g=AKGF_ON()&&GROUPS.find(x=>x.id===gid);return g&&g.aktiv_frist_min!=null?+g.aktiv_frist_min:AK_FMIN};
+const AK_FOPT=[60,120,240,360,720,1440,2880,4320,10080];
+const akDauer=m=>m>=1440&&m%1440===0?m/1440+(m===1440?' Tag':' Tage'):m>=60&&m%60===0?m/60+(m===60?' Stunde':' Stunden'):m+(m===1?' Minute':' Minuten');
 const akUtc=(d,z)=>Date.parse(d+'T'+z+':00Z')/6e4;/*Wandzeit in Minuten, unabhängig von der Sommerzeit*/
 const akFrAt=(d,z,min)=>{const s=new Date((akUtc(d,z)-min)*6e4).toISOString();return [s.slice(0,10),s.slice(11,16)]};
 const akFrist=t=>{const [d,z]=akFrAt(t.datum,hm(t.beginn)||'00:00',akFMin(t));return new Date(d+'T'+z+':00')};
@@ -93,15 +98,15 @@ function akModal(){const t=akT(S.modal.ak);if(!t)return '';const m=S.modal,pl=ak
 /* ----- Anlegen und Bearbeiten ----- */
 function akFill(t){Object.keys(S.draft).filter(k=>k.startsWith('ak-')).forEach(k=>delete S.draft[k]);const my=akMyGrps();
   if(t)Object.assign(S.draft,{'ak-ty':t.typ,'ak-g':t.group_id,'ak-ti':t.titel||'','ak-d':t.datum,'ak-z1':hm(t.beginn),'ak-z2':hm(t.ende),'ak-o':t.ort||'','ak-h':t.hinweis||'','ak-fm':akFMin(t)});
-  else Object.assign(S.draft,{'ak-ty':'training','ak-g':my.length===1?my[0].id:'','ak-d':TODAY,'ak-fm':AK_FMIN,...(AKF_ON()&&MOD_ON('uhrzeit')&&MOD_ON('uhrzeit_15')?{'ak-z1':'15:00'}:{})});akFrSet()}
+  else Object.assign(S.draft,{'ak-ty':'training','ak-g':my.length===1?my[0].id:'','ak-d':TODAY,'ak-fm':akGFMin(my.length===1?my[0].id:''),...(AKF_ON()&&MOD_ON('uhrzeit')&&MOD_ON('uhrzeit_15')?{'ak-z1':'15:00'}:{})});akFrSet()}
 // M280 Feld „Antwort bis“: S.draft['ak-fm'] = Minuten vor Beginn, Datum und Uhrzeit daraus berechnet
 function akFrSet(){if(!AKF_ON())return;const d=S.draft['ak-d'],z=hm(S.draft['ak-z1']),f=d&&z?akFrAt(d,z,S.draft['ak-fm']??AK_FMIN):['',''];S.draft['ak-fd']=f[0];S.draft['ak-fz']=f[1]}
 function akFrHTML(){if(!AKF_ON())return '';const ser=S.draft['ak-rp']&&S.modal.akf==='new'&&(S.draft['ak-ty']||'training')==='training';
   return `<div class="field akfr"><span class="lbl">Antwort bis</span><div class="pkrow">${pkBtn('ak-fd','date',ic('cal',24),'Antwort bis, Datum',S.draft['ak-fd'])}${pkBtn('ak-fz','time',ic('clock',24),'Antwort bis, Uhrzeit',S.draft['ak-fz'])}</div>${ser?'<span class="hint">Bei jedem Training der Serie gleich lange vor Beginn.</span>':''}</div>`}
-// Termin geändert: Frist läuft mit. Frist geändert: neuer Abstand zum Beginn. Leer: wieder 2 Stunden vorher
+// Termin geändert: Frist läuft mit. Frist geändert: neuer Abstand zum Beginn. Leer: wieder der Standard der Gruppe (M290)
 document.addEventListener('input',e=>{const id=e.target.id;if(!AKF_ON()||!S.modal||!S.modal.akf||!['ak-d','ak-z1','ak-fd','ak-fz'].includes(id))return;
   S.draft[id]=e.target.value;const d=S.draft['ak-d'],z=hm(S.draft['ak-z1']);
-  if(id==='ak-fd'||id==='ak-fz'){const fd=S.draft['ak-fd'],fz=S.draft['ak-fz'];if(d&&z&&fd&&fz)S.draft['ak-fm']=akUtc(d,z)-akUtc(fd,fz);else if(!e.target.value)S.draft['ak-fm']=AK_FMIN;else return;if(e.target.value)return}
+  if(id==='ak-fd'||id==='ak-fz'){const fd=S.draft['ak-fd'],fz=S.draft['ak-fz'];if(d&&z&&fd&&fz){S.draft['ak-fm']=akUtc(d,z)-akUtc(fd,fz);S.draft['ak-fmx']=1}else if(!e.target.value){S.draft['ak-fm']=akGFMin(S.draft['ak-g']);delete S.draft['ak-fmx']}else return;if(e.target.value)return}
   akFrSet();['ak-fd','ak-fz'].forEach(k=>{const el=$('#'+k);if(!el)return;const v=S.draft[k]||'';el.value=v;const b=el.closest('.pkb'),s=b.querySelector('.uzsel'),t=pkFmt(el.type,v);
     b.querySelector('.pkv').textContent=t;b.classList.toggle('has',!!v);b.classList.toggle('yr',el.type==='date'&&/\d{4}$/.test(t));
     if(s){if(v&&![...s.options].some(o=>o.value===v))s.add(new Option(v,v));s.value=v}})});
@@ -204,7 +209,9 @@ function akKonto(){if(!AK_ON()||NOEXT)return '';const gs=akMyGrps();if(!gs.lengt
   <button class="btn sm" data-act="akstat">${ic('stat',16)}${gs.some(g=>akPL(g.id))?'Statistik':'Meine Teilnahme'}</button></section>`}
 function akGrpTag(g){return AK_ON()&&g.aktiv&&!g.is_all?`<span class="akpill">${ic('drum',14)}AktivTermin</span>`:''}
 function akGrpEd(g){if(!AK_ON()||g.is_all)return '';const R=akRollen(g.id);
-  return `<div class="akge"><label class="hint" style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" data-akc="gakt" data-id="${g.id}" ${g.aktiv?'checked':''}> AktivTermin (Training und Auftritt)</label>${g.aktiv?`<div class="akrl"><span class="lbl">Rollen</span><div class="chips">${R.map(r=>`<span class="chip">${esc(r.name)}<button data-act="akrdel" data-id="${r.id}" aria-label="${esc(r.name)} löschen">${ic('x',14)}</button></span>`).join('')||'<span class="hint">noch keine</span>'}</div><div class="addrow"><input type="text" id="akr-n-${g.id}" data-in="gen" value="${dv('akr-n-'+g.id)}" maxlength="40" placeholder="z. B. Trompete" autocomplete="off" aria-label="Neue Rolle"><button class="btn sm" data-act="akradd" data-id="${g.id}">${ic('plus',16)}Hinzufügen</button></div><span class="hint">Die Mitglieder wählen ihre Rolle selbst im Konto.</span></div>`:''}</div>`}
+  return `<div class="akge"><label class="hint" style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" data-akc="gakt" data-id="${g.id}" ${g.aktiv?'checked':''}> AktivTermin (Training und Auftritt)</label>${g.aktiv?`<div class="akrl"><span class="lbl">Rollen</span><div class="chips">${R.map(r=>`<span class="chip">${esc(r.name)}<button data-act="akrdel" data-id="${r.id}" aria-label="${esc(r.name)} löschen">${ic('x',14)}</button></span>`).join('')||'<span class="hint">noch keine</span>'}</div><div class="addrow"><input type="text" id="akr-n-${g.id}" data-in="gen" value="${dv('akr-n-'+g.id)}" maxlength="40" placeholder="z. B. Trompete" autocomplete="off" aria-label="Neue Rolle"><button class="btn sm" data-act="akradd" data-id="${g.id}">${ic('plus',16)}Hinzufügen</button></div><span class="hint">Die Mitglieder wählen ihre Rolle selbst im Konto.</span></div>${akGrpFrist(g)}`:''}</div>`}
+function akGrpFrist(g){if(!AKGF_ON())return '';const c=akGFMin(g.id),O=[...new Set([...AK_FOPT,c])].sort((a,b)=>a-b);
+  return `<div class="akgf mneu"><label class="lbl" for="akgf-${g.id}">Antwort bis (Vorgabe für neue Termine)</label><select id="akgf-${g.id}" data-akc="gfrist" data-id="${g.id}">${O.map(m=>`<option value="${m}" ${m===c?'selected':''}>${akDauer(m)} vor Beginn</option>`).join('')}</select></div>`}
 
 if(typeof ML_TY==='object'){ML_TY.Training='Training';ML_TY.Auftritt='Auftritt'}
 if(typeof mlItems==='function'){const M0=mlItems;mlItems=function(){const L=M0();if(!AK_ON()||NOEXT)return L;
@@ -231,7 +238,7 @@ async function akAct(a,e,id,v){const act=a.dataset.act;if(!act||!act.startsWith(
       if(S.modal&&S.modal.tm){const ti=$('#tm-t');akFill(null);if(ti&&ti.value)S.draft['ak-ti']=ti.value;S.draft['ak-ty']=v;S.modal={akf:'new'};return true}
       ['ti','o','h'].forEach(k=>{const el=$('#ak-'+k);if(el)S.draft['ak-'+k]=el.value});S.draft['ak-ty']=v;return true}
     case 'akty':['ti','o','h'].forEach(k=>{const el=$('#ak-'+k);if(el)S.draft['ak-'+k]=el.value});S.draft['ak-ty']=v;return true;
-    case 'akgrp':S.draft['ak-g']=id;return true;
+    case 'akgrp':S.draft['ak-g']=id;if(AKGF_ON()&&S.modal&&S.modal.akf==='new'&&!S.draft['ak-fmx']){S.draft['ak-fm']=akGFMin(id);akFrSet()}return true;/*M290*/
     case 'aksave':{const m=S.modal,t=m.akf==='new'?null:akT(m.akf);
       const row={typ:S.draft['ak-ty']||'training',group_id:S.draft['ak-g']||(akMyGrps().length===1?akMyGrps()[0].id:''),titel:gv('ti')||null,datum:gv('d'),beginn:gv('z1')||null,ende:gv('z2')||null,ort:gv('o')||null,hinweis:gv('h')||null};
       if(!row.group_id){toast('Bitte eine Gruppe wählen.');return true}
@@ -295,6 +302,7 @@ document.addEventListener('change',async e=>{const t=e.target,k=t.dataset&&t.dat
     if(k==='bisrp'){S.draft['ak-bis']=t.value;render();return}
     if(k==='von'||k==='bis'){if(t.value){AKS()[k]=t.value;render()}return}
     if(k==='gakt'){await DB.run(sb.from('groups').update({aktiv:t.checked}).eq('id',t.dataset.id));await sync();render();toast(t.checked?'AktivTermin für diese Gruppe an':'AktivTermin aus');return}
+    if(k==='gfrist'){const n=(GROUPS.find(q=>q.id===t.dataset.id)||{}).name||'';await DB.run(sb.from('groups').update({aktiv_frist_min:+t.value}).eq('id',t.dataset.id));await sync();render();toast(`${n}: Antwort bis ${akDauer(+t.value)} vor Beginn`);return}/*M290*/
     if(k==='mrolle'){const g=t.dataset.id;if(t.value)await DB.run(sb.from('aktiv_mitrolle').upsert({group_id:g,user_id:S.user,rolle_id:t.value}));else await DB.run(sb.from('aktiv_mitrolle').delete().eq('group_id',g).eq('user_id',S.user));await sync();render();toast('Gespeichert');return}
   }catch(err){fail(err);render()}});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.id||'';const b=id==='ak-gr'?document.querySelector('[data-act="akabs"]'):id==='ak-ovg'?document.querySelector('[data-act="aksetn"]'):id.startsWith('akr-n-')?document.querySelector(`[data-act="akradd"][data-id="${id.slice(6)}"]`):null;if(b){e.preventDefault();b.click()}});
