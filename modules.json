@@ -2174,5 +2174,13 @@
   291,
   "2026-12-29",
   null
+ ],
+ "tasten_text": [
+  "Tasten ohne Textumbruch",
+  "Papierkorb und Archiv: Löschen-Tasten in voller Breite statt 40 px (Text lief über den Rand, Symbol lag auf „Wiederherstellen“), im Papierkorb kurz „Löschen“; Sortiertasten der Mitglieder einzeilig (kein SQL)",
+  false,
+  293,
+  "2026-12-29",
+  null
  ]
 }

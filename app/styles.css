@@ -1896,3 +1896,6 @@ body:has(.mlf){overflow-x:clip}/*sonst haftet der Kopf nicht*/
 .m291.m291.m291.m291.m291.m291.m291 .btn.edel{background:#c8151c!important;color:#fff!important;border:1px solid #c8151c!important}
 .m291.m291.m291.m291.m291.m291.m291 .btn.edel svg{color:#fff!important;stroke:#fff}
 .m291.m291.m291.m291.m291.m291.m291 .tmbt:not(.on){color:var(--blau)}
+/*M293 Tasten ohne Textumbruch: .trow2 .btn.sm.ghost ist sonst eine 40-px-Symboltaste*/
+.m293 .trow2 .btn.sm.ghost:is([data-act=purge],[data-act=archdel]){width:auto;padding:0 14px;white-space:nowrap}
+.m293 .seg button[data-act=msort]{white-space:nowrap;padding-left:9px;padding-right:9px}
