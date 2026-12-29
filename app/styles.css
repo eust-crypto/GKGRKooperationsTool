@@ -1885,17 +1885,27 @@ body:has(.mlf){overflow-x:clip}/*sonst haftet der Kopf nicht*/
 }
 /*M290 Antwort-Frist je Gruppe*/.akgf{margin:8px 0 4px;padding:8px;display:flex;flex-direction:column;gap:6px}.akgf select{flex:none;width:100%;max-width:320px}
 
-/*M291 Tasten eckig und gefüllt (Variante 1): Haupttaste und gewählte Kachel blau, Nebentasten und Symboltasten grau, Löschen rot, alles ohne Rundung.
-  Rund bleiben Statuspunkte, Kalendertage, Personenkreise, Karten, Felder und die untere Leiste. Neue Tastenklassen hier ergänzen.*/
-:root.m291{--nf:color-mix(in srgb,var(--text) 20%,var(--karte))}
-.m291.m291.m291.m291.m291.m291.m291 :is(.btn,.rbtn,.gearbtn,.tmbell,.ckback,.mlgo,.themebtn,.tmbt,.tmchip,.dkchip,.seg,.seg button,.akb,.akmb,.aksob,.opt,.rcnt,.mv,.modtg,.dkstep,.mgplus,.tzf,.tbi,.smi,.mkit,.micbtn,.jbar button,button.pill,.pbp,.pbz){border-radius:0!important}
-.m291.m291.m291.m291.m291.m291.m291 button:has(> .ic-x),.m291.m291.m291.m291.m291.m291.m291 .frbtn button{border-radius:0!important}
-.m291.m291.m291.m291.m291.m291.m291 :is(.btn,.themebtn):not(.pri):not(.edel),.m291.m291.m291.m291.m291.m291.m291 :is(.rbtn,.gearbtn,.tmbell,.ckback,.mlgo,.mclose,.themebtn,.micbtn):not(.pri):not(.on),.m291.m291.m291.m291.m291.m291.m291 .tmbt:not(.on),.m291.m291.m291.m291.m291.m291.m291 :is(.akb,.akmb):not([aria-pressed=true]):not(.on){background:var(--nf)!important;color:var(--text);border:1px solid transparent!important;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-.m291.m291.m291.m291.m291.m291.m291 .btn.pri,.m291.m291.m291.m291.m291.m291.m291 .btn.pri:hover,.m291.m291.m291.m291.m291.m291.m291 .rbtn.pri,.m291.m291.m291.m291.m291.m291.m291 :is(.tmbt,.tmchip,.dkchip).on{background:#254aa5!important;color:#fff!important;border:1px solid #254aa5!important;box-shadow:none}
-.m291.m291.m291.m291.m291.m291.m291 :is(.btn.pri,.tmbt.on,.tmchip.on,.dkchip.on) :is(svg,span){color:#fff!important}
-.m291.m291.m291.m291.m291.m291.m291 .btn.edel{background:#c8151c!important;color:#fff!important;border:1px solid #c8151c!important}
-.m291.m291.m291.m291.m291.m291.m291 .btn.edel svg{color:#fff!important;stroke:#fff}
-.m291.m291.m291.m291.m291.m291.m291 .tmbt:not(.on){color:var(--blau)}
+/*M291 Tasten als Linie: kein Kasten, keine Rundung. Haupttaste und Auswahl kräftige blaue Linie, Nebentaste feine Linie, Löschen rote Linie, Module in ihrer Farbe.
+  Gilt für ALLE Tastenarten; neue Tastenklassen in die Listen unten aufnehmen. Unverändert: untere Leiste, Karten, Textfelder, Statuspunkte, Personenkreise, Kalendertage, Zähler.*/
+:root.m291{--ln:color-mix(in srgb,var(--blau) 42%,transparent);--lr:#c8151c;--lb:#254aa5}
+:root.m291[data-theme=dark]{--lr:#ff8a90;--lb:#8facf5}
+@media (prefers-color-scheme:dark){:root.m291:not([data-theme=light]){--lr:#ff8a90;--lb:#8facf5}}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 :is(.btn,.tmbt,.tmchip,.dkchip,.akb,.akmb,.opt,.modtg,.mgplus,.tzf,.smi,.gxh,.pkb,.jbar button,.seg button,button.pill,button.reshd,.rbtn,.gearbtn,.tmbell,.ckback,.mlgo,.mclose,.themebtn,.micbtn,.mv){background:transparent!important;border:0 solid var(--ln)!important;border-bottom-width:2px!important;border-radius:0!important;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 .btn,.m291.m291.m291.m291.m291.m291.m291.m291.m291 .btn svg,.m291.m291.m291.m291.m291.m291.m291.m291.m291 .pkb,.m291.m291.m291.m291.m291.m291.m291.m291.m291 :is(button.pill,button.reshd){color:var(--lb)!important}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 :is(.tmbt,.tmchip,.dkchip,.akb,.akmb,.opt,.modtg,.tzf,.seg button){color:var(--text)!important}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 .tmbt svg{color:var(--lb)!important}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 :is(.themebtn,.micbtn,.tmbell,.mclose){color:var(--text)!important}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 :is(.btn.pri,.rbtn.pri,.rbtn.on,.gearbtn.on,.tmbt.on,.tmchip.on,.dkchip.on,.tzf.sel,.smi.on,.modtg[aria-pressed=true],.opt[aria-pressed=true],.seg button[aria-pressed=true],.seg button.on),.m291.m291.m291.m291.m291.m291.m291.m291.m291 :is(.rbtn,.gearbtn)[aria-expanded=true]{border-bottom:3px solid var(--lb)!important;color:var(--lb)!important;font-weight:700}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 .tmbt.on :is(svg,span){color:var(--lb)!important}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 :is(.btn,.rbtn):is(.edel,.danger,[data-act=purge],[data-act=purgeall],[data-act=archdel],[data-act=archdelall]),.m291.m291.m291.m291.m291.m291.m291.m291.m291 .btn:is(.edel,.danger,[data-act=purge],[data-act=purgeall],[data-act=archdel],[data-act=archdelall]) svg{color:var(--lr)!important;stroke:var(--lr);border-bottom-color:color-mix(in srgb,var(--lr) 60%,transparent)!important}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 .akb.ja[aria-pressed=true]{color:var(--gut)!important;border-bottom:3px solid var(--gut)!important}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 :is(.akb.nein,.opt.ans.k-nein)[aria-pressed=true]{color:var(--lr)!important;border-bottom:3px solid var(--lr)!important}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 :is(.jbar button,.secadd .btn,.modtg)[style]{background:transparent!important;color:var(--text)!important;border-width:0 0 3px!important;border-bottom-color:var(--mc,currentColor)!important}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 .seg{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 .pbz{background:transparent!important;border-bottom:2px solid var(--ln);border-radius:0}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 button:has(> .ic-x){border-radius:0!important}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 .msg :is(.btn,.rbtn):not(.edel,.danger,[data-act=purge],[data-act=purgeall],[data-act=archdel],[data-act=archdelall]){color:#231f20!important}.m291.m291.m291.m291.m291.m291.m291.m291.m291 .msg .btn:is(.edel,.danger,[data-act=purge],[data-act=purgeall],[data-act=archdel],[data-act=archdelall]),.m291.m291.m291.m291.m291.m291.m291.m291.m291 .msg .btn:is(.edel,.danger,[data-act=purge],[data-act=purgeall],[data-act=archdel],[data-act=archdelall]) svg{color:#c8151c!important;stroke:#c8151c}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 button:disabled{border-bottom-color:var(--linie)!important}
 /*M293 Tasten ohne Textumbruch: .trow2 .btn.sm.ghost ist sonst eine 40-px-Symboltaste*/
 .m293 .trow2 .btn.sm.ghost:is([data-act=purge],[data-act=archdel]){width:auto;padding:0 14px;white-space:nowrap}
 .m293 .seg button[data-act=msort]{white-space:nowrap;padding-left:9px;padding-right:9px}

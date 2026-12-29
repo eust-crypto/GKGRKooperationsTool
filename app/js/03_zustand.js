@@ -72,7 +72,7 @@ document.addEventListener('input',e=>{if(!e.target.classList||!e.target.classLis
 /*M120 Symbole je Abschnitt*/const SECIC={rsvp:'users',shift:'clock',shifts:'clock',check:'checks',checks:'checks',poll:'list',polls:'list',chat:'msg',notes:'note',kids:'folder',fb:'smile',feedback:'smile',tt:'calclock',ttasks:'calclock'};
 /*M121 Farbe je Abschnitt*/const SECMC={rsvp:'rsvp',shift:'shifts',shifts:'shifts',check:'checks',checks:'checks',poll:'polls',polls:'polls',chat:'chat',fb:'feedback',feedback:'feedback',kids:'kids',notes:'notes',tt:'ttasks',ttasks:'ttasks'};
 const NOTEC=['#F3EFE6','#5B4A2E','#A08C67'];
-const secSty=k=>{if(!MOD_ON('tasten12'))return '';const c=SECMC[k]==='notes'?NOTEC:MC[SECMC[k]];return c?` style="background:${c[0]};color:${c[1]};border-color:${c[2]}"`:''};
+const secSty=k=>{if(!MOD_ON('tasten12'))return '';const c=SECMC[k]==='notes'?NOTEC:MC[SECMC[k]];return c?` style="background:${c[0]};color:${c[1]};border-color:${c[2]};--mc:${c[2]}"`:''};
 const RSN=()=>MOD_ON('einheit')?'Teilnahme':MOD_ON('symbole')?'Anwesenheit':'Zu- und Absagen';
 const MODS=[['chat','Chat'],['rsvp',RSN()],['shifts','Schichtplan'],['checks','Checklisten'],['polls','Umfragen'],['ttasks','Aufgaben mit Termin'],['feedback','Rückmeldung']].filter(m=>MOD_ON(m[0]));
 const modCount=(id,m)=>m==='ttasks'?TTASKS.filter(r=>r.project_id===id).length:m==='rsvp'?RSVPS.filter(r=>r.project_id===id).length:m==='shifts'?SHIFTS.filter(r=>r.project_id===id).length:m==='checks'?CKL.filter(r=>r.project_id===id).length:m==='polls'?POLLS.filter(r=>r.project_id===id&&r.art!=='besetzung').length:m==='besetzung'?POLLS.filter(r=>r.project_id===id&&r.art==='besetzung').length:m==='feedback'?((FB.sums.find(s=>s.project_id===id)||{}).answered||0):(MSGS[id]===undefined?1:MSGS[id].length);

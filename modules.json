@@ -2168,8 +2168,8 @@
   "3.13.0"
  ],
  "tasten_eckig": [
-  "Tasten eckig und gefüllt",
-  "Alle Tasten ohne Rundung: Haupttaste blau gefüllt, Neben- und Symboltasten grau gefüllt, Löschen rot; untere Leiste, Karten und Felder unverändert (nur CSS, kein SQL)",
+  "Tasten als Linie",
+  "Alle Tasten ohne Kasten und Rundung: Haupttaste und Auswahl mit kräftiger blauer Linie, Nebentasten und Symbole mit feiner Linie, Löschen rot, Module in ihrer Farbe; untere Leiste, Karten und Textfelder unverändert (nur CSS, kein SQL)",
   false,
   291,
   "2026-12-29",
