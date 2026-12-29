@@ -2170,65 +2170,65 @@
  "tasten_eckig": [
   "Tasten als Linie",
   "Alle Tasten ohne Kasten und Rundung: Haupttaste und Auswahl mit kräftiger blauer Linie, Nebentasten und Symbole mit feiner Linie, Löschen rot, Module in ihrer Farbe; untere Leiste, Karten und Textfelder unverändert (nur CSS, kein SQL)",
-  false,
+  true,
   291,
   "2026-12-29",
-  null
+  "3.14.0"
  ],
  "tasten_text": [
   "Tasten ohne Textumbruch",
   "Papierkorb und Archiv: Löschen-Tasten in voller Breite statt 40 px (Text lief über den Rand, Symbol lag auf „Wiederherstellen“), im Papierkorb kurz „Löschen“; Sortiertasten der Mitglieder einzeilig (kein SQL)",
-  false,
+  true,
   293,
   "2026-12-29",
-  null
+  "3.14.0"
  ],
  "chat_dunkel": [
   "Chat im Dunkelmodus lesbar",
   "Nachrichten von anderen haben im Dunkelmodus einen dunklen Grund statt Weiß auf Weiß (kein SQL)",
-  false,
+  true,
   292,
   "2026-12-29",
-  null
+  "3.14.0"
  ],
  "beschriftung_mittig": [
   "Beschriftung mittig",
   "Schalter „Wiederholen“ und Text sowie „Verantwortlich“ und Personenkreis auf gleicher Höhe (kein SQL)",
-  false,
+  true,
   294,
   "2026-12-29",
-  null
+  "3.14.0"
  ],
  "frage_loeschen": [
   "Frage an den Admin löschen",
   "Mitglied und Admin können den ganzen Chat löschen, er ist dann bei beiden endgültig weg (SQL 84)",
-  false,
+  true,
   295,
   "2026-12-29",
-  null
+  "3.14.0"
  ],
  "symbol_ohne_linie": [
   "Symboltasten ohne Linie",
   "Reine Symbole wie Stift, X, Drucker ohne Linie, Linie nur unter Tasten mit Text (kein SQL)",
-  false,
+  true,
   296,
   "2026-12-29",
-  null
+  "3.14.0"
  ],
  "farbe_bedeutung": [
   "Farbe nur mit Bedeutung",
   "Abschnitte im Projekt neutral; Rot für dringend und Löschen, Grün für zugesagt, Blau für antippbar (kein SQL)",
-  false,
+  true,
   297,
   "2026-12-29",
-  null
+  "3.14.0"
  ],
  "karten_flach": [
   "Flache Karten",
   "Karten ohne Schatten und Glas, keine Karte in der Karte, gleichmäßiger Abstand (kein SQL)",
-  false,
+  true,
   298,
   "2026-12-29",
-  null
+  "3.14.0"
  ]
 }

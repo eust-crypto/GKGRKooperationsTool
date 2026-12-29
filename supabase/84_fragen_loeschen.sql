@@ -1,7 +1,7 @@
 -- 84_fragen_loeschen.sql  (M295 Frage an den Admin löschen, idempotent, ohne DROP; braucht 74)
 -- Mitglied (eigener Faden) und Admin (jeder Faden) löschen den ganzen Verlauf, er ist bei beiden endgültig weg.
 -- Die zugehörigen Mitteilungen enthalten den Textanfang und werden mit gelöscht.
--- Entwurf vom 29.12.2026, NICHT live. VOR der neuen App-Version ausführen.
+-- Stand 29.12.2026. VOR der neuen App-Version ausführen.
 
 create or replace function public.fragen_loeschen(p_user uuid) returns integer
 language plpgsql security definer set search_path = public as $$
