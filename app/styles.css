@@ -1909,3 +1909,29 @@ body:has(.mlf){overflow-x:clip}/*sonst haftet der Kopf nicht*/
 /*M293 Tasten ohne Textumbruch: .trow2 .btn.sm.ghost ist sonst eine 40-px-Symboltaste*/
 .m293 .trow2 .btn.sm.ghost:is([data-act=purge],[data-act=archdel]){width:auto;padding:0 14px;white-space:nowrap}
 .m293 .seg button[data-act=msort]{white-space:nowrap;padding-left:9px;padding-right:9px}
+/*M292 Chat im Dunkelmodus lesbar*/
+.m292[data-theme=dark] .msg:not(.me) .bub{background:#2a2c35;color:var(--text)}.m292[data-theme=dark] .msg:not(.me) .h{color:var(--text2)}
+@media (prefers-color-scheme:dark){.m292:not([data-theme=light]) .msg:not(.me) .bub{background:#2a2c35;color:var(--text)}.m292:not([data-theme=light]) .msg:not(.me) .h{color:var(--text2)}}
+/*M294 Beschriftung mittig*/
+.m294 .ownrow{align-items:center}.m294 .ownrow .lbl{margin:0}
+.m294 :is(label.chk,.shrep label){display:inline-flex;align-items:center;gap:10px;margin-bottom:0;line-height:1.2}.m294 :is(label.chk,.shrep label) input[type=checkbox]{margin:0;flex:none}
+/*M296 reine Symboltasten ohne Linie, aktiv = blaues Symbol*/
+.m296.m291.m291.m291.m291.m291.m291.m291.m291.m291 :is(.rbtn,.gearbtn,.tmbell,.ckback,.mlgo,.mclose,.themebtn,.micbtn,.mv,.mgplus,.btn.ico,label.btn.ico){border-bottom:0!important}
+/*M297 Farbe nur mit Bedeutung*/
+:root.m297{--mn:color-mix(in srgb,var(--text) 26%,transparent)}
+:root.m297.m297.m297 [data-mk],:root.m297.m297.m297 [data-mk] .gt{color:var(--text)!important}
+.m297 .grp-h[data-mk]{border-left:0!important}.m297 .secic[style]{border:0;padding:3px;color:var(--blau)!important}
+.m297.m291.m291.m291.m291.m291.m291.m291.m291.m291 .modtg[aria-pressed=true]{border-bottom-color:var(--lb)!important;color:var(--lb)!important}
+.m297.m291.m291.m291.m291.m291.m291.m291.m291.m291 :is(.jbar button,.secadd .btn)[style]{border-bottom:2px solid var(--ln)!important}
+/*M298 Flache Karten*/
+.m298.m298.m298 :is(.card,.evcard,.dhead){background:var(--karte);border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.m298.m298 .aktop>:is(.card,.evcard,details)+:is(.card,.evcard,details){margin-top:14px}
+.m298.m298 .card :is(.mkach,.mkach.alt,.card){background:transparent!important;border:0;border-radius:0;padding:0;box-shadow:none;margin:0 0 20px}
+.m298.m298 .card .mkach:last-child{margin-bottom:0}
+.m298:not([data-theme=dark]) .msg:not(.me) .bub{background:#eef0f5;box-shadow:none}.m298 .msg.me .bub{box-shadow:none}
+@media (prefers-color-scheme:dark){.m298:not([data-theme=light]) .msg:not(.me) .bub{background:#2a2c35}}
+.m298.m298 .aktop>.card>h2{margin-bottom:12px}
+
+/*M292 Stift und Symbole im Dunkeln lesbar*/
+.m292.m292.m292.m292.m292.m292.m292.m292.m292.m292[data-theme=dark] .msg:not(.me) .bub :is(.btn,.rbtn){color:var(--text)!important}.m292.m292.m292.m292.m292.m292.m292.m292.m292.m292[data-theme=dark] #main .tpill:not(.dzab):not(.no){color:#8fabff!important}
+@media (prefers-color-scheme:dark){.m292.m292.m292.m292.m292.m292.m292.m292.m292.m292:not([data-theme=light]) .msg:not(.me) .bub :is(.btn,.rbtn){color:var(--text)!important}.m292.m292.m292.m292.m292.m292.m292.m292.m292.m292:not([data-theme=light]) #main .tpill:not(.dzab):not(.no){color:#8fabff!important}}

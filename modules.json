@@ -2182,5 +2182,53 @@
   293,
   "2026-12-29",
   null
+ ],
+ "chat_dunkel": [
+  "Chat im Dunkelmodus lesbar",
+  "Nachrichten von anderen haben im Dunkelmodus einen dunklen Grund statt Weiß auf Weiß (kein SQL)",
+  false,
+  292,
+  "2026-12-29",
+  null
+ ],
+ "beschriftung_mittig": [
+  "Beschriftung mittig",
+  "Schalter „Wiederholen“ und Text sowie „Verantwortlich“ und Personenkreis auf gleicher Höhe (kein SQL)",
+  false,
+  294,
+  "2026-12-29",
+  null
+ ],
+ "frage_loeschen": [
+  "Frage an den Admin löschen",
+  "Mitglied und Admin können den ganzen Chat löschen, er ist dann bei beiden endgültig weg (SQL 84)",
+  false,
+  295,
+  "2026-12-29",
+  null
+ ],
+ "symbol_ohne_linie": [
+  "Symboltasten ohne Linie",
+  "Reine Symbole wie Stift, X, Drucker ohne Linie, Linie nur unter Tasten mit Text (kein SQL)",
+  false,
+  296,
+  "2026-12-29",
+  null
+ ],
+ "farbe_bedeutung": [
+  "Farbe nur mit Bedeutung",
+  "Abschnitte im Projekt neutral; Rot für dringend und Löschen, Grün für zugesagt, Blau für antippbar (kein SQL)",
+  false,
+  297,
+  "2026-12-29",
+  null
+ ],
+ "karten_flach": [
+  "Flache Karten",
+  "Karten ohne Schatten und Glas, keine Karte in der Karte, gleichmäßiger Abstand (kein SQL)",
+  false,
+  298,
+  "2026-12-29",
+  null
  ]
 }
