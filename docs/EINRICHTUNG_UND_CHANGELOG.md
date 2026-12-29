@@ -949,3 +949,8 @@ M288 (Kachel „Aufgaben“ unter „+ Termin“ entfällt; vorhandene Aufgaben 
 M290 (Antwort-Frist je Gruppe: unter dem Haken „AktivTermin“ einer Gruppe steht die Auswahl „Antwort bis“, 1 Stunde bis 7 Tage vor Beginn, Standard 2 Stunden. Der Wert ist die Vorgabe für neue Trainings und Auftritte; schon angelegte Termine behalten ihre Frist, von Hand geänderte Fristen bleiben beim Gruppenwechsel stehen). Service-Worker-Cache `kt-v202`.
 
 **SQL:** `supabase/83_gruppe_frist.sql` (`groups.aktiv_frist_min`) **vor** der neuen App-Version ausführen, sonst lässt sich der Wert nicht speichern.
+
+## 3.14.0
+M291 (Tasten als Linie statt runder Kästen, durchgängig). M292 (Chat und Symbole im Dunkelmodus lesbar). M293 (Tasten in Papierkorb und Archiv ohne Textumbruch). M294 („Wiederholen“ und „Verantwortlich“ mittig ausgerichtet). M295 („Frage an den Admin“: Mitglied und Admin löschen den ganzen Verlauf mit einer Taste, er ist bei beiden weg). M296 (reine Symbole ohne Linie). M297 (Farbe nur mit Bedeutung). M298 (flache Karten). Neue Datei `js/06x_design.js`. Service-Worker-Cache `kt-v203`.
+
+**SQL:** `supabase/84_fragen_loeschen.sql` (Funktion `fragen_loeschen`) **vor** der neuen App-Version ausführen, sonst lässt sich eine Frage nicht löschen.

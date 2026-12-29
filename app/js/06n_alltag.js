@@ -149,7 +149,7 @@ function afModal(){const u=S.modal.af,L=AF.filter(r=>r.user_id===u),A=afIsAdm();
   <h2 id="mt">${A?esc(afName(u)):'Frage an den Admin'}</h2><p class="hint" style="margin:0 0 8px">${A?'Nur du siehst diesen Chat.':'Nur der Admin liest mit.'} Nachrichten werden nach einem Jahr gelöscht.</p>
   <div class="chat-log aflog" id="aflog">${L.length?L.map(m=>{const mine=m.sender_id===S.user;return `<div class="msg ${mine?'me':''}">${av(m.sender_id)}<div class="bub"><div class="h">${mine?'':`<b>${A?esc(afName(m.sender_id)):'Admin'}</b> · `}${fmtTs(new Date(m.created_at))}</div><p>${esc(m.body)}</p></div></div>`}).join(''):`<p class="empty">${A?'Noch keine Nachrichten.':'Schreib deine Frage. Du bekommst eine Mitteilung, wenn die Antwort da ist.'}</p>`}</div>
   <div class="compose"><label for="af-msg" class="lbl" style="margin:0">${A?'Antwort':'Nachricht'}</label><textarea id="af-msg" data-in="gen" rows="2" maxlength="2000" placeholder="${A?'Antwort schreiben …':'Was möchtest du wissen?'}">${esc(S.draft['af-msg']||'')}</textarea>
-  <div class="chatbar"><span class="grow"></span><button class="btn pri" data-act="afsend" data-id="${u}" ${S.busy?'disabled':''}>${ic('send',16)}Senden</button></div></div></div></div>`}
+  <div class="chatbar">${MOD_ON('frage_loeschen')&&L.length?`<button class="btn ghost edel" data-act="afdel" data-id="${u}" ${S.busy?'disabled':''}>${ic('trash',16)}Löschen</button>`:''}<span class="grow"></span><button class="btn pri" data-act="afsend" data-id="${u}" ${S.busy?'disabled':''}>${ic('send',16)}Senden</button></div></div></div></div>`}
 {const M0=modal;modal=function(){if(S.modal&&S.modal.intro&&INTRO_ON())return introModal();if(S.modal&&S.modal.af&&AF_ON())return afModal();return M0.apply(this,arguments)}}
 async function afLoad(){const r=await sb.from('admin_fragen').select('*').order('created_at');if(!r.error&&r.data)AF=r.data}
 async function afRead(u){const L=AF.filter(r=>r.user_id===u&&afNeu(r));if(!L.length)return;L.forEach(r=>{r.read_at=new Date().toISOString()});try{await sb.rpc('fragen_gelesen',{p_user:u})}catch(e){}}
@@ -157,6 +157,7 @@ function afScroll(){setTimeout(()=>{const l=document.getElementById('aflog');if(
 // Realtime (aus subscribe in 09_start)
 function afRt(m){if(!AF_ON()||!m||AF.some(x=>x.id===m.id))return;if(!(m.user_id===S.user||afIsAdm()))return;AF.push(m);
   if(S.modal&&S.modal.af===m.user_id){afRead(m.user_id);render();afScroll()}else render()}
+function afRtDel(o){/*M295 andere Seite hat gelöscht: Realtime liefert nur die id*/if(!AF_ON()||!o||!AF.some(x=>x.id===o.id))return;AF=AF.filter(x=>x.id!==o.id);clearTimeout(afRtDel.t);afRtDel.t=setTimeout(()=>render(),150)}
 // Aktionen (aus act(), default-Zweig)
 async function alAct(a,e,id){
   switch(a.dataset.act){
@@ -165,6 +166,12 @@ async function alAct(a,e,id){
     case 'introende':introDone();S.modal=null;return true;
     case 'anmopen':S.view='admin';S.sel=null;setTimeout(()=>{const w=document.getElementById('wfrei');if(w)w.scrollIntoView({block:'start'})},0);return true;/*M263*/
     case 'afopen':if(!AF_ON())return false;S.modal={af:id};await afRead(id);render();afScroll();return true;
+    case 'afdel':{/*M295 ganzer Verlauf, bei beiden weg*/if(!MOD_ON('frage_loeschen'))return false;
+      if(!confirm(afIsAdm()?`Den ganzen Chat mit ${afName(id)} löschen? Er ist dann bei euch beiden endgültig weg.`:'Den ganzen Chat mit dem Admin löschen? Er ist dann bei euch beiden endgültig weg.'))return true;
+      S.busy=true;render();
+      try{const r=await sb.rpc('fragen_loeschen',{p_user:id});if(r.error)throw r.error;AF=AF.filter(x=>x.user_id!==id);S.draft['af-msg']='';S.modal=null;toast('Chat gelöscht')}
+      catch(err){fail(err)}finally{S.busy=false}
+      render();return true}
     case 'afsend':{const el=$('#af-msg'),t=(el?el.value:S.draft['af-msg']||'').trim();if(!t){toast('Bitte schreib zuerst etwas.');return true}
       S.busy=true;render();
       try{const r=await sb.from('admin_fragen').insert({user_id:id,sender_id:S.user,body:t.slice(0,2000)});if(r.error)throw r.error;S.draft['af-msg']='';await afLoad();toast('Gesendet')}

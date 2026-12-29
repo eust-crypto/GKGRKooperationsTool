@@ -1884,3 +1884,54 @@ body:has(.mlf){overflow-x:clip}/*sonst haftet der Kopf nicht*/
  .tmv2f{padding-bottom:16px}
 }
 /*M290 Antwort-Frist je Gruppe*/.akgf{margin:8px 0 4px;padding:8px;display:flex;flex-direction:column;gap:6px}.akgf select{flex:none;width:100%;max-width:320px}
+
+/*M291 Tasten als Linie: kein Kasten, keine Rundung. Haupttaste und Auswahl kräftige blaue Linie, Nebentaste feine Linie, Löschen rote Linie, Module in ihrer Farbe.
+  Gilt für ALLE Tastenarten; neue Tastenklassen in die Listen unten aufnehmen. Unverändert: untere Leiste, Karten, Textfelder, Statuspunkte, Personenkreise, Kalendertage, Zähler.*/
+:root.m291{--ln:color-mix(in srgb,var(--blau) 42%,transparent);--lr:#c8151c;--lb:#254aa5}
+:root.m291[data-theme=dark]{--lr:#ff8a90;--lb:#8facf5}
+@media (prefers-color-scheme:dark){:root.m291:not([data-theme=light]){--lr:#ff8a90;--lb:#8facf5}}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 :is(.btn,.tmbt,.tmchip,.dkchip,.akb,.akmb,.opt,.modtg,.mgplus,.tzf,.smi,.gxh,.pkb,.jbar button,.seg button,button.pill,button.reshd,.rbtn,.gearbtn,.tmbell,.ckback,.mlgo,.mclose,.themebtn,.micbtn,.mv){background:transparent!important;border:0 solid var(--ln)!important;border-bottom-width:2px!important;border-radius:0!important;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 .btn,.m291.m291.m291.m291.m291.m291.m291.m291.m291 .btn svg,.m291.m291.m291.m291.m291.m291.m291.m291.m291 .pkb,.m291.m291.m291.m291.m291.m291.m291.m291.m291 :is(button.pill,button.reshd){color:var(--lb)!important}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 :is(.tmbt,.tmchip,.dkchip,.akb,.akmb,.opt,.modtg,.tzf,.seg button){color:var(--text)!important}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 .tmbt svg{color:var(--lb)!important}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 :is(.themebtn,.micbtn,.tmbell,.mclose){color:var(--text)!important}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 :is(.btn.pri,.rbtn.pri,.rbtn.on,.gearbtn.on,.tmbt.on,.tmchip.on,.dkchip.on,.tzf.sel,.smi.on,.modtg[aria-pressed=true],.opt[aria-pressed=true],.seg button[aria-pressed=true],.seg button.on),.m291.m291.m291.m291.m291.m291.m291.m291.m291 :is(.rbtn,.gearbtn)[aria-expanded=true]{border-bottom:3px solid var(--lb)!important;color:var(--lb)!important;font-weight:700}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 .tmbt.on :is(svg,span){color:var(--lb)!important}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 :is(.btn,.rbtn):is(.edel,.danger,[data-act=purge],[data-act=purgeall],[data-act=archdel],[data-act=archdelall]),.m291.m291.m291.m291.m291.m291.m291.m291.m291 .btn:is(.edel,.danger,[data-act=purge],[data-act=purgeall],[data-act=archdel],[data-act=archdelall]) svg{color:var(--lr)!important;stroke:var(--lr);border-bottom-color:color-mix(in srgb,var(--lr) 60%,transparent)!important}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 .akb.ja[aria-pressed=true]{color:var(--gut)!important;border-bottom:3px solid var(--gut)!important}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 :is(.akb.nein,.opt.ans.k-nein)[aria-pressed=true]{color:var(--lr)!important;border-bottom:3px solid var(--lr)!important}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 :is(.jbar button,.secadd .btn,.modtg)[style]{background:transparent!important;color:var(--text)!important;border-width:0 0 3px!important;border-bottom-color:var(--mc,currentColor)!important}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 .seg{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 .pbz{background:transparent!important;border-bottom:2px solid var(--ln);border-radius:0}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 button:has(> .ic-x){border-radius:0!important}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 .msg :is(.btn,.rbtn):not(.edel,.danger,[data-act=purge],[data-act=purgeall],[data-act=archdel],[data-act=archdelall]){color:#231f20!important}.m291.m291.m291.m291.m291.m291.m291.m291.m291 .msg .btn:is(.edel,.danger,[data-act=purge],[data-act=purgeall],[data-act=archdel],[data-act=archdelall]),.m291.m291.m291.m291.m291.m291.m291.m291.m291 .msg .btn:is(.edel,.danger,[data-act=purge],[data-act=purgeall],[data-act=archdel],[data-act=archdelall]) svg{color:#c8151c!important;stroke:#c8151c}
+.m291.m291.m291.m291.m291.m291.m291.m291.m291 button:disabled{border-bottom-color:var(--linie)!important}
+/*M293 Tasten ohne Textumbruch: .trow2 .btn.sm.ghost ist sonst eine 40-px-Symboltaste*/
+.m293 .trow2 .btn.sm.ghost:is([data-act=purge],[data-act=archdel]){width:auto;padding:0 14px;white-space:nowrap}
+.m293 .seg button[data-act=msort]{white-space:nowrap;padding-left:9px;padding-right:9px}
+/*M292 Chat im Dunkelmodus lesbar*/
+.m292[data-theme=dark] .msg:not(.me) .bub{background:#2a2c35;color:var(--text)}.m292[data-theme=dark] .msg:not(.me) .h{color:var(--text2)}
+@media (prefers-color-scheme:dark){.m292:not([data-theme=light]) .msg:not(.me) .bub{background:#2a2c35;color:var(--text)}.m292:not([data-theme=light]) .msg:not(.me) .h{color:var(--text2)}}
+/*M294 Beschriftung mittig*/
+.m294 .ownrow{align-items:center}.m294 .ownrow .lbl{margin:0}
+.m294 :is(label.chk,.shrep label){display:inline-flex;align-items:center;gap:10px;margin-bottom:0;line-height:1.2}.m294 :is(label.chk,.shrep label) input[type=checkbox]{margin:0;flex:none}
+/*M296 reine Symboltasten ohne Linie, aktiv = blaues Symbol*/
+.m296.m291.m291.m291.m291.m291.m291.m291.m291.m291 :is(.rbtn,.gearbtn,.tmbell,.ckback,.mlgo,.mclose,.themebtn,.micbtn,.mv,.mgplus,.btn.ico,label.btn.ico){border-bottom:0!important}
+/*M297 Farbe nur mit Bedeutung*/
+:root.m297{--mn:color-mix(in srgb,var(--text) 26%,transparent)}
+:root.m297.m297.m297 [data-mk],:root.m297.m297.m297 [data-mk] .gt{color:var(--text)!important}
+.m297 .grp-h[data-mk]{border-left:0!important}.m297 .secic[style]{border:0;padding:3px;color:var(--blau)!important}
+.m297.m291.m291.m291.m291.m291.m291.m291.m291.m291 .modtg[aria-pressed=true]{border-bottom-color:var(--lb)!important;color:var(--lb)!important}
+.m297.m291.m291.m291.m291.m291.m291.m291.m291.m291 :is(.jbar button,.secadd .btn)[style]{border-bottom:2px solid var(--ln)!important}
+/*M298 Flache Karten*/
+.m298.m298.m298 :is(.card,.evcard,.dhead){background:var(--karte);border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.m298.m298 .aktop>:is(.card,.evcard,details)+:is(.card,.evcard,details){margin-top:14px}
+.m298.m298 .card :is(.mkach,.mkach.alt,.card){background:transparent!important;border:0;border-radius:0;padding:0;box-shadow:none;margin:0 0 20px}
+.m298.m298 .card .mkach:last-child{margin-bottom:0}
+.m298:not([data-theme=dark]) .msg:not(.me) .bub{background:#eef0f5;box-shadow:none}.m298 .msg.me .bub{box-shadow:none}
+@media (prefers-color-scheme:dark){.m298:not([data-theme=light]) .msg:not(.me) .bub{background:#2a2c35}}
+.m298.m298 .aktop>.card>h2{margin-bottom:12px}
+
+/*M292 Stift und Symbole im Dunkeln lesbar*/
+.m292.m292.m292.m292.m292.m292.m292.m292.m292.m292[data-theme=dark] .msg:not(.me) .bub :is(.btn,.rbtn){color:var(--text)!important}.m292.m292.m292.m292.m292.m292.m292.m292.m292.m292[data-theme=dark] #main .tpill:not(.dzab):not(.no){color:#8fabff!important}
+@media (prefers-color-scheme:dark){.m292.m292.m292.m292.m292.m292.m292.m292.m292.m292:not([data-theme=light]) .msg:not(.me) .bub :is(.btn,.rbtn){color:var(--text)!important}.m292.m292.m292.m292.m292.m292.m292.m292.m292.m292:not([data-theme=light]) #main .tpill:not(.dzab):not(.no){color:#8fabff!important}}
