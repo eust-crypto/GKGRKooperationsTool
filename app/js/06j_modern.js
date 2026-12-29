@@ -4,3 +4,4 @@ if(MOD_ON('felder_kompakt'))document.documentElement.classList.add('m228');
 if(MOD_ON('datum_nebeneinander'))document.documentElement.classList.add('m229');
 if(MOD_ON('ohne_erklaerung'))document.documentElement.classList.add('m231');
 if(MOD_ON('tasten_modern'))document.documentElement.classList.add('m227');
+if(MOD_ON('tasten_eckig'))document.documentElement.classList.add('m291');

@@ -2166,5 +2166,13 @@
   290,
   "2026-12-27",
   "3.13.0"
+ ],
+ "tasten_eckig": [
+  "Tasten eckig und gefüllt",
+  "Alle Tasten ohne Rundung: Haupttaste blau gefüllt, Neben- und Symboltasten grau gefüllt, Löschen rot; untere Leiste, Karten und Felder unverändert (nur CSS, kein SQL)",
+  false,
+  291,
+  "2026-12-29",
+  null
  ]
 }

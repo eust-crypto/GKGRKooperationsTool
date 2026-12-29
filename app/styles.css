@@ -1884,3 +1884,15 @@ body:has(.mlf){overflow-x:clip}/*sonst haftet der Kopf nicht*/
  .tmv2f{padding-bottom:16px}
 }
 /*M290 Antwort-Frist je Gruppe*/.akgf{margin:8px 0 4px;padding:8px;display:flex;flex-direction:column;gap:6px}.akgf select{flex:none;width:100%;max-width:320px}
+
+/*M291 Tasten eckig und gefüllt (Variante 1): Haupttaste und gewählte Kachel blau, Nebentasten und Symboltasten grau, Löschen rot, alles ohne Rundung.
+  Rund bleiben Statuspunkte, Kalendertage, Personenkreise, Karten, Felder und die untere Leiste. Neue Tastenklassen hier ergänzen.*/
+:root.m291{--nf:color-mix(in srgb,var(--text) 20%,var(--karte))}
+.m291.m291.m291.m291.m291.m291.m291 :is(.btn,.rbtn,.gearbtn,.tmbell,.ckback,.mlgo,.themebtn,.tmbt,.tmchip,.dkchip,.seg,.seg button,.akb,.akmb,.aksob,.opt,.rcnt,.mv,.modtg,.dkstep,.mgplus,.tzf,.tbi,.smi,.mkit,.micbtn,.jbar button,button.pill,.pbp,.pbz){border-radius:0!important}
+.m291.m291.m291.m291.m291.m291.m291 button:has(> .ic-x),.m291.m291.m291.m291.m291.m291.m291 .frbtn button{border-radius:0!important}
+.m291.m291.m291.m291.m291.m291.m291 :is(.btn,.themebtn):not(.pri):not(.edel),.m291.m291.m291.m291.m291.m291.m291 :is(.rbtn,.gearbtn,.tmbell,.ckback,.mlgo,.mclose,.themebtn,.micbtn):not(.pri):not(.on),.m291.m291.m291.m291.m291.m291.m291 .tmbt:not(.on),.m291.m291.m291.m291.m291.m291.m291 :is(.akb,.akmb):not([aria-pressed=true]):not(.on){background:var(--nf)!important;color:var(--text);border:1px solid transparent!important;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.m291.m291.m291.m291.m291.m291.m291 .btn.pri,.m291.m291.m291.m291.m291.m291.m291 .btn.pri:hover,.m291.m291.m291.m291.m291.m291.m291 .rbtn.pri,.m291.m291.m291.m291.m291.m291.m291 :is(.tmbt,.tmchip,.dkchip).on{background:#254aa5!important;color:#fff!important;border:1px solid #254aa5!important;box-shadow:none}
+.m291.m291.m291.m291.m291.m291.m291 :is(.btn.pri,.tmbt.on,.tmchip.on,.dkchip.on) :is(svg,span){color:#fff!important}
+.m291.m291.m291.m291.m291.m291.m291 .btn.edel{background:#c8151c!important;color:#fff!important;border:1px solid #c8151c!important}
+.m291.m291.m291.m291.m291.m291.m291 .btn.edel svg{color:#fff!important;stroke:#fff}
+.m291.m291.m291.m291.m291.m291.m291 .tmbt:not(.on){color:var(--blau)}
