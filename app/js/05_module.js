@@ -262,7 +262,7 @@ function detail(id){
   ${KOPF?'':`<button class="btn sm back" data-act="back" style="align-self:flex-start">${ic('back',16)}Zurück</button>`}${banner}${draftB}
   <section class="card dhead${KOPF?' dk':''}${MOD_ON('projektstil')?' pjs':''}" style="--pc:${evColor(id)}">
     ${crumbsH}
-    <fieldset class="ro" ${ro?'disabled':''}>${MOD_ON('projektstil')?pjHead(id,x):`<h1>${esc(x.title)}${escMark(id,22)}</h1>`}
+    ${MOD_ON('module_linie')?`<div class="mlh">${isRoot?'Projekt':typeOf(d)}</div>`:''}<fieldset class="ro" ${ro?'disabled':''}>${MOD_ON('projektstil')?pjHead(id,x):`<h1>${esc(x.title)}${escMark(id,22)}</h1>`}
     <div class="ownrow">${OW.length?`<span class="lbl">Verantwortlich</span><span class="avs">${OW.map(o=>`<span class="oa">${av(o)}<span>${esc(uid(o).name)}</span></span>`).join('')}</span>`:`<span class="open-tag">Noch niemand verantwortlich</span>${isGuest()||x.status==='erledigt'||!canOW?'':`<button class="btn sm pri" data-act="own" data-id="${id}">Ich übernehme</button>`}`}</div>${sugCard(id)}
     ${KOPF?`<div class="stline">${statusSeg}</div>`:`<div class="meta">
       <div class="field"><span class="lbl">Status</span>${statusSeg}</div>
