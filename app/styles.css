@@ -1936,10 +1936,12 @@ body:has(.mlf){overflow-x:clip}/*sonst haftet der Kopf nicht*/
 .m292.m292.m292.m292.m292.m292.m292.m292.m292.m292[data-theme=dark] .msg:not(.me) .bub :is(.btn,.rbtn){color:var(--text)!important}.m292.m292.m292.m292.m292.m292.m292.m292.m292.m292[data-theme=dark] #main .tpill:not(.dzab):not(.no){color:#8fabff!important}
 @media (prefers-color-scheme:dark){.m292.m292.m292.m292.m292.m292.m292.m292.m292.m292:not([data-theme=light]) .msg:not(.me) .bub :is(.btn,.rbtn){color:var(--text)!important}.m292.m292.m292.m292.m292.m292.m292.m292.m292.m292:not([data-theme=light]) #main .tpill:not(.dzab):not(.no){color:#8fabff!important}}
 
-/*M299 Module und Projektkopf ohne Kasten: kleine Überschrift, Zeile mit Pfeil, Linie darunter*/
+/*M299 Module und Projektkopf ohne Kasten: Zeile mit Symbol, Name, Stand und Linie; offen = kräftige Linie*/
 .m299 .mlh{font:600 12px/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--text2)}
 .m299.m299.m299.m299 :is(.card.xs.ml,.dhead.pjs){background:transparent;border:0!important;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .m299.m299.m299.m299.m299 .dhead.pjs{padding:4px 2px 14px;border-bottom:2px solid var(--ln)!important}
 .m299.m299 .card.xs.ml{padding:0 2px;margin-top:8px}
 .m299.m299 .card.xs.ml>.grp-h{border-bottom:2px solid var(--ln)!important;padding:8px 0 10px;min-height:44px;font-weight:600}
+.m299.m299 .card.xs.ml>.grp-h[aria-expanded=true]{border-bottom:3px solid var(--lb)!important}
+.m299 .mls{flex:none;font-size:14px;font-weight:500;color:var(--text2);white-space:nowrap}
 .m299.m299 .card.xs.ml>.xb{padding:12px 0 6px}

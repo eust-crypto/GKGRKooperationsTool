@@ -2233,7 +2233,7 @@
  ],
  "module_linie": [
   "Module und Projektkopf mit Linie",
-  "Projektseite: Module und Projektkopf ohne Kasten, kleine Überschrift darüber, Linie darunter und Pfeil zum Aufklappen (kein SQL)",
+  "Projektseite: Module und Projektkopf ohne Kasten, nur Linie darunter; Antippen klappt das Modul auf (kein SQL)",
   false,
   299,
   "2026-12-30",
