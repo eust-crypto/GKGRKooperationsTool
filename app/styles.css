@@ -1968,7 +1968,6 @@ body:has(.mlf){overflow-x:clip}/*sonst haftet der Kopf nicht*/
 .mlk{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:4px}
 .dhead .mlk .mlh{padding-bottom:6px}
 .dhead .mlk .ownrow{flex-direction:column;align-items:center;gap:3px;margin:0;flex-wrap:nowrap}
-.dhead .mlk .ownrow .lbl{font-size:11px;letter-spacing:0;text-transform:none;font-weight:600;line-height:1.15;margin:0}
-.dhead .mlk .ownrow .oa{margin-right:0}
+.dhead .mlk .ownrow .oa{margin-right:0}.dhead .mlk .avs{padding-right:10px}
 .dhead .mlk .av.open::after{left:auto;right:0}
 .m291 .mlk .open-tag{color:var(--lr)}

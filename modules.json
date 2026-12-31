@@ -2241,18 +2241,18 @@
  ],
  "symbol_wort": [
   "Kleines Wort über Symboltasten",
-  "Jede Taste nur mit Symbol bekommt in der ganzen App ein kurzes Wort darüber; Linie direkt über den Hinzufügen-Tasten entfällt (kein SQL)",
-  false,
+  "Tasten nur mit Symbol bekommen ein kurzes Wort darüber (nicht Zurück, Expander, Monatspfeile, Ordnen); Projektkopf dickere Linie, Modul-Linien halbe Länge (kein SQL)",
+  true,
   300,
   "2026-12-31",
-  null
+  "3.16.0"
  ],
  "verantwortlich_oben": [
   "Verantwortlich oben rechts",
-  "Projektkopf: Initialen rechts oben neben Projekt/Aufgabe, kleines Wort Verantwortlich darüber (kein SQL)",
-  false,
+  "Projektkopf: Initialen rechts oben neben Projekt/Aufgabe, ohne Wort (kein SQL)",
+  true,
   301,
   "2026-12-31",
-  null
+  "3.16.0"
  ]
 }
