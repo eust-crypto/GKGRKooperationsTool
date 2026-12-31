@@ -2238,5 +2238,21 @@
   299,
   "2026-12-30",
   "3.15.0"
+ ],
+ "symbol_wort": [
+  "Kleines Wort über Symboltasten",
+  "Tasten nur mit Symbol bekommen ein kurzes Wort darüber (nicht Zurück, Expander, Monatspfeile, Ordnen); Projektkopf dickere Linie, Modul-Linien halbe Länge (kein SQL)",
+  true,
+  300,
+  "2026-12-31",
+  "3.16.0"
+ ],
+ "verantwortlich_oben": [
+  "Verantwortlich oben rechts",
+  "Projektkopf: Initialen rechts oben neben Projekt/Aufgabe, ohne Wort (kein SQL)",
+  true,
+  301,
+  "2026-12-31",
+  "3.16.0"
  ]
 }

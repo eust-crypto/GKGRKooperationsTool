@@ -959,3 +959,8 @@ M291 (Tasten als Linie statt runder Kästen, durchgängig). M292 (Chat und Symbo
 M299 (Projektseite: Module und Projektkopf ohne Kasten, nur Linie darunter. Jedes Modul ist eine Zeile mit Symbol, Name und Stand, ohne Pfeil; Antippen klappt auf, die Linie ist dann kräftig blau. Über dem Projektkopf steht klein „Projekt“ bzw. die Ebene). Neue Datei `js/06y_modullinie.js`. Service-Worker-Cache `kt-v204`.
 
 **SQL:** keins.
+
+## 3.16.0
+M300 (kleines Wort über Tasten, die nur ein Symbol zeigen, in der ganzen App; ohne Wort bleiben Zurück/Weiter, Monatspfeile, Ordnen, Expander und die kleinen X an Namen. Linie unter dem Projektkopf dicker, Linien unter den Modulen nur bis zur Mitte). M301 (Projektkopf: Initialen der Verantwortlichen rechts oben neben „Projekt“ bzw. „Aufgabe“). Neue Datei `js/06z_wort.js`. Service-Worker-Cache `kt-v205`.
+
+**SQL:** keins.

@@ -258,12 +258,14 @@ function detail(id){
   const jumpH=SPR&&shown.length>1?`<nav class="jbar" aria-label="Abschnitte">${shown.map(s=>{const I=MOD_ON('symbole')&&SECIC[s.k];return `<button data-act="secjump" data-id="${s.k}:${id}"${I?secSty(s.k):''}${I?` data-tip="${esc(s.j)}" title="${esc(s.j)}" aria-label="${esc(s.j)}"`:''}>${I?ic(SECIC[s.k],MOD_ON('tasten12')?22:18):esc(s.j)}${s.n?`<b>${s.jb||s.n}</b>`:''}</button>`}).join('')}</nav>`:'';
   const addH=hid.length?`<div class="secadd">${MOD_ON('tasten12')?'':'<span class="hint">Hinzufügen:</span>'}${hid.map(s=>{const I=MOD_ON('symbole')&&SECIC[s.k],L=I?ic(SECIC[s.k],MOD_ON('tasten12')?22:18):esc(s.add),T=I?` data-tip="${esc(s.add)} hinzufügen" title="${esc(s.add)} hinzufügen" aria-label="${esc(s.add)} hinzufügen"`:'';return s.k==='kids'?`<button class="btn sm" data-act="newproj" data-id="${id}"${T}${I?secSty(s.k):''}>${ic('plus',14)}${L}</button>`:`<button class="btn sm" data-act="secshow" data-id="${s.k}:${id}"${T}${I?secSty(s.k):''}>${ic('plus',14)}${L}</button>`}).join('')}</div>`:'';
   const addH2=SD&&sortOk?`<div class="secadd sadd2">${addH?addH.replace(/^<div class="secadd">|<\/div>$/g,''):''}<span class="grow"></span><span style="display:inline-flex"><button class="rbtn" data-act="sortmode" aria-pressed="${!!S.sortmode}" title="Reihenfolge ändern" aria-label="Reihenfolge ändern">${ic('up',22)}</button></span></div>`:addH;
+  /*M301 Verantwortlich oben rechts*/const VO=MOD_ON('verantwortlich_oben')&&MOD_ON('module_linie'),mlH=MOD_ON('module_linie')?`<div class="mlh">${isRoot?'Projekt':typeOf(d)}</div>`:'';
+  const ownH=`<div class="ownrow">${OW.length?`${VO?'':'<span class="lbl">Verantwortlich</span>'}<span class="avs" role="group" aria-label="Verantwortlich">${OW.map(o=>`<span class="oa">${av(o)}<span>${esc(uid(o).name)}</span></span>`).join('')}</span>`:`<span class="open-tag">Noch niemand verantwortlich</span>${isGuest()||x.status==='erledigt'||!canOW?'':`<button class="btn sm pri" data-act="own" data-id="${id}">Ich übernehme</button>`}`}</div>`;
   return `<div class="stack">
   ${KOPF?'':`<button class="btn sm back" data-act="back" style="align-self:flex-start">${ic('back',16)}Zurück</button>`}${banner}${draftB}
   <section class="card dhead${KOPF?' dk':''}${MOD_ON('projektstil')?' pjs':''}" style="--pc:${evColor(id)}">
     ${crumbsH}
-    ${MOD_ON('module_linie')?`<div class="mlh">${isRoot?'Projekt':typeOf(d)}</div>`:''}<fieldset class="ro" ${ro?'disabled':''}>${MOD_ON('projektstil')?pjHead(id,x):`<h1>${esc(x.title)}${escMark(id,22)}</h1>`}
-    <div class="ownrow">${OW.length?`<span class="lbl">Verantwortlich</span><span class="avs">${OW.map(o=>`<span class="oa">${av(o)}<span>${esc(uid(o).name)}</span></span>`).join('')}</span>`:`<span class="open-tag">Noch niemand verantwortlich</span>${isGuest()||x.status==='erledigt'||!canOW?'':`<button class="btn sm pri" data-act="own" data-id="${id}">Ich übernehme</button>`}`}</div>${sugCard(id)}
+    ${mlH&&!VO?mlH:''}<fieldset class="ro" ${ro?'disabled':''}>${VO?`<div class="mlk">${mlH}${ownH}</div>`:''}${MOD_ON('projektstil')?pjHead(id,x):`<h1>${esc(x.title)}${escMark(id,22)}</h1>`}
+    ${VO?'':ownH}${sugCard(id)}
     ${KOPF?`<div class="stline">${statusSeg}</div>`:`<div class="meta">
       <div class="field"><span class="lbl">Status</span>${statusSeg}</div>
     </div>`}
