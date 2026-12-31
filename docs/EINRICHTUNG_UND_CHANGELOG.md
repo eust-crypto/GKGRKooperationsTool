@@ -954,3 +954,8 @@ M290 (Antwort-Frist je Gruppe: unter dem Haken „AktivTermin“ einer Gruppe st
 M291 (Tasten als Linie statt runder Kästen, durchgängig). M292 (Chat und Symbole im Dunkelmodus lesbar). M293 (Tasten in Papierkorb und Archiv ohne Textumbruch). M294 („Wiederholen“ und „Verantwortlich“ mittig ausgerichtet). M295 („Frage an den Admin“: Mitglied und Admin löschen den ganzen Verlauf mit einer Taste, er ist bei beiden weg). M296 (reine Symbole ohne Linie). M297 (Farbe nur mit Bedeutung). M298 (flache Karten). Neue Datei `js/06x_design.js`. Service-Worker-Cache `kt-v203`.
 
 **SQL:** `supabase/84_fragen_loeschen.sql` (Funktion `fragen_loeschen`) **vor** der neuen App-Version ausführen, sonst lässt sich eine Frage nicht löschen.
+
+## 3.15.0
+M299 (Projektseite: Module und Projektkopf ohne Kasten, nur Linie darunter. Jedes Modul ist eine Zeile mit Symbol, Name und Stand, ohne Pfeil; Antippen klappt auf, die Linie ist dann kräftig blau. Über dem Projektkopf steht klein „Projekt“ bzw. die Ebene). Neue Datei `js/06y_modullinie.js`. Service-Worker-Cache `kt-v204`.
+
+**SQL:** keins.

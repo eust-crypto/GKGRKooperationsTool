@@ -2230,5 +2230,13 @@
   298,
   "2026-12-29",
   "3.14.0"
+ ],
+ "module_linie": [
+  "Module und Projektkopf mit Linie",
+  "Projektseite: Module und Projektkopf ohne Kasten, nur Linie darunter; Antippen klappt das Modul auf (kein SQL)",
+  true,
+  299,
+  "2026-12-30",
+  "3.15.0"
  ]
 }
