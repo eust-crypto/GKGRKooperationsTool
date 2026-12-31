@@ -2238,5 +2238,13 @@
   299,
   "2026-12-30",
   "3.15.0"
+ ],
+ "symbol_wort": [
+  "Kleines Wort über Symboltasten",
+  "Jede Taste nur mit Symbol bekommt in der ganzen App ein kurzes Wort darüber; Linie direkt über den Hinzufügen-Tasten entfällt (kein SQL)",
+  false,
+  300,
+  "2026-12-31",
+  null
  ]
 }
