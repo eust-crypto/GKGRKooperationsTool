@@ -1954,9 +1954,12 @@ body:has(.mlf){overflow-x:clip}/*sonst haftet der Kopf nicht*/
 .m300.m300.m300.m300.m300.m300.m300.m300 .jbar [data-wort]{padding:4px 8px 7px!important}
 .m300.m300.m300.m300.m300.m300.m300.m300 .smis [data-wort]{flex:1 1 0}
 .m300 [data-wort]>*{grid-row:2}
-.m300 [data-wort][style*="scaleX(-1)"]::before{transform:scaleX(-1)}
 /*Linie direkt über den Hinzufügen-Tasten weg*/
-.m300.m300.m300.m300.m300 .card.xs.ml:has(+.secadd)>.grp-h[aria-expanded=false]{border-bottom:0!important}
+/*Projektkopf dicke Linie, Module Linie nur bis zur Mitte*/
+.m300.m300.m300.m300.m300.m300 .dhead.pjs{border-bottom:4px solid var(--lb)!important}
+.m300.m300.m300.m300 .card.xs.ml>.grp-h{border-bottom:0!important;padding-bottom:12px;background:linear-gradient(var(--ln),var(--ln)) left bottom/50% 2px no-repeat!important}
+.m300.m300.m300.m300 .card.xs.ml>.grp-h[aria-expanded=true]{border-bottom:0!important;background:linear-gradient(var(--lb),var(--lb)) left bottom/50% 3px no-repeat!important}
+.m300.m300.m300.m300.m300 .card.xs.ml:has(+.secadd)>.grp-h[aria-expanded=false]{background:none!important}
 .m300.m291.m291.m291.m291.m291.m291.m291.m291.m291.m291 .card.xs.ml:has(+.secadd) .newpoll:last-child>.btn{border-bottom:0!important}
 .m300.m300.m300.m300.m300.m300.m300.m300 .mv[data-wort]{min-width:30px!important;padding:4px 1px!important}
 .m300 .crow:has(>[data-act=xtog][data-wort]){flex-wrap:nowrap}.m300 .crow:has(>[data-act=xtog][data-wort])>.grow{min-width:0}
