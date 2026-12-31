@@ -7,7 +7,7 @@ const SW_ACT={closemodal:'Schließen',chnall:'Gelesen',readall:'Gelesen',notecle
   tmlist:'Alle',copy:'Kopieren',hist:'Verlauf',print:'Drucken',share:'Teilen',delproj:'Löschen',akexp:'Excel',
   nohide:'Weg',unhide1:'Zeigen',dzpick:'Einteilen',shkick:'Austragen',tmnew:'Termin',newbc:'Mitteilung'};
 const SW_RE=[[/nach oben/i,'Hoch'],[/nach unten/i,'Runter'],[/dunklen Modus/i,'Dunkel'],[/hellen Modus/i,'Hell'],[/Nicht mehr folgen/i,'Folge ich'],[/Wieder folgen/i,'Folgen'],
-  [/Spracheingabe|Sprach/i,'Sprechen'],[/Datei|Bild/i,'Datei'],[/Gruppe hinzufügen/i,'Gruppe'],[/austragen/i,'Austragen'],[/bearbeiten|ändern|einstellen/i,'Ändern'],[/löschen|Papierkorb/i,'Löschen'],[/entfernen/i,'Weg'],[/^Hinweis/i,'Hinweis']];
+  [/whatsapp/i,'WhatsApp'],[/anrufen/i,'Anrufen'],[/Spracheingabe|Sprach/i,'Sprechen'],[/Datei|Bild/i,'Datei'],[/Gruppe hinzufügen/i,'Gruppe'],[/austragen/i,'Austragen'],[/bearbeiten|ändern|einstellen/i,'Ändern'],[/löschen|Papierkorb/i,'Löschen'],[/entfernen/i,'Weg'],[/^Hinweis/i,'Hinweis']];
 const SW_NO='[data-act=back],[data-act=sortmode],[data-act=calnav],[data-act=mcnav],[data-act=tmst],[data-act=npst],.ckback,.car,.dzx,.akc,.chip *,.cd,[data-sta],[data-nowort],.av,.tzf,#tabs *,#side *,#demobar *';
 function swWort(b){
   if(b.matches(SW_NO)||!b.querySelector('svg'))return '';
@@ -18,7 +18,7 @@ function swWort(b){
   if(b.closest('.secadd')&&/ hinzufügen$/.test(l))return l.replace(/ hinzufügen$/,'');
   if(SW_ACT[act])return SW_ACT[act];
   const r=SW_RE.find(x=>x[0].test(l));return r?r[1]:l.length<13?l:''}
-function swMark(){document.querySelectorAll('button,label.btn,a.btn').forEach(b=>{const w=swWort(b);
+function swMark(){document.querySelectorAll('button,label.btn,a.btn,a.rbtn,a[aria-label]').forEach(b=>{const w=swWort(b);
   if(w){if(b.dataset.wort!==w)b.dataset.wort=w}else if(b.dataset.wort)delete b.dataset.wort})}
 if(MOD_ON('symbol_wort')){document.documentElement.classList.add('m300');
   /*Beobachter läuft vor dem Zeichnen, daher kein Springen; gilt auch für Fenster*/

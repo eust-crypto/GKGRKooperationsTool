@@ -2246,5 +2246,13 @@
   300,
   "2026-12-31",
   null
+ ],
+ "verantwortlich_oben": [
+  "Verantwortlich oben rechts",
+  "Projektkopf: Initialen rechts oben neben Projekt/Aufgabe, kleines Wort Verantwortlich darüber (kein SQL)",
+  false,
+  301,
+  "2026-12-31",
+  null
  ]
 }
