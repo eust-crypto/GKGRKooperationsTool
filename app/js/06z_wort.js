@@ -18,7 +18,7 @@ function swWort(b){
   if(b.closest('.secadd')&&/ hinzufügen$/.test(l))return l.replace(/ hinzufügen$/,'');
   if(SW_ACT[act])return SW_ACT[act];
   const r=SW_RE.find(x=>x[0].test(l));return r?r[1]:l.length<13?l:''}
-function swMark(){document.querySelectorAll('button,label.btn,a.btn,a.rbtn,a[aria-label]').forEach(b=>{const w=swWort(b);
+function swMark(){document.querySelectorAll('button,label.btn,label.rbtn,a.btn,a.rbtn,a[aria-label]').forEach(b=>{const w=swWort(b);
   if(w){if(b.dataset.wort!==w)b.dataset.wort=w}else if(b.dataset.wort)delete b.dataset.wort})}
 if(MOD_ON('symbol_wort')){document.documentElement.classList.add('m300');
   /*Beobachter läuft vor dem Zeichnen, daher kein Springen; gilt auch für Fenster*/
