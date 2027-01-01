@@ -2254,5 +2254,13 @@
   301,
   "2026-12-31",
   "3.16.0"
+ ],
+ "termin_personen": [
+  "Personen bei + Termin",
+  "„Für wen?“: Gruppen und einzelne Personen mischbar, Suche nach Gruppe oder Name; nur Gewählte (und Admins) sehen den Termin; Excel-Spalte „Personen“ (SQL 85)",
+  false,
+  303,
+  "2027-01-01",
+  null
  ]
 }
