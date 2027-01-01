@@ -2254,5 +2254,13 @@
   301,
   "2026-12-31",
   "3.16.0"
+ ],
+ "entfernen_nachfrage": [
+  "Entfernen nur mit Nachfrage",
+  "Personen aus Gruppen und Projekten sowie Gruppen aus Projekten erst nach Nachfrage entfernen",
+  false,
+  302,
+  "2027-01-01",
+  null
  ]
 }
