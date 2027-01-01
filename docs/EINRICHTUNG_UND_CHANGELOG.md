@@ -964,3 +964,8 @@ M299 (Projektseite: Module und Projektkopf ohne Kasten, nur Linie darunter. Jede
 M300 (kleines Wort über Tasten, die nur ein Symbol zeigen, in der ganzen App; ohne Wort bleiben Zurück/Weiter, Monatspfeile, Ordnen, Expander und die kleinen X an Namen. Linie unter dem Projektkopf dicker, Linien unter den Modulen nur bis zur Mitte). M301 (Projektkopf: Initialen der Verantwortlichen rechts oben neben „Projekt“ bzw. „Aufgabe“). Neue Datei `js/06z_wort.js`. Service-Worker-Cache `kt-v205`.
 
 **SQL:** keins.
+
+## 3.17.0
+M302 (Personen und Gruppen aus Gruppen oder Projekten entfernen nur mit Nachfrage). M303 (bei „+ Termin“ unter „Für wen?“ Gruppen und einzelne Personen mischbar; Excel-Liste mit Spalte „Personen“). Service-Worker-Cache `kt-v206`.
+
+**SQL:** `supabase/85_termin_personen.sql` vor der App-Version ausführen. Ohne das Skript läuft die App weiter, blendet die Personenauswahl aber aus.

@@ -9,7 +9,7 @@ const elfGrp=()=>GROUPS.find(g=>String(g.name||'').trim().toLowerCase()==='elfer
 const isElf=()=>{const g=elfGrp();return !!g&&GMEM.some(m=>m.group_id===g.id&&m.user_id===S.user)};
 const tmElf=t=>TME.find(x=>x.termin_id===t.id);
 // M210: Elferrat gewählt ODER „Alle“ (keine Gruppe, Elferrat mitgemeint)
-const elfSel=()=>{const g=elfGrp();if(!g)return false;const s=S.draft['tm-g']||[];return s.includes(g.id)||(MOD_ON('elferrat_alle')&&!s.length)};
+const elfSel=()=>{const g=elfGrp();if(!g)return false;const s=S.draft['tm-g']||[];return s.includes(g.id)||(MOD_ON('elferrat_alle')&&!s.length&&!(S.draft['tm-u']||[]).length)};
 {const L0=DB.load;DB.load=async function(){const p=ELF_ON()?sb.from('termin_elferrat').select('*').then(x=>x,()=>({error:1})):null;/*M259*/const d=await L0.call(DB);
   if(p){const r=await p;d.tme=r.error||!r.data?[]:r.data}
   return d}}

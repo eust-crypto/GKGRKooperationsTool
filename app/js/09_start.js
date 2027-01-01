@@ -34,6 +34,7 @@ function subscribe(){
    .on('postgres_changes',{event:'*',schema:'public',table:'poll_votes'},softRefresh)
    .on('postgres_changes',{event:'*',schema:'public',table:'termine'},()=>{if(MOD_ON('termine_live'))softRefresh()})
    .on('postgres_changes',{event:'*',schema:'public',table:'termin_groups'},()=>{if(MOD_ON('termine_live'))softRefresh()})
+   .on('postgres_changes',{event:'*',schema:'public',table:'termin_personen'},()=>{if(MOD_ON('termine_live')&&MOD_ON('termin_personen'))softRefresh()})
    .on('postgres_changes',{event:'*',schema:'public',table:'termin_polls'},()=>{if(MOD_ON('termine_live'))softRefresh()})
    .on('postgres_changes',{event:'*',schema:'public',table:'termin_options'},()=>{if(MOD_ON('termine_live'))softRefresh()})
    .on('postgres_changes',{event:'*',schema:'public',table:'termin_votes'},()=>{if(MOD_ON('termine_live'))softRefresh()})

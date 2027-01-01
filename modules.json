@@ -2254,5 +2254,21 @@
   301,
   "2026-12-31",
   "3.16.0"
+ ],
+ "termin_personen": [
+  "Personen bei + Termin",
+  "„Für wen?“: Gruppen und einzelne Personen mischbar, Suche nach Gruppe oder Name; nur Gewählte (und Admins) sehen den Termin; Excel-Spalte „Personen“ (SQL 85)",
+  true,
+  303,
+  "2027-01-01",
+  "3.17.0"
+ ],
+ "entfernen_nachfrage": [
+  "Entfernen nur mit Nachfrage",
+  "Personen aus Gruppen und Projekten sowie Gruppen aus Projekten erst nach Nachfrage entfernen",
+  true,
+  302,
+  "2027-01-01",
+  "3.17.0"
  ]
 }

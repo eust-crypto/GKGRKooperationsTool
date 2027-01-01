@@ -2,19 +2,26 @@
 ICON.tm='<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13.2l1.1 2.2 2.4.3-1.8 1.6.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.6 2.4-.3z"/>';
 ICON.pin='<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>';
 ICON.belloff='<path d="M6 8a6 6 0 0 1 9.3-5M18 8c0 7 3 9 3 9H9M13.7 21a2 2 0 0 1-3.4 0M3 3l18 18M6 8c0 3-.5 5-1.2 6.5"/>';
+let TMN=[],TMN_OK=false;/*M303 Personen am Termin (Tabelle termin_personen, SQL 85); TMN_OK = Tabelle vorhanden*/
 let TMS=[],TMG=[],TMP=[],TMO=[],TMV=[],TMU=[],TMT=[],TMZ=[];/*M184 Teilnahme*/
 const TM_ON=()=>MOD_ON('vereinskalender');
 const TMC=['#FCE4E5','#7a1015','#ed1c24'];
 {const L0=DB.load;DB.load=async function(){/*M259 gleichzeitig mit den anderen Abfragen*/
   const p=TM_ON()?Promise.all(['termine','termin_groups','termin_polls','termin_options','termin_votes','termin_unfollow',...(MOD_ON('termin_teilnahme')?['termin_teilnahme','termin_zusagen']:[])].map(n=>sb.from(n).select('*').then(x=>x,()=>({error:1})))):null;
-  const d=await L0.call(DB);
+  const pn=TM_ON()&&MOD_ON('termin_personen')?sb.from('termin_personen').select('*').then(x=>x,()=>({error:1})):null;/*M303*/
+  const d=await L0.call(DB);if(pn){const r=await pn;d.tmn=r.error||!r.data?null:r.data}
   if(p){const r=await p;d.tm=r.map(x=>x.error||!x.data?[]:x.data)}
   return d}}
-{const A0=apply;apply=function(d){A0(d);const t=d.tm||[[],[],[],[],[],[]];TMS=t[0];TMG=t[1];TMP=t[2];TMO=t[3];TMV=t[4];TMU=(t[5]||[]).filter(x=>x.user_id===S.user);TMT=t[6]||[];TMZ=t[7]||[]}}
+{const A0=apply;apply=function(d){A0(d);const t=d.tm||[[],[],[],[],[],[]];TMS=t[0];TMG=t[1];TMP=t[2];TMO=t[3];TMV=t[4];TMU=(t[5]||[]).filter(x=>x.user_id===S.user);TMT=t[6]||[];TMZ=t[7]||[];TMN=d.tmn||[];TMN_OK=!!d.tmn}}
 
 const tmGrp=t=>TMG.filter(g=>g.termin_id===t.id).map(g=>g.group_id).filter(g=>GROUPS.some(x=>x.id===g));
-// Für wen: ohne Gruppe alle aktiven Mitglieder außer Gästen, sonst nur die Mitglieder der Gruppen.
-const tmFor=(t,u=S.user)=>{const p=uid(u);if(!p||p.status!=='active')return false;const gs=tmGrp(t);if(!gs.length)return p.role!=='gast';return gs.some(g=>GMEM.some(m=>m.group_id===g&&m.user_id===u))};
+/*M303: auch Gruppen, die ich selbst nicht sehe; eine Person kann ohne die Gruppe eingeladen sein*/
+const tmGrpAll=t=>TMG.filter(g=>g.termin_id===t.id).map(g=>g.group_id);
+const tmPer=t=>TMN.filter(x=>x.termin_id===t.id).map(x=>x.user_id);
+const tmAlle=t=>!t.nur_auswahl&&!tmGrpAll(t).length&&!tmPer(t).length;
+const PN_ON=()=>MOD_ON('termin_personen')&&TMN_OK;
+// Für wen: ohne Auswahl alle aktiven Mitglieder, sonst die Mitglieder der Gruppen und die einzeln gewählten Personen.
+const tmFor=(t,u=S.user)=>{const p=uid(u);if(!p||p.status!=='active')return false;if(PN_ON()){if(tmAlle(t))return p.role!=='gast';return tmPer(t).includes(u)||tmGrpAll(t).some(g=>GMEM.some(m=>m.group_id===g&&m.user_id===u))}const gs=tmGrp(t);if(!gs.length)return p.role!=='gast';return gs.some(g=>GMEM.some(m=>m.group_id===g&&m.user_id===u))};
 const tmSee=t=>tmFor(t)||t.created_by===S.user||isAdm()||isVor();
 const tmNew=()=>TM_ON()&&(MOD_ON('termin_recht')&&RS2()?rOk('termin_neu'):canRoot())&&!NOEXT;/*M223*/
 const tmListOk=()=>TM_ON()&&canRoot()&&!NOEXT;/*M223 Terminliste/Excel*/
@@ -24,7 +31,10 @@ const tmOn=d=>TM_ON()?tmAll().filter(t=>t.datum===d):[];
 const hm=v=>v?String(v).slice(0,5):'';
 const tmZeit=t=>t.beginn?hm(t.beginn)+(t.ende?'–'+hm(t.ende):'')+' Uhr':'';
 const tmWd=d=>new Date(d+'T12:00').toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'});
-const tmGn=t=>{const g=tmGrp(t).map(id=>(GROUPS.find(x=>x.id===id)||{}).name).filter(Boolean);return g.length?g.join(', '):'Alle'};
+const tmNames=(ids,max)=>{const n=ids.map(u=>(uid(u)||{}).name).filter(Boolean).sort((a,b)=>a.localeCompare(b,'de'));return max&&n.length>max?[...n.slice(0,max),'+'+(n.length-max)]:n};
+const tmGn=t=>{if(PN_ON()&&!tmAlle(t)){const x=tmGrpAll(t).length-tmGrp(t).length,n=[...tmGrp(t).map(id=>(GROUPS.find(z=>z.id===id)||{}).name).filter(Boolean),...tmNames(tmPer(t),3)];
+  if(x)n.push(n.length?(x===1?'eine weitere Gruppe':x+' weitere Gruppen'):(x===1?'eine Gruppe':x+' Gruppen'));return n.length?n.join(', '):'Niemand mehr ausgewählt'}/*M303*/
+  const g=tmGrp(t).map(id=>(GROUPS.find(x=>x.id===id)||{}).name).filter(Boolean);return g.length?g.join(', '):'Alle'};
 // Umfragen je Termin (mehrere möglich). Offen für mich: Termin ab heute, Umfrage offen, noch nicht abgestimmt.
 const tmPolls=t=>TMP.filter(p=>p.termin_id===t.id).sort((a,b)=>(a.sort||0)-(b.sort||0)||String(a.created_at).localeCompare(String(b.created_at)));
 const tmPOpen=p=>!p.closed&&!TMV.some(v=>v.poll_id===p.id&&v.user_id===S.user);
@@ -74,7 +84,7 @@ function tmPollForm(t){const old=t?tmPolls(t):[],pn=S.draft['tm-pn']||0,v=k=>S.d
 function tmForm(){
   const m=S.modal,t=m.tm==='new'?null:TMS.find(x=>x.id===m.tm),k=f=>'tm-'+f,v=f=>S.draft[k(f)]!==undefined?S.draft[k(f)]:'';
   const gsel=new Set(S.draft['tm-g']||[]),pn=S.draft['tm-pn']||0,old=t?tmPolls(t):[];
-  const gs=GROUPS.filter(g=>!g.is_all);
+  const gs=GROUPS.filter(g=>!g.is_all),psel=PN_ON()?(S.draft['tm-u']||[]).filter(uid):[];
   const SW=MOD_ON('termin_schritte'),st=SW?(S.draft['tm-st']||1):0,ST=n=>!SW||st===n;/*M221 Schritte*/
   return `<div class="scrim" data-act="closemodal"><div class="modal tmform${SW&&MOD_ON('termin_schritte_v2')?' tmv2'+(S.draft['tm-anim']?' anim':''):''}" role="dialog" aria-modal="true" aria-labelledby="mt">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
   <h2 id="mt">${t?'Termin bearbeiten':'Neuer Termin'}</h2>${!t&&ST(1)&&MOD_ON('termintaste')&&!(m.back)&&tmListOk()?`<button class="btn sm ghost tmalle" data-act="tmlist">${ic('list',16)}Alle Termine, Export und Import</button>`:''}${SW?tmStBar(st,!!t):''}
@@ -84,11 +94,11 @@ function tmForm(){
   ${ST(2)?`<div class="field"><label for="tm-o">Ort${MOD_ON('ak_texte_kurz')?'':' (optional)'}</label><input type="text" id="tm-o" data-in="gen" maxlength="120" value="${esc(v('o'))}"${MOD_ON('termin_ohne')?' autocomplete="off"':' placeholder="z. B. Vereinsheim"'}></div>
   <div class="field"><label for="tm-b">Beschreibung${MOD_ON('ak_texte_kurz')?'':' (optional)'}</label><textarea id="tm-b" data-in="gen" rows="3" maxlength="1000">${esc(v('b'))}</textarea></div>
   ${(()=>{const chips=`<div class="tmg" role="group" aria-label="Für wen">
-    <button class="tmchip${gsel.size?'':' on'}" data-act="tmgrp" data-id="" aria-pressed="${!gsel.size}">Alle</button>${gs.map(g=>`<button class="tmchip${gsel.has(g.id)?' on':''}" data-gn="${esc(g.name)}" ${MOD_ON('grp_expander')&&!gxHit(g.name)?'hidden':''} data-act="tmgrp" data-id="${g.id}" aria-pressed="${gsel.has(g.id)}">${esc(g.name)}</button>`).join('')}</div>
-    <span class="hint">${gsel.size?'Nur Mitglieder dieser Gruppen sehen den Termin.':(MOD_ON('gast_weg')?'Alle Mitglieder sehen den Termin.':'Alle Mitglieder sehen den Termin, Gäste nicht.')}</span>`;
+    <button class="tmchip${gsel.size||psel.length?'':' on'}" data-act="tmgrp" data-id="" aria-pressed="${!gsel.size&&!psel.length}">Alle</button>${gs.map(g=>`<button class="tmchip${gsel.has(g.id)?' on':''}" data-gn="${esc(g.name)}" ${MOD_ON('grp_expander')&&!gxHit(g.name)?'hidden':''} data-act="tmgrp" data-id="${g.id}" aria-pressed="${gsel.has(g.id)}">${esc(g.name)}</button>`).join('')}</div>${PN_ON()?tmPerForm(psel):''}
+    <span class="hint">${psel.length?(gsel.size?'Nur diese Gruppen und Personen sehen den Termin.':'Nur diese Personen sehen den Termin.')+' Admins sehen ihn immer.':gsel.size?'Nur Mitglieder dieser Gruppen sehen den Termin.':(MOD_ON('gast_weg')?'Alle Mitglieder sehen den Termin.':'Alle Mitglieder sehen den Termin, Gäste nicht.')}</span>`;
     if(!MOD_ON('grp_expander'))return `<div class="field"><span class="lbl">Für wen?</span>${chips}</div>`;
-    const nm=gs.filter(g=>gsel.has(g.id)).map(g=>g.name);
-    return grpExp('tmgx',!!S.draft['tm-gx'],'Für wen?',nm.length?nm.join(', '):'Alle Mitglieder',chips)})()}
+    const nm=[...gs.filter(g=>gsel.has(g.id)).map(g=>g.name),...tmNames(psel)];
+    const h=grpExp('tmgx',!!S.draft['tm-gx'],'Für wen?',nm.length?nm.join(', '):'Alle Mitglieder',chips);return PN_ON()?h.replace('Gruppe suchen …','Gruppe oder Person suchen …').replace('"Gruppe suchen"','"Gruppe oder Person suchen"'):h})()}
   ${typeof tmElfForm==='function'?tmElfForm():''}`:''}
   ${SW&&st===3?tmStSum(t):''}${ST(3)?`<div class="field tmpf"><span class="lbl">${MOD_ON('termin_tasten')?(typeof BES_ON==='function'&&BES_ON()?(MOD_ON('einheit')?'Antippen zum Hinzufügen (optional)':'Umfrage, Teilnahme oder Besetzung (optional)'):'Umfrage oder Teilnahme (optional)'):'Umfragen (optional)'}</span>
   ${MOD_ON('einheit')?'':tmPollForm(t)}
@@ -101,20 +111,30 @@ function tmForm(){
   ${SW?tmStFoot(t,st):`<div class="crow" style="justify-content:space-between;margin-top:6px">${t?`<span class="crow" style="gap:6px;flex-wrap:wrap"><button class="btn ghost" data-act="tmdel" data-id="${t.id}">${ic('trash',16)}Löschen</button>${MOD_ON('termin_serie')&&t.serie_id&&tmSer(t).length>1?`<button class="btn ghost" data-act="tmdelser" data-id="${t.id}">${ic('trash',16)}Ganze Serie (${tmSer(t).length})</button>`:''}</span>`:'<span></span>'}<button class="btn pri" data-act="tmsave">${ic('check',16)}Speichern</button></div>`}
   </div></div>`;
 }
+/*M303 Personen: gewählte mit ×, weitere erscheinen beim Tippen im Suchfeld*/
+const pnHit=n=>{const q=(S.draft['gx-q']||'').trim().toLowerCase();return !!q&&n.toLowerCase().includes(q)};
+function tmPerForm(sel){const L=USERS.filter(u=>u.status==='active'&&!sel.includes(u.id)).sort((a,b)=>a.name.localeCompare(b.name,'de'));
+  return `<span class="lbl tmpl">Personen</span>${sel.length?`<div class="chips nptags">${sel.map(u=>npTag('tmper',u,uid(u).name,av(u))).join('')}</div>`:''}
+  <div class="tmg tmpu" role="group" aria-label="Personen hinzufügen">${L.map(u=>`<button class="tmchip" data-pn="${esc(u.name)}" ${pnHit(u.name)?'':'hidden'} data-act="tmper" data-id="${u.id}">${ic('plus',14)}${esc(u.name)}</button>`).join('')}</div>
+  <span class="hint tmpq" ${(S.draft['gx-q']||'').trim()?'hidden':''}>Für einzelne Personen den Namen oben ins Suchfeld tippen.</span><span class="hint tmpz" ${(S.draft['gx-q']||'').trim()&&![...L.map(u=>u.name),...sel.map(u=>uid(u).name)].some(pnHit)?'':'hidden'}>Keine Person mit diesem Namen.</span>`}
+document.addEventListener('input',e=>{if(!e.target.classList||!e.target.classList.contains('gxq'))return;const b=e.target.closest('.gxb');if(!b||!b.querySelector('.tmpu'))return;const q=e.target.value.trim().toLowerCase();let n=0;
+  b.querySelectorAll('[data-pn]').forEach(el=>{const h=!!q&&el.dataset.pn.toLowerCase().includes(q);el.hidden=!h;if(h)n++});
+  const sel=(S.draft['tm-u']||[]).some(u=>uid(u)&&uid(u).name.toLowerCase().includes(q));
+  b.querySelector('.tmpq').hidden=!!q;b.querySelector('.tmpz').hidden=!q||n>0||sel});
 function tmListModal(){
   const L=tmAll(),up=L.filter(t=>t.datum>=TODAY),old=L.length-up.length;
   return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt" style="max-width:640px">${ib('closemodal','Schließen','x',{sm:1,cls:'mclose'})}
   <h2 id="mt">Termine <span class="hint">${up.length}</span></h2>
   <div class="addrow"><button class="btn sm pri" data-act="tmnew" data-v="${TODAY}">${ic('plus',16)}Neu</button><button class="btn sm" data-act="tmexp">${ic('down',16)}Excel-Export</button><label class="btn sm">${ic('up',16)}Excel-Import<input type="file" id="tm-imp" accept=".csv,text/csv" hidden></label></div>
   <div class="list" style="max-height:55vh;overflow:auto;margin-top:8px">${up.length?up.map(t=>tmCard(t,{d:1})).join(''):'<p class="empty">Keine kommenden Termine.</p>'}</div>
-  <p class="hint" style="margin:0">Excel-Datei (CSV) mit den Spalten Datum, Beginn, Ende, Titel, Ort, Beschreibung, Gruppen. Mehrere Gruppen mit Komma trennen, leer heißt alle. Beim Import werden Termine mit gleichem Datum und Titel übersprungen.${old?` Vergangene Termine: ${old} (im Export enthalten).`:''}</p></div></div>`;
+  <p class="hint" style="margin:0">Excel-Datei (CSV) mit den Spalten Datum, Beginn, Ende, Titel, Ort, Beschreibung, Gruppen${PN_ON()?', Personen':''}. Mehrere ${PN_ON()?'Namen':'Gruppen'} mit Komma trennen, ${PN_ON()?'beides leer':'leer'} heißt alle. Beim Import werden Termine mit gleichem Datum und Titel übersprungen.${old?` Vergangene Termine: ${old} (im Export enthalten).`:''}</p></div></div>`;
 }
 
 /* ----- CSV (Excel, deutsch: Semikolon, UTF-8 mit BOM) ----- */
 const TMCOLS=['Datum','Beginn','Ende','Titel','Ort','Beschreibung','Gruppen'];
 const csvQ=s=>{s=String(s==null?'':s);return /[";\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
 function tmCsv(L){const de=d=>d?d.slice(8,10)+'.'+d.slice(5,7)+'.'+d.slice(0,4):'';
-  return '﻿'+[TMCOLS.join(';')].concat(L.map(t=>[de(t.datum),hm(t.beginn),hm(t.ende),t.title,t.ort||'',t.beschreibung||'',tmGrp(t).length?tmGn(t):''].map(csvQ).join(';'))).join('\r\n')+'\r\n'}
+  const P=PN_ON();return '﻿'+[TMCOLS.concat(P?['Personen']:[]).join(';')].concat(L.map(t=>[de(t.datum),hm(t.beginn),hm(t.ende),t.title,t.ort||'',t.beschreibung||'',...(P?[tmGrp(t).map(id=>(GROUPS.find(x=>x.id===id)||{}).name).filter(Boolean).join(', '),tmPer(t).length?tmNames(tmPer(t)).join(', '):tmAlle(t)||tmGrp(t).length?'':'(nur Ausgewählte)']:[tmGrp(t).length?tmGn(t):''])].map(csvQ).join(';'))).join('\r\n')+'\r\n'}
 function csvParse(txt){
   txt=String(txt).replace(/^﻿/,'');const sep=(txt.split(/\r?\n/)[0].match(/;/g)||[]).length>=(txt.split(/\r?\n/)[0].match(/,/g)||[]).length?';':',';
   const rows=[];let r=[],f='',q=false;
@@ -130,22 +150,27 @@ async function tmImport(file){
   const h=rows[0].map(c=>c.trim().toLowerCase()),ix=n=>h.indexOf(n.toLowerCase());
   if(ix('Datum')<0||ix('Titel')<0){toast('Spalten „Datum“ und „Titel“ fehlen in der ersten Zeile.');return}
   const get=(r,n)=>ix(n)>=0?String(r[ix(n)]||'').trim():'';
-  const ok=[],bad=[],dup=[];
+  const ok=[],bad=[],dup=[],unk=new Set();
   rows.slice(1).forEach((r,i)=>{const d=tmDate(get(r,'Datum')),t=get(r,'Titel').slice(0,120);if(!d||!t){bad.push(i+2);return}
     if(TMS.some(x=>x.datum===d&&x.title.trim().toLowerCase()===t.toLowerCase())||ok.some(x=>x.datum===d&&x.title.toLowerCase()===t.toLowerCase())){dup.push(t);return}
     const gn=get(r,'Gruppen').split(',').map(s=>s.trim().toLowerCase()).filter(Boolean),gids=GROUPS.filter(g=>!g.is_all&&gn.includes(g.name.toLowerCase())).map(g=>g.id);
-    ok.push({id:crypto.randomUUID(),datum:d,title:t,beginn:tmTime(get(r,'Beginn')),ende:tmTime(get(r,'Ende')),ort:get(r,'Ort').slice(0,120)||null,beschreibung:get(r,'Beschreibung').slice(0,1000)||null,_g:gids})});
+    /*M303 Spalte Personen: genannte, aber unbekannte Namen machen den Termin nicht für alle sichtbar*/
+    const pc=PN_ON()?get(r,'Personen').split(',').map(s=>s.trim().toLowerCase()).filter(Boolean):[],pids=USERS.filter(u=>u.status==='active'&&pc.includes(u.name.toLowerCase())).map(u=>u.id);
+    pc.filter(n=>!USERS.some(u=>u.status==='active'&&u.name.toLowerCase()===n)).forEach(n=>unk.add(n));
+    const pers=PN_ON()?{_p:pids,nur_auswahl:!!(gids.length||pc.length)}:{};
+    ok.push({id:crypto.randomUUID(),datum:d,title:t,beginn:tmTime(get(r,'Beginn')),ende:tmTime(get(r,'Ende')),ort:get(r,'Ort').slice(0,120)||null,beschreibung:get(r,'Beschreibung').slice(0,1000)||null,_g:gids,...pers})});
   if(!ok.length){toast(`Nichts zu importieren.${bad.length?' Zeilen ohne Datum oder Titel: '+bad.join(', ')+'.':''}${dup.length?' Schon vorhanden: '+dup.length+'.':''}`);return}
-  if(!confirm(`${ok.length} ${ok.length===1?'Termin':'Termine'} importieren?${dup.length?`\n${dup.length} schon vorhanden, werden übersprungen.`:''}${bad.length?`\nZeilen ohne Datum oder Titel werden übersprungen: ${bad.join(', ')}.`:''}`))return;
-  await DB.run(sb.from('termine').insert(ok.map(({_g,...x})=>x)));
+  if(!confirm(`${ok.length} ${ok.length===1?'Termin':'Termine'} importieren?${dup.length?`\n${dup.length} schon vorhanden, werden übersprungen.`:''}${bad.length?`\nZeilen ohne Datum oder Titel werden übersprungen: ${bad.join(', ')}.`:''}${unk.size?`\nNamen nicht gefunden: ${[...unk].join(', ')}.`:''}`))return;
+  await DB.run(sb.from('termine').insert(ok.map(({_g,_p,...x})=>x)));
   const gr=ok.flatMap(x=>x._g.map(g=>({termin_id:x.id,group_id:g})));if(gr.length)await DB.run(sb.from('termin_groups').insert(gr));
+  const pe=ok.flatMap(x=>(x._p||[]).map(u=>({termin_id:x.id,user_id:u})));if(pe.length)await DB.run(sb.from('termin_personen').insert(pe));/*M303*/
   await sync();render();toast(`${ok.length} ${ok.length===1?'Termin':'Termine'} importiert`);
 }
 document.addEventListener('change',e=>{if(e.target.id==='tm-imp'&&e.target.files[0]){const f=e.target.files[0];e.target.value='';tmImport(f).catch(err=>{fail(err);render()})}});
 
 /* ----- Aktionen ----- */
 function tmFill(t,d){Object.keys(S.draft).filter(k=>k.startsWith('tm-')).forEach(k=>delete S.draft[k]);
-  if(t)Object.assign(S.draft,{'tm-t':t.title,'tm-d':t.datum,'tm-z1':hm(t.beginn),'tm-z2':hm(t.ende),'tm-o':t.ort||'','tm-b':t.beschreibung||'','tm-g':tmGrp(t)});else S.draft['tm-d']=d||(MOD_ON('termin_statt')&&!MOD_ON('start_heute')?'':TODAY);/*M234*/
+  if(t)Object.assign(S.draft,{'tm-t':t.title,'tm-d':t.datum,'tm-z1':hm(t.beginn),'tm-z2':hm(t.ende),'tm-o':t.ort||'','tm-b':t.beschreibung||'','tm-g':tmGrp(t),'tm-u':tmPer(t)});else S.draft['tm-d']=d||(MOD_ON('termin_statt')&&!MOD_ON('start_heute')?'':TODAY);/*M234*/
   if(typeof tmElfFill==='function')tmElfFill(t);/*M206*/
   if(t&&MOD_ON('termin_teilnahme')){const q=TMT.find(x=>x.termin_id===t.id);if(q)Object.assign(S.draft,{'tm-tn':1,'tm-tn-m':q.min_ja||'','tm-tn-j':q.max_ja||'','tm-tn-h':q.note||''})}}
 async function tmAct(a,e,id,v){
@@ -166,7 +191,12 @@ async function tmAct(a,e,id,v){
     case 'tmpadd':if(typeof tmLeer==='function'&&tmLeer('p'))return true;/*M286*/S.draft['tm-pn']=(S.draft['tm-pn']||0)+1;return true;
     case 'tmprm':S.draft['tm-px-'+id]=1;return true;
     case 'tmpdel':{const q=TMP.find(z=>z.id===id);if(!q||!confirm(`Umfrage „${q.question}“ mit allen Stimmen löschen?`))return true;await DB.run(sb.from('termin_polls').delete().eq('id',id));await sync();toast('Umfrage gelöscht');return true}
-    case 'tmgrp':{const s=new Set(S.draft['tm-g']||[]);if(!id)s.clear();else s.has(id)?s.delete(id):s.add(id);S.draft['tm-g']=[...s];return true}
+    case 'tmgrp':{const s=new Set(S.draft['tm-g']||[]);if(!id){s.clear();S.draft['tm-u']=[]}else s.has(id)?s.delete(id):s.add(id);S.draft['tm-g']=[...s];return true}
+    case 'tmper':{const s=new Set(S.draft['tm-u']||[]);if(s.has(id))s.delete(id);else{
+        /*erste Auswahl: wer anlegt, ist selbst dabei (mit × abwählbar), sonst fehlt der Termin in der eigenen Liste*/
+        if(!s.size&&!(S.draft['tm-g']||[]).length&&!S.draft['tm-ich']&&S.modal&&S.modal.tm==='new'){s.add(S.user);S.draft['tm-ich']=1}
+        s.add(id);S.draft['gx-q']=''}
+      S.draft['tm-u']=[...s];return true}/*M303*/
     case 'tmgo':{const d=new Date(v+'T12:00');S.view='meins';S.sel=null;S.mcal={y:d.getFullYear(),m:d.getMonth()};S.mday=v;S.modal=null;return true}
     case 'tmst':{const n=+v,cur=S.draft['tm-st']||1;if(n>cur&&cur===1){const e1=tmStErr();if(e1){toast(e1);return true}}S.draft['tm-st']=Math.max(1,Math.min(3,n));S.draft['tm-anim']=n>cur?'f':n<cur?'b':'';setTimeout(()=>{const md=$('.tmform');if(md)md.scrollTop=0;delete S.draft['tm-anim']},0);return true}/*M221*/
     case 'tmsave':{const g=f=>{const el=$('#tm-'+f);if(el)return el.type==='checkbox'?el.checked:el.value.trim();if(!MOD_ON('termin_schritte'))return '';/*M221: Felder anderer Schritte aus dem Entwurf*/
@@ -176,6 +206,7 @@ async function tmAct(a,e,id,v){
       if(z1&&z2&&z2<z1){toast('Das Ende liegt vor dem Beginn.');return true}
       if(MOD_ON('termin_teilnahme')&&S.draft['tm-tn']){const mn=parseInt(g('tn-m'),10),mx=parseInt(g('tn-j'),10);if(mn>0&&mx>0&&mx<mn){toast('Höchstzahl ist kleiner als die Mindestzahl.');return true}}
       const row={title:t.slice(0,120),datum:d,beginn:z1,ende:z2,ort:g('o')||null,beschreibung:g('b')||null};
+      const hid=edit?tmGrpAll(edit).length-tmGrp(edit).length:0,wantU=new Set((S.draft['tm-u']||[]).filter(uid));if(PN_ON())row.nur_auswahl=!!((S.draft['tm-g']||[]).length||wantU.size||hid);/*M303: bleibt nur für Ausgewählte, auch wenn später Gruppe oder Konto gelöscht wird*/
       const np=[];for(let i=0;i<(S.draft['tm-pn']||0);i++){if(S.draft['tm-px-'+i])continue;const q=g('pq-'+i),os=String(g('po-'+i)).split('\n').map(s=>s.trim()).filter(Boolean);if(!q)continue;
         if(os.length<2){toast(`Umfrage „${q}“: bitte mindestens zwei Antworten eintragen.`);return true}np.push({q:q.slice(0,200),os,m:!!g('pm-'+i)})}
       if(typeof besTmErr==='function'){const be=besTmErr();if(be){toast(be);return true}}/*M268*/
@@ -199,6 +230,9 @@ async function tmAct(a,e,id,v){
       const add=[...want].filter(x=>!have.has(x)),rem=[...have].filter(x=>!want.has(x));
       if(rem.length)await DB.run(sb.from('termin_groups').delete().eq('termin_id',tid).in('group_id',rem));
       if(add.length)await DB.run(sb.from('termin_groups').insert(add.map(x=>({termin_id:tid,group_id:x}))));
+      if(PN_ON()){const haveU=new Set(edit?tmPer(edit):[]),ad=[...wantU].filter(x=>!haveU.has(x)),rm=[...haveU].filter(x=>!wantU.has(x));/*M303*/
+        if(rm.length)await DB.run(sb.from('termin_personen').delete().eq('termin_id',tid).in('user_id',rm));
+        if(ad.length)await DB.run(sb.from('termin_personen').insert(ad.map(x=>({termin_id:tid,user_id:x}))))}
       if(typeof tmElfSave==='function')await tmElfSave(tid);/*M206*/
       }/*M202 Ende Schleife*/
       const back=S.modal.back;tmFill(null);S.modal=back?{tmlist:1}:null;S.mday=d;const dd=new Date(d+'T12:00');S.mcal={y:dd.getFullYear(),m:dd.getMonth()};
@@ -244,7 +278,7 @@ function tmStErr(){const d=S.draft,t=String(d['tm-t']||'').trim(),z1=d['tm-z1']|
 const TM_Q=['Was steht an?','Wo und für wen?',MOD_ON('einheit')?'Was brauchst du noch?':'Noch etwas abfragen?'];
 function tmStBar(st,ed){if(MOD_ON('termin_schritte_v2'))return `<div class="tmv2h"><div class="tmv2p" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="${st}">${[1,2,3].map(i=>`<button class="${i<=st?'on':''}" data-act="tmst" data-v="${i}" aria-label="Schritt ${i}: ${TM_ST[i-1]}"></button>`).join('')}</div><span class="tmv2k">${ed?'Termin bearbeiten':'Neuer Termin'} · Schritt ${st} von 3</span><h3 class="tmv2q">${TM_Q[st-1]}</h3></div>`;/*M221 V2*/
   return `<div class="tmst" role="tablist" aria-label="Schritte">${TM_ST.map((l,i)=>`<button class="tmsti${st===i+1?' on':st>i+1?' ok':''}" data-act="tmst" data-v="${i+1}" role="tab" aria-selected="${st===i+1}"><b>${st>i+1?ic('check',14):i+1}</b><span>${l}</span></button>`).join('')}</div>`}
-function tmStSum(t){const d=S.draft,gs=(d['tm-g']||[]).map(id=>(GROUPS.find(g=>g.id===id)||{}).name).filter(Boolean),z1=d['tm-z1'],z2=d['tm-z2'];
+function tmStSum(t){const d=S.draft,gs=(d['tm-g']||[]).map(id=>(GROUPS.find(g=>g.id===id)||{}).name).filter(Boolean).concat(PN_ON()?tmNames(d['tm-u']||[],4):[]),z1=d['tm-z1'],z2=d['tm-z2'];
   const rp=!t&&d['tm-rp']?tmRepDates(d['tm-d'],d['tm-bis']||'',d['tm-wd']||[]):null;
   const when=[d['tm-d']?tmWd(d['tm-d']):'',z1?hm(z1)+(z2?'–'+hm(z2):'')+' Uhr':''].filter(Boolean).join(' · ');
   return `<div class="tmsum"><b>${esc(d['tm-t']||'')}</b><span>${ic('cal',14)} ${esc(when)}${Array.isArray(rp)&&rp.length>1?` · ${rp.length} Termine`:''}</span>${d['tm-o']?`<span>${ic('pin',14)} ${esc(d['tm-o'])}</span>`:''}<span>${ic('users',14)} ${esc(gs.length?gs.join(', '):'Alle')}</span></div>`}

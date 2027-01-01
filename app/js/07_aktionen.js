@@ -14,6 +14,13 @@ async function loadAud(q){
   const r=await q;if(r.error){S.AUD=[];render();throw r.error}
   S.AUD=r.data;render();
 }
+/*M302 Nachfrage vor dem Entfernen aus Gruppe oder Projekt*/
+function rmFrage(k,id,z){if(!MOD_ON('entfernen_nachfrage'))return true;
+  const g=GROUPS.find(q=>q.id===(k==='gmdel'?id:z)),x=node(id),ich=z===S.user,wer=ich?'Dich selbst':(uid(z)||{name:'Diese Person'}).name,pt=x?`„${x.title}“`:'diesem Projekt';
+  return confirm(k==='gmdel'?`${wer} aus der Gruppe „${g?g.name:''}“ entfernen?\n\nDer Zugriff, der nur über diese Gruppe besteht, geht verloren.`
+    :k==='pgdel'?`Gruppe „${g?g.name:''}“ aus ${pt} entfernen?\n\nIhre Mitglieder verlieren den Zugriff, den sie nur über diese Gruppe hatten.`
+    :k==='unmem'?`${wer} aus ${pt} entfernen?\n\nDer Zugriff als Einzelperson geht verloren.`
+    :`${wer} als verantwortliche Person bei ${pt} entfernen?`)}
 async function act(a,e){
   const id=a.dataset.id,v=a.dataset.v;
   if(a.dataset.tip&&MOD_ON('symbole'))toast(a.dataset.tip);
@@ -163,7 +170,7 @@ async function act(a,e){
      if(r==='leitung')toast('Du bist für diese Veranstaltung bereits verantwortlich. Lege darunter Aufgaben an und übernimm diese.');
      else if(!(node(id)||{owners:[]}).owners.includes(S.user))toast('Das Eintragen hat nicht geklappt. Bitte die Seite neu laden und noch einmal versuchen.');
      else toast(`„${x.title}“ gehört jetzt dir`);break}
-   case 'unown':case 'unmem':await DB.removeMember(id,a.dataset.u);await sync();break;
+   case 'unown':case 'unmem':if(!rmFrage(a.dataset.act,id,a.dataset.u))return;await DB.removeMember(id,a.dataset.u);await sync();break;
    case 'print':doPrint(id);break
    case 'copyurl':{const u=appUrl();try{await navigator.clipboard.writeText(u);toast('Link kopiert.')}catch(e){const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast('Link kopiert.')}catch(e2){toast(u)}t.remove()}break}
    case 'shareurl':{const u=appUrl();try{if(navigator.share){await navigator.share({title:'GKGR KooperationsTool',text:'Unsere Vereins-App:',url:u});break}}catch(e){if(e&&e.name==='AbortError')break}window.open('https://wa.me/?text='+encodeURIComponent('Unsere Vereins-App: '+u),'_blank');break}
@@ -322,10 +329,10 @@ async function act(a,e){
      if(v==='geheim'&&!confirm('Geheim: Nur Personen mit Zugriff sehen, dass es dieses Projekt gibt. Admins sehen den Inhalt nur, wenn sie selbst Zugriff haben. Fortfahren?'))return;
      if(x.vis==='geheim'&&!confirm('Das Projekt wird für alle sichtbar bzw. als geschlossenes Projekt angezeigt. Fortfahren?'))return;
      await DB.updateProject(id,{visibility:v});await sync();const nl=await ensureLead(id);if(nl)await sync();toast('Sichtbarkeit: '+VISL[v]+(nl?'. Du bist jetzt verantwortlich, denn geschlossene und geheime Veranstaltungen brauchen eine verantwortliche Person.':''));break}
-   case 'pgdel':await DB.run(sb.from('project_groups').delete().eq('project_id',id).eq('group_id',a.dataset.g));await sync();break;
+   case 'pgdel':if(!rmFrage('pgdel',id,a.dataset.g))return;await DB.run(sb.from('project_groups').delete().eq('project_id',id).eq('group_id',a.dataset.g));await sync();break;
    /*M146*/case 'publish':{const x=node(id);if(!x||!confirm(`„${x.title}“ veröffentlichen? Danach sehen es alle, die es sehen dürfen, und bekommen eine Mitteilung.`))return;await DB.run(sb.rpc('publish_project',{p_id:id}));await sync();const h=new Date().getHours();toast('Veröffentlicht. '+(h>=21||h<8?'Die Mitteilungen gehen um 8 Uhr raus.':'Die Mitglieder bekommen jetzt eine Mitteilung.'));break}
    case 'unlead':{const x=node(id);if(x.vis!=='offen'&&x.leads.length<=1){toast('Geschlossene und geheime Veranstaltungen brauchen mindestens eine verantwortliche Person.');break}
-     await DB.removeMember(id,a.dataset.u);await sync();break}
+     if(!rmFrage('unlead',id,a.dataset.u))return;await DB.removeMember(id,a.dataset.u);await sync();break}
    case 'mklead':{const x=node(id),p=uid(a.dataset.u);if(!confirm(`${p.name} zur Leitung machen? Die Leitung verwaltet Mitglieder, Sichtbarkeit, Beitrittsanfragen und Archiv.`))return;
      await DB.removeMember(id,a.dataset.u);await DB.addMembers([{project_id:id,user_id:a.dataset.u,role:'leitung'}]);await sync();toast(`${p.name} leitet jetzt mit`);break}
    case 'archive':{const x=node(id);await DB.updateProject(id,{archived_at:new Date().toISOString()});await sync();S.sel=id;toastUndo(`„${x.title}“ archiviert, nur noch lesbar`,async()=>{await DB.updateProject(id,{archived_at:null})});break}
@@ -351,7 +358,7 @@ async function act(a,e){
    case 'grpadd':{const el=$('#grp-new'),n=el?el.value.trim():'';if(!n){toast('Bitte einen Gruppennamen eingeben.');return}
      const ak=$('#grp-new-ak');await DB.run(sb.from('groups').insert(ak&&ak.checked?{name:n,aktiv:true}:{name:n}));/*M236*/delete S.draft['grp-new'];await sync();toast('Gruppe angelegt');break}
    case 'grpdel':{const g=GROUPS.find(q=>q.id===id);if(!confirm(`Gruppe „${g.name}“ löschen? Mitglieder verlieren den Zugriff, den sie nur über diese Gruppe hatten.`))return;await DB.run(sb.from('groups').delete().eq('id',id));await sync();break}
-   case 'gmdel':await DB.run(sb.from('group_members').delete().eq('group_id',id).eq('user_id',a.dataset.u));await sync();break;
+   case 'gmdel':if(!rmFrage('gmdel',id,a.dataset.u))return;await DB.run(sb.from('group_members').delete().eq('group_id',id).eq('user_id',a.dataset.u));await sync();break;
    default:if(typeof dashAct==='function'&&await dashAct(a,e,id,v))break;if(typeof tmAct==='function'&&await tmAct(a,e,id,v))break;if(typeof npAct==='function'&&await npAct(a,e,id,v))break;if(typeof phAct==='function'&&await phAct(a,e,id,v))break;if(typeof akAct==='function'&&await akAct(a,e,id,v))break;/*M236*/if(typeof dzAct==='function'&&await dzAct(a,e,id,v))break;/*M269*/if(typeof alAct==='function'&&await alAct(a,e,id,v))break;/*M257–M262*/if(typeof rechtAct==='function'&&await rechtAct(a,e,id,v))break;/*M252*/if(typeof besAct==='function'&&await besAct(a,e,id,v))break;/*M268*/return;
   }
   render();
