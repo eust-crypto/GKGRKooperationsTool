@@ -969,3 +969,8 @@ M300 (kleines Wort über Tasten, die nur ein Symbol zeigen, in der ganzen App; o
 M302 (Personen und Gruppen aus Gruppen oder Projekten entfernen nur mit Nachfrage). M303 (bei „+ Termin“ unter „Für wen?“ Gruppen und einzelne Personen mischbar; Excel-Liste mit Spalte „Personen“). Service-Worker-Cache `kt-v206`.
 
 **SQL:** `supabase/85_termin_personen.sql` vor der App-Version ausführen. Ohne das Skript läuft die App weiter, blendet die Personenauswahl aber aus.
+
+## 3.18.0
+M285 (Fenster „Termine“: Termine zugeklappt, Hinweistext weg, Export und Import als Symboltasten). Hilfe Mitglied und Projektleitung neu geschrieben, alle Bilder neu aus der Demo, Training und Auftritt eingebaut. Dazu in `docs/praesentation/`: PowerPoint für Projektleiter und Kinofassung als HTML (nicht Teil der App). Service-Worker-Cache `kt-v207`.
+
+**SQL:** keins.

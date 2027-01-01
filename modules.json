@@ -2274,9 +2274,9 @@
  "termine_zu": [
   "Termine-Fenster zugeklappt",
   "Fenster „Termine“: jeder Termin zugeklappt mit Titel, Datum und Uhrzeit, Antippen zeigt den Rest; Hinweistext zur Excel-Datei entfällt; Export und Import als Symbole (kein SQL)",
-  false,
+  true,
   285,
   "2026-12-24",
-  null
+  "3.18.0"
  ]
 }
