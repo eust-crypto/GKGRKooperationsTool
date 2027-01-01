@@ -1,4 +1,4 @@
--- 85 (M303): Termine auch für einzelne Personen, gemischt mit Gruppen. ENTWURF, noch nicht live.
+-- 85 (M303): Termine auch für einzelne Personen, gemischt mit Gruppen.
 -- Vor der App-Version ausführen. Idempotent, ohne DROP. Voraussetzung: SQL 46, 62, 66.
 -- termin_personen        einzeln gewählte Personen je Termin
 -- termine.nur_auswahl    true = nur gewählte Gruppen/Personen. Verhindert, dass ein Termin für alle sichtbar wird,

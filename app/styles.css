@@ -1973,4 +1973,4 @@ body:has(.mlf){overflow-x:clip}/*sonst haftet der Kopf nicht*/
 .m291 .mlk .open-tag{color:var(--lr)}
 
 /*M303 Personen bei + Termin*/
-.tmpl{margin-top:10px;display:block;width:fit-content}.tmpl.mneu{padding:2px 8px}.tmpu:not(:has(.tmchip:not([hidden]))){display:none}.tmpu .tmchip svg{vertical-align:-2px;margin-right:4px}.gxb .nptags{margin:0}
+.tmpl{margin-top:10px;display:block;width:fit-content}.tmpu:not(:has(.tmchip:not([hidden]))){display:none}.tmpu .tmchip svg{vertical-align:-2px;margin-right:4px}.gxb .nptags{margin:0}

@@ -98,7 +98,7 @@ function tmForm(){
     <span class="hint">${psel.length?(gsel.size?'Nur diese Gruppen und Personen sehen den Termin.':'Nur diese Personen sehen den Termin.')+' Admins sehen ihn immer.':gsel.size?'Nur Mitglieder dieser Gruppen sehen den Termin.':(MOD_ON('gast_weg')?'Alle Mitglieder sehen den Termin.':'Alle Mitglieder sehen den Termin, Gäste nicht.')}</span>`;
     if(!MOD_ON('grp_expander'))return `<div class="field"><span class="lbl">Für wen?</span>${chips}</div>`;
     const nm=[...gs.filter(g=>gsel.has(g.id)).map(g=>g.name),...tmNames(psel)];
-    const h=grpExp('tmgx',!!S.draft['tm-gx'],'Für wen?',nm.length?nm.join(', '):'Alle Mitglieder',chips);return PN_ON()?h.replace('Gruppe suchen …','Gruppe oder Person suchen …').replace('"Gruppe suchen"','"Gruppe oder Person suchen"').replace('class="gxq"','class="gxq mneu"'):h})()}
+    const h=grpExp('tmgx',!!S.draft['tm-gx'],'Für wen?',nm.length?nm.join(', '):'Alle Mitglieder',chips);return PN_ON()?h.replace('Gruppe suchen …','Gruppe oder Person suchen …').replace('"Gruppe suchen"','"Gruppe oder Person suchen"'):h})()}
   ${typeof tmElfForm==='function'?tmElfForm():''}`:''}
   ${SW&&st===3?tmStSum(t):''}${ST(3)?`<div class="field tmpf"><span class="lbl">${MOD_ON('termin_tasten')?(typeof BES_ON==='function'&&BES_ON()?(MOD_ON('einheit')?'Antippen zum Hinzufügen (optional)':'Umfrage, Teilnahme oder Besetzung (optional)'):'Umfrage oder Teilnahme (optional)'):'Umfragen (optional)'}</span>
   ${MOD_ON('einheit')?'':tmPollForm(t)}
@@ -114,7 +114,7 @@ function tmForm(){
 /*M303 Personen: gewählte mit ×, weitere erscheinen beim Tippen im Suchfeld*/
 const pnHit=n=>{const q=(S.draft['gx-q']||'').trim().toLowerCase();return !!q&&n.toLowerCase().includes(q)};
 function tmPerForm(sel){const L=USERS.filter(u=>u.status==='active'&&!sel.includes(u.id)).sort((a,b)=>a.name.localeCompare(b.name,'de'));
-  return `<span class="lbl tmpl mneu">Personen</span>${sel.length?`<div class="chips nptags">${sel.map(u=>npTag('tmper',u,uid(u).name,av(u))).join('')}</div>`:''}
+  return `<span class="lbl tmpl">Personen</span>${sel.length?`<div class="chips nptags">${sel.map(u=>npTag('tmper',u,uid(u).name,av(u))).join('')}</div>`:''}
   <div class="tmg tmpu" role="group" aria-label="Personen hinzufügen">${L.map(u=>`<button class="tmchip" data-pn="${esc(u.name)}" ${pnHit(u.name)?'':'hidden'} data-act="tmper" data-id="${u.id}">${ic('plus',14)}${esc(u.name)}</button>`).join('')}</div>
   <span class="hint tmpq" ${(S.draft['gx-q']||'').trim()?'hidden':''}>Für einzelne Personen den Namen oben ins Suchfeld tippen.</span><span class="hint tmpz" ${(S.draft['gx-q']||'').trim()&&![...L.map(u=>u.name),...sel.map(u=>uid(u).name)].some(pnHit)?'':'hidden'}>Keine Person mit diesem Namen.</span>`}
 document.addEventListener('input',e=>{if(!e.target.classList||!e.target.classList.contains('gxq'))return;const b=e.target.closest('.gxb');if(!b||!b.querySelector('.tmpu'))return;const q=e.target.value.trim().toLowerCase();let n=0;

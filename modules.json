@@ -2261,7 +2261,7 @@
   true,
   303,
   "2027-01-01",
-  null
+  "3.17.0"
  ],
  "entfernen_nachfrage": [
   "Entfernen nur mit Nachfrage",
@@ -2269,6 +2269,6 @@
   true,
   302,
   "2027-01-01",
-  null
+  "3.17.0"
  ]
 }
