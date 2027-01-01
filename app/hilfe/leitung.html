@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hilfe für Projektleiter</title>
-<meta name="description" content="Anleitung zum GKGR KooperationsTool für Projektleiterinnen und Projektleiter">
+<meta name="description" content="Anleitung zum GKGR KooperationsTool für Projektleiter">
 <link rel="icon" href="../icon-192.png">
 <link rel="stylesheet" href="hilfe.css">
 <script>try{var t=localStorage.getItem('kt-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -19,281 +19,209 @@
 
 <section class="held">
   <h1>Helau, Projektleitung!</h1>
-  <p>Du planst Veranstaltungen, verteilst Aufgaben und behältst den Überblick. Hier steht alles, was du <b>zusätzlich</b> zu einem Mitglied kannst. Die Grundlagen (App installieren, Push, Zusagen, Dienste eintragen, Chat) findest du in der <a href="mitglied.html">Hilfe für Mitglieder</a>.</p>
+  <p>Hier steht, was du zusätzlich zu einem Mitglied kannst. Die Grundlagen wie Installieren, Push, Antworten und Chat findest du in der <a href="mitglied.html">Hilfe für Mitglieder</a>.</p>
 </section>
 
 <nav class="inhalt"><details open><summary>Inhalt</summary><ol>
-  <li><a href="#anlegen">Veranstaltung anlegen</a></li>
-  <li><a href="#aufgaben">Aufgaben und Unteraufgaben</a></li>
-  <li><a href="#stift">Das Stift-Menü</a></li>
-  <li><a href="#einstellungen">Details, Module, Zugriff und Sichtbarkeit</a></li>
-  <li><a href="#dienste">Dienste anlegen</a></li>
-  <li><a href="#anwesenheit">Anwesenheit abfragen</a></li>
-  <li><a href="#umfragen">Umfragen, Checklisten, Notizen</a></li>
-  <li><a href="#rueckmeldung">Rückmeldung einrichten</a></li>
-  <li><a href="#termine">Vereinstermine anlegen</a></li>
-  <li><a href="#mitteilung">Mitteilungen</a></li>
-  <li><a href="#gruppen">Gruppen verwalten</a></li>
-  <li><a href="#archiv">Kopieren, Archiv, Papierkorb</a></li>
+  <li><a href="#anlegen">Projekt anlegen</a></li>
+  <li><a href="#aufgaben">Aufgaben verteilen</a></li>
+  <li><a href="#stift">Ändern, Kopieren, Löschen</a></li>
+  <li><a href="#abfragen">Abfragen und Listen im Projekt</a></li>
+  <li><a href="#besetzung">Besetzung: Wer hilft wo und wann?</a></li>
+  <li><a href="#termine">Termin anlegen</a></li>
+  <li><a href="#training">Training und Auftritte</a></li>
   <li><a href="#dashboard">Dashboard am PC</a></li>
+  <li><a href="#push">Wer bekommt wann Bescheid?</a></li>
   <li><a href="#beispiele">Beispiele Schritt für Schritt</a></li>
   <li><a href="#faq">Häufige Fragen</a></li>
 </ol></details></nav>
-
-<p class="tipp"><b>So ist alles aufgebaut</b><b>Veranstaltung</b> (z. B. 11.11. Session) › <b>Aufgabe</b> (z. B. Getränke und Theke) › <b>Unteraufgabe</b>. Jede Ebene kann eigene Bereiche haben: Chat, Dienste, Anwesenheit, Checklisten, Umfragen, Notizen, Rückmeldung.</p>
+<p class="tipp"><b>Termin oder Projekt?</b>Kommen alle einfach zusammen, nimm einen <a href="#termine">Termin</a>. Gibt es etwas vorzubereiten, mit Aufgaben, Chat oder Checklisten, leg ein <a href="#anlegen">Projekt</a> an.</p>
 
 <!-- 1 -->
-<h2 id="anlegen"><span class="nr">1</span>Veranstaltung anlegen</h2>
-<figure class="klein"><img src="img/pl_neu.jpg" alt="Formular Neues Projekt anlegen" loading="lazy"></figure>
+<h2 id="anlegen"><span class="nr">1</span>Projekt anlegen</h2>
+<p>Ein Projekt hat bis zu drei Ebenen: <b>Veranstaltung</b> (Kinderkarneval) › <b>Aufgabe</b> (Theke) › <b>Mikroaufgabe</b> (Gläser leihen).</p>
+<p><span class="taste">Projekte</span> › <span class="taste">+ Neues Projekt</span> führt dich durch vier Schritte:</p>
+<figure class="klein"><img src="img/pl_neu_was.jpg" alt="Schritt 1: Titel, Beschreibung, Gehört zu" loading="lazy"><figcaption>Schritt 1 von 4</figcaption></figure>
 <ol>
-  <li><span class="taste">Projekte</span> › <span class="taste">+ Neues Projekt</span>.</li>
-  <li><b>Titel</b> eingeben.</li>
-  <li><b>Gehört zu</b> leer lassen: dann wird es eine neue Veranstaltung. Wählst du eine Veranstaltung oder Aufgabe, wird es eine Aufgabe darunter.</li>
-  <li><b>Sichtbarkeit</b> wählen (siehe <a href="#einstellungen">4</a>).</li>
-  <li><b>Von / Bis</b> über die Kalender-Tasten setzen. Für einen einzelnen Tag nur ein Feld ausfüllen.</li>
-  <li>Bei <b>Personen zuordnen</b> Namen ankreuzen (Suche hilft). Bei einer Veranstaltung werden sie Mitglieder, bei einer Aufgabe Verantwortliche. Ohne Auswahl bleibt eine Aufgabe frei und jemand kann sie übernehmen.</li>
-  <li><span class="taste">Anlegen</span>. Du wirst automatisch Leitung der Veranstaltung. Gewählte Personen bekommen eine Mitteilung.</li>
+  <li><b>Was ist es?</b> Titel und Beschreibung. Unter <b>Gehört zu</b> bleibt „Neue Veranstaltung“ stehen, oder du wählst, wo die Aufgabe hingehört.</li>
+  <li><b>Wann?</b> Von und Bis. Für einen einzelnen Tag reicht „Von“.</li>
+  <li><b>Wer ist dabei?</b> Personen und Gruppen antippen. Nur sie sehen das Projekt. Du wirst automatisch Leitung.</li>
+  <li><b>Was brauchst du?</b> Die Module als Kacheln antippen.</li>
 </ol>
+<figure class="klein"><img src="img/pl_neu_wer.jpg" alt="Schritt 3: Personen und Gruppen" loading="lazy"><figcaption>Schritt 3: Wer ist dabei?</figcaption></figure>
+<figure class="klein"><img src="img/pl_neu_module.jpg" alt="Schritt 4: Module als Kacheln" loading="lazy"><figcaption>Schritt 4: die Zahl zeigt, wie viele Module du danach einrichtest</figcaption></figure>
+<p>Mit <span class="taste">Anlegen, weiter</span> richtest du jedes Modul gleich ein. Mit <span class="taste">Weiter</span> überspringst du eines, das geht auch später im Projekt.</p>
+<h3 id="entwurf">Erst Entwurf, dann veröffentlichen</h3>
+<figure class="klein"><img src="img/pl_entwurf.jpg" alt="Projekt als Entwurf mit Veröffentlichen" loading="lazy"></figure>
+<p>Ein neues Projekt ist ein <b>Entwurf</b>: Nur du siehst es, und es gehen keine Mitteilungen raus. Passt alles, tippst du auf <span class="taste">Veröffentlichen</span>. Dann sehen es die Beteiligten und bekommen Bescheid.</p>
 
 <!-- 2 -->
-<h2 id="aufgaben"><span class="nr">2</span>Aufgaben und Unteraufgaben</h2>
-<figure class="klein"><img src="img/pl_aufgaben.jpg" alt="Bereich Aufgaben mit Status" loading="lazy"></figure>
+<h2 id="aufgaben"><span class="nr">2</span>Aufgaben verteilen</h2>
+<figure class="klein"><img src="img/pl_aufgaben.jpg" alt="Aufgabenliste mit Terminen und Verantwortlichen" loading="lazy"></figure>
 <ul>
-  <li>Im Bereich <b>Aufgaben</b> siehst du alle Aufgaben mit Termin und Verantwortlichen. Die drei Kreise oben zählen offen, in Arbeit, erledigt.</li>
-  <li><span class="taste">+ Hinzufügen</span> legt eine neue Aufgabe an. In einer Aufgabe legst du so Unteraufgaben an.</li>
-  <li><span class="taste">Übernehmen</span> steht bei Aufgaben ohne Verantwortliche.</li>
-  <li><b>überfällig</b> ist rot, das Warndreieck zeigt Eskaliertes: überfällig, heute fällig oder unbesetzt und bald fällig. Einmal am Tag kommt dazu eine Eskalations-Mitteilung an die Leitung des Projekts und die Verantwortlichen der Aufgabe, nicht an alle Admins.</li>
-  <li>Freie Aufgaben erscheinen bei allen Mitgliedern in <b>Neues</b> unter „Projektverantwortung übernehmen?“.</li>
+  <li><span class="taste">+ Hinzufügen</span> legt eine Aufgabe an. Mit <b>Mehrere auf einmal</b> fügst du eine ganze Liste ein, eine Aufgabe pro Zeile.</li>
+  <li>Den Termin gibst du als <b>Abstand zum Start</b> an, z. B. 14 Tage vorher. Verschiebst du die Veranstaltung, wandert er mit. <b>Eigenes Datum</b> bleibt dagegen stehen.</li>
+  <li>Wähle, wer verantwortlich ist. Ohne Auswahl fragt die App die Beteiligten in Neues, wer übernimmt.</li>
+  <li>Die drei Kreise zählen offen, in Arbeit und erledigt.</li>
 </ul>
 
 <!-- 3 -->
-<h2 id="stift"><span class="nr">3</span>Das Stift-Menü</h2>
-<figure class="klein"><img src="img/pl_menue.jpg" alt="Stift-Menü einer Veranstaltung" loading="lazy"></figure>
-<p>Oben rechts im Kopf jeder Veranstaltung und Aufgabe sitzt der <b>Stift</b>. Er öffnet:</p>
+<h2 id="stift"><span class="nr">3</span>Ändern, Kopieren, Löschen</h2>
+<figure class="klein"><img src="img/pl_projekt.jpg" alt="Projektkopf mit der Taste Ändern" loading="lazy"></figure>
+<p>Oben rechts im Projekt öffnet <span class="taste">Ändern</span> dieselben Schritte wie beim Anlegen: Was, Wann, Wer, Module und Mehr. Module mit Einträgen lassen sich nicht ausschalten. Unter <b>Mehr</b> liegen die Fragen der Rückmeldung und das Archiv.</p>
+<figure class="klein"><img src="img/pl_bearbeiten.jpg" alt="Schritt Wer ist dabei beim Bearbeiten" loading="lazy"><figcaption>Leitung, Gruppen und Einzelpersonen</figcaption></figure>
+<p>Bevor du jemanden oder eine Gruppe entfernst, fragt die App nach. Wer nur darüber dabei war, sieht das Projekt danach nicht mehr.</p>
+<figure class="klein"><img src="img/pl_werkzeug.jpg" alt="Drucken, Teilen, Kopieren, Verlauf, Löschen" loading="lazy"></figure>
+<p>Ganz unten im Projekt:</p>
 <ul>
-  <li><b>Module, Zugriff und Sichtbarkeit</b> (bei Aufgaben: Module einstellen): siehe <a href="#einstellungen">4</a>. Die rote Zahl am Stift zeigt offene Beitrittsanfragen.</li>
-  <li><b>Reihenfolge ändern</b>: Aufgaben und Einträge mit Pfeilen nach oben oder unten schieben.</li>
-  <li><b>Drucken</b> und <b>Teilen</b>.</li>
-  <li><b>Kopieren</b>: siehe <a href="#archiv">12</a>.</li>
-  <li><b>Umbenennen</b>.</li>
-  <li><b>In den Papierkorb</b>: mit „Rückgängig“ in der Meldung sofort zurückholbar.</li>
-  <li><b>Verlauf</b>: wer hat wann was geändert. Mit „Zurücksetzen“ stellst du einen früheren Wert wieder her. Der Verlauf bleibt ein Jahr.</li>
+  <li><b>Verlauf</b> zeigt, wer was geändert hat. Mit <span class="taste">Zurücksetzen</span> holst du einen alten Wert zurück.</li>
+  <li><b>Löschen</b> legt das Projekt in den Papierkorb (unten in Projekte). Von dort holst du es zurück.</li>
 </ul>
-<p>Auch einzelne Einträge (Dienst, Abfrage, Checklisten-Punkt …) haben einen kleinen Stift. Darunter liegen Ändern und <b>Löschen</b>.</p>
+<h3 id="kopieren">Kopieren</h3>
+<figure class="klein"><img src="img/pl_kopieren.jpg" alt="Fenster Projekt kopieren" loading="lazy"></figure>
+<p>Praktisch für das nächste Jahr: Die Kopie übernimmt Aufgaben, Beschreibungen und eingeschaltete Module, auf Wunsch auch Notizen. Die Termine übernimmst du unverändert, verschiebst sie um ein Jahr oder lässt sie weg.</p>
+<p class="achtung"><b>Das kopiert die App nicht</b>Gruppen, Teilnahmen, Umfragen, Besetzungen, Checklisten und Aufgaben mit Termin. Leg sie in der Kopie neu an und prüfe die Wochentage.</p>
+<h3 id="archiv">Archiv</h3>
+<p><b>Ändern</b> › <b>Mehr</b> › <span class="taste">Ins Archiv verschieben</span>. Im Archiv ist alles nur noch lesbar. <span class="taste">Als Vorlage kopieren</span> startet die nächste Runde. Nach einem Jahr im Archiv oder Papierkorb löscht die App das Projekt.</p>
 
 <!-- 4 -->
-<h2 id="einstellungen"><span class="nr">4</span>Details, Module, Zugriff und Sichtbarkeit</h2>
-<figure class="klein"><img src="img/pl_einstellungen.jpg" alt="Einstellungen einer Veranstaltung" loading="lazy"></figure>
-<h3>Zeitraum und Verantwortlich</h3>
-<p><b>Von / Bis</b> der Veranstaltung. Bei Aufgaben stellst du den Termin als Abstand in Tagen vor oder nach dem Start ein. So wandern alle Termine mit, wenn sich die Veranstaltung verschiebt. Unter <b>Verantwortlich</b> mit <span class="taste">Person zuordnen …</span> jemanden eintragen, mit dem × entfernen. Mehrere Verantwortliche sind möglich, die Nummer zeigt die Reihenfolge.</p>
-<h3>Folgen</h3>
-<p>Unter <b>Im Chat benachrichtigt</b> siehst du, wer Mitteilungen zum Eintrag bekommt. Mit <span class="taste">Folgen</span> bekommst du sie auch, mit <b>Folge ich · Entfolgen</b> nicht mehr.</p>
-<h3>Module dieses Eintrags</h3>
-<p>Die runden Symbole schalten Bereiche an oder aus: Chat, Anwesenheit, Schichtplan (Dienste), Checklisten, Umfragen, Rückmeldung. Ausgeschaltete Bereiche sehen die Mitglieder nicht.</p>
-<h3>Mitglieder dürfen</h3>
-<figure><img src="img/pl_rechte.jpg" alt="Mitglieder dürfen: Hinzufügen, Löschen, Ändern" loading="lazy"></figure>
-<ul>
-  <li><b>Hinzufügen</b>: Unteraufgaben, Dienste, Abfragen, Checklisten, Umfragen, Notizen anlegen.</li>
-  <li><b>Löschen</b>: Einträge löschen.</li>
-  <li><b>Ändern</b>: Titel, Termin, Module und Einträge bearbeiten.</li>
-</ul>
-<p class="achtung"><b>Erst mit „Übernehmen“ gespeichert</b>Nach dem Umstellen steht „Noch nicht gespeichert.“ Tippe <span class="taste">Übernehmen</span> oder <span class="taste">Verwerfen</span>. Verlässt du die Seite vorher, fragt die App nach.</p>
-<h3>Sichtbarkeit (nur Veranstaltung)</h3>
-<ul>
-  <li><b>Offen</b>: alle sehen und bearbeiten.</li>
-  <li><b>Geschlossen</b>: alle sehen Titel, Zeitraum und Verantwortliche. Den Inhalt sehen Verantwortliche, freigegebene Gruppen und Einzelpersonen sowie der Vorstand. Andere können den Zugriff anfragen.</li>
-  <li><b>Geheim</b>: nur Mitglieder sehen die Veranstaltung überhaupt.</li>
-</ul>
-<h3>Gruppen und Einzelpersonen mit Zugriff</h3>
-<p>Bei geschlossenen und geheimen Veranstaltungen gibst du Zugriff über <span class="taste">Gruppe hinzufügen …</span> (z. B. Garde) oder <span class="taste">Person hinzufügen …</span>. Mit dem × nimmst du den Zugriff wieder weg. Die Verantwortlichen der Veranstaltung haben immer Zugriff.</p>
-<h3>Beitrittsanfragen</h3>
-<p>Fragt jemand den Beitritt an, zeigt der Stift eine rote Zahl. Unter Module, Zugriff und Sichtbarkeit erscheint dann <b>Beitrittsanfragen</b> mit Name und Nachricht: annehmen oder ablehnen.</p>
-<h3>Ins Archiv verschieben</h3>
-<p>Ganz unten. Archivierte Veranstaltungen sind nur noch lesbar (siehe <a href="#archiv">12</a>).</p>
+<h2 id="abfragen"><span class="nr">4</span>Abfragen und Listen im Projekt</h2>
+<h3>Teilnahme: Wer kommt?</h3>
+<figure class="klein"><img src="img/pl_teilnahme.jpg" alt="Formular Neue Teilnahme" loading="lazy"></figure>
+<p>Im Bereich Teilnahme auf <span class="taste">+ Neue Teilnahme</span>: Überschrift, auf Wunsch Datum und Beginn, Min und Max sowie ein Hinweis. Alle antworten mit Ja, Vielleicht oder Nein. <b>Wiederholen</b> legt gleich mehrere Termine an.</p>
+<h3>Umfrage: Was wollt ihr?</h3>
+<figure class="klein"><img src="img/pl_umfrage.jpg" alt="Formular Neue Umfrage" loading="lazy"></figure>
+<p><span class="taste">+ Neue Umfrage</span>, Frage eingeben, darunter eine Antwort pro Zeile, <span class="taste">Umfrage starten</span>. Mit <span class="taste">Schließen</span> beendest du sie.</p>
+<h3>Checkliste und Aufgaben mit Termin</h3>
+<p>Eine <b>Checkliste</b> sammelt Dinge ohne festes Datum, z. B. den Einkauf. <b>Aufgaben mit Termin</b> haben einen Stichtag und erinnern am Vortag, z. B. „Saal reservieren“.</p>
+<h3>Rückmeldung: Wie war es?</h3>
+<figure class="klein"><img src="img/pl_fragen.jpg" alt="Fragen der Rückmeldung unter Mehr" loading="lazy"></figure>
+<p>Schalte das Modul bei der Veranstaltung ein und passe die Fragen unter <b>Ändern</b> › <b>Mehr</b> an. Steht die Veranstaltung auf „Erledigt“, können alle anonym antworten.</p>
 
 <!-- 5 -->
-<h2 id="dienste"><span class="nr">5</span>Dienste anlegen</h2>
-<figure class="klein"><img src="img/pl_dienst.jpg" alt="Formular Neuer Dienst" loading="lazy"></figure>
+<h2 id="besetzung"><span class="nr">5</span>Besetzung: Wer hilft wo und wann?</h2>
+<p>Mit der Besetzung verteilst du Plätze, auch Dienste und Schichten.</p>
+<figure class="klein"><img src="img/pl_besetzung.jpg" alt="Formular Besetzung mit Uhrzeit und Schichten" loading="lazy"><figcaption>Theke von 18 bis 24 Uhr, aufgeteilt in Schichten zu je 2 Stunden</figcaption></figure>
 <ol>
-  <li>Im Bereich <b>Schichtplan</b> auf <span class="taste">+ Neuer Dienst</span>.</li>
-  <li>Drei Symboltasten: <b>Kalender</b> = Datum, <b>Uhr mit Pfeil rechts</b> = Beginn, <b>Uhr mit Pfeil links</b> = Ende.</li>
-  <li>Namen eingeben (z. B. Garderobe) und die <b>Anzahl</b> der Plätze.</li>
-  <li>Optional einen <b>Hinweis</b>, z. B. „schwarze Kleidung“. Alle sehen ihn unter dem Titel.</li>
-  <li><span class="taste">+ Dienst</span>.</li>
+  <li><span class="taste">+ Neue Besetzung</span>, Überschrift eingeben, Datum wählen.</li>
+  <li>Plätze eintragen, z. B. Theke und Kasse, jeweils mit <b>Min</b> und <b>Max</b>.</li>
+  <li><span class="taste">Uhrzeit oder Schichten</span>: Beginn und Ende setzen. Unter <b>Schichten</b> teilst du die Zeit auf.</li>
+  <li>Soll jemand mehrere Plätze übernehmen können, schalte <b>Mehrere Plätze pro Person</b> ein.</li>
+  <li><span class="taste">Besetzung anlegen</span>.</li>
 </ol>
-<ul>
-  <li><b>Zeitraum aufteilen</b>: aus z. B. 18 bis 24 Uhr werden automatisch Dienste mit der gewählten <b>Dauer je Dienst</b> (15 Minuten bis 8 Stunden).</li>
-  <li><b>Wiederholen</b>: von, bis und Wochentage wählen. So entsteht eine Serie, z. B. jeden Mittwoch und Samstag Wagenbau. In Neues erscheint die Serie als ein Eintrag.</li>
-  <li>Wer sich eingetragen hat, bekommt am Vortag eine Erinnerung. Wer „Nein“ sagt, wird nicht mehr gefragt.</li>
-</ul>
+<p>Fehlt am Tag vorher noch jemand, bekommst du um 18 Uhr eine Erinnerung. Ältere Dienste bleiben erhalten und stehen ebenfalls hier.</p>
+<h3 id="einteilen">Personen direkt einteilen</h3>
+<figure class="klein"><img src="img/pl_einteilen.jpg" alt="Personen für einen Platz auswählen" loading="lazy"></figure>
+<p>Am Platz auf <span class="taste">+ Person</span> tippen, Namen auswählen, <span class="taste">Einteilen</span>. Zur Wahl stehen die Beteiligten des Projekts. Die Person bekommt eine Mitteilung und bestätigt in Neues. Bis dahin hält sie den Platz, zählt aber nicht für die Mindestzahl.</p>
+<figure class="klein"><img src="img/pl_absage.jpg" alt="Absage in Neues" loading="lazy"></figure>
+<p>Kann jemand nicht, steht die Absage bei dir in <b>Neues</b>. Mit <span class="taste">Gesehen</span> räumst du sie weg.</p>
 
 <!-- 6 -->
-<h2 id="anwesenheit"><span class="nr">6</span>Anwesenheit abfragen</h2>
-<figure class="klein"><img src="img/pl_abfrage.jpg" alt="Formular Neue Abfrage" loading="lazy"></figure>
-<ol>
-  <li>Im Bereich <b>Anwesenheit</b> auf <span class="taste">+ Neue Abfrage</span>.</li>
-  <li>Überschrift eingeben, z. B. „Anreise“ oder „Essen“.</li>
-  <li>Optional <b>Zusagen mindestens</b> und <b>höchstens</b>, z. B. für einen Bus mit 50 Plätzen.</li>
-  <li>Optional <b>Wiederholen</b> (wie bei Diensten) und einen <b>Hinweis</b>.</li>
-  <li><span class="taste">Abfrage anlegen</span>. Alle Beteiligten sehen sie sofort in Neues.</li>
-</ol>
+<h2 id="termine"><span class="nr">6</span>Termin anlegen</h2>
+<p>Für Stammtisch oder Versammlung brauchst du kein Projekt: <span class="taste">Neues</span> › <span class="taste">+ Termin</span>.</p>
+<figure class="klein"><img src="img/pl_termin1.jpg" alt="Schritt 1: Art, Titel, Datum, Uhrzeit" loading="lazy"><figcaption>Schritt 1: Was steht an?</figcaption></figure>
+<figure class="klein"><img src="img/pl_termin2.jpg" alt="Schritt 2: Ort, Gruppen und Personen" loading="lazy"><figcaption>Schritt 2: Gruppen und Personen mischen</figcaption></figure>
+<figure class="klein"><img src="img/pl_termin3.jpg" alt="Schritt 3: Umfrage, Teilnahme, Besetzung" loading="lazy"><figcaption>Schritt 3: Was brauchst du noch?</figcaption></figure>
+<ul>
+  <li><b>Wiederholen</b> macht daraus eine Serie: Wochentage und „Bis“ wählen, höchstens 60 Termine.</li>
+  <li><b>Für wen?</b> Ohne Auswahl sehen ihn alle. Sonst nur die gewählten Gruppen und Personen sowie die Admins. Einzelne Namen tippst du ins Suchfeld.</li>
+  <li>Umfrage, Teilnahme und Besetzung sind freiwillig.</li>
+  <li>Am Vortag erinnert die App alle, für die der Termin ist.</li>
+</ul>
+<p><b>Ändern oder löschen:</b> in Meins aufklappen und auf <span class="taste">Ändern</span> tippen. Änderungen gelten nur für diesen einen Termin. Löschen kannst du auch die <b>ganze Serie</b>. <span class="taste">Alle Termine, Export und Import</span> zeigt die Liste, auch für Excel.</p>
 
 <!-- 7 -->
-<h2 id="umfragen"><span class="nr">7</span>Umfragen, Checklisten, Notizen</h2>
-<figure class="klein"><img src="img/pl_umfrage.jpg" alt="Formular Neue Umfrage" loading="lazy"></figure>
-<h3>Umfrage</h3>
-<p><span class="taste">+ Neue Umfrage</span>, Frage eingeben, darunter die Antworten, eine pro Zeile. Bei Bedarf <b>Mehrfachauswahl erlauben</b>, dann <span class="taste">Umfrage starten</span>. Über den Stift an der Umfrage schließt oder löschst du sie.</p>
-<h3>Checkliste</h3>
-<p><span class="taste">+ Neue Checkliste</span>, Namen eingeben (z. B. Einkauf), <span class="taste">Checkliste anlegen</span>. Punkte trägst du unten ein, Enter fügt den nächsten hinzu. Wer abhakt, wird am Vortag erinnert.</p>
-<h3>Notizen</h3>
-<p>Für feste Infos wie Telefonnummern oder Absprachen. Notizen rutschen nicht weg wie der Chat.</p>
+<h2 id="training"><span class="nr">7</span>Training und Auftritte</h2>
+<p>Für Proben und Auftritte einer Gruppe, z. B. des Fanfarenzugs. Jeder sagt zu oder ab, und du siehst, wer mit welcher Rolle dabei ist.</p>
+<h3>Gruppe vorbereiten</h3>
+<ol>
+  <li>Am PC unter <b>Dashboard</b> › <b>Gruppen</b> bei der Gruppe auf <span class="taste">Ändern</span>.</li>
+  <li><b>AktivTermin</b> einschalten und die Rollen anlegen, z. B. Trompete oder Pauke.</li>
+  <li>Unter <b>Antwort bis</b> festlegen, wie lange vor Beginn Schluss ist. Das gilt als Vorgabe für neue Termine.</li>
+</ol>
+<p>Seine Rolle wählt jedes Mitglied selbst unter Konto › <b>Training und Auftritte</b>.</p>
+<h3>Anlegen</h3>
+<figure class="klein"><img src="img/pl_training.jpg" alt="Neues Training mit Antwort bis" loading="lazy"></figure>
+<p><span class="taste">+ Termin</span>, dann die Kachel <b>Training</b> oder <b>Auftritt</b>. Ein Training kann eine Serie sein. <b>Antwort bis</b> kannst du für jeden Termin ändern, bei einer Serie gilt überall derselbe Abstand.</p>
+<p class="tipp"><b>Kacheln fehlen?</b>Training und Auftritt siehst du nur, wenn du selbst Mitglied einer Gruppe mit AktivTermin bist.</p>
+<h3>Antworten sehen und nachtragen</h3>
+<figure class="klein"><img src="img/pl_training_liste.jpg" alt="Auftritt mit Liste der Zusagen" loading="lazy"></figure>
+<ul>
+  <li><b>Zugesagt</b>, <b>Abgesagt</b>, <b>Unentschuldigt</b> und <b>Noch offen</b> klappst du mit einem Tipp auf. Den Grund einer Absage sehen nur du und die Admins.</li>
+  <li>Jemand hat angerufen? Beim Namen auf <span class="taste">Ändern</span> tippen und die Antwort eintragen. Das geht auch nach der Frist.</li>
+  <li>2 Stunden vor Ende der Frist erinnert die App alle, die noch nicht geantwortet haben. Nachts verschiebt sie das auf 20 Uhr am Abend davor.</li>
+</ul>
+<h3>Statistik</h3>
+<figure class="klein"><img src="img/pl_statistik.jpg" alt="Statistik je Person und Termin" loading="lazy"></figure>
+<p><span class="taste">Konto</span> › <b>Statistik</b> oder am PC <b>Dashboard</b> › <b>AktivTermin</b>. Du filterst nach Zeitraum, Training und Auftritt, <b>Nach Rolle</b> fasst zusammen. Ein Tipp auf einen Daumen zeigt Antwort und Grund. <span class="taste">Excel</span> speichert die Tabelle.</p>
 
 <!-- 8 -->
-<h2 id="rueckmeldung"><span class="nr">8</span>Rückmeldung einrichten</h2>
-<figure><img src="img/pl_fragen.jpg" alt="Fragen der Rückmeldung" loading="lazy"></figure>
+<h2 id="dashboard"><span class="nr">8</span>Dashboard am PC</h2>
+<p>Am PC (Fenster ab 1000 px Breite) steht links zusätzlich <b>Dashboard</b>. Auf dem Handy gibt es das nicht.</p>
+<h3>Projekterstellung</h3>
+<figure style="max-width:720px"><img src="img/pl_dash_neu.jpg" alt="Struktur links, Vorschau rechts" loading="lazy"></figure>
 <ol>
-  <li>Unter <b>Module dieses Eintrags</b> das Smiley-Symbol (Rückmeldung) einschalten.</li>
-  <li>Unter <b>Fragen der Rückmeldung</b> die Fragen anpassen, hinzufügen oder löschen (1 bis 8 Fragen).</li>
-  <li>Alle Beteiligten bewerten jede Frage mit Smiley und können einen Satz schreiben. Die Antworten sind <b>anonym</b>, das Ergebnis siehst du als Balken.</li>
+  <li><b>Vorlage</b>: leer beginnen oder eine bestehende Veranstaltung wählen.</li>
+  <li><b>Struktur</b>: Die erste Zeile ist die Veranstaltung. Mit <span class="taste">Tab</span> rückst du eine Ebene ein, mit <span class="taste">Umschalt+Tab</span> zurück.</li>
+  <li>Rechts Gruppen, Datum, Module und Personen ergänzen.</li>
+  <li><span class="taste">Alles anlegen</span>. Danach geht ein Assistent jeden Eintrag mit dir durch.</li>
 </ol>
+<figure style="max-width:720px"><img src="img/pl_dash_wiz.jpg" alt="Assistent mit allen Einträgen" loading="lazy"></figure>
+<h3>Projektbeobachtung</h3>
+<figure style="max-width:720px"><img src="img/pl_dash_blick.jpg" alt="Tabelle aller Veranstaltungen" loading="lazy"></figure>
+<p>Oben siehst du, was überfällig oder unbesetzt ist und wie viele Antworten fehlen. In der Tabelle öffnet <span class="taste">Durchgehen</span> den Assistenten, daneben kannst du ändern und löschen.</p>
+<h3>Termine</h3>
+<figure style="max-width:720px"><img src="img/pl_dash_termine.jpg" alt="Termine als Tabelle" loading="lazy"></figure>
+<p>Alle Termine als Tabelle zum Anlegen, Ändern und Löschen, mit Excel-Export und Import.</p>
+<h3 id="gruppen">Gruppen</h3>
+<figure style="max-width:720px"><img src="img/pl_gruppen.jpg" alt="Gruppe Fanfarenzug mit Rollen und Frist" loading="lazy"></figure>
+<p>Hier legst du Gruppen an, fügst Personen hinzu und entfernst sie mit dem x. Auf dem Handy gibt es diese Seite für Projektleiter nicht.</p>
 
 <!-- 9 -->
-<h2 id="termine"><span class="nr">9</span>Vereinstermine anlegen</h2>
-<figure class="klein"><img src="img/pl_termin.jpg" alt="Formular Neuer Termin" loading="lazy"></figure>
-<p>Für Termine ohne viel Planung (Stammtisch, Versammlung) brauchst du kein Projekt.</p>
-<ol>
-  <li><span class="taste">Neues</span> › blaue Taste <span class="taste">+ Termin</span> (oben rechts).</li>
-  <li>Titel, Datum, Beginn und Ende (Minuten 00, 11, 15, 30, 31 oder 45), optional Ort und Beschreibung.</li>
-  <li>Optional <b>Wiederholen</b>: Wochentage antippen (z. B. Mi und Sa) und ein <b>Bis</b>-Datum wählen. Jeder Treffer wird ein eigener Termin mit gleicher Uhrzeit, Ort und Gruppe, höchstens 60. In Neues steht die Serie als eine Zeile mit „+N weitere“.</li>
-  <li><b>Für wen?</b> <b>Alle</b> (alle Mitglieder) oder bestimmte Gruppen.</li>
-  <li>Optional Taste <span class="taste">Teilnahme</span>: alle antworten mit Ja, Vielleicht oder Nein, wie bei Zu-/Absagen im Projekt, mit Mindest- und Höchstzahl und Hinweis. Die Abfrage läuft bis zum Termin. Nochmal tippen nimmt sie zurück.</li>
-  <li>Optional Taste <span class="taste">Umfrage</span>, z. B. „Isst du danach mit?“.</li>
-  <li><span class="taste">Speichern</span>. Alle Gewählten sehen den Termin in Meins, Teilnahme und Umfragen in Neues, und bekommen am Vortag eine Erinnerung.</li>
-</ol>
-<p>Eigene Termine änderst oder löschst du über den Stift am Termin. Änderungen gelten nur für diesen Termin. Bei einer Serie gibt es zusätzlich <b>Ganze Serie</b> zum Löschen aller Termine. Unter <b>Alle Termine, Export und Import</b> gibt es die Liste aller Termine, auch als Datei für Excel.</p>
+<h2 id="push"><span class="nr">9</span>Wer bekommt wann Bescheid?</h2>
+<ul>
+  <li><b>Projekt veröffentlicht, Person zugeordnet oder eingeteilt:</b> eine Mitteilung an die Betroffenen.</li>
+  <li><b>Neue Teilnahme, Umfrage oder Besetzung:</b> ein gemeinsamer leiser Hinweis um 18 Uhr.</li>
+  <li><b>Chat:</b> alle, die im Projekt selbst eingetragen sind oder folgen. Wer nur über eine Gruppe dabei ist, sieht die Nachricht in Neues.</li>
+  <li><b>Tagesübersicht:</b> einmal am Tag an dich, wenn Aufgaben überfällig oder ohne Verantwortliche sind.</li>
+</ul>
+<p>Zwischen 21 und 8 Uhr ist Ruhe, und pro Veranstaltung kommt höchstens ein Push pro Stunde.</p>
 
 <!-- 10 -->
-<h2 id="mitteilung"><span class="nr">10</span>Mitteilungen</h2>
-<p>Mitteilungen an Gruppen gibt es nicht mehr. Für Treffen und Versammlungen legst du in <b>Neues</b> mit <span class="taste">+ Termin</span> einen Vereinstermin an, für Absprachen in einer Veranstaltung nutzt du den Chat.</p>
+<h2 id="beispiele"><span class="nr">10</span>Beispiele Schritt für Schritt</h2>
+<div class="bsp"><h3>Das Adventssingen planen</h3>
+<ol>
+  <li><span class="taste">+ Neues Projekt</span>, Titel „Adventssingen“, Datum, Gruppen wählen, Module <b>Chat</b> und <b>Besetzung</b>.</li>
+  <li>Aufgaben anlegen: Theke, Garderobe, Werbung.</li>
+  <li>In „Theke“ eine Besetzung: 17 bis 23 Uhr, Schichten je 2 Stunden, Min 2, Max 3.</li>
+  <li>Alles prüfen, dann <span class="taste">Veröffentlichen</span>.</li>
+</ol>
+</div>
+<div class="bsp"><h3>Wagenbau jeden Mittwoch und Samstag</h3>
+<ol>
+  <li>In der Aufgabe „Wagen bauen“ auf <span class="taste">+ Neue Besetzung</span>.</li>
+  <li>Platz „Bauen“, Uhrzeit 18 bis 20 Uhr, Max 6.</li>
+  <li><b>Wiederholen</b> einschalten, „ab“ und „bis“ setzen, Mi und Sa wählen.</li>
+</ol>
+</div>
+<div class="bsp"><h3>Probe des Fanfarenzugs als Serie</h3>
+<ol>
+  <li><span class="taste">+ Termin</span> › <b>Training</b>, Datum und Uhrzeit wählen.</li>
+  <li><b>Wiederholen</b>, Wochentag und „Bis“ setzen.</li>
+  <li><span class="taste">Training anlegen</span>. Jeder antwortet für jede Probe einzeln.</li>
+</ol>
+</div>
 
 <!-- 11 -->
-<h2 id="gruppen"><span class="nr">11</span>Gruppen verwalten</h2>
-<figure class="klein"><img src="img/pl_gruppen.jpg" alt="Gruppenverwaltung" loading="lazy"></figure>
-<p>Als Projektleiter hast du unten die zusätzliche Taste <span class="taste">Gruppen</span>. Dort legst du Gruppen an (z. B. Technik), ordnest Mitglieder zu und löschst Gruppen. Bearbeitet wird über den Stift an der Gruppe. „Alle“ enthält automatisch jeden.</p>
-<p class="tipp"><b>Gruppen geben Zugriff, keine Mitteilungen</b>Eine Gruppe öffnet geschlossene Veranstaltungen für ihre Mitglieder. Benachrichtigt wird nur, wer folgt, verantwortlich oder eingetragen ist.</p>
+<h2 id="faq"><span class="nr">11</span>Häufige Fragen</h2>
+<details class="faq"><summary>Warum sieht jemand mein Projekt nicht?</summary><p>Ist es noch ein Entwurf? Dann <a href="#entwurf">veröffentlichen</a>. Sonst braucht die Person Zugriff: <b>Ändern</b> › <b>Wer</b>, dort die Gruppe oder die Person hinzufügen.</p></details>
+<details class="faq"><summary>Kann es eine zweite Leitung geben?</summary><p>Ja: <b>Ändern</b> › <b>Wer</b> › Person zuordnen.</p></details>
+<details class="faq"><summary>Wie verschiebe ich die ganze Veranstaltung?</summary><p><b>Ändern</b> › <b>Wann</b>. Aufgaben mit Abstand zum Start wandern mit, Aufgaben mit eigenem Datum bleiben stehen.</p></details>
+<details class="faq"><summary>Ich habe aus Versehen etwas gelöscht.</summary><p>Projekte liegen unten in Projekte im <b>Papierkorb</b>. Geänderte Werte holst du über <b>Verlauf</b> zurück. Gelöschte Termine und Abfragen sind endgültig weg.</p></details>
+<details class="faq"><summary>Wo sind die Dienste geblieben?</summary><p>Sie gehören jetzt zur <a href="#besetzung">Besetzung</a>. Anwesenheit heißt jetzt Teilnahme.</p></details>
+<details class="faq"><summary>Was darf ein Mitglied im Projekt?</summary><p>Antworten, Plätze übernehmen, im Chat schreiben sowie Checklisten und Notizen anlegen. Umfragen, Besetzungen und Aufgaben legst du an. Die Rechte stellt der Admin ein.</p></details>
 
-<!-- 12 -->
-<h2 id="archiv"><span class="nr">12</span>Kopieren, Archiv, Papierkorb</h2>
-<h3>Kopieren</h3>
-<figure class="klein"><img src="img/pl_kopieren.jpg" alt="Projekt kopieren" loading="lazy"></figure>
-<p>Stift › <b>Kopieren</b>. Titel der Kopie und Ziel wählen. Mitkopieren kannst du Notizen und Schichtpläne (ohne Eintragungen). <b>Bisherige Verantwortliche vorschlagen</b>: sie bekommen eine Anfrage und müssen zusagen. Bei <b>Termine</b> wählst du: unverändert übernehmen, um 1 Jahr nach hinten verschieben oder weglassen. Nicht kopiert werden Zuordnungen, Chat, Dateien und Status. Alles beginnt wieder auf „Offen“.</p>
-<h3>Archiv</h3>
-<figure class="klein"><img src="img/pl_archiv.jpg" alt="Archiv mit einer Veranstaltung" loading="lazy"></figure>
-<p>Vorbei ist vorbei: Stift › Module, Zugriff und Sichtbarkeit › <b>Ins Archiv verschieben</b>. Im Archiv (unten in Projekte) ist alles nur lesbar. <span class="taste">Als Vorlage kopieren</span> für nächstes Jahr, <span class="taste">Aus dem Archiv holen</span> oder <span class="taste">Löschen</span>.</p>
-<h3>Papierkorb</h3>
-<p>Gelöschtes landet im <b>Papierkorb</b> (unten in Projekte). Von dort holst du es zurück oder löschst es endgültig.</p>
-
-<!-- 13 -->
-<h2 id="dashboard"><span class="nr">13</span>Dashboard am PC</h2>
-<p>Am PC oder Laptop (Fenster ab 1000 px breit) hast du links in der Seitenleiste zusätzlich <b>Dashboard</b>. Auf dem Handy gibt es das nicht. Oben wählst du zwischen <b>Projekterstellung</b>, <b>Projektbeobachtung</b> und <b>Gruppen</b>.</p>
-<h3>Projekterstellung: ganze Veranstaltung in einem Rutsch</h3>
-<figure style="max-width:720px"><img src="img/pl_dash_neu.jpg" alt="Dashboard Projekterstellung mit Struktur und Vorschau" loading="lazy"></figure>
-<ol>
-  <li><b>Vorlage</b>: „Leer beginnen“ oder eine bestehende bzw. archivierte Veranstaltung. Eine Vorlage übernimmt Struktur, Abstände und Module. Termine und Jahreszahlen im Titel rücken ein Jahr weiter.</li>
-  <li><b>Struktur</b>: erste Zeile ist die Veranstaltung. Mit <span class="taste">Tab</span> rückst du eine Ebene tiefer ein (Aufgabe, Mikroaufgabe), mit <span class="taste">Umschalt+Tab</span> wieder zurück.</li>
-  <li>Rechts in der <b>Vorschau</b>: Sichtbarkeit, Gruppen mit Zugriff, Datum der Veranstaltung. Pro Zeile Module mit <span class="taste">+ Modul</span>, Termin als „Tage vor“ oder „Tage nach“ dem Start und Personen.</li>
-  <li><span class="taste">+ Alles anlegen</span>. Alles wird auf einmal angelegt, danach startet der Assistent.</li>
-</ol>
-<h3>Assistent: Module füllen</h3>
-<figure style="max-width:720px"><img src="img/pl_dash_wiz.jpg" alt="Assistent geht jeden Eintrag durch" loading="lazy"></figure>
-<p>Links alle Einträge, rechts der aktuelle. Module ein- oder ausschalten und gleich Dienste, Abfragen, Checklisten und Umfragen anlegen. <span class="taste">Weiter</span> geht zum nächsten Eintrag, ein Klick links springt direkt hin. <span class="taste">Fertig, Projekt öffnen</span> beendet den Assistenten. Über <span class="taste">Durchgehen</span> in der Projektbeobachtung startest du ihn später wieder.</p>
-<h3>Projektbeobachtung: alles im Blick</h3>
-<figure style="max-width:720px"><img src="img/pl_dash_blick.jpg" alt="Dashboard Projektbeobachtung mit Tabelle" loading="lazy"></figure>
-<ul>
-  <li>Oben die Zahlen: Veranstaltungen, überfällig, ohne Verantwortliche, offene Antworten bei Zu- und Absagen.</li>
-  <li>Die Tabelle zeigt je Veranstaltung Termin, Fortschritt, Überfälliges, Unbesetztes, offene Antworten und Leitung.</li>
-  <li>Darunter die Listen <b>Überfällig</b> und <b>Ohne Verantwortliche</b>, jeweils zum Anklicken.</li>
-  <li><b>Nur Veranstaltungen, bei denen ich dabei bin</b>: Haken weg zeigt alle.</li>
-</ul>
-<h3>Gruppen</h3>
-<p>Wie die Taste <span class="taste">Gruppen</span> (siehe <a href="#gruppen">11</a>), nur im Dashboard.</p>
-
-<!-- 14 -->
-<h2 id="beispiele"><span class="nr">14</span>Beispiele Schritt für Schritt</h2>
-
-<div class="bsp">
-  <h3>Das Adventssingen planen</h3>
-  <ol>
-    <li><span class="taste">+ Neues Projekt</span> (am PC schneller über das <a href="#dashboard">Dashboard</a>), Titel „Adventssingen“, Gehört zu leer, Sichtbarkeit Offen, Datum 19.12., <span class="taste">Anlegen</span>.</li>
-    <li>Im Projekt unter <b>Aufgaben</b> <span class="taste">+ Hinzufügen</span>: „Theke“, „Garderobe“, „Glühwein“, „Werbung“.</li>
-    <li>In „Theke“ den Schichtplan einschalten und drei Dienste anlegen, z. B. 17 bis 23 Uhr mit <b>Zeitraum aufteilen</b> und 2 h je Dienst, Anzahl 3.</li>
-    <li>„Werbung“ frei lassen. Sie erscheint bei allen in Neues zum Übernehmen.</li>
-    <li>Im Chat der Veranstaltung kurz Bescheid geben. Helau!</li>
-  </ol>
-</div>
-
-<div class="bsp">
-  <h3>Wagenbau jeden Mittwoch und Samstag</h3>
-  <ol>
-    <li>In der Aufgabe „Wagen bauen“ <span class="taste">+ Neuer Dienst</span>.</li>
-    <li>Beginn 18:00, Name „Wagenbau“, Anzahl 6.</li>
-    <li><b>Wiederholen</b> ankreuzen, ab heute bis Rosenmontag, <b>Mi</b> und <b>Sa</b> wählen.</li>
-    <li><span class="taste">+ Dienst</span>. Alle Termine sind angelegt, Mitglieder tragen sich ein.</li>
-  </ol>
-</div>
-
-<div class="bsp">
-  <h3>Garde-Training nur für die Garde</h3>
-  <ol>
-    <li>Veranstaltung anlegen, Sichtbarkeit <b>Geschlossen</b>.</li>
-    <li>Stift › Module, Zugriff und Sichtbarkeit › <span class="taste">Gruppe hinzufügen …</span> › Garde.</li>
-    <li>Alle anderen sehen nur den Titel mit Schloss und können den Beitritt anfragen.</li>
-  </ol>
-</div>
-
-<div class="bsp">
-  <h3>Teilnahme am Ordensfest abfragen</h3>
-  <ol>
-    <li>Im Projekt unter <b>Anwesenheit</b> <span class="taste">+ Neue Abfrage</span>, Überschrift „Teilnahme Ordensfest“.</li>
-    <li>Höchstens 40 eintragen (Saalgröße), Hinweis „Bitte bis 1.12. antworten“.</li>
-    <li><span class="taste">Abfrage anlegen</span>. Die Zahlen an Ja, Vielleicht und Nein zeigen dir jederzeit den Stand.</li>
-  </ol>
-</div>
-
-<div class="bsp">
-  <h3>Die Session für nächstes Jahr vorbereiten</h3>
-  <ol>
-    <li>Nach der Session: Stift › Module, Zugriff und Sichtbarkeit › <b>Ins Archiv verschieben</b>.</li>
-    <li>Im nächsten Jahr: <span class="taste">Projekte</span> › Archiv › <span class="taste">Als Vorlage kopieren</span>.</li>
-    <li>Termine „Um 1 Jahr nach hinten verschieben“, Bisherige Verantwortliche vorschlagen ankreuzen, <span class="taste">Kopieren</span>.</li>
-  </ol>
-</div>
-
-<!-- 15 -->
-<h2 id="faq"><span class="nr">15</span>Häufige Fragen</h2>
-
-<details class="faq"><summary>Was ist der Unterschied zwischen Mitglied, Verantwortlichem und Leitung?</summary>
-<p><b>Leitung</b> hat eine ganze Veranstaltung und darf dort alles. <b>Verantwortliche</b> kümmern sich um eine Aufgabe und setzen deren Status. <b>Mitglieder einer Veranstaltung</b> haben Zugriff auf eine geschlossene Veranstaltung. Was Mitglieder darin dürfen, stellst du unter „Mitglieder dürfen“ ein.</p></details>
-
-<details class="faq"><summary>Kann ich eine zweite Leitung eintragen?</summary>
-<p>Ja: Stift › Module, Zugriff und Sichtbarkeit › Verantwortlich › <span class="taste">Person zuordnen …</span>. Bei geschlossenen Veranstaltungen muss immer mindestens eine Leitung bleiben.</p></details>
-
-<details class="faq"><summary>Warum sieht jemand meine Veranstaltung nicht?</summary>
-<p>Prüfe die Sichtbarkeit. Bei „Geschlossen“ oder „Geheim“ braucht die Person Zugriff über eine Gruppe oder als Einzelperson. Gäste sehen nur, wozu sie ausdrücklich eingeladen sind.</p></details>
-
-<details class="faq"><summary>Ich habe aus Versehen etwas gelöscht.</summary>
-<p>Sofort in der Meldung unten <b>Rückgängig</b> tippen. Später: <span class="taste">Projekte</span> › Papierkorb. Für geänderte Felder hilft Stift › <b>Verlauf</b> › Zurücksetzen.</p></details>
-
-<details class="faq"><summary>Wie verschiebe ich die ganze Veranstaltung?</summary>
-<p>Stift › Module, Zugriff und Sichtbarkeit › Zeitraum ändern. Aufgaben mit Abstand in Tagen wandern automatisch mit.</p></details>
-
-<details class="faq"><summary>Wer bekommt eine Push-Nachricht, wenn ich etwas anlege?</summary>
-<p>Bei neuen Umfragen das Team des Eintrags, bei Chat-Nachrichten alle, die folgen. Dienste erinnern am Vortag. Wie viele es sind, zeigt die Personen-Zahl am Senden-Knopf im Chat. Jede Person kann in ihren Push-Einstellungen selbst abschalten, was sie nicht will.</p></details>
-
-<details class="faq"><summary>Wie bekomme ich eine Übersicht am PC?</summary>
-<p>Am PC (breiter Bildschirm) gibt es eine Büro-Ansicht mit Seitenleiste, Projektbaum links und Details rechts, eine sortierbare Tabelle aller Aufgaben und das <a href="#dashboard">Dashboard</a>.</p></details>
-
-<footer>GKGR KooperationsTool · Hilfe für Projektleiter · Stand Version 2.87.0<br>Helau! 🎉</footer>
+<footer>GKGR KooperationsTool · Hilfe für Projektleiter · Stand Version 3.18.0<br>Helau! 🎉</footer>
 </main>
 <a class="oben" href="#top" aria-label="Nach oben">↑</a>
 </body>
